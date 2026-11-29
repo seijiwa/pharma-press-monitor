@@ -961,6 +961,67 @@
       ],
       "measurements": "Gmail Received and internal date agree on 05:23:08 JST for the provisional 46-company fallback. No November 30 scheduled 46 collector or deadline sender run was present at the 05:50 JST check, and no November 30 audit was present on main. Scheduled legacy71 run 46297110351 was created and started at 03:46:18 and ended at 03:49:28; 58 OK, zero RSS-only, 13 FAIL, Vertex HTTP 403. Persistence and Pages succeeded.",
       "remaining": "The punctual receipt did not establish official coverage. Vertex's prior manual success did not reproduce. I001-I003 remain open; no independently verified repair for either recurring failure."
+    },
+    {
+      "id": "M010",
+      "type": "plan",
+      "scope": "pharma46",
+      "families": [
+        "schedule",
+        "testing"
+      ],
+      "base_ledger": "0a234cf411e4e8f0a0edd58eec74a1c518937891",
+      "reviewed": [
+        "H001",
+        "H002",
+        "H003",
+        "H004",
+        "H005",
+        "H006",
+        "H007",
+        "I001",
+        "I002",
+        "I003",
+        "M001",
+        "R001",
+        "M002",
+        "R002",
+        "M003",
+        "M004",
+        "R003",
+        "R004",
+        "M005",
+        "R005",
+        "M007",
+        "R007",
+        "M008",
+        "R008",
+        "M009",
+        "R009"
+      ],
+      "fingerprints": [
+        {
+          "company": "repository",
+          "route": "external-wakeup",
+          "failure": "late-run-creation",
+          "environment": "chatgpt-github",
+          "mechanism": "owner-comment-workflow-dispatch"
+        }
+      ],
+      "comparisons": {},
+      "new_evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/commit/c74a82ead5b7fc69c9234962a0f10834cc120e12"
+      ],
+      "prior_failure": "I002 recurred 2026-11-30: R009 records no current scheduled collector/deadline run by 05:50. H004 previously changed cron timing and redundancy without reliable creation; R005/R007 established creation delay. R004 only verified persistence, not scheduled invocation.",
+      "new_mechanism": "A separate ChatGPT timed wake-up posts one fixed owner-authenticated issue #32 comment. A protected main-only issue_comment workflow validates the current JST day and early-morning window, checks existing independent audit and same-day collector runs, and requests only the existing Pharma46 collection workflow via workflow_dispatch with protected_save=true. No mail, no 71 changes, no Railway. The existing primary cron and shared delivery reservation remain untouched.",
+      "target": "On a day with no timely scheduled Pharma46 collection, create a fresh main workflow_dispatch run before the 05:12 send attempt and persist evidence before fallback; reject stale, unauthorized, duplicate, or ambiguous requests.",
+      "acceptance": "Unit tests for owner/date/window/ambiguity/duplicate and current audit; protected PR preflight and administrator exact-head approval; actual event and dispatch observed with a fresh run ID; verify no mail from collection, current-day persisted audit and three separate morning Gmail receipts with 46/46 independently verified coverage before closing I002/I003. No assertion of guaranteed GitHub or task scheduling.",
+      "cost": "No new paid infrastructure, no Railway changes. Reuse existing public GitHub Actions standard runner and existing ChatGPT plan; extra daily task subject to current plan limits.",
+      "files": [
+        ".github/workflows/pharma46-wakeup.yml",
+        "maintenance/pharma46_wakeup.py",
+        "maintenance/test_pharma46_wakeup.py"
+      ]
     }
   ]
 }
