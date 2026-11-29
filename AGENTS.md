@@ -1,0 +1,9 @@
+# Pharma monitor maintenance contract (read before any change)
+
+The authoritative cross-session record is **maintenance/ledger.json**; start with maintenance/README.md and maintenance/history-20261129.json. Do not rely on ChatGPT memory or a previous assistant's success claim.
+
+1. Fetch the latest main ledger, identify the exact workflow/branch and run IDs, and read related historical and plan/result records across scopes. The legacy71 production monitor, unified71 staging and independent pharma46 are separate. Never use 71-company evidence as 46-company coverage.
+2. Before editing code, append and commit a plan to the change branch referencing the current main ledger blob, ALL related prior record IDs, why previous action failed, the materially different mechanism, expected measurements, affected paths and cost. If no new mechanism/evidence exists, stop and report the blocker; do not repeat generic URL/RSS/browser/scheduling fixes.
+3. No lowering coverage, time, source quality, uniqueness, or mail safety thresholds to make CI green. No additional paid infrastructure without explicit approval; no credentials, recipient details, email bodies or private data in GitHub. Keep delivery and collection separate; preserve shared send reservations and the 46 fixed order.
+4. Use a PR and the Maintenance ledger gate. Do not edit existing records or bypass the gate. Re-read main and refresh the plan when the ledger changes. After actual tests, append a result with exact run URLs, scope, measurements and unresolved blockers. A fixture pass, job green, or SMTP acceptance does not prove complete coverage or actual Gmail receipt.
+5. Report unverified as unverified. Close incidents only after measured acceptance; retain failures and history. If the ledger cannot be accessed, do not make speculative repairs. Bot-generated data/history updates are exempt, not changes to acquisition or delivery code.
