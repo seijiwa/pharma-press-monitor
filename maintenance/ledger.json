@@ -572,6 +572,59 @@
       "new_evidence": [
         "https://github.com/seijiwa/pharma-press-monitor/commit/2781b1b989b7593db51dd6435e9b67bfad0d8d2e"
       ]
+    },
+    {
+      "id": "M004",
+      "type": "plan",
+      "scope": "cross",
+      "families": [
+        "governance",
+        "persistence"
+      ],
+      "base_ledger": "1ebd36d181c0f7c6b9ca37e3391a305dd3df6d33",
+      "reviewed": [
+        "H001",
+        "H002",
+        "H003",
+        "H004",
+        "H005",
+        "H006",
+        "H007",
+        "I001",
+        "I002",
+        "I003",
+        "M001",
+        "R001",
+        "M002",
+        "R002",
+        "M003"
+      ],
+      "prior_failure": "M003 opt-in trials staged both snapshots, then the called reusable workflow resolved the configured environment secret to an empty string.",
+      "new_mechanism": "Make each publisher a direct job in the main-only environment. Reuse only the publisher steps through a local composite action with one explicitly passed secret.",
+      "target": "Both publishers obtain scoped App tokens directly from maintenance-main and merge checked generated PRs.",
+      "acceptance": "Both opt-in runs save to main through the App gate, the Pages publication succeeds, and the production rule is then enabled and read back.",
+      "cost": "No added paid service.",
+      "files": [
+        ".github/workflows/monitor.yml",
+        ".github/workflows/pharma46.yml",
+        ".github/workflows/publish-generated.yml",
+        ".github/actions/publish-generated/action.yml",
+        "maintenance/README.md"
+      ],
+      "fingerprints": [
+        {
+          "company": "repository",
+          "route": "git-save",
+          "failure": "empty-environment-secret",
+          "environment": "github-actions",
+          "mechanism": "direct-protected-environment-job"
+        }
+      ],
+      "comparisons": {},
+      "new_evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46218691209",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46218692504"
+      ]
     }
   ]
 }
