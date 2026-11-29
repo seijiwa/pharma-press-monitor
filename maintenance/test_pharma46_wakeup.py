@@ -3,7 +3,7 @@ import unittest
 from datetime import datetime, timedelta
 from pharma46_wakeup import authorization, check_runs, evaluate, JST
 
-NOW = datetime(2026, 12, 1, 4, 0, tzinfo=JST)
+NOW = datetime(2026, 12, 1, 4, 21, tzinfo=JST)
 EVENT = {"action":"created","issue":{"number":32},"repository":{"full_name":"seijiwa/pharma-press-monitor"},"comment":{"user":{"login":"seijiwa"},"author_association":"OWNER","body":"/pharma46-collect 2026-12-01","created_at":NOW.isoformat()}}
 
 class WakeupTests(unittest.TestCase):
