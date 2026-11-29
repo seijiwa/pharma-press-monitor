@@ -1113,6 +1113,31 @@
       "files": [
         "maintenance/README.md"
       ]
+    },
+    {
+      "id": "R011",
+      "type": "result",
+      "plan_id": "M011",
+      "scope": "pharma46",
+      "families": [
+        "schedule",
+        "testing",
+        "source_routes",
+        "coverage",
+        "runtime"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/issues/32#issuecomment-7264127035",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46320941639",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46219591236",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46313484037",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46313484037/attempts/2",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46313484037/artifacts/15335042413",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/b284f6ed6975a831acba3e0f99ca07650b9dc491"
+      ],
+      "measurements": "Existing owner comment created the wake-up run at 08:01:03 JST. Job 141528663797 logged mode=probe; state=dispatch-needed at 08:01:13. Final JSON from the verified ZIPs corroborated the ten same-URL HTTP 200-to-403 changes (requests and Chromium failed in attempt 1) and persistent Lonza failure. On November 30, the exact same checkout/image PR collection-only replay rose from 35/46 to 45/46 with all ten recovered, no mail requested and no production persistence. Independent local direct HTTP attempted 46, verified 20, and added zero to the replay; 73 HTTP receipts with headers and raw body hashes were retained locally. Same-day fixed order, source scope, baseline and receipt hash checks passed for the comparison; each observation retains its own end time, sources and failures.",
+      "remaining": "I002/I003 stay open. Actual collect dispatch remains window-restricted and was not exercised by the probe or replay. Remote failed-response headers and runner egress unavailable; cause of 403 and a viable full-scope Lonza source remain unresolved. No production source, integration, schedule or mail changes."
     }
   ]
 }
