@@ -128,10 +128,20 @@ jobs:
 
   publish-generated:
     needs: monitor
-    if: always() && needs.monitor.outputs.generated_commit != ''
-    uses: ./.github/workflows/publish-generated.yml
+    if: always() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.monitor.outputs.generated_commit != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
     permissions:
       contents: read
-    with:
-      kind: pharma46
-      candidate: ${{ needs.monitor.outputs.generated_commit }}
+    environment: maintenance-main
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/publish-generated
+        with:
+          kind: pharma46
+          candidate: ${{ needs.monitor.outputs.generated_commit }}
+          private-key: ${{ secrets.MAINTENANCE_APP_PRIVATE_KEY }}
