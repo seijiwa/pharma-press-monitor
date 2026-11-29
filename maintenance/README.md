@@ -25,6 +25,11 @@ The isolated Ubuntu 24.04 observation at 15:34 JST reproduced HTTP 403 for both 
 
 GitHub still reported all three schedules as active. At the afternoon readback the latest scheduled run creations were 10:56:56 JST for legacy71, 08:57:51 JST for Pharma46 collection, and 10:20:49 JST for Pharma46 deadline delivery. The 20-minute legacy schedule had no newer scheduled run in the API at that check. This corroborates the scheduled-run creation gap without establishing the internal cause.
 
+## 2026-11-30 cutoff and source follow-up
+
+- At 05:50 JST, GitHub returned no November 30 scheduled run for either the independent 46-company collector or its deadline sender. The date-specific audit was absent from main. The delivered fallback was labeled provisional with 46 unconfirmed companies. The 46-company reservation was committed at 05:22:52 JST, Gmail's internal receive time and Received header both indicate 05:23:08 JST, and the acceptance record was committed at 05:23:10 JST. The message met the deadline. Official verification remains unconfirmed for the 46 companies. [Reservation](https://github.com/seijiwa/pharma-press-monitor/commit/ce3f51b56130faffe1c0e4f2d6d97de52c9f99a2) · [Acceptance](https://github.com/seijiwa/pharma-press-monitor/commit/1394c525978572b5dfbcc9221309887c44e07f93)
+- The 71-company legacy scheduled run was created and started at 03:46:18 JST and finished at 03:49:28 JST. It saved and published 58 OK, zero RSS-only and 13 failed. Vertex again returned 403 on its official listing and RSS. Bayer, Denali, Eli Lilly, Ionis, Lonza, Lundbeck, Regeneron, Structure, Supernus and Zealand also reported 403. Grifols returned an empty response and Immunome had no qualifying release links. [Exact run](https://github.com/seijiwa/pharma-press-monitor/actions/runs/46297110351) · [Saved status](https://github.com/seijiwa/pharma-press-monitor/blob/f9137235f22946212540b75a93d143f6f248a40d/docs/status.json)
+
 ## Mandatory preflight
 On a clean change branch, fetch main and read its ledger:
     git fetch origin main
