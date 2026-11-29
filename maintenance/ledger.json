@@ -727,6 +727,31 @@
         "https://github.com/seijiwa/pharma-press-monitor/commit/1090c3a589e8a4cbbb83da539b97713f43ff9ef2",
         "https://github.com/seijiwa/pharma-press-monitor/commit/e95e640958029c748a4ca65942cd5b813cfd720d"
       ]
+    },
+    {
+      "id": "R005",
+      "type": "result",
+      "plan_id": "M005",
+      "scope": "cross",
+      "families": [
+        "source_routes",
+        "coverage",
+        "schedule",
+        "delivery",
+        "dedupe"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46219591236",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46219594006",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46204077376",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46210151075",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46210747642",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/1090c3a589e8a4cbbb83da539b97713f43ff9ef2",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/e95e640958029c748a4ca65942cd5b813cfd720d"
+      ],
+      "measurements": "46-company audit verified 45 and isolated Lonza. Both official routes returned 403 in GitHub and an independent HTTP client; the independent EQS request returned 200, with publisher scope still open. Legacy 71 repeated the same 11 source failures. GitHub had already missed planned times at scheduled run creation. The 46-company fallback reservation, Gmail receipt and acceptance commit were verified in order at 05:23:47, 05:23:57 and 05:24:02 JST.",
+      "remaining": "I001-I003 stay open. Publisher coverage is unverified and this is one morning receipt. No supported collection or scheduler repair was demonstrated, so monitoring and delivery logic were not modified."
     }
   ]
 }
