@@ -873,6 +873,25 @@
         "https://github.com/seijiwa/pharma-press-monitor/blob/8ae33b1fd670d4b279512b066c2fc85e83bc8b7c/data/pharma_monitor_2026-11-29_audit.json",
         "https://github.com/seijiwa/pharma-press-monitor/blob/95c36ca75adff59589cefcc28e71e22492189ffe/docs/status.json"
       ]
+    },
+    {
+      "id": "R008",
+      "type": "result",
+      "plan_id": "M008",
+      "scope": "legacy71",
+      "families": [
+        "source_routes",
+        "coverage"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/pull/26",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46234731888",
+        "https://github.com/seijiwa/pharma-press-monitor/pull/27",
+        "https://github.com/seijiwa/pharma-press-monitor/blob/2fd7ebe8e70885469d1e4f10fb273bb9e31b8b34/docs/status.json"
+      ],
+      "measurements": "The mandatory App gate passed and the canonical Vertex source was merged. A manual legacy71 production run validated 71 distinct watchlist names and 72 RSS files. Vertex was OK at its exact new official URL and the parser reported 24 release/article links, zero new. Across 71 names the observed classification was 64 OK, two RSS_ONLY and five FAIL. The generated data passed the App gate in PR #27 and Pages deployment succeeded. Only Vertex configuration changed. Other issuers' status changes were observations, not attributable to this edit.",
+      "remaining": "One successful Vertex observation does not establish repeat reliability or interval completeness. Bayer, Lonza, Ultragenyx and Zealand reported HTTP 403; Immunome reported no qualifying release links. Bristol Myers Squibb and Eli Lilly used RSS only. I001 and the separate delivery and coverage incidents remain open."
     }
   ]
 }
