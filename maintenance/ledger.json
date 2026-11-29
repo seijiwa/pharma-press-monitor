@@ -1022,6 +1022,26 @@
         "maintenance/pharma46_wakeup.py",
         "maintenance/test_pharma46_wakeup.py"
       ]
+    },
+    {
+      "id": "R010",
+      "type": "result",
+      "plan_id": "M010",
+      "scope": "pharma46",
+      "families": [
+        "schedule",
+        "testing"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46313484019",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46313484037",
+        "https://github.com/seijiwa/pharma-press-monitor/pull/33",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/d3d300405275beca61d6d88fa247791d41d01ee1",
+        "https://github.com/seijiwa/pharma-press-monitor/issues/32#issuecomment-7264127035"
+      ],
+      "measurements": "PR #33 preflight and 43 maintenance tests passed; 37 collector fixtures passed, but PR live collection verified 35/46 (11 unconfirmed). Initial merge rejected HTTP 405. Owner confirmed saving exact-head approval e11a364404094e8c52bf1744c1d418bb445a4b41; PR metadata edit requested new check; protected merge returned success at d3d300405275beca61d6d88fa247791d41d01ee1. Read back main workflow, script, M010, and issue #32 owner probe comment 7264127035. Automation readback confirmed enabled 04:21/05:21 JST, next run December 1 at 04:21. Probe run ID/log unavailable in connector and public API request failed. No dispatch or mail requested by probe.",
+      "remaining": "Owner must remove the exact-head approval variable; deletion cannot be performed by connector. Probe job result not verified, real wake-up dispatch not tested, three separate morning full-coverage receipts not verified. I002/I003 remain open. No paid infrastructure or 71 changes."
     }
   ]
 }
