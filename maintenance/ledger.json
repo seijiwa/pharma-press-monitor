@@ -512,6 +512,66 @@
       ],
       "measurements": "21 regression tests passed. PR #7 and the main push passed; PR #8 failed the base-revision gate and was closed without merging. The exact check name is Maintenance ledger gate, emitted by GitHub Actions app 15368. The main workflow and ledger were read back. Historical 71/46 commits changed 76 data/docs paths and six data paths respectively; writer workflow files were unchanged.",
       "remaining": "Public settings readback showed main unprotected, no effective ruleset and no required checks. Browser settings were signed out and the connector does not expose settings administration. Existing writers push directly using the shared GitHub Actions identity; path-only bypass and repository-enforced merge rejection were not verified. PR workflow identity remains subject to independent control; fingerprint labels and evidence relevance require review. Production incidents I001–I003 remain open."
+    },
+    {
+      "id": "M003",
+      "type": "plan",
+      "scope": "cross",
+      "families": [
+        "governance",
+        "persistence"
+      ],
+      "base_ledger": "ec61aa59f8e8ed81bd41af53ef74400ec9a343d8",
+      "reviewed": [
+        "H001",
+        "H002",
+        "H003",
+        "H004",
+        "H005",
+        "H006",
+        "H007",
+        "I001",
+        "I002",
+        "I003",
+        "M001",
+        "R001",
+        "M002",
+        "R002"
+      ],
+      "prior_failure": "M001/M002 added CI and base validation, but GitHub did not require the PR or the check. R002 documented two direct-writing production jobs using shared GitHub Actions credentials. The signed-in Rulesets page now shows no existing rules.",
+      "new_mechanism": "Rehearse server enforcement on an isolated branch, then use a separate app identity for a trusted main-only check and through-PR generated persistence. Require PRs and the app check against the latest base on main with no bypass. Keep the generated data/readers on main.",
+      "target": "Server denies unplanned and stale PRs and direct main changes. Both production writers can persist the same files through PRs and Pages and mail readers continue on their existing paths.",
+      "acceptance": "Read back exact active settings and expected check source. Verify server denial using a single disposable fixture branch, then test the actual main rule and verify comparable saves by both writers. Gate activation follows writer verification. Use a main-only environment to issue scoped tokens. Verify that this PR leaves the old writer route as the default until the opt-in trials complete.",
+      "cost": "No additional infrastructure or paid GitHub features; use GitHub Actions and a private app limited to this repository.",
+      "files": [
+        ".github/workflows/maintenance-gate.yml",
+        ".github/workflows/monitor.yml",
+        ".github/workflows/pharma46.yml",
+        "maintenance/README.md",
+        "maintenance/publish_generated.py",
+        "maintenance/test_publish_generated.py",
+        ".github/workflows/publish-generated.yml"
+      ],
+      "fingerprints": [
+        {
+          "company": "repository",
+          "route": "maintenance-ci",
+          "failure": "unenforced-branch-policy",
+          "environment": "github",
+          "mechanism": "app-bound-required-check"
+        },
+        {
+          "company": "repository",
+          "route": "git-save",
+          "failure": "protected-branch-write",
+          "environment": "github-actions",
+          "mechanism": "generated-only-pull-request"
+        }
+      ],
+      "comparisons": {},
+      "new_evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/commit/2781b1b989b7593db51dd6435e9b67bfad0d8d2e"
+      ]
     }
   ]
 }

@@ -1,6 +1,11 @@
 name: Monitor and publish official press releases
 on:
   workflow_dispatch:
+    inputs:
+      protected_save:
+        description: Save the generated output through the protected PR route
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
@@ -17,11 +22,11 @@ concurrency:
   cancel-in-progress: false
 jobs:
   monitor:
+    outputs:
+      generated_commit: ${{ steps.stage.outputs.commit }}
+      pages_ready: ${{ steps.pages_upload.outcome }}
     runs-on: ubuntu-24.04
     timeout-minutes: 18
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -63,6 +68,7 @@ jobs:
           print('PASS: 71 statuses and 72 valid RSS files')
           PY
       - name: Save monitor history
+        if: vars.MAINTENANCE_GENERATED_PR != 'true' && !inputs.protected_save
         run: |
           git config user.name 'pharma-press-monitor[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -84,10 +90,60 @@ jobs:
             echo '::error::Monitor publication retries exhausted'
             exit 1
           fi
+      - name: Stage generated output for the checked PR
+        id: stage
+        if: github.ref == 'refs/heads/main' && (vars.MAINTENANCE_GENERATED_PR == 'true' || inputs.protected_save)
+        run: |
+          set -euo pipefail
+          git config user.name 'pharma-press-monitor[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/ docs/
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update official press release monitor'
+            git push origin "HEAD:refs/heads/maintenance/staged/legacy71/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+            echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
+        id: pages_upload
         with:
           path: docs
+      - name: Report source failures independently of Pages
+        if: always() && steps.validate_output.outcome == 'success'
+        run: |
+          python - <<'PY'
+          import json, os, sys
+          s=json.load(open('data/status.json'))
+          failed={k:v for k,v in s.items() if v['status']!='OK'}
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+              f.write('## Source health: '+str(71-len(failed))+'/71 OK'+chr(10)+chr(10))
+              for k,v in failed.items(): f.write('- '+k+': '+v['detail']+chr(10))
+          sys.exit(1 if failed else 0)
+          PY
+
+  publish-generated:
+    needs: monitor
+    if: always() && needs.monitor.outputs.generated_commit != ''
+    uses: ./.github/workflows/publish-generated.yml
+    permissions:
+      contents: read
+    with:
+      kind: legacy71
+      candidate: ${{ needs.monitor.outputs.generated_commit }}
+
+  deploy:
+    needs: [monitor, publish-generated]
+    if: always() && needs.monitor.outputs.pages_ready == 'success' && (needs.monitor.outputs.generated_commit == '' || needs.publish-generated.result == 'success')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Wait for uploaded Pages artifact to become visible
         id: pages_artifact
         env:
@@ -112,15 +168,3 @@ jobs:
       - name: Publish site and RSS
         id: deployment
         uses: actions/deploy-pages@v4
-      - name: Report source failures independently of Pages
-        if: always() && steps.validate_output.outcome == 'success'
-        run: |
-          python - <<'PY'
-          import json, os, sys
-          s=json.load(open('data/status.json'))
-          failed={k:v for k,v in s.items() if v['status']!='OK'}
-          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
-              f.write('## Source health: '+str(71-len(failed))+'/71 OK'+chr(10)+chr(10))
-              for k,v in failed.items(): f.write('- '+k+': '+v['detail']+chr(10))
-          sys.exit(1 if failed else 0)
-          PY
