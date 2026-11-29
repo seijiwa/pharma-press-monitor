@@ -82,7 +82,9 @@ Keep the environment restricted to the branch `main` and put the
 App private key only in its encrypted `MAINTENANCE_APP_PRIVATE_KEY`
 secret. The App is installed on this repository only, with Checks,
 Contents and Pull requests write. Jobs receive scoped installation
-tokens. Keep the App out of branch bypass lists.
+tokens. The collectors do not receive the key. Each publisher gets it
+directly from the main-only environment and passes it to the local
+composite action. Keep the App out of branch bypass lists.
 
 First run the existing 46 and legacy 71 workflows from main with manual
 input `protected_save` enabled. Verify each generated-only PR passed the

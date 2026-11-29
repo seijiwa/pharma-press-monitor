@@ -1,0 +1,35 @@
+name: Publish a generated snapshot
+description: Save an approved generated file set through its protected pull request
+inputs:
+  kind:
+    description: Collector identifier
+    required: true
+  candidate:
+    description: Staged commit SHA from the collector
+    required: true
+  private-key:
+    description: Key supplied by the protected deployment environment
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2
+      id: app
+      with:
+        app-id: 5973304
+        private-key: ${{ inputs.private-key }}
+        permission-contents: write
+        permission-pull-requests: write
+        permission-checks: write
+    - name: Save generated output through a checked pull request
+      shell: bash
+      env:
+        GH_TOKEN: ${{ steps.app.outputs.token }}
+        KIND: ${{ inputs.kind }}
+        CANDIDATE: ${{ inputs.candidate }}
+      run: |
+        set -euo pipefail
+        gh auth setup-git
+        git config user.name 'seijiwa Pharma Maintenance Gate[bot]'
+        git config user.email '5973304+seijiwa-pharma-maintenance-gate[bot]@users.noreply.github.com'
+        python3 -I maintenance/publish_generated.py "$KIND" "$CANDIDATE"
