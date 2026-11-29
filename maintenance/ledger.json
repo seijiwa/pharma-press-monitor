@@ -1,0 +1,209 @@
+{
+  "schema": 1,
+  "families": [
+    "source_routes",
+    "parser",
+    "coverage",
+    "schedule",
+    "delivery",
+    "dedupe",
+    "publication",
+    "persistence",
+    "runtime",
+    "testing",
+    "governance",
+    "other"
+  ],
+  "records": [
+    {
+      "id": "H001",
+      "type": "historical",
+      "scope": "legacy71",
+      "families": [
+        "source_routes",
+        "parser"
+      ],
+      "summary": "Official newsroom URLs, publisher alternatives, company-specific extraction, latest-release sections, public APIs and RSS fallback repeatedly added.",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/commit/ddcf68507fe2db4af78f0436ff6264f4182df88a",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/695a80aecf7b539a0883dc21b6f3e206ca2db893",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/4a613900ab17643822c8cf088ea03f7185cab8ab",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/51aff12879733161aa84d6f58438b024edb222a4",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/714701c40e0cb521a56843d64c6a93c0a9168bd7"
+      ],
+      "result": "Not permanently resolved; see I001."
+    },
+    {
+      "id": "H002",
+      "type": "historical",
+      "scope": "unified71",
+      "families": [
+        "source_routes",
+        "parser",
+        "coverage"
+      ],
+      "summary": "Evidence-backed dates, observed selectors, explicit pagination, official alternatives/API and captured links in staging PR #3.",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/pull/3",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/ef8fcf6b0d944d9870ceaa05212a87fab4b646a3",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/6d6c0f659f9695f73e003d0444b1d319613ea01e",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/ee353925150928d8448df8164012248029426426"
+      ],
+      "result": "Staging PR open and not merged as observed 2026-11-29. Production adoption and sustained coverage not demonstrated."
+    },
+    {
+      "id": "H003",
+      "type": "historical",
+      "scope": "pharma46",
+      "families": [
+        "source_routes",
+        "parser",
+        "coverage"
+      ],
+      "summary": "Independent 46-company evidence audit, issuer-specific Novo/Samsung API and alternate evidence checks.",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/commit/008d37f8c8744a38e20a6f2f2891cbf805f2507c",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/d16ff7635d6956c513265da250cf202939f7ae5a",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/94136ad74974856517a5abdbaab081a5a94a9553"
+      ],
+      "result": "Partial only; 35/46 period verified at 08:59 JST on 11/29, not morning cutoff."
+    },
+    {
+      "id": "H004",
+      "type": "historical",
+      "scope": "cross",
+      "families": [
+        "schedule",
+        "delivery",
+        "dedupe",
+        "coverage"
+      ],
+      "summary": "Separate collection/delivery, redundant schedules, deadline and time guards, freshness/continuity checks, shared atomic reservation and Gmail dedupe.",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/commit/c6230953c74067307604793b4c24451e05c57e72",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/1a9b01e2ad6bd1df8c614fe4970d4eeadd8bad7c",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/8d2a9dc21d7f6c1e76f12d31d46d02d2dc0a67b4",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/cd9e941c9eedc1aa337f5965c982a295cd588178",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/0aa6d7175502aa7429abac9b610425a268007476"
+      ],
+      "result": "Scheduled delay and lack of usable morning evidence recur; see I002."
+    },
+    {
+      "id": "H005",
+      "type": "historical",
+      "scope": "legacy71",
+      "families": [
+        "publication",
+        "persistence"
+      ],
+      "summary": "Wait for exact Pages artifact visibility, correct poll, trigger on workflow change, preserve source-failure reporting.",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/commit/b82c18615256c83b8f82fafc47106668cc3ccd3d",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/e573f3a2535834b8395f828a968d6cd82a647a9e",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/7a95f6f0552bdd48f0d20dcab11af0d71c014416"
+      ],
+      "result": "Pages succeeded on run 46213488393; sustained reliability not demonstrated."
+    },
+    {
+      "id": "H006",
+      "type": "historical",
+      "scope": "cross",
+      "families": [
+        "runtime",
+        "persistence",
+        "testing"
+      ],
+      "summary": "Ubuntu/Playwright compatibility, fixtures, stale queued checkout and git rebase conflict handling.",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/commit/177e4675dee2b266276f267a06f70aff52abd22e",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/ad9900786dd7cec596438aa3ffba944a1f8412f9",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/607821569f55694a85404c28aa8de04d734aec0d"
+      ],
+      "result": "Latest examined jobs installed runtime and saved output; does not resolve source refusal."
+    },
+    {
+      "id": "H007",
+      "type": "historical",
+      "scope": "unified71",
+      "families": [
+        "source_routes",
+        "coverage"
+      ],
+      "summary": "SEC exhibits separate from official coverage, exact ticker canonicalization.",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/commit/c522e6a14dafc70b9127169a8a3622a57009609a",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/0cdf7bc748c24f069f9789ae7ae1a4ac46e245da"
+      ],
+      "result": "SEC evidence is not official listing coverage."
+    },
+    {
+      "id": "I001",
+      "type": "historical",
+      "scope": "legacy71",
+      "families": [
+        "source_routes",
+        "coverage"
+      ],
+      "summary": "2026-11-29 10:57–10:58 JST: 71 attempted, 59 OK, 1 RSS_ONLY (BMS), 11 FAIL (403): Bayer, Denali, Lilly, Ionis, Lonza, Regeneron, Structure, Supernus, Ultragenyx, Vertex, Zealand; five RSS fallbacks also 403.",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46213488393"
+      ],
+      "result": "OPEN. Pages, history, RSS structure succeeded; 59 OK is not period coverage. Root cause beyond HTTP 403 not proven."
+    },
+    {
+      "id": "I002",
+      "type": "historical",
+      "scope": "pharma46",
+      "families": [
+        "schedule",
+        "delivery",
+        "coverage"
+      ],
+      "summary": "2026-11-29: collection 08:58:43–08:59:18 JST, 46 attempted, 35 verified, 11 unconfirmed. Scheduled send job ran 10:13 JST and deferred with DEFERRED_NO_USABLE_CURRENT_EVIDENCE.",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46204077376",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46210151075"
+      ],
+      "result": "OPEN. Cutoff exclusion intentional; trigger delay origin not fully confirmed. No SMTP attempt in this send job."
+    },
+    {
+      "id": "I003",
+      "type": "historical",
+      "scope": "pharma46",
+      "families": [
+        "source_routes",
+        "coverage"
+      ],
+      "summary": "Unconfirmed 11 at 08:59 audit: BIIB, REGN, LONN, VRTX, KURA, SUPN, HRMY, ERAS, CGEM, GPCR, DNLI.",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/blob/94136ad74974856517a5abdbaab081a5a94a9553/data/pharma_monitor_2026-11-29_audit.json",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46204077376"
+      ],
+      "result": "OPEN. Audit engine counts 35 verified, not independently revalidated company by company."
+    },
+    {
+      "id": "M001",
+      "type": "plan",
+      "scope": "cross",
+      "families": [
+        "governance"
+      ],
+      "base_ledger": "BOOTSTRAP",
+      "reviewed": [],
+      "prior_failure": "Repeated proposed changes without durable cross-session review; no AGENTS.md, maintenance ledger or PR template found on main.",
+      "new_mechanism": "Versioned append-only incident/change ledger, repository instructions, CI diff gate and regression tests; no production changes.",
+      "target": "All future non-generated code/config changes require an append-only plan with prior related IDs and explicit changed paths.",
+      "acceptance": "Unit tests including missing plan, stale ledger, overwritten history, repeated action, scope and exact paths; CI evidence and readback; branch protection separately disclosed.",
+      "cost": "No paid services or infrastructure; standard GitHub Actions, small on-change check.",
+      "files": [
+        "AGENTS.md",
+        "maintenance/README.md",
+        "maintenance/history-20261129.json",
+        "maintenance/check_change.py",
+        "maintenance/test_check_change.py",
+        ".github/workflows/maintenance-gate.yml",
+        ".github/pull_request_template.md"
+      ]
+    }
+  ]
+}
