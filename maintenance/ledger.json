@@ -941,6 +941,26 @@
         "https://github.com/seijiwa/pharma-press-monitor/commit/ce3f51b56130faffe1c0e4f2d6d97de52c9f99a2",
         "https://github.com/seijiwa/pharma-press-monitor/commit/1394c525978572b5dfbcc9221309887c44e07f93"
       ]
+    },
+    {
+      "id": "R009",
+      "type": "result",
+      "plan_id": "M009",
+      "scope": "cross",
+      "families": [
+        "coverage",
+        "schedule",
+        "delivery"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46297110351",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/ce3f51b56130faffe1c0e4f2d6d97de52c9f99a2",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/1394c525978572b5dfbcc9221309887c44e07f93",
+        "https://github.com/seijiwa/pharma-press-monitor/blob/f9137235f22946212540b75a93d143f6f248a40d/docs/status.json"
+      ],
+      "measurements": "Gmail Received and internal date agree on 05:23:08 JST for the provisional 46-company fallback. No November 30 scheduled 46 collector or deadline sender run was present at the 05:50 JST check, and no November 30 audit was present on main. Scheduled legacy71 run 46297110351 was created and started at 03:46:18 and ended at 03:49:28; 58 OK, zero RSS-only, 13 FAIL, Vertex HTTP 403. Persistence and Pages succeeded.",
+      "remaining": "The punctual receipt did not establish official coverage. Vertex's prior manual success did not reproduce. I001-I003 remain open; no independently verified repair for either recurring failure."
     }
   ]
 }
