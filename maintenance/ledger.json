@@ -1042,6 +1042,77 @@
       ],
       "measurements": "PR #33 preflight and 43 maintenance tests passed; 37 collector fixtures passed, but PR live collection verified 35/46 (11 unconfirmed). Initial merge rejected HTTP 405. Owner confirmed saving exact-head approval e11a364404094e8c52bf1744c1d418bb445a4b41; PR metadata edit requested new check; protected merge returned success at d3d300405275beca61d6d88fa247791d41d01ee1. Read back main workflow, script, M010, and issue #32 owner probe comment 7264127035. Automation readback confirmed enabled 04:21/05:21 JST, next run December 1 at 04:21. Probe run ID/log unavailable in connector and public API request failed. No dispatch or mail requested by probe.",
       "remaining": "Owner must remove the exact-head approval variable; deletion cannot be performed by connector. Probe job result not verified, real wake-up dispatch not tested, three separate morning full-coverage receipts not verified. I002/I003 remain open. No paid infrastructure or 71 changes."
+    },
+    {
+      "id": "M011",
+      "type": "plan",
+      "scope": "pharma46",
+      "families": [
+        "schedule",
+        "testing",
+        "source_routes",
+        "coverage",
+        "runtime"
+      ],
+      "base_ledger": "e727d040aa6db63230ae7746d4f0f29bcffcfd11",
+      "reviewed": [
+        "H001",
+        "H002",
+        "H003",
+        "H004",
+        "H005",
+        "H006",
+        "H007",
+        "I001",
+        "I002",
+        "I003",
+        "M001",
+        "R001",
+        "M002",
+        "R002",
+        "M003",
+        "M004",
+        "R003",
+        "R004",
+        "M005",
+        "R005",
+        "M007",
+        "R007",
+        "M008",
+        "R008",
+        "M009",
+        "R009",
+        "M010",
+        "R010"
+      ],
+      "fingerprints": [
+        {
+          "company": "repository",
+          "route": "owner-probe-audit-log",
+          "failure": "unverified-probe-outcome",
+          "environment": "github-actions",
+          "mechanism": "correlate-comment-event-job-and-authorization-log"
+        },
+        {
+          "company": "multiple",
+          "route": "paired-immutable-audit-archives",
+          "failure": "inconsistent-listing-access",
+          "environment": "github-and-local",
+          "mechanism": "audit-provenance-and-independent-client-comparison"
+        }
+      ],
+      "comparisons": {},
+      "new_evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46320941639"
+      ],
+      "prior_failure": "R010 confirmed the comment without a run ID or log and did not demonstrate dispatch. The PR #34 follow-up reported same-URL 403s; R005/R007 already tested Lonza and EQS scope. Existing audit results span different days and runner instances.",
+      "new_mechanism": "Correlate the existing owner comment with a real event/job log, compare the two pinned audit archives and checkout revisions, replay the existing PR collection-only job, and test supported official URLs directly from the existing local environment when reachable. Evaluate same-day evidence compatibility without production integration unless scope, raw proof and interval continuity are established.",
+      "target": "Resolve the read-only probe outcome and measure source access reproducibility before proposing changes to collection or evidence integration.",
+      "acceptance": "Record event/job ID and state, actual collection results, exact audit and runner provenance, independent direct response observations, and the remaining scope/interval limitations.",
+      "cost": "Existing public GitHub Actions standard runner and existing local environment. No new spend.",
+      "files": [
+        "maintenance/README.md"
+      ]
     }
   ]
 }
