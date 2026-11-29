@@ -752,6 +752,59 @@
       ],
       "measurements": "46-company audit verified 45 and isolated Lonza. Both official routes returned 403 in GitHub and an independent HTTP client; the independent EQS request returned 200, with publisher scope still open. Legacy 71 repeated the same 11 source failures. GitHub had already missed planned times at scheduled run creation. The 46-company fallback reservation, Gmail receipt and acceptance commit were verified in order at 05:23:47, 05:23:57 and 05:24:02 JST.",
       "remaining": "I001-I003 stay open. Publisher coverage is unverified and this is one morning receipt. No supported collection or scheduler repair was demonstrated, so monitoring and delivery logic were not modified."
+    },
+    {
+      "id": "M007",
+      "type": "plan",
+      "scope": "cross",
+      "families": [
+        "source_routes",
+        "coverage",
+        "testing",
+        "schedule"
+      ],
+      "base_ledger": "89604e3c2890c6aaacab99044dff8cbe67dc0501",
+      "reviewed": [
+        "H001",
+        "H002",
+        "H003",
+        "H004",
+        "H006",
+        "H007",
+        "I001",
+        "I002",
+        "I003",
+        "M005",
+        "R005"
+      ],
+      "prior_failure": "R005 left the EQS candidate unmeasured on GitHub Actions and the scheduled workflow status unconfirmed after the last observed runs.",
+      "new_mechanism": "File the outcomes from the isolated Ubuntu runner probe and the current GitHub schedule state as follow-up evidence. Distinguish reportable publisher leads, official period coverage and absent schedule creation.",
+      "target": "Retain runner and schedule evidence on main without installing a network fixture in the normal test suite.",
+      "acceptance": "Record the exact observation run, HTTP outcomes and scope limits, and the most recent scheduled run per workflow. Preserve the official coverage decisions.",
+      "cost": "Use the current public repository and existing runner, with no added services.",
+      "files": [
+        "maintenance/README.md"
+      ],
+      "fingerprints": [
+        {
+          "company": "lonza",
+          "route": "eqs-news",
+          "failure": "coverage-scope-unverified",
+          "environment": "github-actions",
+          "mechanism": "record-runner-source-qualification-evidence"
+        },
+        {
+          "company": "repository",
+          "route": "scheduled-workflows",
+          "failure": "missing-recent-schedule-run",
+          "environment": "github-actions",
+          "mechanism": "reconcile-active-workflow-and-schedule-run-list"
+        }
+      ],
+      "comparisons": {},
+      "new_evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46234015817"
+      ]
     }
   ]
 }
