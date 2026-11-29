@@ -65,3 +65,41 @@ must be tested with both writers before activation. The repository Actions
 identity is shared with other workflows. An exception for that identity
 cannot enforce a generated-files-only policy. Record settings readback and
 a rejected violation before reporting repository enforcement as verified.
+
+## Enable server-side enforcement
+
+The required check is `Maintenance ledger gate` from the repository's
+private maintenance App (integration ID 5973304). The check is reported
+on the exact PR head by the trusted `pull_request_target` job. That job
+checks out only main, fetches the proposed git objects as data, and
+requires a current base. An administrator can approve changes to
+`.github/` or maintenance code by setting environment variable
+`MAINTENANCE_APPROVED_HEAD` to the exact audited PR head in the
+`maintenance-main` environment. Update or clear it when the PR changes
+or closes. The ledger and this README follow the ordinary ledger checks.
+
+Keep the environment restricted to the branch `main` and put the
+App private key only in its encrypted `MAINTENANCE_APP_PRIVATE_KEY`
+secret. The App is installed on this repository only, with Checks,
+Contents and Pull requests write. Jobs receive scoped installation
+tokens. Keep the App out of branch bypass lists.
+
+First run the existing 46 and legacy 71 workflows from main with manual
+input `protected_save` enabled. Verify each generated-only PR passed the
+App check and saved its usual paths, and verify the 71 Pages deployment.
+The routine writer route changes when repository Actions variable
+`MAINTENANCE_GENERATED_PR` is set to `true`. After it is set and verified,
+enable the main-only ruleset: require pull requests, require the exact
+App check with latest-base enforcement, and keep the bypass list empty.
+Verify an unplanned PR is blocked on main. The mail reservation branch
+`pharma71-delivery-ledger` is outside this rule.
+
+The publisher attests to the exact generated commit before the PR opens.
+The gate requires that App-issued attestation for changes to generated
+files and validates the paths again. The publisher rejects stale
+overlapping snapshots, unexpected file
+paths and non-regular files. It retries if main advances with unrelated
+changes, merges the exact validated PR head and leaves the staged ref
+available on failure. The collection schedules, evidence checks and
+mail criteria remain as before. The 71 Pages deployment depends on the
+generated save when the PR route is used.
