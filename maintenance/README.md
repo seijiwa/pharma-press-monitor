@@ -24,3 +24,44 @@ Append a plan record to ledger.json (never change or reorder existing records). 
 Open a PR and require the Maintenance ledger gate to pass. Rebase/re-plan on a changed base ledger. A plan can be accompanied by a result after testing, or a result can be appended separately. Result fields: id, type=result, plan_id, scope, families (same as plan), status=failed/partial/blocked/verified, evidence (GitHub run/commit URLs), measurements, remaining. Do not mark verified on fixtures alone or claim receipt from transport acceptance. No actual recipient data in the ledger. Record repeated failures explicitly rather than deleting them. For source coverage, retain per-company listing/original evidence and do not conflate 71 source OK with interval verification. For scheduling, record actual JST start/end and recipient receipt separately. Require repeat real-run evidence before declaring a persistent incident closed (minimum 3 independent successful comparable runs; morning delivery on 3 separate days). Ten attempts without success are not acceptance.
 
 CI checks append-only history, current base ledger, related historical record references, new-plan fields, and coverage of exact modified paths. It is a structural control, not a proof that a narrative is true or a URL works. CI runs on non-generated pushes to main and PRs; data/ and docs/ are generated and exempt (do not put production code in them). GitHub Actions job success is not production success. Branch protection/rulesets must separately require the check and prevent bypass; this repository's bot history writes need a safe exception if configured. Do not claim that branch protection is enabled unless verified. No new paid services.
+
+## Compare proposed countermeasures
+
+Each new plan includes a nonempty `fingerprints` array with `company`,
+`route`, `failure`, `environment` and `mechanism`. Use lowercase
+hyphenated identifiers. Reuse the identifiers already present in the ledger
+when the meaning is the same. Use `multiple` for broad historical coverage
+and `repository` for repository-wide controls. A change with several
+distinct mechanisms lists each separately.
+
+The gate rejects an exact repeat. It asks for a concrete difference under
+`comparisons[record_id]` for each shared mechanism or overlapping
+company/route/failure. Include those IDs in `reviewed` even across families.
+Every plan needs `new_evidence` with previously uncited run or immutable
+commit/blob links. Describe what each link demonstrates and how the
+implementation differs in the plan. Reviewers still need to open the
+evidence and check for renamed mechanisms or irrelevant links. M002 indexes
+the historical countermeasures while retaining the original records.
+I001–I003 describe incidents and remain in the existing review process.
+
+## GitHub enforcement and generated writes
+
+The PR job named **Maintenance ledger gate** validates the proposed changes
+with Python loaded from the fetched main revision and checks that the
+proposed commit includes that revision. The candidate test job runs
+separately without write permissions. Configure strict up-to-date status
+checks at merge time to cover main advancing after the job ran.
+
+Review modifications to workflows and gate code as security-sensitive
+changes. A PR-triggered workflow definition is selectable by the PR, and a
+GitHub Actions source binding alone does not establish workflow identity.
+An independently enforced workflow or independent review of gate changes
+is necessary before relying on the check against a contributor who can
+edit workflow definitions.
+
+The legacy 71 monitor and the 46 collector use the repository Actions token
+to push generated files directly to main. A branch-wide PR requirement
+must be tested with both writers before activation. The repository Actions
+identity is shared with other workflows. An exception for that identity
+cannot enforce a generated-files-only policy. Record settings readback and
+a rejected violation before reporting repository enforcement as verified.

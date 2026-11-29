@@ -255,7 +255,243 @@
         "maintenance/README.md",
         "maintenance/check_change.py",
         "maintenance/test_check_change.py"
-      ]
+      ],
+      "fingerprints": [
+        {
+          "company": "repository",
+          "route": "maintenance-ci",
+          "failure": "recurrence",
+          "environment": "github-actions",
+          "mechanism": "structured-fingerprint-comparison"
+        },
+        {
+          "company": "repository",
+          "route": "maintenance-ci",
+          "failure": "untrusted-validator",
+          "environment": "github-actions",
+          "mechanism": "base-revision-validation"
+        }
+      ],
+      "new_evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/commit/4a68dad573b9bbec34c6d59ab8d26de29321065c"
+      ],
+      "comparisons": {
+        "M001": "M001 requires shared family review and exact paths. M002 compares five structured dimensions against an append-only index and reads the active base validator for normal PRs."
+      },
+      "historical_fingerprints": {
+        "H001": [
+          {
+            "company": "multiple",
+            "route": "official-newsroom",
+            "failure": "source-unavailable",
+            "environment": "legacy71",
+            "mechanism": "official-alternative"
+          },
+          {
+            "company": "multiple",
+            "route": "official-newsroom",
+            "failure": "source-unavailable",
+            "environment": "legacy71",
+            "mechanism": "rss-fallback"
+          },
+          {
+            "company": "multiple",
+            "route": "official-newsroom",
+            "failure": "extraction",
+            "environment": "legacy71",
+            "mechanism": "issuer-specific-parser"
+          },
+          {
+            "company": "multiple",
+            "route": "official-api",
+            "failure": "source-unavailable",
+            "environment": "legacy71",
+            "mechanism": "issuer-specific-api"
+          }
+        ],
+        "H002": [
+          {
+            "company": "multiple",
+            "route": "official-newsroom",
+            "failure": "extraction",
+            "environment": "unified71-staging",
+            "mechanism": "issuer-specific-parser"
+          },
+          {
+            "company": "multiple",
+            "route": "official-newsroom",
+            "failure": "pagination",
+            "environment": "unified71-staging",
+            "mechanism": "explicit-pagination"
+          },
+          {
+            "company": "multiple",
+            "route": "official-newsroom",
+            "failure": "date-evidence",
+            "environment": "unified71-staging",
+            "mechanism": "evidence-backed-date"
+          },
+          {
+            "company": "multiple",
+            "route": "official-api",
+            "failure": "source-unavailable",
+            "environment": "unified71-staging",
+            "mechanism": "issuer-specific-api"
+          },
+          {
+            "company": "multiple",
+            "route": "official-newsroom",
+            "failure": "source-unavailable",
+            "environment": "unified71-staging",
+            "mechanism": "official-alternative"
+          }
+        ],
+        "H003": [
+          {
+            "company": "novo",
+            "route": "official-api",
+            "failure": "source-unavailable",
+            "environment": "pharma46",
+            "mechanism": "issuer-specific-api"
+          },
+          {
+            "company": "samsung",
+            "route": "official-api",
+            "failure": "source-unavailable",
+            "environment": "pharma46",
+            "mechanism": "issuer-specific-api"
+          }
+        ],
+        "H004": [
+          {
+            "company": "multiple",
+            "route": "delivery",
+            "failure": "late-run",
+            "environment": "github-actions",
+            "mechanism": "split-collection-delivery"
+          },
+          {
+            "company": "multiple",
+            "route": "delivery",
+            "failure": "late-run",
+            "environment": "github-actions",
+            "mechanism": "redundant-scheduling"
+          },
+          {
+            "company": "multiple",
+            "route": "delivery",
+            "failure": "late-run",
+            "environment": "github-actions",
+            "mechanism": "deadline-guard"
+          },
+          {
+            "company": "multiple",
+            "route": "delivery",
+            "failure": "stale-data",
+            "environment": "github-actions",
+            "mechanism": "freshness-check"
+          },
+          {
+            "company": "multiple",
+            "route": "delivery",
+            "failure": "duplicate-send",
+            "environment": "github-actions",
+            "mechanism": "atomic-reservation"
+          },
+          {
+            "company": "multiple",
+            "route": "delivery",
+            "failure": "duplicate-send",
+            "environment": "github-actions",
+            "mechanism": "gmail-deduplication"
+          }
+        ],
+        "H005": [
+          {
+            "company": "multiple",
+            "route": "github-pages",
+            "failure": "artifact-unavailable",
+            "environment": "github-actions",
+            "mechanism": "artifact-visibility-poll"
+          },
+          {
+            "company": "multiple",
+            "route": "github-pages",
+            "failure": "artifact-unavailable",
+            "environment": "github-actions",
+            "mechanism": "workflow-change-trigger"
+          },
+          {
+            "company": "multiple",
+            "route": "github-pages",
+            "failure": "artifact-unavailable",
+            "environment": "github-actions",
+            "mechanism": "source-failure-reporting"
+          }
+        ],
+        "H006": [
+          {
+            "company": "multiple",
+            "route": "collector",
+            "failure": "runtime-incompatible",
+            "environment": "github-actions",
+            "mechanism": "runtime-compatibility"
+          },
+          {
+            "company": "multiple",
+            "route": "collector",
+            "failure": "regression",
+            "environment": "github-actions",
+            "mechanism": "fixtures"
+          },
+          {
+            "company": "multiple",
+            "route": "git-save",
+            "failure": "stale-checkout",
+            "environment": "github-actions",
+            "mechanism": "fresh-checkout"
+          },
+          {
+            "company": "multiple",
+            "route": "git-save",
+            "failure": "rebase-conflict",
+            "environment": "github-actions",
+            "mechanism": "conflict-handling"
+          }
+        ],
+        "H007": [
+          {
+            "company": "multiple",
+            "route": "sec-exhibits",
+            "failure": "coverage-misattribution",
+            "environment": "unified71-staging",
+            "mechanism": "separate-supplemental-evidence"
+          },
+          {
+            "company": "multiple",
+            "route": "sec-exhibits",
+            "failure": "issuer-misattribution",
+            "environment": "unified71-staging",
+            "mechanism": "ticker-canonicalization"
+          }
+        ],
+        "M001": [
+          {
+            "company": "repository",
+            "route": "maintenance-ci",
+            "failure": "recurrence",
+            "environment": "github-actions",
+            "mechanism": "append-only-ledger"
+          },
+          {
+            "company": "repository",
+            "route": "maintenance-ci",
+            "failure": "unplanned-change",
+            "environment": "github-actions",
+            "mechanism": "exact-path-validation"
+          }
+        ]
+      }
     }
   ]
 }

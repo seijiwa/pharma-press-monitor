@@ -2,6 +2,7 @@ name: Maintenance ledger gate
 on:
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, edited]
   push:
     branches: [main]
     paths-ignore:
@@ -19,9 +20,41 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Test ledger rules
-        run: python3 -m unittest discover -s maintenance -p 'test_*.py' -v
-      - name: Validate change against base
+      - name: Validate change with the base revision
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -eu
+          if [ "$EVENT" = pull_request ]; then
+            base=$(git rev-parse refs/remotes/origin/main)
+            head="$PR_HEAD"
+            git merge-base --is-ancestor "$base" "$head" || {
+              echo "::error::Update the PR branch to include the current main tip."
+              exit 1
+            }
+          else
+            base="$BEFORE"
+            head=HEAD
+          fi
+          validator=$(mktemp)
+          trap 'rm -f "$validator"' EXIT
+          git show "$base:maintenance/check_change.py" > "$validator"
+          python3 -I "$validator" --base "$base" --head "$head"
+
+  candidate-tests:
+    name: Maintenance ledger regression tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Test proposed ledger code
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
-        run: python3 maintenance/check_change.py --base "$BASE"
+        run: |
+          python3 -m unittest discover -s maintenance -p 'test_*.py' -v
+          python3 maintenance/check_change.py --base "$BASE"

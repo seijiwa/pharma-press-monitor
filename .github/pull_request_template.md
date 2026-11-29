@@ -9,3 +9,6 @@ Scope (legacy71/unified71/pharma46/cross):
 Prior incident IDs:
 What is materially different:
 Acceptance evidence / run links:
+
+- [ ] The plan has structured fingerprints, fresh immutable evidence links, and a concrete difference for every matched prior record.
+- [ ] Changes to workflow or gate code received independent review.
