@@ -674,6 +674,59 @@
       ],
       "measurements": "26 maintenance tests and both preflight CI jobs passed. Both opt-in trials saved data and legacy71 Pages deployed. Repository variable MAINTENANCE_GENERATED_PR was set to true. After ruleset activation, default-input manual runs verified the normal routing. The App merged legacy71 PR #18 (76 generated paths) and Pharma46 PR #20 (six generated paths); both had a successful App-issued required check and matching generated provenance check. The legacy71 Pages artifact and deployment succeeded. The temporary exact-head approval variable for PR #13 was removed.",
       "remaining": "These collector runs still reported external source coverage failures. The 46-company run was collection-only and did not send email. Scheduled invocation timing and production mail receipt were not tested by this governance change."
+    },
+    {
+      "id": "M005",
+      "type": "plan",
+      "scope": "cross",
+      "families": [
+        "source_routes",
+        "coverage",
+        "schedule",
+        "delivery",
+        "dedupe"
+      ],
+      "base_ledger": "00ff124de32c85ff392819a4416b646078b28049",
+      "reviewed": [
+        "H001",
+        "H002",
+        "H003",
+        "H004",
+        "H007",
+        "I001",
+        "I002",
+        "I003"
+      ],
+      "prior_failure": "I001-I003 remain open. Earlier reports separated broad collection and delivery incidents, but did not reconcile the residual issuer, late workflow creation timestamps, and independent delivery receipt against the correct namespace.",
+      "new_mechanism": "Compare the two persisted production results at immutable revisions, probe observed public Lonza listings and the publisher listing with an ordinary HTTP client, and reconcile workflow creation with GitHub reservation commit and Gmail receive times.",
+      "target": "Record the exact remaining source gap and the observed delivery order without claiming that an endpoint fallback or scheduling change fixes the incidents.",
+      "acceptance": "Identify the residual issuer and the 71-source status counts, record the creation timestamps of all three late scheduled runs and independently confirm the fallback reservation and receipt order.",
+      "cost": "Read-only checks and documentation in the existing repository. No added service or spend.",
+      "files": [
+        "maintenance/README.md"
+      ],
+      "fingerprints": [
+        {
+          "company": "lonza",
+          "route": "official-newsroom",
+          "failure": "http-403-listing",
+          "environment": "multi-environment",
+          "mechanism": "official-and-publisher-scope-comparison"
+        },
+        {
+          "company": "repository",
+          "route": "deadline-delivery",
+          "failure": "late-run-creation",
+          "environment": "github-actions",
+          "mechanism": "independent-delivery-timeline-reconciliation"
+        }
+      ],
+      "comparisons": {},
+      "new_evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46210747642",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/1090c3a589e8a4cbbb83da539b97713f43ff9ef2",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/e95e640958029c748a4ca65942cd5b813cfd720d"
+      ]
     }
   ]
 }
