@@ -625,6 +625,55 @@
         "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46218691209",
         "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46218692504"
       ]
+    },
+    {
+      "type": "result",
+      "scope": "cross",
+      "families": [
+        "governance",
+        "persistence"
+      ],
+      "status": "verified",
+      "id": "R003",
+      "plan_id": "M003",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/pull/11",
+        "https://github.com/seijiwa/pharma-press-monitor/pull/10",
+        "https://github.com/seijiwa/pharma-press-monitor/settings/rules/28319279",
+        "https://github.com/seijiwa/pharma-press-monitor/pull/17",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46219664268",
+        "https://github.com/seijiwa/pharma-press-monitor/pull/21",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46219838330",
+        "https://github.com/seijiwa/pharma-press-monitor/pull/18",
+        "https://github.com/seijiwa/pharma-press-monitor/pull/20"
+      ],
+      "measurements": "GitHub API readback: ruleset 28319279 active for refs/heads/main only, no bypass actors, PR required, force push/deletion blocked and strict latest-base status check Maintenance ledger gate from App 5973304. A direct ref update with an empty commit was rejected. Under active rules, GitHub refused merges for PR #17 (gate path without exact head approval) and PR #21 (ordinary unplanned change) with HTTP 405 and a failing App check. Both were closed without merging. The generated-snapshot writers then successfully merged PR #18 and #20 with the rule active.",
+      "remaining": "The rollout hit a reusable-workflow environment secret issue and was corrected in M004/R004. The delivery reservation branch is outside the main rule. This verifies governance and persistence; reported external source coverage incidents remain open."
+    },
+    {
+      "type": "result",
+      "scope": "cross",
+      "families": [
+        "governance",
+        "persistence"
+      ],
+      "status": "verified",
+      "id": "R004",
+      "plan_id": "M004",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/pull/13",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46219060921",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46219198878",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46219293309",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46219591236",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46219594006",
+        "https://github.com/seijiwa/pharma-press-monitor/pull/18",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46219720227",
+        "https://github.com/seijiwa/pharma-press-monitor/pull/20",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46219752773"
+      ],
+      "measurements": "26 maintenance tests and both preflight CI jobs passed. Both opt-in trials saved data and legacy71 Pages deployed. Repository variable MAINTENANCE_GENERATED_PR was set to true. After ruleset activation, default-input manual runs verified the normal routing. The App merged legacy71 PR #18 (76 generated paths) and Pharma46 PR #20 (six generated paths); both had a successful App-issued required check and matching generated provenance check. The legacy71 Pages artifact and deployment succeeded. The temporary exact-head approval variable for PR #13 was removed.",
+      "remaining": "These collector runs still reported external source coverage failures. The 46-company run was collection-only and did not send email. Scheduled invocation timing and production mail receipt were not tested by this governance change."
     }
   ]
 }
