@@ -221,6 +221,41 @@
       ],
       "measurements": "PR #6 CI test and diff gate succeeded; 8 governance files merged; main ledger readback succeeded. Default-branch history snapshot 76 commits; staging PR #3 had 59 commits, overlap not counted. No production files changed.",
       "remaining": "Required branch-protection status not verified and cannot be set via available GitHub connector. Structural checks cannot prove a narrative is semantically new or that cited live coverage is true. Production coverage/schedule incidents I001-I003 remain open."
+    },
+    {
+      "id": "M002",
+      "type": "plan",
+      "scope": "cross",
+      "families": [
+        "governance"
+      ],
+      "base_ledger": "217d5ea615f60964110da7aa062154f0c3c17527",
+      "reviewed": [
+        "H001",
+        "H002",
+        "H003",
+        "H004",
+        "H005",
+        "H006",
+        "H007",
+        "I001",
+        "I002",
+        "I003",
+        "M001",
+        "R001"
+      ],
+      "prior_failure": "M001/R001 left enforcement unverified; its PR job runs head-controlled Python and only compares family labels. Existing 46/71 workflows push generated output directly with the repository Actions token.",
+      "new_mechanism": "Append a historical fingerprint index and require structured comparisons and fresh evidence; validate proposed ledger as data using trusted base code and the current base tip. Compare GitHub protection options against unchanged bot writers before enforcement.",
+      "target": "Reject undocumented recurrence, stale bases and unplanned edits while preserving historical records and generated saves.",
+      "acceptance": "Regression tests for exact and overlapping fingerprints, evidence reuse, immutable backfill, stale base and candidate-code isolation; PR CI and settings readback if safely enforceable.",
+      "cost": "No additional paid infrastructure or services.",
+      "files": [
+        ".github/workflows/maintenance-gate.yml",
+        ".github/pull_request_template.md",
+        "maintenance/README.md",
+        "maintenance/check_change.py",
+        "maintenance/test_check_change.py"
+      ]
     }
   ]
 }
