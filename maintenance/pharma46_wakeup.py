@@ -12,8 +12,8 @@ REPO = "seijiwa/pharma-press-monitor"
 WORKFLOW = "pharma46.yml"
 ISSUE = 32
 OWNER = "seijiwa"
-OPEN = time(3, 50)
-CLOSE = time(4, 15)
+OPEN = time(4, 10)
+CLOSE = time(4, 30)
 
 def iso(s):
     x = datetime.fromisoformat(s.replace("Z", "+00:00"))
