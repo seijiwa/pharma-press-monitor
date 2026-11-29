@@ -805,6 +805,28 @@
       "new_evidence": [
         "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46234015817"
       ]
+    },
+    {
+      "id": "R007",
+      "type": "result",
+      "plan_id": "M007",
+      "scope": "cross",
+      "families": [
+        "source_routes",
+        "coverage",
+        "testing",
+        "schedule"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46234015817",
+        "https://github.com/seijiwa/pharma-press-monitor/pull/24",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46213488393",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46204077376",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46210747642"
+      ],
+      "measurements": "On the official collector's runner the two configured Lonza pages and the media advisories listing all returned HTTP 403. EQS returned HTTP 200 with Lonza ISIN and the November 3 and 12 release markers; the November 16 advisory marker was absent. The existing collector reported 34/46, no mail requested. The three scheduled workflows were active and their latest scheduled starts on November 29 were 10:56:56, 08:57:51 and 10:20:49 JST for legacy71, Pharma46 collection and Pharma46 deadline respectively.",
+      "remaining": "The diagnostic test was closed unmerged. EQS evidenced supplemental reachability; full official interval coverage and a reliable independent time trigger remain unverified. I001-I003 stay open."
     }
   ]
 }
