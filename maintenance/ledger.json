@@ -752,6 +752,53 @@
       ],
       "measurements": "46-company audit verified 45 and isolated Lonza. Both official routes returned 403 in GitHub and an independent HTTP client; the independent EQS request returned 200, with publisher scope still open. Legacy 71 repeated the same 11 source failures. GitHub had already missed planned times at scheduled run creation. The 46-company fallback reservation, Gmail receipt and acceptance commit were verified in order at 05:23:47, 05:23:57 and 05:24:02 JST.",
       "remaining": "I001-I003 stay open. Publisher coverage is unverified and this is one morning receipt. No supported collection or scheduler repair was demonstrated, so monitoring and delivery logic were not modified."
+    },
+    {
+      "id": "M006",
+      "type": "plan",
+      "scope": "pharma46",
+      "families": [
+        "source_routes",
+        "coverage",
+        "testing"
+      ],
+      "base_ledger": "89604e3c2890c6aaacab99044dff8cbe67dc0501",
+      "reviewed": [
+        "H001",
+        "H002",
+        "H003",
+        "H004",
+        "H006",
+        "H007",
+        "I001",
+        "I002",
+        "I003",
+        "M005",
+        "R005"
+      ],
+      "prior_failure": "R005 observed EQS HTTP 200 independently, while official Lonza endpoints failed from both clients. No publisher-origin response had been measured on the production runner.",
+      "new_mechanism": "Run an observation-only test in the existing pull-request collector workflow. Record HTTP reachability and identity on the Ubuntu runner and compare the publisher listing against indicators for known official records. Keep the probe branch out of production.",
+      "target": "Determine whether the EQS candidate is usable as supplemental evidence from GitHub Actions.",
+      "acceptance": "Record direct responses from GitHub Actions for the two configured routes, official advisory list and EQS. Keep publisher observations out of the official completeness decision.",
+      "cost": "Existing public GitHub Actions workflow and four public GET requests.",
+      "files": [
+        "tests_pharma46/test_lonza_route_observation.py"
+      ],
+      "fingerprints": [
+        {
+          "company": "lonza",
+          "route": "official-newsroom",
+          "failure": "http-403-listing",
+          "environment": "github-actions",
+          "mechanism": "runner-issuer-publisher-observation"
+        }
+      ],
+      "comparisons": {
+        "M005": "M005 used an independent HTTP client for EQS. This probe measures EQS and official reachability side by side on the actual GitHub Actions runner and records limited scope markers."
+      },
+      "new_evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/commit/3291fe83f5aae0add72a60d45e2a513f2680af91"
+      ]
     }
   ]
 }
