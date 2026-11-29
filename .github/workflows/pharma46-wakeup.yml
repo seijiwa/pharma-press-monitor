@@ -1,0 +1,31 @@
+name: Pharma46 independent wake-up
+on:
+  issue_comment:
+    types: [created]
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: pharma46-independent-wakeup
+  cancel-in-progress: false
+jobs:
+  request-collection:
+    if: >-
+      github.repository == 'seijiwa/pharma-press-monitor' &&
+      github.event.issue.number == 32 &&
+      !github.event.issue.pull_request &&
+      github.event.comment.user.login == 'seijiwa' &&
+      github.event.comment.author_association == 'OWNER' &&
+      (startsWith(github.event.comment.body, '/pharma46-collect ') ||
+       startsWith(github.event.comment.body, '/pharma46-probe '))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Authorize and request independent collection (never mail)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I maintenance/pharma46_wakeup.py
