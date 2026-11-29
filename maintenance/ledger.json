@@ -541,7 +541,7 @@
       "prior_failure": "M001/M002 added CI and base validation, but GitHub did not require the PR or the check. R002 documented two direct-writing production jobs using shared GitHub Actions credentials. The signed-in Rulesets page now shows no existing rules.",
       "new_mechanism": "Rehearse server enforcement on an isolated branch, then use a separate app identity for a trusted main-only check and through-PR generated persistence. Require PRs and the app check against the latest base on main with no bypass. Keep the generated data/readers on main.",
       "target": "Server denies unplanned and stale PRs and direct main changes. Both production writers can persist the same files through PRs and Pages and mail readers continue on their existing paths.",
-      "acceptance": "Read back exact active settings and expected check source. Verify server denial using a single disposable fixture branch, then test the actual main rule and verify comparable saves by both writers. Gate activation follows writer verification.",
+      "acceptance": "Read back exact active settings and expected check source. Verify server denial using a single disposable fixture branch, then test the actual main rule and verify comparable saves by both writers. Gate activation follows writer verification. Use a main-only environment to issue scoped tokens. Verify that this PR leaves the old writer route as the default until the opt-in trials complete.",
       "cost": "No additional infrastructure or paid GitHub features; use GitHub Actions and a private app limited to this repository.",
       "files": [
         ".github/workflows/maintenance-gate.yml",
@@ -549,7 +549,8 @@
         ".github/workflows/pharma46.yml",
         "maintenance/README.md",
         "maintenance/publish_generated.py",
-        "maintenance/test_publish_generated.py"
+        "maintenance/test_publish_generated.py",
+        ".github/workflows/publish-generated.yml"
       ],
       "fingerprints": [
         {
