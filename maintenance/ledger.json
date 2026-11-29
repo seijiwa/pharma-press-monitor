@@ -752,6 +752,81 @@
       ],
       "measurements": "46-company audit verified 45 and isolated Lonza. Both official routes returned 403 in GitHub and an independent HTTP client; the independent EQS request returned 200, with publisher scope still open. Legacy 71 repeated the same 11 source failures. GitHub had already missed planned times at scheduled run creation. The 46-company fallback reservation, Gmail receipt and acceptance commit were verified in order at 05:23:47, 05:23:57 and 05:24:02 JST.",
       "remaining": "I001-I003 stay open. Publisher coverage is unverified and this is one morning receipt. No supported collection or scheduler repair was demonstrated, so monitoring and delivery logic were not modified."
+    },
+    {
+      "id": "M007",
+      "type": "plan",
+      "scope": "cross",
+      "families": [
+        "source_routes",
+        "coverage",
+        "testing",
+        "schedule"
+      ],
+      "base_ledger": "89604e3c2890c6aaacab99044dff8cbe67dc0501",
+      "reviewed": [
+        "H001",
+        "H002",
+        "H003",
+        "H004",
+        "H006",
+        "H007",
+        "I001",
+        "I002",
+        "I003",
+        "M005",
+        "R005"
+      ],
+      "prior_failure": "R005 left the EQS candidate unmeasured on GitHub Actions and the scheduled workflow status unconfirmed after the last observed runs.",
+      "new_mechanism": "File the outcomes from the isolated Ubuntu runner probe and the current GitHub schedule state as follow-up evidence. Distinguish reportable publisher leads, official period coverage and absent schedule creation.",
+      "target": "Retain runner and schedule evidence on main without installing a network fixture in the normal test suite.",
+      "acceptance": "Record the exact observation run, HTTP outcomes and scope limits, and the most recent scheduled run per workflow. Preserve the official coverage decisions.",
+      "cost": "Use the current public repository and existing runner, with no added services.",
+      "files": [
+        "maintenance/README.md"
+      ],
+      "fingerprints": [
+        {
+          "company": "lonza",
+          "route": "eqs-news",
+          "failure": "coverage-scope-unverified",
+          "environment": "github-actions",
+          "mechanism": "record-runner-source-qualification-evidence"
+        },
+        {
+          "company": "repository",
+          "route": "scheduled-workflows",
+          "failure": "missing-recent-schedule-run",
+          "environment": "github-actions",
+          "mechanism": "reconcile-active-workflow-and-schedule-run-list"
+        }
+      ],
+      "comparisons": {},
+      "new_evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46234015817"
+      ]
+    },
+    {
+      "id": "R007",
+      "type": "result",
+      "plan_id": "M007",
+      "scope": "cross",
+      "families": [
+        "source_routes",
+        "coverage",
+        "testing",
+        "schedule"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46234015817",
+        "https://github.com/seijiwa/pharma-press-monitor/pull/24",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46213488393",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46204077376",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46210747642"
+      ],
+      "measurements": "On the official collector's runner the two configured Lonza pages and the media advisories listing all returned HTTP 403. EQS returned HTTP 200 with Lonza ISIN and the November 3 and 12 release markers; the November 16 advisory marker was absent. The existing collector reported 34/46, no mail requested. The three scheduled workflows were active and their latest scheduled starts on November 29 were 10:56:56, 08:57:51 and 10:20:49 JST for legacy71, Pharma46 collection and Pharma46 deadline respectively.",
+      "remaining": "The diagnostic test was closed unmerged. EQS evidenced supplemental reachability; full official interval coverage and a reliable independent time trigger remain unverified. I001-I003 stay open."
     }
   ]
 }

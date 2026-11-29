@@ -19,6 +19,12 @@ See ledger.json for exact source links and past approaches. history-20261129.jso
 
 I001–I003 remain open. Further changes need evidence of a supported Lonza source with the required scope, or an independent scheduler test that preserves the cutoff and the shared reservation. Retain separate arrival, transport acceptance and coverage evidence.
 
+### Runner verification later on 2026-11-29
+
+The isolated Ubuntu 24.04 observation at 15:34 JST reproduced HTTP 403 for both configured Lonza listings and its official media advisories list. EQS returned HTTP 200 with the Lonza ISIN and the November 3 and 12 release markers. The November 16 official media advisory marker was absent from the observed EQS listing. Treat EQS as a reachable supplemental source and keep the official archive completeness requirement. The existing collector in that PR reported 34 verified and 12 unconfirmed. The audit artifact for that exact run lists AMGN, BIIB, REGN, LONN, VRTX, KURA, SUPN, HRMY, ERAS, CGEM, GPCR, DNLI as unconfirmed. Each had at least one HTTP 403 on a listing attempt. This also shows that the earlier 45/46 snapshot did not persist in this separate run. The diagnostic PR was closed without merging. [Runner observation](https://github.com/seijiwa/pharma-press-monitor/actions/runs/46234015817) · [Diagnostic PR](https://github.com/seijiwa/pharma-press-monitor/pull/24)
+
+GitHub still reported all three schedules as active. At the afternoon readback the latest scheduled run creations were 10:56:56 JST for legacy71, 08:57:51 JST for Pharma46 collection, and 10:20:49 JST for Pharma46 deadline delivery. The 20-minute legacy schedule had no newer scheduled run in the API at that check. This corroborates the scheduled-run creation gap without establishing the internal cause.
+
 ## Mandatory preflight
 On a clean change branch, fetch main and read its ledger:
     git fetch origin main
