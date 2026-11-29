@@ -892,6 +892,55 @@
       ],
       "measurements": "The mandatory App gate passed and the canonical Vertex source was merged. A manual legacy71 production run validated 71 distinct watchlist names and 72 RSS files. Vertex was OK at its exact new official URL and the parser reported 24 release/article links, zero new. Across 71 names the observed classification was 64 OK, two RSS_ONLY and five FAIL. The generated data passed the App gate in PR #27 and Pages deployment succeeded. Only Vertex configuration changed. Other issuers' status changes were observations, not attributable to this edit.",
       "remaining": "One successful Vertex observation does not establish repeat reliability or interval completeness. Bayer, Lonza, Ultragenyx and Zealand reported HTTP 403; Immunome reported no qualifying release links. Bristol Myers Squibb and Eli Lilly used RSS only. I001 and the separate delivery and coverage incidents remain open."
+    },
+    {
+      "id": "M009",
+      "type": "plan",
+      "scope": "cross",
+      "families": [
+        "coverage",
+        "schedule",
+        "delivery"
+      ],
+      "base_ledger": "20044dc5cbcf0f3c42c55fae8ce0b3c694b7add8",
+      "reviewed": [
+        "H002",
+        "H003",
+        "H004",
+        "H007",
+        "I001",
+        "I002",
+        "I003",
+        "M005",
+        "R005",
+        "M007",
+        "R007",
+        "M008",
+        "R008"
+      ],
+      "prior_failure": "The prior day had late GitHub scheduling and incomplete official coverage. R008 established one successful Vertex retrieval only.",
+      "new_mechanism": "Record the next day's exact cutoff outcome from Gmail metadata, the separate 46-company reservation commits, scheduled workflow creation records and the exact saved legacy71 run.",
+      "target": "Retain 2026-11-30 deadline and acquisition evidence independently.",
+      "acceptance": "Record the transport timeline, absent scheduled 46 runs at check time, and exact 71 run with source outcomes; leave unresolved incidents open.",
+      "cost": "Existing read-only checks and recordkeeping.",
+      "files": [
+        "maintenance/README.md"
+      ],
+      "fingerprints": [
+        {
+          "company": "repository",
+          "route": "deadline-audit",
+          "failure": "missing-scheduled-run",
+          "environment": "github-actions",
+          "mechanism": "next-day-cutoff-evidence-reconciliation"
+        }
+      ],
+      "comparisons": {},
+      "new_evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46297110351",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/ce3f51b56130faffe1c0e4f2d6d97de52c9f99a2",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/1394c525978572b5dfbcc9221309887c44e07f93"
+      ]
     }
   ]
 }
