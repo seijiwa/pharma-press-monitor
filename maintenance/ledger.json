@@ -492,6 +492,26 @@
           }
         ]
       }
+    },
+    {
+      "id": "R002",
+      "type": "result",
+      "plan_id": "M002",
+      "scope": "cross",
+      "families": [
+        "governance"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/pull/7",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46215443889",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46215491082",
+        "https://github.com/seijiwa/pharma-press-monitor/pull/8",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46215519893",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/1382bd3c314649780749e1e440db7b0ab4dcf0ae"
+      ],
+      "measurements": "21 regression tests passed. PR #7 and the main push passed; PR #8 failed the base-revision gate and was closed without merging. The exact check name is Maintenance ledger gate, emitted by GitHub Actions app 15368. The main workflow and ledger were read back. Historical 71/46 commits changed 76 data/docs paths and six data paths respectively; writer workflow files were unchanged.",
+      "remaining": "Public settings readback showed main unprotected, no effective ruleset and no required checks. Browser settings were signed out and the connector does not expose settings administration. Existing writers push directly using the shared GitHub Actions identity; path-only bypass and repository-enforced merge rejection were not verified. PR workflow identity remains subject to independent control; fingerprint labels and evidence relevance require review. Production incidents I001–I003 remain open."
     }
   ]
 }
