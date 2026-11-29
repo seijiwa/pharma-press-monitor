@@ -204,6 +204,23 @@
         ".github/workflows/maintenance-gate.yml",
         ".github/pull_request_template.md"
       ]
+    },
+    {
+      "id": "R001",
+      "type": "result",
+      "plan_id": "M001",
+      "scope": "cross",
+      "families": [
+        "governance"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46214558019",
+        "https://github.com/seijiwa/pharma-press-monitor/pull/6",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/482fddadee9d69a705fd3433d6d580f4b2f33efa"
+      ],
+      "measurements": "PR #6 CI test and diff gate succeeded; 8 governance files merged; main ledger readback succeeded. Default-branch history snapshot 76 commits; staging PR #3 had 59 commits, overlap not counted. No production files changed.",
+      "remaining": "Required branch-protection status not verified and cannot be set via available GitHub connector. Structural checks cannot prove a narrative is semantically new or that cited live coverage is true. Production coverage/schedule incidents I001-I003 remain open."
     }
   ]
 }
