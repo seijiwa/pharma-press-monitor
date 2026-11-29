@@ -827,6 +827,52 @@
       ],
       "measurements": "On the official collector's runner the two configured Lonza pages and the media advisories listing all returned HTTP 403. EQS returned HTTP 200 with Lonza ISIN and the November 3 and 12 release markers; the November 16 advisory marker was absent. The existing collector reported 34/46, no mail requested. The three scheduled workflows were active and their latest scheduled starts on November 29 were 10:56:56, 08:57:51 and 10:20:49 JST for legacy71, Pharma46 collection and Pharma46 deadline respectively.",
       "remaining": "The diagnostic test was closed unmerged. EQS evidenced supplemental reachability; full official interval coverage and a reliable independent time trigger remain unverified. I001-I003 stay open."
+    },
+    {
+      "id": "M008",
+      "type": "plan",
+      "scope": "legacy71",
+      "families": [
+        "source_routes",
+        "coverage"
+      ],
+      "base_ledger": "316d5c23e34871e2897bc96cc161e199f18ceb9b",
+      "reviewed": [
+        "H001",
+        "H002",
+        "H003",
+        "H004",
+        "H007",
+        "I001",
+        "I002",
+        "I003",
+        "M005",
+        "R005",
+        "M007",
+        "R007"
+      ],
+      "prior_failure": "I001 and R005 showed HTTP 403 for Vertex in legacy71. Its primary CSV path is absent from current investor-site navigation and the observed old page was also reported as 404 by an independent browser. No prior legacy71 commit used the current canonical listing.",
+      "new_mechanism": "Replace only the obsolete Vertex primary listing with the exact Press Releases target observed in the issuer investor navigation. Verify the existing article parser against the official listing's article URLs and run legacy71 without changing RSS or fallback logic.",
+      "target": "Point legacy71 at the issuer-maintained Vertex listing and measure direct source health on the legacy production runner.",
+      "acceptance": "Validate the fixed 71-company watchlist and observe Vertex explicitly in one real legacy71 run. Report any ongoing HTTP refusal and global source failures separately.",
+      "cost": "Existing public repository and runner, no added spend.",
+      "files": [
+        "companies.csv"
+      ],
+      "fingerprints": [
+        {
+          "company": "vertex",
+          "route": "official-newsroom",
+          "failure": "obsolete-listing-url",
+          "environment": "legacy71",
+          "mechanism": "canonical-issuer-navigation-url"
+        }
+      ],
+      "comparisons": {},
+      "new_evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/blob/8ae33b1fd670d4b279512b066c2fc85e83bc8b7c/data/pharma_monitor_2026-11-29_audit.json",
+        "https://github.com/seijiwa/pharma-press-monitor/blob/95c36ca75adff59589cefcc28e71e22492189ffe/docs/status.json"
+      ]
     }
   ]
 }
