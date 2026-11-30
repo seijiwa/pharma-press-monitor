@@ -1204,6 +1204,27 @@
       "files": [
         "maintenance/README.md"
       ]
+    },
+    {
+      "id": "R012",
+      "type": "result",
+      "plan_id": "M012",
+      "scope": "pharma46",
+      "families": [
+        "source_routes",
+        "coverage",
+        "runtime",
+        "schedule",
+        "testing"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46330576699",
+        "https://github.com/seijiwa/pharma-press-monitor/pull/36",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/86252903edb152b354dc290047cf4f7e3afdef76"
+      ],
+      "measurements": "At approximately 10:08 JST on November 30 the connected Mac Chrome rendered both official public Lonza lists, with 20 dated entries each and official article links. News ranged November 12 to March 6 and advisories November 16 to March 30, both earlier than the unresolved November 26 baseline. A separate 04:45 JST daily local task was created and read back active in the current chat. Existing 46-company configuration was unchanged. The task only reads and records local evidence.",
+      "remaining": "The interactive check was after cutoff. No unattended run or pre-05:30 completion has yet been observed; no coverage or baseline update was applied to the production 46-company report. Keep I002/I003 open."
     }
   ]
 }
