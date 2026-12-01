@@ -1,21 +1,15 @@
 # 製薬公式監視 2026-12-02【暫定・未確認15社】
 
-- レポート日付(JST): 2026-12-02T04:26:41.506240+09:00
+- レポート日付(JST): 2026-12-02T08:48:56.526052+09:00
 - 対象46社 / 直接取得試行記録 46社 / 期間網羅確認 31社 / 未確認 15社
-- 一次原文で確認した発表: 7件 / 初回観測と過去の確認を別々に表示
+- 一次原文で確認した発表: 4件 / 初回観測と過去の確認を別々に表示
 - 収集エンジン: GitHub Actions direct HTTP/Playwright / 構造QAコード: 実行済み（エラー0件） / 期間網羅QA: 未達
 - キャッシュ疑い: 0社
 - 注意: 未確認は「新規発表なし」を意味しない。GitHub上の直接HTTP収集はweb.openのクロールキャッシュとは別。
 
 ## 一次原文が確認できた発表（一覧QA不合格でも保持）
-- JNJ | UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN | 2026-12-01 | Johnson & Johnson Announces New Manufacturing and R&D Investments as Part of its Unprecedented $55B U.S. Commitment | https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-new-manufacturing-and-r-d-investments-as-part-of-its-unprecedented-55b-u-s-commitment
+- JNJ | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-01 | Johnson & Johnson Announces New Manufacturing and R&D Investments as Part of its Unprecedented $55B U.S. Commitment | https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-new-manufacturing-and-r-d-investments-as-part-of-its-unprecedented-55b-u-s-commitment
   原文要旨: NEW BRUNSWICK, N.J., DECEMBER 1, 2026 – Johnson & Johnson (NYSE: JNJ) (the “Company”) today announced more than $850 million in new investments across sites in California and Puerto Rico, advancing its $55 billion investment in United States manufacturing, research and developmen
-- GILD | UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN | 2026-12-01 | U.S. FDA Grants Priority Review to Gilead’s Biktarvy® Applications for Infants and Children Living With HIV, Including a New Tablet for Oral Suspension Formulation | https://www.gilead.com/news/news-details/2026/u-s--fda-grants-priority-review-to-gileads-biktarvy-applications-for-infants-and-children-living-with-hiv-including-a-new-tablet-for-oral-suspension-formulation
-  原文要旨: News Releases U-S--FDA-Grants-Priority-Review-to-Gileads-Biktarvy-Applications-for-Infants-and-Children-Living-With-HIV-Including-a-New-Tablet-for-Oral-Suspension-Formulation December 1, 2026 U.S. FDA Grants Priority Review to Gilead’s Biktarvy® Applications for Infants and Child
-- ABBV | UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN | 2026-12-01 | AbbVie Plans to Advance Bretisilocin to Phase 3 Development in Major Depressive Disorder Following Results from Phase 2 Study | https://news.abbvie.com/2026-12-01-AbbVie-Plans-to-Advance-Bretisilocin-to-Phase-3-Development-in-Major-Depressive-Disorder-Following-Results-from-Phase-2-Study
-  原文要旨: New findings reinforce bretisilocin's previously reported rapid and sustained antidepressant effects 1 and provide additional insights into its clinical profile Bretisilocin was well tolerated, with a brief in-clinic treatment experience: most patients (>70%) were ready for disch
-- ABBV | UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN | 2026-12-01 | AbbVie Announces Positive Phase 3 UBRELVY® (ubrogepant) Results Addressing an Important Unmet Need in Menstrual Migraine | https://news.abbvie.com/2026-12-01-AbbVie-Announces-Positive-Phase-3-UBRELVY-R-ubrogepant-Results-Addressing-an-Important-Unmet-Need-in-Menstrual-Migraine
-  原文要旨: UBRELVY ® demonstrated statistically significant reductions in migraine days associated with the menstrual period, meeting the primary and all eight ranked secondary endpoints versus placebo in the Phase 3 MOSAIC study.¹ Menstrual migraine is a recurrent, debilitating migraine at
 - JNJ | KNOWN_PREVIOUSLY_CONFIRMED | 2026-11-30 | Medical technology press releases | Johnson & Johnson | https://www.jnj.com/media-center/press-releases/medical-technologies
   原文要旨: Medical technologies Medical technologies November 30, 2026 Johnson & Johnson’s VARIPULSE Pro Platform Receives FDA Approval for the Treatment of Atrial Fibrillation New pulse sequence innovation ablates five times faster than the previous sequence while maintaining equivalent le
 - JNJ | KNOWN_PREVIOUSLY_CONFIRMED | 2026-11-30 | Johnson & Johnson's VARIPULSE Pro Platform Receives FDA Approval for the Treatment of Atrial Fibrillation | https://www.jnj.com/media-center/press-releases/johnson-johnsons-varipulse-pro-platform-receives-fda-approval-for-the-treatment-of-atrial-fibrillation
@@ -25,54 +19,57 @@
 
 ## 46社対応表（固定順）
 
-|Ticker|判定|一覧取得|最新記事|ページ網羅|原因|
-|---|---|---|---|---|---|
-|LLY|なし|成功|2026-11-26|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|ABBV|あり|成功|2026-12-01|True|COMPLETE_DATED_LISTING_AND_ORIGINALS|
-|AMGN|なし|成功|2026-11-24|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|BIIB|未確認|失敗|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
-|BMY|なし|成功|2026-11-25|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|GILD|あり|成功|2026-12-01|True|COMPLETE_DATED_LISTING_AND_ORIGINALS|
-|JNJ|未確認|成功|2026-12-01|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
-|MRK|なし|成功|2026-11-25|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|PFE|なし|成功|2026-11-18|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|REGN|未確認|失敗|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
-|AZN|なし|成功|2026-11-30|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|GSK|なし|成功|2026-11-30|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|NOVN|なし|成功|2026-11-30|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|NOVOB|未確認|成功|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
-|ROP|なし|成功|2026-11-30|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|SAN|なし|成功|2026-11-24|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|GALD|なし|成功|2026-11-18|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|LONN|未確認|失敗|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
-|VRTX|未確認|失敗|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
-|JAZZ|未確認|成功|2026-12-01|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
-|ALKS|なし|成功|2026-11-24|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|SRPT|なし|成功|2026-11-05|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|VKTX|なし|成功|2026-11-15|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|VERA|なし|成功|2026-11-23|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|CAPR|なし|成功|2026-11-30|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|KURA|未確認|失敗|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
-|SMMT|なし|成功|2026-11-30|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|ZEAL|なし|成功|2026-11-24|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|SUPN|未確認|失敗|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
-|ALMS|なし|成功|2026-11-12|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|HRMY|未確認|失敗|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
-|HIMS|なし|成功|2026-11-18|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|RVMD|なし|成功|2026-11-19|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|SRRK|なし|成功|2026-11-17|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|ORKA|なし|成功|2026-11-09|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|ERAS|未確認|失敗|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
-|CGEM|未確認|失敗|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
-|IMNM|なし|成功|2026-11-18|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|GPCR|未確認|失敗|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
-|ALVO|なし|成功|2026-11-27|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|DNLI|未確認|失敗|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
-|6990 HK|未確認|成功|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
-|9926 HK|なし|成功|2026-11-16|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|1801 HK|なし|成功|2026-11-17|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|2269 HK|なし|成功|2026-11-24|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|207940 KS|なし|成功|2026-11-05|True|OFFICIAL_API_PERIOD_VERIFIED|
+- 比較期間は企業別の検証済み基準から各監査の収集基準時刻まで。前日05:30からの連続性・収集基準時刻から当日05:30までの空白は別途検証が必要。期間網羅数は配信完了数ではない。
+- 原文確認と一覧網羅は別。未確認行の原文も冒頭に保持する。証拠なしは不明と表示する。
+
+|Ticker|判定|一覧取得|最新記事|ページ網羅|原因|公式一覧URL|比較開始(JST)|比較終了(JST)|最古記事|取得証拠(SHA256)|取得時刻(JST)|代替経路・失敗理由|
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|LLY|なし|成功|2026-11-26|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|https://www.lilly.com/news/stories|2026-12-02T04:26:41.506240+09:00|2026-12-02T08:48:56.526052+09:00|2020-01-27|18cc48d85562d0b864a6049a8a6de4859d837226fae29c976cc8f84a27ac089a|2026-12-02T08:49:04.737024+09:00|https://investor.lilly.com/ [HTTP=不明; errors=HTTP_403 / BROWSER_RuntimeError:HTTP_403]; https://lilly.gcs-web.com/ [HTTP=不明; errors=HTTP_403 / BROWSER_RuntimeError:HTTP_403]; https://www.lilly.com/news/stories [HTTP=200; errors=不明]|
+|ABBV|なし|成功|2026-12-01|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|https://news.abbvie.com/|2026-12-02T04:26:41.506240+09:00|2026-12-02T08:48:56.526052+09:00|2026-10-27|c5ece699383acf1e95b55c0dfdf65e7c788ee3c95d5124a6c408cf40e00fb68d|2026-12-02T08:48:57.189799+09:00|https://news.abbvie.com/ [HTTP=200; errors=不明]|
+|AMGN|なし|成功|2026-11-24|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|https://www.amgen.com/newsroom/press-releases|2026-12-02T04:26:41.506240+09:00|2026-12-02T08:48:56.526052+09:00|2026-01-06|7f219e737feeef025400a050c4dc4a1b37357918ddab12f4e46781a908e6ddff|2026-12-02T08:49:04.974480+09:00|https://www.amgen.com/newsroom/press-releases [HTTP=200; 200; errors=不明]|
+|BIIB|未確認|失敗|不明|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|https://investors.biogen.com/news/news-releases|2026-12-01T17:44:15.328879+09:00|2026-12-02T08:48:56.526052+09:00|不明|不明|2026-12-02T08:48:58.832119+09:00|https://investors.biogen.com/news/news-releases [HTTP=不明; errors=HTTP_403 / BROWSER_RuntimeError:HTTP_403]; https://investors.biogen.com/news-releases [HTTP=不明; errors=HTTP_403 / BROWSER_RuntimeError:HTTP_403]|
+|BMY|なし|成功|2026-11-25|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|https://news.bms.com/news/default.aspx|2026-12-02T04:26:41.506240+09:00|2026-12-02T08:48:56.526052+09:00|2026-01-02|f582a05865565d0e5ac37736923cb7df26eefa77802d913af492f3def805d4f4|2026-12-02T08:49:01.665747+09:00|https://news.bms.com/news/default.aspx [HTTP=200; 200; errors=不明]|
+|GILD|なし|成功|2026-12-01|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|https://www.gilead.com/news|2026-12-02T04:26:41.506240+09:00|2026-12-02T08:48:56.526052+09:00|2026-11-02|567ab3810ef8a872325ab3c976403fb5589b29ba16747d114cf4f0bc7bb958d3|2026-12-02T08:49:02.697973+09:00|https://www.gilead.com/news [HTTP=200; 200; errors=不明]|
+|JNJ|未確認|成功|2026-12-01|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|https://www.jnj.com/media-center/press-releases|2026-11-30T09:43:45.901269+09:00|2026-12-02T08:48:56.526052+09:00|2026-11-16|f4e7755c9774bbdaa8762e2516ce0cae240853391c1d14cd31e0f28732a8e86a|2026-12-02T08:49:06.230853+09:00|https://www.jnj.com/media-center/press-releases [HTTP=200; errors=不明]|
+|MRK|なし|成功|2026-11-25|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|https://www.merck.com/media/news/|2026-12-02T04:26:41.506240+09:00|2026-12-02T08:48:56.526052+09:00|2026-11-12|ce0833d4fb427f3b56afd9c3aa3d7163cdbdf1178dd9586b7f93ebd7d065e6e9|2026-12-02T08:49:03.210453+09:00|https://www.merck.com/media/news/ [HTTP=200; errors=不明]|
+|PFE|なし|成功|2026-11-18|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|https://www.pfizer.com/news|2026-12-02T04:26:41.506240+09:00|2026-12-02T08:48:56.526052+09:00|2026-11-10|445265b98fcb8887063d3f58a278051a6afec8d81a1d3748a90b79d75acafd13|2026-12-02T08:49:03.812401+09:00|https://www.pfizer.com/news [HTTP=200; errors=不明]|
+|REGN|未確認|失敗|不明|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|https://investor.regeneron.com/news/press-releases|2026-12-01T17:44:15.328879+09:00|2026-12-02T08:48:56.526052+09:00|不明|不明|2026-12-02T08:49:06.991237+09:00|https://investor.regeneron.com/news/press-releases [HTTP=不明; errors=HTTP_403 / BROWSER_RuntimeError:HTTP_403]; https://www.regeneron.com/newsroom [HTTP=不明; errors=HTTP_403 / BROWSER_RuntimeError:HTTP_404]|
+|AZN|なし|成功|2026-11-30|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|https://www.astrazeneca.com/media-centre.html?type=pressrelease|2026-12-02T04:26:41.506240+09:00|2026-12-02T08:48:56.526052+09:00|2026-11-13|5a18392f47d8cd8e6cb52da332f68281ba88bc8c360c75f9316ab227d9799f42|2026-12-02T08:49:09.062992+09:00|https://www.astrazeneca.com/media-centre.html?type=pressrelease [HTTP=200; errors=不明]|
+|GSK|なし|成功|2026-11-30|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|https://www.gsk.com/en-gb/media/press-releases/|2026-12-02T04:26:41.506240+09:00|2026-12-02T08:48:56.526052+09:00|2026-09-10|8f89617756ff6ae0ecdf9a44a35f5fd04c995e8d5c9430b4327d69a34598c545|2026-12-02T08:49:09.931223+09:00|https://www.gsk.com/en-gb/media/press-releases/ [HTTP=200; 200; errors=不明]|
+|NOVN|なし|成功|2026-11-30|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|https://www.novartis.com/news|2026-12-02T04:26:41.506240+09:00|2026-12-02T08:48:56.526052+09:00|2026-10-29|d658582d667acef16b6804db9e732e8b090f977565669e4a323d6529c24e8c4f|2026-12-02T08:49:07.501901+09:00|https://www.novartis.com/news [HTTP=200; errors=不明]|
+|NOVOB|未確認|成功|不明|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|https://www.novonordisk.com/news-and-media/news-and-ir-materials.html|2026-11-30T09:43:45.901269+09:00|2026-12-02T08:48:56.526052+09:00|不明|f32581a274bc4d534892d31b1fbb8c963d29f77ce5ed51b7761c8d0f17971ab2|2026-12-02T08:49:11.931454+09:00|https://www.novonordisk.com/news-and-media/news-and-ir-materials.html [HTTP=200; 200; errors=NO_DATED_ARTICLE_LISTING]|
+|ROP|なし|成功|2026-11-30|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|https://www.roche.com/media/releases|2026-12-02T04:26:41.506240+09:00|2026-12-02T08:48:56.526052+09:00|2026-10-23|5d68e5b671c79c8bbd1d9895f48f66fb62ff58d532c63dcbb08ff0d672dd8db6|2026-12-02T08:49:13.279852+09:00|https://www.roche.com/media/releases [HTTP=200; 200; errors=不明]|
+|SAN|なし|成功|2026-11-24|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|https://www.sanofi.com/en/media-room/press-releases|2026-12-02T04:26:41.506240+09:00|2026-12-02T08:48:56.526052+09:00|2026-06-25|8316736f303b5d15c289be6717ce8a1c4a080a1e2d08b0def32c83b011b01f94|2026-12-02T08:49:10.229323+09:00|https://www.sanofi.com/en/media-room/press-releases [HTTP=200; errors=不明]|
+|GALD|なし|成功|2026-11-18|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|https://www.galderma.com/news|2026-12-02T04:26:41.506240+09:00|2026-12-02T08:48:56.526052+09:00|2026-10-08|dd1a62e698e1f71f9a9c485b1a8d9f55590809950c44436b87bfc8c88a4c4ba5|2026-12-02T08:49:10.684729+09:00|https://www.galderma.com/news [HTTP=200; errors=不明]|
+|LONN|未確認|失敗|不明|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|https://www.lonza.com/news-and-media/news-archive|2026-11-26T08:47:16.626229+09:00|2026-12-02T08:48:56.526052+09:00|不明|不明|2026-12-02T08:49:12.252281+09:00|https://www.lonza.com/news-and-media/news-archive [HTTP=不明; errors=HTTP_403 / BROWSER_RuntimeError:HTTP_403]; https://www.lonza.com/news [HTTP=不明; errors=HTTP_403 / BROWSER_RuntimeError:HTTP_403]|
+|VRTX|未確認|失敗|不明|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|https://investors.vrtx.com/news-events/press-releases|2026-12-01T17:44:15.328879+09:00|2026-12-02T08:48:56.526052+09:00|不明|不明|2026-12-02T08:49:13.375137+09:00|https://investors.vrtx.com/news-events/press-releases [HTTP=不明; errors=HTTP_403 / BROWSER_RuntimeError:HTTP_403]; https://investors.vrtx.com/news-releases [HTTP=不明; errors=HTTP_403 / BROWSER_RuntimeError:HTTP_403]|
+|JAZZ|未確認|成功|2026-12-01|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|https://www.jazzpharma.com/|2026-12-01T17:44:15.328879+09:00|2026-12-02T08:48:56.526052+09:00|2026-11-02|054de4db68eeea24cd0f0ef388f66dac023106ccd15dd4836e8cc99ef2d39c06|2026-12-02T08:49:16.287602+09:00|https://investor.jazzpharma.com/news/press-release-archive [HTTP=不明; errors=HTTP_403 / BROWSER_RuntimeError:HTTP_403]; https://www.jazzpharma.com/ [HTTP=200; errors=不明]; https://investor.jazzpharma.com/news [HTTP=不明; errors=HTTP_403 / BROWSER_RuntimeError:HTTP_403]|
+|ALKS|なし|成功|2026-11-24|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|https://www.alkermes.com/news|2026-12-02T04:26:41.506240+09:00|2026-12-02T08:48:56.526052+09:00|2026-11-03|bb86a43cfe4ea9508433543b95f917fe6ae11374a8e1ee2cfc64e35774fa9407|2026-12-02T08:49:12.571418+09:00|https://www.alkermes.com/news [HTTP=200; errors=不明]|
+|SRPT|なし|成功|2026-11-05|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|https://www.sarepta.com/newsroom|2026-12-02T04:26:41.506240+09:00|2026-12-02T08:48:56.526052+09:00|2026-10-22|2a394a77eb1eab4b7423d02400b0dc7b99fad68b891633210153980abba8ecad|2026-12-02T08:49:17.371161+09:00|https://www.sarepta.com/newsroom [HTTP=200; 200; errors=不明]|
+|VKTX|なし|成功|2026-11-15|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|https://ir.vikingtherapeutics.com/press-releases|2026-12-02T04:26:41.506240+09:00|2026-12-02T08:48:56.526052+09:00|2026-10-21|3d58f3c2bd988fdec096d7a3e38ca434874c4c00c1f9acabe296e97d7f92c899|2026-12-02T08:49:13.696603+09:00|https://ir.vikingtherapeutics.com/press-releases [HTTP=200; errors=不明]|
+|VERA|なし|成功|2026-11-23|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|https://ir.veratx.com/news-events/news-releases|2026-12-02T04:26:41.506240+09:00|2026-12-02T08:48:56.526052+09:00|2026-09-01|0840234e9381779f2e4538761bdc79356bde844145427bd527f6acaecd562d2b|2026-12-02T08:49:14.260735+09:00|https://ir.veratx.com/news-events/news-releases [HTTP=200; errors=不明]|
+|CAPR|なし|成功|2026-11-30|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|https://www.capricor.com/investors/news-events/press-releases|2026-12-02T04:26:41.506240+09:00|2026-12-02T08:48:56.526052+09:00|2026-08-13|aa4e999cf79a6bafd77206724d203759d240fc0a6f1ec0b0005b8a818b894841|2026-12-02T08:49:14.392395+09:00|https://www.capricor.com/investors/news-events/press-releases [HTTP=200; errors=不明]|
+|KURA|未確認|失敗|不明|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|https://ir.kuraoncology.com/press-releases|2026-12-01T17:44:15.328879+09:00|2026-12-02T08:48:56.526052+09:00|不明|不明|2026-12-02T08:49:16.828458+09:00|https://ir.kuraoncology.com/press-releases [HTTP=不明; errors=HTTP_403 / BROWSER_RuntimeError:HTTP_403]; https://kuraoncology.gcs-web.com/news-releases [HTTP=不明; errors=HTTP_403 / BROWSER_RuntimeError:HTTP_403]|
+|SMMT|なし|成功|2026-11-30|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|https://smmttx.com/news/press-releases/default.aspx|2026-12-02T04:26:41.506240+09:00|2026-12-02T08:48:56.526052+09:00|2026-01-06|d9a6e0baedf4815eab0bd66b84409cadf25afa70548b07a571d2148ded1789bb|2026-12-02T08:49:20.258014+09:00|https://smmttx.com/news/press-releases/default.aspx [HTTP=200; 200; errors=不明]|
+|ZEAL|なし|成功|2026-11-24|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|https://www.zealandpharma.com/news-media/|2026-12-02T04:26:41.506240+09:00|2026-12-02T08:48:56.526052+09:00|2026-10-01|a7cc464007c57f91c5517fa532bb2dce5d80df0bd416334baf015c6586f8eaf8|2026-12-02T08:49:20.875954+09:00|https://www.zealandpharma.com/news-media/ [HTTP=200; errors=不明]|
+|SUPN|未確認|失敗|不明|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|https://ir.supernus.com/|2026-12-01T17:44:15.328879+09:00|2026-12-02T08:48:56.526052+09:00|不明|不明|2026-12-02T08:49:19.109881+09:00|https://ir.supernus.com/ [HTTP=不明; errors=HTTP_403 / BROWSER_RuntimeError:HTTP_403]; https://ir.supernus.com/news-releases [HTTP=不明; errors=HTTP_403 / BROWSER_RuntimeError:HTTP_403]|
+|ALMS|なし|成功|2026-11-12|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|https://www.alumis.com/|2026-12-02T04:26:41.506240+09:00|2026-12-02T08:48:56.526052+09:00|2026-09-04|7b5ef11f989492e103ced3159954784e73b5ef0aa0b465f53f608b09e0701a20|2026-12-02T08:49:17.730378+09:00|https://www.alumis.com/ [HTTP=200; errors=不明]|
+|HRMY|未確認|失敗|不明|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|https://ir.harmonybiosciences.com/news-events/news-releases|2026-12-01T17:44:15.328879+09:00|2026-12-02T08:48:56.526052+09:00|不明|不明|2026-12-02T08:49:20.315316+09:00|https://ir.harmonybiosciences.com/news-events/news-releases [HTTP=不明; errors=HTTP_403 / BROWSER_RuntimeError:HTTP_403]; https://ir.harmonybiosciences.com/ [HTTP=不明; errors=HTTP_403 / BROWSER_RuntimeError:HTTP_403]|
+|HIMS|なし|成功|2026-11-18|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|https://investors.hims.com/news/default.aspx|2026-12-02T04:26:41.506240+09:00|2026-12-02T08:48:56.526052+09:00|2026-01-29|8bd571cd7a31b7a374b80c77d9ae424147c7992d549f77d009ee7c4c720a417b|2026-12-02T08:49:25.277436+09:00|https://investors.hims.com/news/default.aspx [HTTP=200; 200; errors=不明]|
+|RVMD|なし|成功|2026-11-19|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|https://www.revmed.com/media/|2026-12-02T04:26:41.506240+09:00|2026-12-02T08:48:56.526052+09:00|2026-05-01|9db360d66275fa73de3a5c1bcfdf83de55fd397d4f0697b50464b938e558e7b9|2026-12-02T08:49:24.204398+09:00|https://www.revmed.com/media/ [HTTP=200; 200; errors=不明]|
+|SRRK|なし|成功|2026-11-17|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|https://scholarrock.com/investors-media/press-releases/|2026-12-02T04:26:41.506240+09:00|2026-12-02T08:48:56.526052+09:00|2026-09-21|4ba45bffeff73bba4f927299303ad722818525f2ab7c0de29b8de83bfa080f25|2026-12-02T08:49:21.088437+09:00|https://scholarrock.com/investors-media/press-releases/ [HTTP=200; errors=不明]|
+|ORKA|なし|成功|2026-11-09|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|https://orukatx.com/|2026-12-02T04:26:41.506240+09:00|2026-12-02T08:48:56.526052+09:00|2026-11-09|911dff27dfee4538a8dfcb4d57274f12f7486273305f1301b2510775e2b763ed|2026-12-02T08:49:21.241171+09:00|https://orukatx.com/ [HTTP=200; errors=不明]|
+|ERAS|未確認|失敗|不明|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|https://investors.erasca.com/news-events/news-releases|2026-12-01T17:44:15.328879+09:00|2026-12-02T08:48:56.526052+09:00|不明|不明|2026-12-02T08:49:23.635275+09:00|https://investors.erasca.com/news-events/news-releases [HTTP=不明; errors=HTTP_403 / BROWSER_RuntimeError:HTTP_403]; https://ir.erasca.com/news-releases [HTTP=不明; errors=REQUEST_ConnectionError / BROWSER_Error:Page.goto: net::ERR_NAME_NOT_RESOLVED at https://ir.erasca.com/news-releases Call log:   - navigating to "https://ir.era]|
+|CGEM|未確認|失敗|不明|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|https://investors.cullinantherapeutics.com/news-releases/|2026-12-01T17:44:15.328879+09:00|2026-12-02T08:48:56.526052+09:00|不明|不明|2026-12-02T08:49:22.798194+09:00|https://investors.cullinantherapeutics.com/news-releases/ [HTTP=不明; errors=HTTP_403 / BROWSER_RuntimeError:HTTP_403]|
+|IMNM|なし|成功|2026-11-18|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|https://investors.immunome.com/news-releases/|2026-12-02T04:26:41.506240+09:00|2026-12-02T08:48:56.526052+09:00|2026-09-08|a3054511adc740523461b0ed6ef7b3ca900badce9e3ec8ae43b51647592f9c12|2026-12-02T08:49:23.387433+09:00|https://investors.immunome.com/news-releases/ [HTTP=200; errors=不明]|
+|GPCR|未確認|失敗|不明|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|https://ir.structuretx.com/press-releases|2026-12-01T17:44:15.328879+09:00|2026-12-02T08:48:56.526052+09:00|不明|不明|2026-12-02T08:49:24.511659+09:00|https://ir.structuretx.com/press-releases [HTTP=不明; errors=HTTP_403 / BROWSER_RuntimeError:HTTP_403]|
+|ALVO|なし|成功|2026-11-27|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|https://www.alvotech.com/newsroom|2026-12-02T04:26:41.506240+09:00|2026-12-02T08:48:56.526052+09:00|2026-10-05|b112e4a611c9132e880c339f777d8c6f9c556a2a1e38df2236c30b7d6c083ac6|2026-12-02T08:49:24.117712+09:00|https://www.alvotech.com/newsroom [HTTP=200; errors=不明]|
+|DNLI|未確認|失敗|不明|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|https://investors.denalitherapeutics.com/investors|2026-12-01T17:44:15.328879+09:00|2026-12-02T08:48:56.526052+09:00|不明|不明|2026-12-02T08:49:25.789448+09:00|https://investors.denalitherapeutics.com/investors [HTTP=不明; errors=HTTP_403 / BROWSER_RuntimeError:HTTP_403]; https://investors.denalitherapeutics.com/press-releases [HTTP=不明; errors=HTTP_403 / BROWSER_RuntimeError:HTTP_403]|
+|6990 HK|未確認|成功|不明|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|https://www.kelun-biotech.com/|2026-11-30T09:43:45.901269+09:00|2026-12-02T08:48:56.526052+09:00|不明|2e315915296c33c31671fc34174e85b24ea18547c3122821eb3c22b6bca622d5|2026-12-02T08:49:38.283171+09:00|https://www.kelun-biotech.com/newsCenter.aspx?mid=18 [HTTP=200; errors=不明]; https://www.kelun-biotech.com/ [HTTP=200; 200; errors=NO_DATED_ARTICLE_LISTING]|
+|9926 HK|なし|成功|2026-11-16|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|https://akesobio.com/en/media/akeso-news/|2026-12-02T04:26:41.506240+09:00|2026-12-02T08:48:56.526052+09:00|2026-08-28|f3f7c5937db1ff3494faa355c0ef827fce34a17ee921ea367bf08217761b6db4|2026-12-02T08:49:25.786792+09:00|https://akesobio.com/en/media/akeso-news/ [HTTP=200; errors=不明]|
+|1801 HK|なし|成功|2026-11-17|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|https://en.innoventbio.com/InvestorsAndMedia/PressRelease|2026-12-02T04:26:41.506240+09:00|2026-12-02T08:48:56.526052+09:00|2026-11-16|64394ed30896348baa57c34ea41e2c648351f41182bb8d6a1f10f8d31ea83ce3|2026-12-02T08:49:28.116900+09:00|https://en.innoventbio.com/InvestorsAndMedia/PressRelease [HTTP=200; 200; errors=不明]|
+|2269 HK|なし|成功|2026-11-24|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|https://www.wuxibiologics.com/press-release/|2026-12-02T04:26:41.506240+09:00|2026-12-02T08:48:56.526052+09:00|2026-10-08|4c9212ecd9b392f7e7f6e391781321d34d860714a40310e227869ae9e932c6dc|2026-12-02T08:49:27.988260+09:00|https://www.wuxibiologics.com/press-release/ [HTTP=200; errors=不明]|
+|207940 KS|なし|成功|2026-11-05|True|OFFICIAL_API_PERIOD_VERIFIED|https://samsungbiologics.com/front/en/mediaCenter/listDataAjax.do|2026-12-02T04:26:41.506240+09:00|2026-12-02T08:48:56.526052+09:00|2025-01-22|8dc2cc2231effd60ec72faa1184039fb50ad81139770e79f304700c52f313895|2026-12-02T08:49:35.776759+09:00|https://samsungbiologics.com/front/en/mediaCenter/pressReleasesList.do [HTTP=200; 200; errors=NO_DATED_ARTICLE_LISTING]; https://samsungbiologics.com/media/company-news [HTTP=200; 200; errors=NO_DATED_ARTICLE_LISTING]|
 
 ## QAエラー
 - 構造上のエラーなし。期間網羅の達成とは別。
