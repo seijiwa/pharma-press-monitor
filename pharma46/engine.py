@@ -301,10 +301,34 @@ def render_report(now_dt,results,errors,engine):
             lines.append(f'- {p["ticker"]} | {p.get("new_status","初回")} | {p["published_date"]} | {p["original_title"]} | {p["url"]}')
             if p.get('body_excerpt'):lines.append('  原文要旨: '+p['body_excerpt'][:280])
     else:lines.append('- なし（未確認企業の不在証明ではない）')
-    lines+=['',f'## {total}社対応表（固定順）','', '|Ticker|判定|一覧取得|最新記事|ページ網羅|原因|','|---|---|---|---|---|---|']
+    # Render evidence already collected, not a second source check. A missing
+    # field stays unknown; neither an HTTP 200 nor a receipt alone proves coverage.
+    def cell(value):
+        if value is None or value == '':
+            return '不明'
+        return str(value).replace('|','/').replace('\r',' ').replace('\n',' ')
+    def joined(values):
+        return '; '.join(str(v) for v in values if v) or '不明'
+    lines+=['',f'## {total}社対応表（固定順）','',
+            '- 比較期間は企業別の検証済み基準から各監査の収集基準時刻まで。前日05:30からの連続性・収集基準時刻から当日05:30までの空白は別途検証が必要。期間網羅数は配信完了数ではない。',
+            '- 原文確認と一覧網羅は別。未確認行の原文も冒頭に保持する。証拠なしは不明と表示する。',
+            '', '|Ticker|判定|一覧取得|最新記事|ページ網羅|原因|公式一覧URL|比較開始(JST)|比較終了(JST)|最古記事|取得証拠(SHA256)|取得時刻(JST)|代替経路・失敗理由|',
+            '|---|---|---|---|---|---|---|---|---|---|---|---|---|']
     for e in results:
-        reason=e['reason'].replace('|','/')[:90]
-        lines.append(f'|{e["ticker"]}|{e["status"]}|{e["homepage_visit_status"]}|{e["latest_publication_date"] or "null"}|{e["pagination_complete"]}|{reason}|')
+        period=e.get('comparison_period') or {}
+        urls=e.get('official_urls_configured') or []
+        attempted=[]
+        for a in e.get('index_attempts') or []:
+            url=a.get('official_listing_url')
+            statuses=joined(p.get('http_status') for p in a.get('page_receipts') or [])
+            failures=joined(x.get('failure') or x.get('error_class') for x in a.get('errors') or [])
+            if url:
+                attempted.append(f'{url} [HTTP={statuses}; errors={failures}]')
+        listing=e.get('official_listing_url') or (joined(urls) if urls else None)
+        row=[e['ticker'],e['status'],e['homepage_visit_status'],e.get('latest_publication_date'),
+             e['pagination_complete'],e['reason'],listing,period.get('start_jst'),period.get('end_jst'),
+             e.get('oldest_publication_date'),e.get('tool_evidence_ref'),e.get('attempt_end_jst'),joined(attempted)]
+        lines.append('|'+'|'.join(cell(v) for v in row)+'|')
     lines+=['','## QAエラー']
     lines+=['- '+s for s in errors] if errors else ['- 構造上のエラーなし。期間網羅の達成とは別。']
     return subject,'\n'.join(lines)+'\n', {'total':total,'direct_attempts':direct,'period_verified':passed,'unconfirmed':unconfirmed,
