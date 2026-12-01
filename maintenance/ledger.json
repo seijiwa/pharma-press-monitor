@@ -1225,6 +1225,76 @@
       ],
       "measurements": "At approximately 10:08 JST on November 30 the connected Mac Chrome rendered both official public Lonza lists, with 20 dated entries each and official article links. News ranged November 12 to March 6 and advisories November 16 to March 30, both earlier than the unresolved November 26 baseline. A separate 04:45 JST daily local task was created and read back active in the current chat. Existing 46-company configuration was unchanged. The task only reads and records local evidence.",
       "remaining": "The interactive check was after cutoff. No unattended run or pre-05:30 completion has yet been observed; no coverage or baseline update was applied to the production 46-company report. Keep I002/I003 open."
+    },
+    {
+      "id": "M013",
+      "type": "plan",
+      "scope": "pharma46",
+      "families": [
+        "delivery",
+        "schedule",
+        "coverage",
+        "testing"
+      ],
+      "base_ledger": "367d9f37eda05f22e8a849b9d0e8715464720c70",
+      "reviewed": [
+        "H001",
+        "H002",
+        "H003",
+        "H004",
+        "H005",
+        "H006",
+        "H007",
+        "I001",
+        "I002",
+        "I003",
+        "M001",
+        "R001",
+        "M002",
+        "R002",
+        "M003",
+        "M004",
+        "R003",
+        "R004",
+        "M005",
+        "R005",
+        "M007",
+        "R007",
+        "M008",
+        "R008",
+        "M009",
+        "R009",
+        "M010",
+        "R010",
+        "M011",
+        "R011",
+        "M012",
+        "R012"
+      ],
+      "fingerprints": [
+        {
+          "company": "repository",
+          "route": "daily-report-handoff",
+          "failure": "chatgpt-ended-before-send",
+          "environment": "github-and-chatgpt",
+          "mechanism": "pre-render-complete-evidence-table-and-action-first-fallback"
+        }
+      ],
+      "comparisons": {},
+      "new_evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46494752263",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46726185184",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/5787ceb4470e137271bc935b8c78a35e35501d31"
+      ],
+      "prior_failure": "I002 recurred as delivery not attempted on Dec 1 and Dec 2 even though saved collection was timely. Dec 2 task started 05:19:47 and ended 05:20:21; neither reservation nor acceptance exists. Same-day audit had 31 verified and 7 confirmed originals, 15 unconfirmed. Current report lacks per-company baseline, oldest date, listing URL, receipt and alternate errors, causing fallback reconstruction work. R011 replay recovered ten denied issuers but did not establish stable independent acquisition. R012 local Lonza observation does not establish morning production integration.",
+      "new_mechanism": "Render complete per-company evidence fields and explicit morning boundary caveat in the existing collector report so the fallback can reuse it instead of reconstructing 46 rows under deadline. Strengthen existing automation to execute Gmail/reservation/send/receipt operations before chat output, fail closed on ambiguity, and identify exact unsatisfied precondition. No change to monitor scope, delivery windows, reservations or coverage criteria. No repeat blind denial retries.",
+      "target": "One complete auditable 46-row body available immediately after collection; current audit partial coverage transparently distinguished from 05:30 continuity and Gmail receipt.",
+      "acceptance": "Regression tests of actual 46-order data rendering, evidence/unknowns/escaping, no-audit fallback and partial coverage. Protected PR preflight, live collector artifact with enriched report and original retention, actual morning receipt with one shared reservation; three separate complete mornings before closure.",
+      "cost": "No paid infrastructure, no 71 changes, no out-of-window mail.",
+      "files": [
+        "pharma46/engine.py",
+        "tests_pharma46/test_report_handoff.py"
+      ]
     }
   ]
 }
