@@ -1,31 +1,31 @@
-# 製薬公式監視 2026-12-02【暫定・未確認31社】
+# 製薬公式監視 2026-12-03【暫定・未確認16社】
 
-- レポート日付(JST): 2026-12-02T23:08:09.697617+09:00
-- 対象71社 / 直接取得試行記録 71社 / 期間網羅確認 40社 / 未確認 31社
+- レポート日付(JST): 2026-12-03T00:21:44.017734+09:00
+- 対象71社 / 直接取得試行記録 71社 / 期間網羅確認 55社 / 未確認 16社
 - 一次原文で確認した発表: 12件 / 新規、既報、初回観測を別々に表示
 - 収集エンジン: GitHub Pharma71 unified staging / 構造QAコード: 実行済み（エラー0件） / 期間網羅QA: 未達
-- キャッシュ疑い: 1社
+- キャッシュ疑い: 2社
 - 注意: 未確認は「新規発表なし」を意味しない。GitHub上の直接HTTP収集はweb.openのクロールキャッシュとは別。
 
 ## 一次原文が確認できた発表（一覧QA不合格でも保持）
-- MRK | UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN | 2026-12-02 | Merck to Present New Data at ASH 2026 Annual Meeting Highlighting Broad Hematology Pipeline - Merck.com | https://www.merck.com/news/merck-to-present-new-data-at-ash-2026-annual-meeting-highlighting-broad-hematology-pipeline/
+- SUPN | UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN | 2026-12-02 | Supernus, Inc. Completes Sale of SUBUTEX® Businesses in France and Germany | Supernus, Inc. | https://ir.supernus.com/news-releases/news-release-details/supernus-inc-completes-sale-subutexr-businesses-france-and
+  原文要旨: Supernus, Inc. Completes Sale of SUBUTEX® Businesses in France and Germany December 2, 2026 at 8:30 AM EST PDF Version Transaction advances ongoing business simplification and sharpens focus on strategic growth opportunities ROCKVILLE, Md. , Dec. 02, 2026 (GLOBE NEWSWIRE) -- Supe
+- MRK | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-02 | Merck to Present New Data at ASH 2026 Annual Meeting Highlighting Broad Hematology Pipeline - Merck.com | https://www.merck.com/news/merck-to-present-new-data-at-ash-2026-annual-meeting-highlighting-broad-hematology-pipeline/
   原文要旨: Merck to Present New Data at ASH 2026 Annual Meeting Highlighting Broad Hematology Pipeline Save December 2, 2026 6:45 am EST Oral presentation of Phase 1/2 CARDINAL study for investigational embibatinib (MK-4208) in certain patients with previously treated chronic myeloid leukem
-- JNJ | UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN | 2026-12-02 | Inaugural TIME + Johnson & Johnson Healthcare Champion of the Year Announced | https://www.jnj.com/media-center/press-releases/inaugural-time-johnson-johnson-healthcare-champion-of-the-year-announced
+- LLY | UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN | 2026-12-02 | Lilly showcases growing hematology portfolio with new results for Jaypirca (pirtobrutinib) across CLL settings and updated data for first-in-class type II JAK2 inhibitor at 2026 ASH Annual Meeting | Eli Lilly and Company | https://investor.lilly.com/news-releases/news-release-details/lilly-showcases-growing-hematology-portfolio-new-results
+  原文要旨: Lilly showcases growing hematology portfolio with new results for Jaypirca (pirtobrutinib) across CLL settings and updated data for first-in-class type II JAK2 inhibitor at 2026 ASH Annual Meeting December 2, 2026 Facebook LinkedIn Twitter Mail PDF Version Results from Phase 3 BR
+- JNJ | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-02 | Inaugural TIME + Johnson & Johnson Healthcare Champion of the Year Announced | https://www.jnj.com/media-center/press-releases/inaugural-time-johnson-johnson-healthcare-champion-of-the-year-announced
   原文要旨: New Brunswick, N.J., (December 2, 2026) – Johnson & Johnson today announced that Matt Ostroff, an advanced practice nurse practitioner at St. Joseph’s Health in New Jersey, has been named the inaugural Healthcare Champion of the Year. The branded award recognizes Ostroff’s pionee
-- 2269 HK | UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN | 2026-12-02 | WuXi Biologics Expands Global Manufacturing Network with Hangzhou Site Acquisition to Meet Strong Market Demand, Increasing DS Capacity by 20% and DP Facilities to 21 | https://www.wuxibiologics.com/press-release/wuxi-biologics-expands-global-manufacturing-network-with-hangzhou-site-acquisition-to-meet-strong-market-demand-increasing-ds-capacity-by-20-and-dp-facilities-to-21/
+- 2269 HK | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-02 | WuXi Biologics Expands Global Manufacturing Network with Hangzhou Site Acquisition to Meet Strong Market Demand, Increasing DS Capacity by 20% and DP Facilities to 21 | https://www.wuxibiologics.com/press-release/wuxi-biologics-expands-global-manufacturing-network-with-hangzhou-site-acquisition-to-meet-strong-market-demand-increasing-ds-capacity-by-20-and-dp-facilities-to-21/
   原文要旨: WuXi Biologics Offering End-to-End Solutions About Us Company Vision & Mission CRDMO⁺ PROUD Culture History & Awards Business Ethics Leadership Locations & Facilities Services & Capabilities Production Systems Mammalian $Our expertise spans discovery, development, and cGMP manufa
-- JNJ | UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN | 2026-12-01 | Johnson & Johnson Announces New Manufacturing and R&D Investments as Part of its Unprecedented $55B U.S. Commitment | https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-new-manufacturing-and-r-d-investments-as-part-of-its-unprecedented-55b-u-s-commitment
+- JNJ | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-01 | Johnson & Johnson Announces New Manufacturing and R&D Investments as Part of its Unprecedented $55B U.S. Commitment | https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-new-manufacturing-and-r-d-investments-as-part-of-its-unprecedented-55b-u-s-commitment
   原文要旨: NEW BRUNSWICK, N.J., DECEMBER 1, 2026 – Johnson & Johnson (NYSE: JNJ) (the “Company”) today announced more than $850 million in new investments across sites in California and Puerto Rico, advancing its $55 billion investment in United States manufacturing, research and developmen
-- JNJ | FALLBACK_ORIGINAL_VERIFIED_NEWNESS_UNDETERMINED | 2026-12-01 | Johnson & Johnson announces ICOTYDE (icotrokinra) study met primary endpoint in first Crohn’s disease data readout with nearly 70% of patients achieving clinical response at Week 12 | https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-icotyde-icotrokinra-study-met-primary-endpoint-in-first-crohns-disease-data-readout-with-nearly-70-of-patients-achieving-clinical-response-at-week-12
+- JNJ | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-01 | Johnson & Johnson announces ICOTYDE (icotrokinra) study met primary endpoint in first Crohn’s disease data readout with nearly 70% of patients achieving clinical response at Week 12 | https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-icotyde-icotrokinra-study-met-primary-endpoint-in-first-crohns-disease-data-readout-with-nearly-70-of-patients-achieving-clinical-response-at-week-12
   原文要旨: New Brunswick, N.J. (December 1, 2026) – Johnson & Johnson (NYSE: JNJ) today announced positive topline results from the Phase 2b ICONIC-CD study investigating ICOTYDE (icotrokinra). These findings support the promise of a first-in-class targeted oral peptide that precisely block
-- HLUN | FALLBACK_ORIGINAL_VERIFIED_NEWNESS_UNDETERMINED | 2026-12-01 | Bexicaserin delivers positive Phase III headline results across a broad range of Developmental and Epileptic Encephalopathies (DEEs) in the DEEp OCEAN Trial | https://news.cision.com/h--lundbeck-a-s/r/bexicaserin-delivers-positive-phase-iii-headline-results-across-a-broad-range-of-developmental-and-e,c4431574
-  原文要旨: Bexicaserin delivers positive Phase III headline results across a broad range of Developmental and Epileptic Encephalopathies (DEEs) in the DEEp OCEAN Trial Tue, Dec 01, 2026 12:24 CET Report this content DEEp OCEAN met its primary endpoint, with bexicaserin demonstrating a stati
-- GILD | UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN | 2026-12-01 | U.S. FDA Grants Priority Review to Gilead’s Biktarvy® Applications for Infants and Children Living With HIV, Including a New Tablet for Oral Suspension Formulation | https://www.gilead.com/news/news-details/2026/u-s--fda-grants-priority-review-to-gileads-biktarvy-applications-for-infants-and-children-living-with-hiv-including-a-new-tablet-for-oral-suspension-formulation
-  原文要旨: News Releases U-S--FDA-Grants-Priority-Review-to-Gileads-Biktarvy-Applications-for-Infants-and-Children-Living-With-HIV-Including-a-New-Tablet-for-Oral-Suspension-Formulation December 1, 2026 U.S. FDA Grants Priority Review to Gilead’s Biktarvy® Applications for Infants and Child
-- ABBV | UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN | 2026-12-01 | AbbVie Plans to Advance Bretisilocin to Phase 3 Development in Major Depressive Disorder Following Results from Phase 2 Study | https://news.abbvie.com/2026-12-01-AbbVie-Plans-to-Advance-Bretisilocin-to-Phase-3-Development-in-Major-Depressive-Disorder-Following-Results-from-Phase-2-Study
-  原文要旨: New findings reinforce bretisilocin's previously reported rapid and sustained antidepressant effects 1 and provide additional insights into its clinical profile Bretisilocin was well tolerated, with a brief in-clinic treatment experience: most patients (>70%) were ready for disch
-- ABBV | UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN | 2026-12-01 | AbbVie Announces Positive Phase 3 UBRELVY® (ubrogepant) Results Addressing an Important Unmet Need in Menstrual Migraine | https://news.abbvie.com/2026-12-01-AbbVie-Announces-Positive-Phase-3-UBRELVY-R-ubrogepant-Results-Addressing-an-Important-Unmet-Need-in-Menstrual-Migraine
-  原文要旨: UBRELVY ® demonstrated statistically significant reductions in migraine days associated with the menstrual period, meeting the primary and all eight ranked secondary endpoints versus placebo in the Phase 3 MOSAIC study.¹ Menstrual migraine is a recurrent, debilitating migraine at
+- JAZZ | UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN | 2026-12-01 | Jazz Pharmaceuticals to Present Ziihera® (zanidatamab-hrii) Research Alongside Real-World Evidence Highlighting Unmet Needs in Metastatic Breast Cancer at SABCS 2026 | Jazz Pharmaceuticals plc | https://investor.jazzpharma.com/news-releases/news-release-details/jazz-pharmaceuticals-present-ziiherar-zanidatamab-hrii-research
+  原文要旨: Jazz Pharmaceuticals to Present Ziihera® (zanidatamab-hrii) Research Alongside Real-World Evidence Highlighting Unmet Needs in Metastatic Breast Cancer at SABCS 2026 December 01, 2026 PDF Version New findings further characterize the potential of zanidatamab and provide additiona
+- ARWR | FALLBACK_ORIGINAL_VERIFIED_NEWNESS_UNDETERMINED | 2026-12-01 | Arrowhead Pharmaceuticals to Present New Data at the Upcoming World Congress of Insulin Resistance, Diabetes, and Cardiovascular Disease | Arrowhead Pharmaceuticals Inc. | https://ir.arrowheadpharma.com/news-releases/news-release-details/arrowhead-pharmaceuticals-present-new-data-upcoming-world
+  原文要旨: Arrowhead Pharmaceuticals to Present New Data at the Upcoming World Congress of Insulin Resistance, Diabetes, and Cardiovascular Disease December 1, 2026 PDF Version -- Interim Data from the ARO-ALK7 (Activin Receptor-Like Kinase 7) Phase 1/2a Study in Adults with Obesity and Typ
 - JNJ | KNOWN_PREVIOUSLY_CONFIRMED | 2026-11-30 | Medical technology press releases | Johnson & Johnson | https://www.jnj.com/media-center/press-releases/medical-technologies
   原文要旨: Medical technologies Medical technologies November 30, 2026 Johnson & Johnson’s VARIPULSE Pro Platform Receives FDA Approval for the Treatment of Atrial Fibrillation New pulse sequence innovation ablates five times faster than the previous sequence while maintaining equivalent le
 - JNJ | KNOWN_PREVIOUSLY_CONFIRMED | 2026-11-30 | Johnson & Johnson's VARIPULSE Pro Platform Receives FDA Approval for the Treatment of Atrial Fibrillation | https://www.jnj.com/media-center/press-releases/johnson-johnsons-varipulse-pro-platform-receives-fda-approval-for-the-treatment-of-atrial-fibrillation
@@ -37,16 +37,16 @@
 
 |Ticker|判定|一覧取得|最新記事|ページ網羅|原因|
 |---|---|---|---|---|---|
-|LLY|未確認|成功|2026-12-02|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
-|ABBV|あり|成功|2026-12-01|True|COMPLETE_DATED_LISTING_AND_ORIGINALS|
+|LLY|あり|成功|2026-12-02|True|COMPLETE_DATED_LISTING_AND_ORIGINALS|
+|ABBV|なし|成功|2026-12-01|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |AMGN|なし|成功|2026-11-24|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|BIIB|未確認|成功|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
+|BIIB|なし|成功|2026-11-23|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |BMY|なし|成功|2026-11-25|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|GILD|あり|成功|2026-12-01|True|COMPLETE_DATED_LISTING_AND_ORIGINALS|
+|GILD|なし|成功|2026-12-01|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |JNJ|未確認|成功|2026-12-02|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
-|MRK|あり|成功|2026-12-02|True|COMPLETE_DATED_LISTING_AND_ORIGINALS|
+|MRK|なし|成功|2026-12-02|True|COMPLETE_LISTING_ALL_RELEASES_ALREADY_REPORTED|
 |PFE|未確認|成功|2026-12-02|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
-|REGN|未確認|失敗|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
+|REGN|なし|成功|2026-11-19|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |AZN|なし|成功|2026-11-30|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |GSK|なし|成功|2026-11-30|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |NOVN|なし|成功|2026-11-30|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
@@ -55,33 +55,33 @@
 |SAN|未確認|成功|2026-12-02|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
 |GALD|なし|成功|2026-11-18|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |LONN|未確認|失敗|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
-|VRTX|未確認|失敗|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
-|JAZZ|未確認|成功|2026-12-01|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
+|VRTX|なし|成功|2026-11-04|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
+|JAZZ|あり|成功|2026-12-01|True|COMPLETE_DATED_LISTING_AND_ORIGINALS|
 |ALKS|なし|成功|2026-11-24|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |SRPT|なし|成功|2026-11-05|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |VKTX|なし|成功|2026-11-15|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |VERA|なし|成功|2026-11-23|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |CAPR|なし|成功|2026-11-30|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|KURA|未確認|成功|2026-11-13|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
+|KURA|なし|成功|2026-11-13|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |SMMT|なし|成功|2026-11-30|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |ZEAL|なし|成功|2026-11-24|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|SUPN|未確認|失敗|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
+|SUPN|あり|成功|2026-12-02|True|COMPLETE_DATED_LISTING_AND_ORIGINALS|
 |ALMS|なし|成功|2026-11-12|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|HRMY|未確認|成功|2026-11-24|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
+|HRMY|なし|成功|2026-11-24|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |HIMS|なし|成功|2026-11-18|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |RVMD|なし|成功|2026-11-19|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |SRRK|なし|成功|2026-11-17|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |ORKA|なし|成功|2026-11-09|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|ERAS|未確認|成功|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
-|CGEM|未確認|成功|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
+|ERAS|なし|成功|2026-11-24|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
+|CGEM|なし|成功|2026-11-12|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |IMNM|未確認|成功|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
-|GPCR|未確認|失敗|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
+|GPCR|なし|成功|2026-11-09|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |ALVO|なし|成功|2026-11-27|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|DNLI|未確認|失敗|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
+|DNLI|なし|成功|2026-11-03|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |6990 HK|未確認|成功|2026-10-28|True|STALE_CACHE_OR_SOURCE_DIVERGENCE|
 |9926 HK|なし|成功|2026-11-16|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |1801 HK|なし|成功|2026-11-17|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|2269 HK|あり|成功|2026-12-02|True|COMPLETE_DATED_LISTING_AND_ORIGINALS|
+|2269 HK|なし|成功|2026-12-02|True|COMPLETE_LISTING_ALL_RELEASES_ALREADY_REPORTED|
 |207940 KS|未確認|成功|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
 |ARWR|未確認|成功|2026-12-01|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
 |RNA|未確認|成功|2026-11-30|True|HISTORICAL_PARENT_SCOPE_NOT_INDEPENDENT|
@@ -92,18 +92,18 @@
 |CATALENT|なし|成功|2026-11-02|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |4568 JP|未確認|成功|2026-12-01|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
 |ENTA|なし|成功|2026-11-04|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|EXEL|未確認|成功|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
-|FUJIFILM-CDMO|未確認|成功|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
+|EXEL|なし|成功|2026-10-29|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
+|FUJIFILM-CDMO|なし|成功|2026-10-06|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |FRE|なし|成功|2026-11-19|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |GENENTECH|なし|成功|2026-11-23|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |GRF|未確認|成功|2026-12-02|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
-|IONS|未確認|失敗|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
+|IONS|なし|成功|2026-11-17|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |JNANA|未確認|成功|2026-10-15|True|HISTORICAL_PARENT_SCOPE_NOT_INDEPENDENT|
 |4151 JP|なし|成功|2026-09-01|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|HLUN|あり|成功|2026-12-01|True|OFFICIAL_LUNDBECK_API_PERIOD_VERIFIED|
+|HLUN|未確認|成功|null|False|STALE_CACHE_OR_SOURCE_DIVERGENCE|
 |LUPIN|なし|成功|2026-11-27|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|NBIX|未確認|成功|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
-|REATA|未確認|失敗|null|False|HISTORICAL_PARENT_SCOPE_NOT_INDEPENDENT|
+|NBIX|なし|成功|2026-11-10|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
+|REATA|未確認|成功|2026-11-23|True|HISTORICAL_PARENT_SCOPE_NOT_INDEPENDENT|
 |4536 JP|なし|成功|2026-11-02|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |4506 JP|なし|成功|2026-11-25|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |TEVA|なし|成功|2026-11-20|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
@@ -209,21 +209,21 @@
 - LONN: ARCHIVE_CANDIDATES_ONLY, 原文 0件
 
 ## 複数取得経路の統合監査（71対象、範囲別）
-- 独立企業 68 / 公式一覧確認 40 / SECのみ確認 22 / いずれも未確認 6
-- 買収済み監視対象 3 / 親会社一覧の限定確認 2 / 未確認 1
+- 独立企業 68 / 公式一覧確認 55 / SECのみ確認 7 / いずれも未確認 6
+- 買収済み監視対象 3 / 親会社一覧の限定確認 3 / 未確認 0
 - SECのみの確認は公式ニュースの不存在証明ではありません。
 |Ticker|監視範囲|判定|SEC|TDnet候補|HKEX候補|
 |---|---|---|---|---:|---:|
-|LLY|INDEPENDENT|SEC_WINDOW_ONLY_NEWSROOM_UNCONFIRMED|FILING_METADATA_RETRIEVED|0|0|
+|LLY|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
 |ABBV|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
 |AMGN|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
-|BIIB|INDEPENDENT|SEC_WINDOW_ONLY_NEWSROOM_UNCONFIRMED|FILING_METADATA_RETRIEVED|0|0|
+|BIIB|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
 |BMY|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
 |GILD|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
 |JNJ|INDEPENDENT|SEC_WINDOW_ONLY_NEWSROOM_UNCONFIRMED|FILING_METADATA_RETRIEVED|0|0|
 |MRK|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
 |PFE|INDEPENDENT|SEC_WINDOW_ONLY_NEWSROOM_UNCONFIRMED|FILING_METADATA_RETRIEVED|0|0|
-|REGN|INDEPENDENT|SEC_WINDOW_ONLY_NEWSROOM_UNCONFIRMED|FILING_METADATA_RETRIEVED|0|0|
+|REGN|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
 |AZN|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
 |GSK|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
 |NOVN|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
@@ -232,29 +232,29 @@
 |SAN|INDEPENDENT|SEC_WINDOW_ONLY_NEWSROOM_UNCONFIRMED|FILING_METADATA_RETRIEVED|0|0|
 |GALD|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
 |LONN|INDEPENDENT|NO_VERIFIED_PERIOD|NO_CURRENT_SEC_TICKER_MAPPING|0|0|
-|VRTX|INDEPENDENT|SEC_WINDOW_ONLY_NEWSROOM_UNCONFIRMED|FILING_METADATA_RETRIEVED|0|0|
-|JAZZ|INDEPENDENT|SEC_WINDOW_ONLY_NEWSROOM_UNCONFIRMED|FILING_METADATA_RETRIEVED|0|0|
+|VRTX|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
+|JAZZ|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
 |ALKS|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
 |SRPT|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
 |VKTX|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
 |VERA|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
 |CAPR|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
-|KURA|INDEPENDENT|SEC_WINDOW_ONLY_NEWSROOM_UNCONFIRMED|FILING_METADATA_RETRIEVED|0|0|
+|KURA|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
 |SMMT|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
 |ZEAL|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
-|SUPN|INDEPENDENT|SEC_WINDOW_ONLY_NEWSROOM_UNCONFIRMED|FILING_METADATA_RETRIEVED|0|0|
+|SUPN|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
 |ALMS|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
-|HRMY|INDEPENDENT|SEC_WINDOW_ONLY_NEWSROOM_UNCONFIRMED|FILING_METADATA_RETRIEVED|0|0|
+|HRMY|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
 |HIMS|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
 |RVMD|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
 |SRRK|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
 |ORKA|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
-|ERAS|INDEPENDENT|SEC_WINDOW_ONLY_NEWSROOM_UNCONFIRMED|FILING_METADATA_RETRIEVED|0|0|
-|CGEM|INDEPENDENT|SEC_WINDOW_ONLY_NEWSROOM_UNCONFIRMED|FILING_METADATA_RETRIEVED|0|0|
+|ERAS|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
+|CGEM|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
 |IMNM|INDEPENDENT|SEC_WINDOW_ONLY_NEWSROOM_UNCONFIRMED|FILING_METADATA_RETRIEVED|0|0|
-|GPCR|INDEPENDENT|SEC_WINDOW_ONLY_NEWSROOM_UNCONFIRMED|FILING_METADATA_RETRIEVED|0|0|
+|GPCR|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
 |ALVO|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
-|DNLI|INDEPENDENT|SEC_WINDOW_ONLY_NEWSROOM_UNCONFIRMED|FILING_METADATA_RETRIEVED|0|0|
+|DNLI|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
 |6990 HK|INDEPENDENT|NO_VERIFIED_PERIOD|NO_CURRENT_SEC_TICKER_MAPPING|0|0|
 |9926 HK|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|NO_CURRENT_SEC_TICKER_MAPPING|0|0|
 |1801 HK|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|NO_CURRENT_SEC_TICKER_MAPPING|0|0|
@@ -269,61 +269,46 @@
 |CATALENT|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|NO_CURRENT_SEC_TICKER_MAPPING|0|0|
 |4568 JP|INDEPENDENT|NO_VERIFIED_PERIOD|NO_CURRENT_SEC_TICKER_MAPPING|0|0|
 |ENTA|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
-|EXEL|INDEPENDENT|SEC_WINDOW_ONLY_NEWSROOM_UNCONFIRMED|FILING_METADATA_RETRIEVED|0|0|
-|FUJIFILM-CDMO|INDEPENDENT|NO_VERIFIED_PERIOD|NO_CURRENT_SEC_TICKER_MAPPING|0|0|
+|EXEL|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
+|FUJIFILM-CDMO|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|NO_CURRENT_SEC_TICKER_MAPPING|0|0|
 |FRE|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
 |GENENTECH|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|NO_CURRENT_SEC_TICKER_MAPPING|0|0|
 |GRF|INDEPENDENT|SEC_WINDOW_ONLY_NEWSROOM_UNCONFIRMED|FILING_METADATA_RETRIEVED|0|0|
-|IONS|INDEPENDENT|SEC_WINDOW_ONLY_NEWSROOM_UNCONFIRMED|FILING_METADATA_RETRIEVED|0|0|
+|IONS|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
 |JNANA|HISTORICAL_PARENT|PARENT_SCOPE_LIMITED|NO_CURRENT_SEC_TICKER_MAPPING|0|0|
 |4151 JP|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|NO_CURRENT_SEC_TICKER_MAPPING|0|0|
-|HLUN|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|NO_CURRENT_SEC_TICKER_MAPPING|0|0|
+|HLUN|INDEPENDENT|NO_VERIFIED_PERIOD|NO_CURRENT_SEC_TICKER_MAPPING|0|0|
 |LUPIN|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|NO_CURRENT_SEC_TICKER_MAPPING|0|0|
-|NBIX|INDEPENDENT|SEC_WINDOW_ONLY_NEWSROOM_UNCONFIRMED|FILING_METADATA_RETRIEVED|0|0|
-|REATA|HISTORICAL_PARENT|PARENT_SCOPE_UNCONFIRMED|NO_CURRENT_SEC_TICKER_MAPPING|0|0|
+|NBIX|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
+|REATA|HISTORICAL_PARENT|PARENT_SCOPE_LIMITED|NO_CURRENT_SEC_TICKER_MAPPING|0|0|
 |4536 JP|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|NO_CURRENT_SEC_TICKER_MAPPING|1|0|
 |4506 JP|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|NO_CURRENT_SEC_TICKER_MAPPING|0|0|
 |TEVA|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
 |RARE|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
 - RNA: 親会社 Novartis / PARENT_LISTING_VERIFIED_KEYWORD_SCOPE_LIMITED / 原文候補 0件 / SEC添付資料内の関連候補 0件
-- REATA: 親会社 Biogen / PARENT_SCOPE_UNCONFIRMED / 原文候補 0件 / SEC添付資料内の関連候補 0件
+- REATA: 親会社 Biogen / PARENT_LISTING_VERIFIED_KEYWORD_SCOPE_LIMITED / 原文候補 0件 / SEC添付資料内の関連候補 0件
 - JNANA: 親会社 Otsuka / PARENT_LISTING_VERIFIED_KEYWORD_SCOPE_LIMITED / 原文候補 0件 / SEC添付資料内の関連候補 0件
 
 ## 前回朝05:30から今回取得基準時刻までの公式一覧期間連結
-- 2026-12-01T05:30:00+09:00 ～ 2026-12-02T23:08:09.697617+09:00 / 連続確認 40 / 未確認区間あり 31
-- 過去監査の復元記録に依存しない連続確認: 40社。復元した監査記録の原文は再照合していない。
+- 2026-12-02T05:30:00+09:00 ～ 2026-12-03T00:21:44.017734+09:00 / 連続確認 55 / 未確認区間あり 16
+- 過去監査の復元記録に依存しない連続確認: 55社。復元した監査記録の原文は再照合していない。
 - SEC・親会社限定確認はこの網羅率に加算しない。取得基準時刻から実配信までの区間は未確認。
-- LLY: 2026-12-01T18:07:50.920775+09:00 ～ 2026-12-02T23:08:09.697617+09:00
-- BIIB: 2026-12-01T18:07:50.920775+09:00 ～ 2026-12-02T23:08:09.697617+09:00
-- JNJ: 2026-12-01T05:30:00+09:00 ～ 2026-12-02T23:08:09.697617+09:00
-- PFE: 2026-12-01T18:07:50.920775+09:00 ～ 2026-12-02T23:08:09.697617+09:00
-- REGN: 2026-12-01T18:07:50.920775+09:00 ～ 2026-12-02T23:08:09.697617+09:00
-- NOVOB: 2026-12-01T05:30:00+09:00 ～ 2026-12-02T23:08:09.697617+09:00
-- SAN: 2026-12-01T18:07:50.920775+09:00 ～ 2026-12-02T23:08:09.697617+09:00
-- LONN: 2026-12-01T05:30:00+09:00 ～ 2026-12-02T23:08:09.697617+09:00
-- VRTX: 2026-12-01T18:07:50.920775+09:00 ～ 2026-12-02T23:08:09.697617+09:00
-- JAZZ: 2026-12-01T18:07:50.920775+09:00 ～ 2026-12-02T23:08:09.697617+09:00
-- KURA: 2026-12-01T18:07:50.920775+09:00 ～ 2026-12-02T23:08:09.697617+09:00
-- SUPN: 2026-12-01T18:07:50.920775+09:00 ～ 2026-12-02T23:08:09.697617+09:00
-- HRMY: 2026-12-01T18:07:50.920775+09:00 ～ 2026-12-02T23:08:09.697617+09:00
-- ERAS: 2026-12-01T18:07:50.920775+09:00 ～ 2026-12-02T23:08:09.697617+09:00
-- CGEM: 2026-12-01T18:07:50.920775+09:00 ～ 2026-12-02T23:08:09.697617+09:00
-- IMNM: 2026-12-01T18:07:50.920775+09:00 ～ 2026-12-02T23:08:09.697617+09:00
-- GPCR: 2026-12-01T18:07:50.920775+09:00 ～ 2026-12-02T23:08:09.697617+09:00
-- DNLI: 2026-12-01T18:07:50.920775+09:00 ～ 2026-12-02T23:08:09.697617+09:00
-- 6990 HK: 2026-12-01T05:30:00+09:00 ～ 2026-12-02T23:08:09.697617+09:00
-- 207940 KS: 2026-12-01T18:07:50.920775+09:00 ～ 2026-12-02T23:08:09.697617+09:00
-- ARWR: 2026-12-01T18:07:50.920775+09:00 ～ 2026-12-02T23:08:09.697617+09:00
-- RNA: 2026-12-01T05:30:00+09:00 ～ 2026-12-02T23:08:09.697617+09:00
-- BAYN: 2026-12-01T05:30:00+09:00 ～ 2026-12-02T23:08:09.697617+09:00
-- 4568 JP: 2026-12-01T05:30:00+09:00 ～ 2026-12-02T23:08:09.697617+09:00
-- EXEL: 2026-12-01T18:07:50.920775+09:00 ～ 2026-12-02T23:08:09.697617+09:00
-- FUJIFILM-CDMO: 2026-12-01T18:07:50.920775+09:00 ～ 2026-12-02T23:08:09.697617+09:00
-- GRF: 2026-12-01T05:30:00+09:00 ～ 2026-12-02T23:08:09.697617+09:00
-- IONS: 2026-12-01T18:07:50.920775+09:00 ～ 2026-12-02T23:08:09.697617+09:00
-- JNANA: 2026-12-01T05:30:00+09:00 ～ 2026-12-02T23:08:09.697617+09:00
-- NBIX: 2026-12-01T18:07:50.920775+09:00 ～ 2026-12-02T23:08:09.697617+09:00
-- REATA: 2026-12-01T05:30:00+09:00 ～ 2026-12-02T23:08:09.697617+09:00
+- JNJ: 2026-12-02T05:30:00+09:00 ～ 2026-12-03T00:21:44.017734+09:00
+- PFE: 2026-12-02T05:30:00+09:00 ～ 2026-12-03T00:21:44.017734+09:00
+- NOVOB: 2026-12-02T05:30:00+09:00 ～ 2026-12-03T00:21:44.017734+09:00
+- SAN: 2026-12-02T05:30:00+09:00 ～ 2026-12-03T00:21:44.017734+09:00
+- LONN: 2026-12-02T05:30:00+09:00 ～ 2026-12-03T00:21:44.017734+09:00
+- IMNM: 2026-12-02T05:30:00+09:00 ～ 2026-12-03T00:21:44.017734+09:00
+- 6990 HK: 2026-12-02T05:30:00+09:00 ～ 2026-12-03T00:21:44.017734+09:00
+- 207940 KS: 2026-12-02T05:30:00+09:00 ～ 2026-12-03T00:21:44.017734+09:00
+- ARWR: 2026-12-02T05:30:00+09:00 ～ 2026-12-03T00:21:44.017734+09:00
+- RNA: 2026-12-02T05:30:00+09:00 ～ 2026-12-03T00:21:44.017734+09:00
+- BAYN: 2026-12-02T05:30:00+09:00 ～ 2026-12-03T00:21:44.017734+09:00
+- 4568 JP: 2026-12-02T05:30:00+09:00 ～ 2026-12-03T00:21:44.017734+09:00
+- GRF: 2026-12-02T05:30:00+09:00 ～ 2026-12-03T00:21:44.017734+09:00
+- JNANA: 2026-12-02T05:30:00+09:00 ～ 2026-12-03T00:21:44.017734+09:00
+- HLUN: 2026-12-02T23:08:09.697617+09:00 ～ 2026-12-03T00:21:44.017734+09:00
+- REATA: 2026-12-02T05:30:00+09:00 ～ 2026-12-03T00:21:44.017734+09:00
 
 ## SEC添付資料の先行取得履歴（今回未再確認・補完のみ）
 - SAN | 提出日 2026-11-27 | 確認時刻 2026-11-30T10:39:15.048306+09:00 | run 46336015935 | EX-99.2 | https://www.sec.gov/Archives/edgar/data/1121404/000119312526479101/d168002dex992.htm
