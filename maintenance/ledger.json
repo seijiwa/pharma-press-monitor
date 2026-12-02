@@ -1295,6 +1295,79 @@
         "pharma46/engine.py",
         "tests_pharma46/test_report_handoff.py"
       ]
+    },
+    {
+      "id": "M015",
+      "type": "plan",
+      "scope": "pharma46",
+      "families": [
+        "delivery",
+        "schedule",
+        "testing"
+      ],
+      "base_ledger": "2a2d2e000cdbf9e66f2c757307c321e62440a022",
+      "reviewed": [
+        "H001",
+        "H002",
+        "H003",
+        "H004",
+        "H005",
+        "H006",
+        "H007",
+        "I001",
+        "I002",
+        "I003",
+        "M001",
+        "R001",
+        "M002",
+        "R002",
+        "M003",
+        "M004",
+        "R003",
+        "R004",
+        "M005",
+        "R005",
+        "M007",
+        "R007",
+        "M008",
+        "R008",
+        "M009",
+        "R009",
+        "M010",
+        "R010",
+        "M011",
+        "R011",
+        "M012",
+        "R012",
+        "M013"
+      ],
+      "fingerprints": [
+        {
+          "company": "repository",
+          "route": "daily-report-handoff",
+          "failure": "chatgpt-ended-before-send",
+          "environment": "github-and-chatgpt",
+          "mechanism": "owner-comment-deterministic-smtp-fallback"
+        }
+      ],
+      "comparisons": {
+        "M013": "M013 pre-renders evidence and changes the model instructions. This adds a separate narrowly authorized owner comment event that executes deterministic existing SMTP code without the model assembling or sending email. Issue 32 remains strictly collection-only; issue 48 is delivery-only. Both senders retain the shared atomic date reservation."
+      },
+      "new_evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46773423817",
+        "https://github.com/seijiwa/pharma-press-monitor/blob/f7644c555d94e5d9297f859711b7023f2766c113/.github/workflows/pharma46-deadline.yml"
+      ],
+      "prior_failure": "Dec 1/2: no Gmail receipt, no reservation or acceptance despite timely independently persisted audit; the fallback task ended without invoking Gmail send. Existing GitHub sender is schedule-only and its 05:10–05:19 window cannot serve the 05:21 fallback. M010 proved independent collection event routing but explicitly forbids mail. M013 report improvement alone cannot guarantee action completion.",
+      "new_mechanism": "Separate issue 48 exact owner-only date command, time validation 05:20–05:45 JST (exclusive upper bound), fresh comment, current main checkout, guarded opt-in variables, same existing deadline report and SMTP code with explicit fallback window. Probe is read-only and can run outside the send window. Before real send check Sent and both reservation/acceptance existence, atomically create existing shared reservation, then recheck Sent and time; never overwrite or retry ambiguous outcomes. No production reservation or SMTP in tests or probe. No changes to issue 32, 71 sender, ordinary schedule window or existing fallback until protected deployment is verified.",
+      "target": "One deterministic delivery request instead of model-generated email body; report fixed 46 rows and explicit continuity gaps, preserve originals and all existing dedupe controls.",
+      "acceptance": "Authorization and time boundary tests, mocked SMTP/no-send tests including collisions and ambiguity, read-only probe, existing fixture tests, protected PR review. Actual one-per-day Gmail receipt before 05:30, no duplicates; three complete separate mornings before closure.",
+      "cost": "No paid service or new recurring paid infrastructure. No 71 changes or out-of-window sends.",
+      "files": [
+        ".github/workflows/pharma46-delivery-request.yml",
+        "pharma46/delivery_request.py",
+        "pharma46/delivery.py",
+        "tests_pharma46/test_delivery_request.py"
+      ]
     }
   ]
 }
