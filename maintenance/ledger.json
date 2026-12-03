@@ -1295,6 +1295,172 @@
         "pharma46/engine.py",
         "tests_pharma46/test_report_handoff.py"
       ]
+    },
+    {
+      "id": "M015",
+      "type": "plan",
+      "scope": "pharma46",
+      "families": [
+        "delivery",
+        "schedule",
+        "testing"
+      ],
+      "base_ledger": "2a2d2e000cdbf9e66f2c757307c321e62440a022",
+      "reviewed": [
+        "H001",
+        "H002",
+        "H003",
+        "H004",
+        "H005",
+        "H006",
+        "H007",
+        "I001",
+        "I002",
+        "I003",
+        "M001",
+        "R001",
+        "M002",
+        "R002",
+        "M003",
+        "M004",
+        "R003",
+        "R004",
+        "M005",
+        "R005",
+        "M007",
+        "R007",
+        "M008",
+        "R008",
+        "M009",
+        "R009",
+        "M010",
+        "R010",
+        "M011",
+        "R011",
+        "M012",
+        "R012",
+        "M013"
+      ],
+      "fingerprints": [
+        {
+          "company": "repository",
+          "route": "daily-report-handoff",
+          "failure": "chatgpt-ended-before-send",
+          "environment": "github-and-chatgpt",
+          "mechanism": "owner-comment-deterministic-smtp-fallback"
+        }
+      ],
+      "comparisons": {
+        "M013": "M013 pre-renders evidence and changes the model instructions. This adds a separate narrowly authorized owner comment event that executes deterministic existing SMTP code without the model assembling or sending email. Issue 32 remains strictly collection-only; issue 48 is delivery-only. Both senders retain the shared atomic date reservation."
+      },
+      "new_evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46773423817",
+        "https://github.com/seijiwa/pharma-press-monitor/blob/f7644c555d94e5d9297f859711b7023f2766c113/.github/workflows/pharma46-deadline.yml"
+      ],
+      "prior_failure": "Dec 1/2: no Gmail receipt, no reservation or acceptance despite timely independently persisted audit; the fallback task ended without invoking Gmail send. Existing GitHub sender is schedule-only and its 05:10–05:19 window cannot serve the 05:21 fallback. M010 proved independent collection event routing but explicitly forbids mail. M013 report improvement alone cannot guarantee action completion.",
+      "new_mechanism": "Separate issue 48 exact owner-only date command, time validation 05:20–05:45 JST (exclusive upper bound), fresh comment, current main checkout, guarded opt-in variables, same existing deadline report and SMTP code with explicit fallback window. Probe is read-only and can run outside the send window. Before real send check Sent and both reservation/acceptance existence, atomically create existing shared reservation, then recheck Sent and time; never overwrite or retry ambiguous outcomes. No production reservation or SMTP in tests or probe. No changes to issue 32, 71 sender, ordinary schedule window or existing fallback until protected deployment is verified.",
+      "target": "One deterministic delivery request instead of model-generated email body; report fixed 46 rows and explicit continuity gaps, preserve originals and all existing dedupe controls.",
+      "acceptance": "Authorization and time boundary tests, mocked SMTP/no-send tests including collisions and ambiguity, read-only probe, existing fixture tests, protected PR review. Actual one-per-day Gmail receipt before 05:30, no duplicates; three complete separate mornings before closure.",
+      "cost": "No paid service or new recurring paid infrastructure. No 71 changes or out-of-window sends.",
+      "files": [
+        ".github/workflows/pharma46-delivery-request.yml",
+        "pharma46/delivery_request.py",
+        "pharma46/delivery.py",
+        "tests_pharma46/test_delivery_request.py"
+      ]
+    },
+    {
+      "id": "R013",
+      "type": "result",
+      "plan_id": "M013",
+      "scope": "pharma46",
+      "families": [
+        "delivery",
+        "schedule",
+        "coverage",
+        "testing"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/pull/45",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46772949037",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46772948914",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/f7644c555d94e5d9297f859711b7023f2766c113",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46772948914/artifacts/15551869438"
+      ],
+      "measurements": "43 maintenance and 40 collector tests passed. PR collection verified 31/46, 15 unconfirmed, four retained originals; no mail requested. Downloaded artifact confirmed 46 distinct rows in exact order, 13 columns per row and report length 20,538 characters, with comparison dates and evidence. Protected merge succeeded. Existing 46 task update readback confirmed action-first rule and unchanged 04:21/05:21 schedule. Gmail search showed no Dec 1/2 daily email; both dates lack reservation and acceptance. Dec 2 task completed at 05:20:21 without sending. Gmail search identified 9 distinct historical days with 46-unconfirmed provisional mail (Nov 17–21, 23, 24, 29, 30); with Dec 1/2 at least 11 observed failed days, not exhaustive.",
+      "remaining": "No morning receipt after this change yet. Source access failure and missing prior continuity remain open. I002/I003 not closed. No 71 or sender-window change, no additional paid service."
+    },
+    {
+      "id": "M014",
+      "type": "plan",
+      "scope": "pharma46",
+      "families": [
+        "source_routes",
+        "parser",
+        "coverage",
+        "testing"
+      ],
+      "base_ledger": "2a2d2e000cdbf9e66f2c757307c321e62440a022",
+      "reviewed": [
+        "H001",
+        "H002",
+        "H003",
+        "H004",
+        "H005",
+        "H006",
+        "H007",
+        "I001",
+        "I002",
+        "I003",
+        "M001",
+        "R001",
+        "M002",
+        "R002",
+        "M003",
+        "M004",
+        "R003",
+        "R004",
+        "M005",
+        "R005",
+        "M007",
+        "R007",
+        "M008",
+        "R008",
+        "M009",
+        "R009",
+        "M010",
+        "R010",
+        "M011",
+        "R011",
+        "M012",
+        "R012",
+        "M013",
+        "M015",
+        "R013"
+      ],
+      "fingerprints": [
+        {
+          "company": "jnj",
+          "route": "official-release-search-results",
+          "failure": "category-link-misclassified-as-article",
+          "environment": "pharma46",
+          "mechanism": "dedicated-captured-pagepromo-headline-date-selector"
+        }
+      ],
+      "comparisons": {},
+      "new_evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/blob/5787ceb4470e137271bc935b8c78a35e35501d31/data/pharma_monitor_2026-12-02_audit.json"
+      ],
+      "prior_failure": "Dec 2 JNJ audit had dated listing HTTP 200, boundary reached, but candidates included corporate/innovative-medicine/medical-technologies category pages. The captured original HTML in artifact 15530606141 contains ten distinct official release cards and the first icotrokinra Crohn's readout link was missed by generic extraction. Category pages can falsely pass the article verifier, and two category pages prevented pagination completeness. Existing generic title/date ancestor inference is unsuitable here.",
+      "new_mechanism": "Scope JNJ's exact press-release archive to the observed li.SearchResultsModule-results-item, .PagePromo-title a[href], and .PagePromo-date fields. Do not accept categories, CTA or generic adjacent date links; reject incomplete row structure, duplicate/conflicting titles/dates or wrong paths. Preserve actual originals requirement and existing pagination logic. Validate against synthetic regression rows based on captured DOM plus live no-mail collection.",
+      "target": "All ten dated real release cards, zero category entries, including icotrokinra readout; no credit if original or interval evidence fails.",
+      "acceptance": "Fixtures reject category links, preserve first article and order, missing date fails closed. Replay original captured HTML for row count; live PR collection must report JNJ actual original URLs and QA; only record partial if live original retrieval still fails. No email send or 71 changes.",
+      "cost": "No new paid infrastructure.",
+      "files": [
+        "pharma46/extract.py",
+        "tests_pharma46/test_jnj_listing_rows.py"
+      ]
     }
   ]
 }
