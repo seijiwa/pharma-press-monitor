@@ -1,0 +1,2713 @@
+{
+  "batch_id": "A",
+  "audit_date_jst": "2026-12-04",
+  "expected_tickers": [
+    "LLY",
+    "ABBV",
+    "AMGN",
+    "BIIB",
+    "BMY",
+    "GILD",
+    "JNJ",
+    "MRK",
+    "PFE",
+    "REGN",
+    "AZN",
+    "GSK",
+    "NOVN",
+    "NOVOB",
+    "ROP",
+    "SAN"
+  ],
+  "entries": [
+    {
+      "ticker": "LLY",
+      "company_name": "Eli Lilly",
+      "batch_id": "A",
+      "audit_date_jst": "2026-12-04",
+      "official_listing_url": "https://www.lilly.com/news/stories",
+      "official_urls_configured": [
+        "https://investor.lilly.com/",
+        "https://lilly.gcs-web.com/",
+        "https://www.lilly.com/news/stories"
+      ],
+      "homepage_visit_status": "成功",
+      "attempt_start_jst": "2026-12-04T04:26:43.749955+09:00",
+      "attempt_end_jst": "2026-12-04T04:26:51.149060+09:00",
+      "tool_evidence_ref": "08bbea55efb784fa489df1afa34c34f7ded0025aff2d22b684d27f13db1489d3",
+      "previous_success_jst": "2026-12-03T00:18:35.268018+09:00",
+      "comparison_period": {
+        "start_jst": "2026-12-03T00:18:35.268018+09:00",
+        "end_jst": "2026-12-04T04:26:43.739881+09:00",
+        "type": "last_success"
+      },
+      "status": "なし",
+      "reason": "COMPLETE_DATED_LISTING_NO_NEW_RELEASES",
+      "latest_publication_date": "2026-11-26",
+      "oldest_publication_date": "2020-01-27",
+      "listing_page_urls_checked": [
+        "https://www.lilly.com/news/stories"
+      ],
+      "pagination_complete": true,
+      "alternative_attempts": [
+        {
+          "url": "https://lilly.gcs-web.com/",
+          "method": "direct_http_or_playwright",
+          "fetched_any": false,
+          "pagination_complete": false,
+          "errors": [
+            {
+              "url": "https://lilly.gcs-web.com/",
+              "failure": "HTTP_403 | BROWSER_RuntimeError:HTTP_403",
+              "error_class": "FETCH_ERROR"
+            }
+          ]
+        },
+        {
+          "url": "https://www.lilly.com/news/stories",
+          "method": "direct_http_or_playwright",
+          "fetched_any": true,
+          "pagination_complete": true,
+          "errors": []
+        }
+      ],
+      "primary_releases": [],
+      "new_success_jst": "2026-12-04T04:26:43.739881+09:00",
+      "stale_cache_status": null,
+      "source_classification": "PERIOD_VERIFIED",
+      "index_attempts": [
+        {
+          "official_listing_url": "https://investor.lilly.com/",
+          "fetched_any": false,
+          "page_receipts": [],
+          "listing_page_urls_checked": [],
+          "latest_publication_date": null,
+          "oldest_publication_date": null,
+          "dated_entries_count": 0,
+          "pagination_complete": false,
+          "found_baseline_boundary": false,
+          "stale_cache": [],
+          "errors": [
+            {
+              "url": "https://investor.lilly.com/",
+              "failure": "HTTP_403 | BROWSER_RuntimeError:HTTP_403",
+              "error_class": "FETCH_ERROR"
+            }
+          ],
+          "page_date_bounds": [],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        },
+        {
+          "official_listing_url": "https://lilly.gcs-web.com/",
+          "fetched_any": false,
+          "page_receipts": [],
+          "listing_page_urls_checked": [],
+          "latest_publication_date": null,
+          "oldest_publication_date": null,
+          "dated_entries_count": 0,
+          "pagination_complete": false,
+          "found_baseline_boundary": false,
+          "stale_cache": [],
+          "errors": [
+            {
+              "url": "https://lilly.gcs-web.com/",
+              "failure": "HTTP_403 | BROWSER_RuntimeError:HTTP_403",
+              "error_class": "FETCH_ERROR"
+            }
+          ],
+          "page_date_bounds": [],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        },
+        {
+          "official_listing_url": "https://www.lilly.com/news/stories",
+          "fetched_any": true,
+          "page_receipts": [
+            {
+              "requested_url": "https://www.lilly.com/news/stories",
+              "final_url": "https://www.lilly.com/news/stories",
+              "http_status": 200,
+              "method": "playwright",
+              "fetched_jst": "2026-12-04T04:26:50.626436+09:00",
+              "sha256": "08bbea55efb784fa489df1afa34c34f7ded0025aff2d22b684d27f13db1489d3",
+              "response_date": null,
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-04/LLY/playwright-08bbea55efb784fa-_news_stories_43dd564ae1460b6e2a.html.gz"
+            }
+          ],
+          "listing_page_urls_checked": [
+            "https://www.lilly.com/news/stories"
+          ],
+          "latest_publication_date": "2026-11-26",
+          "oldest_publication_date": "2020-01-27",
+          "dated_entries_count": 105,
+          "pagination_complete": true,
+          "found_baseline_boundary": true,
+          "stale_cache": [],
+          "errors": [],
+          "page_date_bounds": [
+            {
+              "url": "https://www.lilly.com/news/stories",
+              "latest": "2026-11-26",
+              "oldest": "2020-01-27",
+              "count": 105,
+              "descending_order": true
+            }
+          ],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        }
+      ]
+    },
+    {
+      "ticker": "ABBV",
+      "company_name": "ABBV",
+      "batch_id": "A",
+      "audit_date_jst": "2026-12-04",
+      "official_listing_url": "https://news.abbvie.com/",
+      "official_urls_configured": [
+        "https://news.abbvie.com/"
+      ],
+      "homepage_visit_status": "成功",
+      "attempt_start_jst": "2026-12-04T04:26:43.750358+09:00",
+      "attempt_end_jst": "2026-12-04T04:26:44.075003+09:00",
+      "tool_evidence_ref": "0135325ca928ca3aee180b588abcd9f5f5b87112b2e9b683d7898812c1a06820",
+      "previous_success_jst": "2026-12-03T00:18:35.268018+09:00",
+      "comparison_period": {
+        "start_jst": "2026-12-03T00:18:35.268018+09:00",
+        "end_jst": "2026-12-04T04:26:43.739881+09:00",
+        "type": "last_success"
+      },
+      "status": "なし",
+      "reason": "COMPLETE_DATED_LISTING_NO_NEW_RELEASES",
+      "latest_publication_date": "2026-12-01",
+      "oldest_publication_date": "2026-10-27",
+      "listing_page_urls_checked": [
+        "https://news.abbvie.com/"
+      ],
+      "pagination_complete": true,
+      "alternative_attempts": [],
+      "primary_releases": [],
+      "new_success_jst": "2026-12-04T04:26:43.739881+09:00",
+      "stale_cache_status": null,
+      "source_classification": "PERIOD_VERIFIED",
+      "index_attempts": [
+        {
+          "official_listing_url": "https://news.abbvie.com/",
+          "fetched_any": true,
+          "page_receipts": [
+            {
+              "requested_url": "https://news.abbvie.com/",
+              "final_url": "https://news.abbvie.com/",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-04T04:26:43.858147+09:00",
+              "sha256": "0135325ca928ca3aee180b588abcd9f5f5b87112b2e9b683d7898812c1a06820",
+              "response_date": "2026-12-03T19:26:43+00:00",
+              "age_seconds": 3952,
+              "last_modified": "2026-12-03T18:20:51+00:00",
+              "snapshot_path": "data/evidence/2026-12-04/ABBV/requests-0135325ca928ca3a-__6cdb59dcd01e49220d.html.gz"
+            }
+          ],
+          "listing_page_urls_checked": [
+            "https://news.abbvie.com/"
+          ],
+          "latest_publication_date": "2026-12-01",
+          "oldest_publication_date": "2026-10-27",
+          "dated_entries_count": 10,
+          "pagination_complete": true,
+          "found_baseline_boundary": true,
+          "stale_cache": [],
+          "errors": [],
+          "page_date_bounds": [
+            {
+              "url": "https://news.abbvie.com/",
+              "latest": "2026-12-01",
+              "oldest": "2026-10-27",
+              "count": 10,
+              "descending_order": true
+            }
+          ],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        }
+      ]
+    },
+    {
+      "ticker": "AMGN",
+      "company_name": "AMGN",
+      "batch_id": "A",
+      "audit_date_jst": "2026-12-04",
+      "official_listing_url": "https://www.amgen.com/newsroom/press-releases",
+      "official_urls_configured": [
+        "https://www.amgen.com/newsroom/press-releases",
+        "https://investors.amgen.com/news-releases",
+        "https://investors.amgen.com/news-and-events/press-releases"
+      ],
+      "homepage_visit_status": "成功",
+      "attempt_start_jst": "2026-12-04T04:26:43.750653+09:00",
+      "attempt_end_jst": "2026-12-04T04:26:52.011448+09:00",
+      "tool_evidence_ref": "7f219e737feeef025400a050c4dc4a1b37357918ddab12f4e46781a908e6ddff",
+      "previous_success_jst": "2026-12-03T00:18:35.268018+09:00",
+      "comparison_period": {
+        "start_jst": "2026-12-03T00:18:35.268018+09:00",
+        "end_jst": "2026-12-04T04:26:43.739881+09:00",
+        "type": "last_success"
+      },
+      "status": "なし",
+      "reason": "COMPLETE_DATED_LISTING_NO_NEW_RELEASES",
+      "latest_publication_date": "2026-11-24",
+      "oldest_publication_date": "2026-01-06",
+      "listing_page_urls_checked": [
+        "https://www.amgen.com/newsroom/press-releases",
+        "https://www.amgen.com/newsroom/press-releases"
+      ],
+      "pagination_complete": true,
+      "alternative_attempts": [],
+      "primary_releases": [],
+      "new_success_jst": "2026-12-04T04:26:43.739881+09:00",
+      "stale_cache_status": null,
+      "source_classification": "PERIOD_VERIFIED",
+      "index_attempts": [
+        {
+          "official_listing_url": "https://www.amgen.com/newsroom/press-releases",
+          "fetched_any": true,
+          "page_receipts": [
+            {
+              "requested_url": "https://www.amgen.com/newsroom/press-releases",
+              "final_url": "https://www.amgen.com/newsroom/press-releases",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-04T04:26:46.674431+09:00",
+              "sha256": "7f219e737feeef025400a050c4dc4a1b37357918ddab12f4e46781a908e6ddff",
+              "response_date": "2026-12-03T19:26:46+00:00",
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-04/AMGN/requests-7f219e737feeef02-_newsroom_press-releases_60633d89afac5377c4.html.gz"
+            },
+            {
+              "requested_url": "https://www.amgen.com/newsroom/press-releases",
+              "final_url": "https://www.amgen.com/newsroom/press-releases",
+              "http_status": 200,
+              "method": "playwright",
+              "fetched_jst": "2026-12-04T04:26:51.584241+09:00",
+              "sha256": "24923cc78edefa19b4f54c80627e20553ceb61ae63e1b34f55690bc44ada26fa",
+              "response_date": null,
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-04/AMGN/playwright-24923cc78edefa19-_newsroom_press-releases_60633d89afac5377c4.html.gz"
+            }
+          ],
+          "listing_page_urls_checked": [
+            "https://www.amgen.com/newsroom/press-releases",
+            "https://www.amgen.com/newsroom/press-releases"
+          ],
+          "latest_publication_date": "2026-11-24",
+          "oldest_publication_date": "2026-01-06",
+          "dated_entries_count": 48,
+          "pagination_complete": true,
+          "found_baseline_boundary": true,
+          "stale_cache": [],
+          "errors": [],
+          "page_date_bounds": [
+            {
+              "url": "https://www.amgen.com/newsroom/press-releases",
+              "latest": "2026-11-24",
+              "oldest": "2026-01-06",
+              "count": 48,
+              "descending_order": true
+            }
+          ],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        }
+      ]
+    },
+    {
+      "ticker": "BIIB",
+      "company_name": "BIIB",
+      "batch_id": "A",
+      "audit_date_jst": "2026-12-04",
+      "official_listing_url": "https://investors.biogen.com/news/news-releases",
+      "official_urls_configured": [
+        "https://investors.biogen.com/news/news-releases",
+        "https://investors.biogen.com/news-releases"
+      ],
+      "homepage_visit_status": "失敗",
+      "attempt_start_jst": "2026-12-04T04:26:43.751963+09:00",
+      "attempt_end_jst": "2026-12-04T04:26:47.273157+09:00",
+      "tool_evidence_ref": null,
+      "previous_success_jst": "2026-12-01T17:44:15.328879+09:00",
+      "comparison_period": {
+        "start_jst": "2026-12-01T17:44:15.328879+09:00",
+        "end_jst": "2026-12-04T04:26:43.739881+09:00",
+        "type": "last_success"
+      },
+      "status": "未確認",
+      "reason": "INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL",
+      "latest_publication_date": null,
+      "oldest_publication_date": null,
+      "listing_page_urls_checked": [],
+      "pagination_complete": false,
+      "alternative_attempts": [
+        {
+          "url": "https://investors.biogen.com/news-releases",
+          "method": "direct_http_or_playwright",
+          "fetched_any": false,
+          "pagination_complete": false,
+          "errors": [
+            {
+              "url": "https://investors.biogen.com/news-releases",
+              "failure": "HTTP_403 | BROWSER_RuntimeError:HTTP_403",
+              "error_class": "FETCH_ERROR"
+            }
+          ]
+        }
+      ],
+      "primary_releases": [],
+      "new_success_jst": null,
+      "stale_cache_status": null,
+      "source_classification": "UNVERIFIED",
+      "index_attempts": [
+        {
+          "official_listing_url": "https://investors.biogen.com/news/news-releases",
+          "fetched_any": false,
+          "page_receipts": [],
+          "listing_page_urls_checked": [],
+          "latest_publication_date": null,
+          "oldest_publication_date": null,
+          "dated_entries_count": 0,
+          "pagination_complete": false,
+          "found_baseline_boundary": false,
+          "stale_cache": [],
+          "errors": [
+            {
+              "url": "https://investors.biogen.com/news/news-releases",
+              "failure": "HTTP_403 | BROWSER_RuntimeError:HTTP_403",
+              "error_class": "FETCH_ERROR"
+            }
+          ],
+          "page_date_bounds": [],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        },
+        {
+          "official_listing_url": "https://investors.biogen.com/news-releases",
+          "fetched_any": false,
+          "page_receipts": [],
+          "listing_page_urls_checked": [],
+          "latest_publication_date": null,
+          "oldest_publication_date": null,
+          "dated_entries_count": 0,
+          "pagination_complete": false,
+          "found_baseline_boundary": false,
+          "stale_cache": [],
+          "errors": [
+            {
+              "url": "https://investors.biogen.com/news-releases",
+              "failure": "HTTP_403 | BROWSER_RuntimeError:HTTP_403",
+              "error_class": "FETCH_ERROR"
+            }
+          ],
+          "page_date_bounds": [],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        }
+      ]
+    },
+    {
+      "ticker": "BMY",
+      "company_name": "BMY",
+      "batch_id": "A",
+      "audit_date_jst": "2026-12-04",
+      "official_listing_url": "https://news.bms.com/news/default.aspx",
+      "official_urls_configured": [
+        "https://news.bms.com/news/default.aspx",
+        "https://www.bms.com/news-and-media/press-releases.html"
+      ],
+      "homepage_visit_status": "成功",
+      "attempt_start_jst": "2026-12-04T04:26:44.075067+09:00",
+      "attempt_end_jst": "2026-12-04T04:26:49.115938+09:00",
+      "tool_evidence_ref": "de359fefc4bc551dd4c08f3ce08bbf5208fc3a9520b6f92b44b4a2e9b718baf1",
+      "previous_success_jst": "2026-12-03T00:18:35.268018+09:00",
+      "comparison_period": {
+        "start_jst": "2026-12-03T00:18:35.268018+09:00",
+        "end_jst": "2026-12-04T04:26:43.739881+09:00",
+        "type": "last_success"
+      },
+      "status": "なし",
+      "reason": "COMPLETE_DATED_LISTING_NO_NEW_RELEASES",
+      "latest_publication_date": "2026-11-25",
+      "oldest_publication_date": "2026-01-02",
+      "listing_page_urls_checked": [
+        "https://news.bms.com/news/default.aspx",
+        "https://news.bms.com/news/default.aspx"
+      ],
+      "pagination_complete": true,
+      "alternative_attempts": [],
+      "primary_releases": [],
+      "new_success_jst": "2026-12-04T04:26:43.739881+09:00",
+      "stale_cache_status": null,
+      "source_classification": "PERIOD_VERIFIED",
+      "index_attempts": [
+        {
+          "official_listing_url": "https://news.bms.com/news/default.aspx",
+          "fetched_any": true,
+          "page_receipts": [
+            {
+              "requested_url": "https://news.bms.com/news/default.aspx",
+              "final_url": "https://news.bms.com/news/default.aspx",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-04T04:26:44.358554+09:00",
+              "sha256": "de359fefc4bc551dd4c08f3ce08bbf5208fc3a9520b6f92b44b4a2e9b718baf1",
+              "response_date": "2026-12-03T19:26:44+00:00",
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-04/BMY/requests-de359fefc4bc551d-_news_default_aspx_91641d35e6c538b457.html.gz"
+            },
+            {
+              "requested_url": "https://news.bms.com/news/default.aspx",
+              "final_url": "https://news.bms.com/news/default.aspx",
+              "http_status": 200,
+              "method": "playwright",
+              "fetched_jst": "2026-12-04T04:26:48.953327+09:00",
+              "sha256": "c4bf07d1c04ece0ba2497d5af596359ada642c505235b1954227e3597fdc7d29",
+              "response_date": null,
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-04/BMY/playwright-c4bf07d1c04ece0b-_news_default_aspx_91641d35e6c538b457.html.gz"
+            }
+          ],
+          "listing_page_urls_checked": [
+            "https://news.bms.com/news/default.aspx",
+            "https://news.bms.com/news/default.aspx"
+          ],
+          "latest_publication_date": "2026-11-25",
+          "oldest_publication_date": "2026-01-02",
+          "dated_entries_count": 66,
+          "pagination_complete": true,
+          "found_baseline_boundary": true,
+          "stale_cache": [],
+          "errors": [],
+          "page_date_bounds": [
+            {
+              "url": "https://news.bms.com/news/default.aspx",
+              "latest": "2026-11-25",
+              "oldest": "2026-01-02",
+              "count": 66,
+              "descending_order": true
+            }
+          ],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        }
+      ]
+    },
+    {
+      "ticker": "GILD",
+      "company_name": "GILD",
+      "batch_id": "A",
+      "audit_date_jst": "2026-12-04",
+      "official_listing_url": "https://www.gilead.com/news",
+      "official_urls_configured": [
+        "https://www.gilead.com/news",
+        "https://investors.gilead.com/news/default.aspx",
+        "https://investors.gilead.com/overview/default.aspx"
+      ],
+      "homepage_visit_status": "成功",
+      "attempt_start_jst": "2026-12-04T04:26:47.273207+09:00",
+      "attempt_end_jst": "2026-12-04T04:26:50.287333+09:00",
+      "tool_evidence_ref": "567ab3810ef8a872325ab3c976403fb5589b29ba16747d114cf4f0bc7bb958d3",
+      "previous_success_jst": "2026-12-03T00:18:35.268018+09:00",
+      "comparison_period": {
+        "start_jst": "2026-12-03T00:18:35.268018+09:00",
+        "end_jst": "2026-12-04T04:26:43.739881+09:00",
+        "type": "last_success"
+      },
+      "status": "なし",
+      "reason": "COMPLETE_DATED_LISTING_NO_NEW_RELEASES",
+      "latest_publication_date": "2026-12-01",
+      "oldest_publication_date": "2026-11-02",
+      "listing_page_urls_checked": [
+        "https://www.gilead.com/news",
+        "https://www.gilead.com/news"
+      ],
+      "pagination_complete": true,
+      "alternative_attempts": [],
+      "primary_releases": [],
+      "new_success_jst": "2026-12-04T04:26:43.739881+09:00",
+      "stale_cache_status": null,
+      "source_classification": "PERIOD_VERIFIED",
+      "index_attempts": [
+        {
+          "official_listing_url": "https://www.gilead.com/news",
+          "fetched_any": true,
+          "page_receipts": [
+            {
+              "requested_url": "https://www.gilead.com/news",
+              "final_url": "https://www.gilead.com/news",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-04T04:26:47.382758+09:00",
+              "sha256": "567ab3810ef8a872325ab3c976403fb5589b29ba16747d114cf4f0bc7bb958d3",
+              "response_date": "2026-12-03T19:26:47+00:00",
+              "age_seconds": 33810,
+              "last_modified": "2026-12-03T10:03:16+00:00",
+              "snapshot_path": "data/evidence/2026-12-04/GILD/requests-567ab3810ef8a872-_news_190aa08935081cf962.html.gz"
+            },
+            {
+              "requested_url": "https://www.gilead.com/news",
+              "final_url": "https://www.gilead.com/news",
+              "http_status": 200,
+              "method": "playwright",
+              "fetched_jst": "2026-12-04T04:26:50.065967+09:00",
+              "sha256": "b86ee571e820aa0359c841485ad3ad7a584cfeb6d6fcf1e427d9335d5929b4f2",
+              "response_date": null,
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-04/GILD/playwright-b86ee571e820aa03-_news_190aa08935081cf962.html.gz"
+            }
+          ],
+          "listing_page_urls_checked": [
+            "https://www.gilead.com/news",
+            "https://www.gilead.com/news"
+          ],
+          "latest_publication_date": "2026-12-01",
+          "oldest_publication_date": "2026-11-02",
+          "dated_entries_count": 8,
+          "pagination_complete": true,
+          "found_baseline_boundary": true,
+          "stale_cache": [],
+          "errors": [],
+          "page_date_bounds": [
+            {
+              "url": "https://www.gilead.com/news",
+              "latest": "2026-12-01",
+              "oldest": "2026-11-02",
+              "count": 8,
+              "descending_order": true
+            }
+          ],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        }
+      ]
+    },
+    {
+      "ticker": "JNJ",
+      "company_name": "JNJ",
+      "batch_id": "A",
+      "audit_date_jst": "2026-12-04",
+      "official_listing_url": "https://www.jnj.com/media-center/press-releases",
+      "official_urls_configured": [
+        "https://www.jnj.com/media-center/press-releases"
+      ],
+      "homepage_visit_status": "成功",
+      "attempt_start_jst": "2026-12-04T04:26:49.115977+09:00",
+      "attempt_end_jst": "2026-12-04T04:26:55.018091+09:00",
+      "tool_evidence_ref": "76c6db43f6e10b410884f3b070c7a28f20556d44468cc1fadd35cb147d7be183",
+      "previous_success_jst": "2026-11-30T09:43:45.901269+09:00",
+      "comparison_period": {
+        "start_jst": "2026-11-30T09:43:45.901269+09:00",
+        "end_jst": "2026-12-04T04:26:43.739881+09:00",
+        "type": "last_success"
+      },
+      "status": "未確認",
+      "reason": "INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL",
+      "latest_publication_date": "2026-12-03",
+      "oldest_publication_date": "2026-11-19",
+      "listing_page_urls_checked": [
+        "https://www.jnj.com/media-center/press-releases"
+      ],
+      "pagination_complete": false,
+      "alternative_attempts": [],
+      "primary_releases": [
+        {
+          "ticker": "JNJ",
+          "name": "JNJ",
+          "url": "https://www.jnj.com/media-center/press-releases/medical-technologies",
+          "listing_title": "Medical technologies",
+          "listing_date": "2026-12-03",
+          "original_title": "Medical technology press releases | Johnson & Johnson",
+          "published_date": "2026-12-03",
+          "body_excerpt": "Medical technologies Medical technologies December 3, 2026 Johnson & Johnson Launches MONARCH™ Platform for Urology in the U.S.; First Commercial Cases Completed The MONARCH Platform for Urology is the first integrated flexible robotic platform for endourology cleared to provide both endoscopic and percutaneous access to the urinary tract Commercial cases performed at UCI Health, marking a new era in robotically-assisted urology Learn more Medical technologies November 30, 2026 Johnson & Johnson’s VARIPULSE Pro Platform Receives FDA Approval for the Treatment of Atrial Fibrillation New pulse s",
+          "original_confirmed": true,
+          "receipt": {
+            "requested_url": "https://www.jnj.com/media-center/press-releases/medical-technologies",
+            "final_url": "https://www.jnj.com/media-center/press-releases/medical-technologies",
+            "http_status": 200,
+            "method": "requests",
+            "fetched_jst": "2026-12-04T04:26:50.455590+09:00",
+            "sha256": "8cc6e70276fa4d2f65d58a4006002f7361283b689b85b2e29acb97d2c85c9adc",
+            "response_date": "2026-12-03T19:26:50+00:00",
+            "age_seconds": 0,
+            "last_modified": null,
+            "snapshot_path": "data/evidence/2026-12-04/JNJ/requests-8cc6e70276fa4d2f-_media-center_press-releases_medical-technologies_32278c2ae18a3effee.html.gz"
+          },
+          "new_status": "KNOWN_PREVIOUSLY_CONFIRMED"
+        },
+        {
+          "ticker": "JNJ",
+          "name": "JNJ",
+          "url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-launches-monarch-platform-for-urology-in-the-u-s-first-commercial-cases-completed",
+          "listing_title": "Johnson & Johnson Launches MONARCH™ Platform for Urology in the U.S.; First Commercial Cases Completed",
+          "listing_date": "2026-12-03",
+          "original_title": "Johnson & Johnson Launches MONARCH™ Platform for Urology in the U.S.; First Commercial Cases Completed",
+          "published_date": "2026-12-03",
+          "body_excerpt": "Weinberg-Clark Photography SANTA CLARA, Calif. – December 3, 2026 – Johnson & Johnson today announced the U.S. launch of the MONARCH Platform for Urology and the completion of the first commercial cases at UCI Health, the clinical enterprise of the University of California Irvine. Cleared by the U.S. Food and Drug Administration (FDA) to provide both endoscopic and percutaneous access to the urinary tract, the MONARCH Platform is designed to help urologists overcome procedural challenges with flexibility and control. “With the first clinical cases completed and the MONARCH™ Platform for Urolog",
+          "original_confirmed": true,
+          "receipt": {
+            "requested_url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-launches-monarch-platform-for-urology-in-the-u-s-first-commercial-cases-completed",
+            "final_url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-launches-monarch-platform-for-urology-in-the-u-s-first-commercial-cases-completed",
+            "http_status": 200,
+            "method": "requests",
+            "fetched_jst": "2026-12-04T04:26:51.153074+09:00",
+            "sha256": "d29eb6ff0df6d33b1606fe7e8735ea35d38036d1eec25d68ab3bb0bca0ad736f",
+            "response_date": "2026-12-03T19:26:50+00:00",
+            "age_seconds": 0,
+            "last_modified": null,
+            "snapshot_path": "data/evidence/2026-12-04/JNJ/requests-d29eb6ff0df6d33b-rology-in-the-u-s-first-commercial-cases-completed_37fbc1a41dfd46d070.html.gz"
+          },
+          "new_status": "UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN"
+        },
+        {
+          "ticker": "JNJ",
+          "name": "JNJ",
+          "url": "https://www.jnj.com/media-center/press-releases/innovative-medicine",
+          "listing_title": "Innovative Medicine",
+          "listing_date": "2026-12-03",
+          "original_title": "Pharmaceutical press releases | Johnson & Johnson",
+          "published_date": "2026-12-03",
+          "body_excerpt": null,
+          "original_confirmed": false,
+          "receipt": {
+            "requested_url": "https://www.jnj.com/media-center/press-releases/innovative-medicine",
+            "final_url": "https://www.jnj.com/media-center/press-releases/innovative-medicine",
+            "http_status": 200,
+            "method": "requests",
+            "fetched_jst": "2026-12-04T04:26:51.583281+09:00",
+            "sha256": "c4240e59fa46f3158dd1ba58a0a9608714aec0297af022eea00e1f2395dcdcf3",
+            "response_date": "2026-12-03T19:26:51+00:00",
+            "age_seconds": 0,
+            "last_modified": null,
+            "snapshot_path": "data/evidence/2026-12-04/JNJ/requests-c4240e59fa46f315-_media-center_press-releases_innovative-medicine_6ca61b4cc956b1d0b6.html.gz"
+          }
+        },
+        {
+          "ticker": "JNJ",
+          "name": "JNJ",
+          "url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-reports-24-month-data-for-inlexzo-gemcitabine-intravesical-system-in-bcg-unresponsive-papillary-only-high-risk-nmibc",
+          "listing_title": "Johnson & Johnson reports 24-month data for INLEXZO (gemcitabine intravesical system) in BCG-unresponsive papillary-only high-risk NMIBC",
+          "listing_date": "2026-12-02",
+          "original_title": "Johnson & Johnson reports 24-month data for INLEXZO (gemcitabine intravesical system) in BCG-unresponsive papillary-only high-risk NMIBC",
+          "published_date": "2026-12-03",
+          "body_excerpt": "New Brunswick, N.J. (December 2, 2026) /PRNewswire/ – Johnson & Johnson (NYSE: JNJ) today announced new two-year results from Cohort 4 of the Phase 2b SunRISe-1 study evaluating INLEXZO (gemcitabine intravesical system) in patients with Bacillus Calmette-Guérin (BCG)-unresponsive, high-risk, papillary-only non-muscle-invasive bladder cancer (NMIBC). The primary endpoint was disease-free survival (DFS), and at 24 months, the DFS rate was 60.0% (95% confidence interval [CI], 44.2-72.7) with consistent rates in high-grade Ta and T1 disease. Among secondary endpoints, 71.8% did not require any fur",
+          "original_confirmed": true,
+          "receipt": {
+            "requested_url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-reports-24-month-data-for-inlexzo-gemcitabine-intravesical-system-in-bcg-unresponsive-papillary-only-high-risk-nmibc",
+            "final_url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-reports-24-month-data-for-inlexzo-gemcitabine-intravesical-system-in-bcg-unresponsive-papillary-only-high-risk-nmibc",
+            "http_status": 200,
+            "method": "requests",
+            "fetched_jst": "2026-12-04T04:26:52.294983+09:00",
+            "sha256": "ba655961061a7ee481c281a5e2d5abf722954ca81448c3462a0cf411dcd0ce49",
+            "response_date": "2026-12-03T19:26:52+00:00",
+            "age_seconds": 0,
+            "last_modified": null,
+            "snapshot_path": "data/evidence/2026-12-04/JNJ/requests-ba655961061a7ee4-in-bcg-unresponsive-papillary-only-high-risk-nmibc_0926d78c11a15872ab.html.gz"
+          },
+          "new_status": "UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN"
+        },
+        {
+          "ticker": "JNJ",
+          "name": "JNJ",
+          "url": "https://www.jnj.com/media-center/press-releases/inaugural-time-johnson-johnson-healthcare-champion-of-the-year-announced",
+          "listing_title": "Inaugural TIME + Johnson & Johnson Healthcare Champion of the Year Announced",
+          "listing_date": "2026-12-02",
+          "original_title": "Inaugural TIME + Johnson & Johnson Healthcare Champion of the Year Announced",
+          "published_date": "2026-12-02",
+          "body_excerpt": "New Brunswick, N.J., (December 2, 2026) – Johnson & Johnson today announced that Matt Ostroff, an advanced practice nurse practitioner at St. Joseph’s Health in New Jersey, has been named the inaugural Healthcare Champion of the Year. The branded award recognizes Ostroff’s pioneering approach to vascular access that helps patients with complex medical conditions receive essential treatments when conventional options are limited. “The most meaningful advances in healthcare begin with understanding the needs of patients,” said Joaquin Duato, Chairman and Chief Executive Officer, Johnson & Johnso",
+          "original_confirmed": true,
+          "receipt": {
+            "requested_url": "https://www.jnj.com/media-center/press-releases/inaugural-time-johnson-johnson-healthcare-champion-of-the-year-announced",
+            "final_url": "https://www.jnj.com/media-center/press-releases/inaugural-time-johnson-johnson-healthcare-champion-of-the-year-announced",
+            "http_status": 200,
+            "method": "requests",
+            "fetched_jst": "2026-12-04T04:26:52.811121+09:00",
+            "sha256": "d223c23f52f811a375bc3fa6d34d3363b0df75cd5394249a90dbfd265edb9b66",
+            "response_date": "2026-12-03T19:26:52+00:00",
+            "age_seconds": 0,
+            "last_modified": null,
+            "snapshot_path": "data/evidence/2026-12-04/JNJ/requests-d223c23f52f811a3--johnson-healthcare-champion-of-the-year-announced_4fc805774b9572fb9b.html.gz"
+          },
+          "new_status": "KNOWN_PREVIOUSLY_CONFIRMED"
+        },
+        {
+          "ticker": "JNJ",
+          "name": "JNJ",
+          "url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-new-manufacturing-and-r-d-investments-as-part-of-its-unprecedented-55b-u-s-commitment",
+          "listing_title": "Johnson & Johnson Announces New Manufacturing and R&D Investments as Part of its Unprecedented $55B U.S. Commitment",
+          "listing_date": "2026-12-01",
+          "original_title": "Johnson & Johnson Announces New Manufacturing and R&D Investments as Part of its Unprecedented $55B U.S. Commitment",
+          "published_date": "2026-12-01",
+          "body_excerpt": "NEW BRUNSWICK, N.J., DECEMBER 1, 2026 – Johnson & Johnson (NYSE: JNJ) (the “Company”) today announced more than $850 million in new investments across sites in California and Puerto Rico, advancing its $55 billion investment in United States manufacturing, research and development, and technology through early 2029. As a part of the Company’s largest-ever U.S. expansion, Johnson & Johnson has steadily increased its investment in the U.S. and strengthened the American workforce for nearly a decade. The Company expects to have invested or committed approximately $25 billion by the end of 2026, k",
+          "original_confirmed": true,
+          "receipt": {
+            "requested_url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-new-manufacturing-and-r-d-investments-as-part-of-its-unprecedented-55b-u-s-commitment",
+            "final_url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-new-manufacturing-and-r-d-investments-as-part-of-its-unprecedented-55b-u-s-commitment",
+            "http_status": 200,
+            "method": "requests",
+            "fetched_jst": "2026-12-04T04:26:53.317062+09:00",
+            "sha256": "5d8675a25da3daf3f0636395fd78a8ae9c00c33cc350c92e8176f14b0f95acc5",
+            "response_date": "2026-12-03T19:26:53+00:00",
+            "age_seconds": 0,
+            "last_modified": null,
+            "snapshot_path": "data/evidence/2026-12-04/JNJ/requests-5d8675a25da3daf3-ts-as-part-of-its-unprecedented-55b-u-s-commitment_893d3f2d1d06ac9553.html.gz"
+          },
+          "new_status": "KNOWN_PREVIOUSLY_CONFIRMED"
+        },
+        {
+          "ticker": "JNJ",
+          "name": "JNJ",
+          "url": "https://www.jnj.com/media-center/press-releases/corporate",
+          "listing_title": "Johnson & Johnson Announces New Manufacturing and R&D Investments as Part of its Unprecedented $55B U.S. Commitment",
+          "listing_date": "2026-12-01",
+          "original_title": "Corporate press releases | Johnson & Johnson",
+          "published_date": "2026-12-02",
+          "body_excerpt": null,
+          "original_confirmed": false,
+          "receipt": {
+            "requested_url": "https://www.jnj.com/media-center/press-releases/corporate",
+            "final_url": "https://www.jnj.com/media-center/press-releases/corporate",
+            "http_status": 200,
+            "method": "requests",
+            "fetched_jst": "2026-12-04T04:26:53.863241+09:00",
+            "sha256": "fe105979f2cd1dfc4970baebd89154b6dd530b309df4fe6414e4ba1995162a07",
+            "response_date": "2026-12-03T19:26:53+00:00",
+            "age_seconds": 0,
+            "last_modified": null,
+            "snapshot_path": "data/evidence/2026-12-04/JNJ/requests-fe105979f2cd1dfc-_media-center_press-releases_corporate_408342a2419d8036e4.html.gz"
+          }
+        },
+        {
+          "ticker": "JNJ",
+          "name": "JNJ",
+          "url": "https://www.jnj.com/media-center/press-releases/johnson-johnsons-varipulse-pro-platform-receives-fda-approval-for-the-treatment-of-atrial-fibrillation",
+          "listing_title": "Johnson & Johnson’s VARIPULSE Pro Platform Receives FDA Approval for the Treatment of Atrial Fibrillation",
+          "listing_date": "2026-11-30",
+          "original_title": "Johnson & Johnson's VARIPULSE Pro Platform Receives FDA Approval for the Treatment of Atrial Fibrillation",
+          "published_date": "2026-11-30",
+          "body_excerpt": "VARIPULSE Pro Platform Irvine, CA – November 30, 2026 – Johnson & Johnson today announced that the U.S. Food and Drug Administration (FDA) has approved the VARIPULSE Pro Platform, further advancing its pulsed field ablation (PFA) portfolio in the United States. Featuring a new pulse sequence innovation, VARIPULSE Pro combines faster ablation times and precise lesions with the power of CARTO System integration to support more efficient procedures. 4,i,iv,v The VARIPULSE Pro Platform features a 3.8-second energy application with a lower temperature profile, and ablation that is five times faster",
+          "original_confirmed": true,
+          "receipt": {
+            "requested_url": "https://www.jnj.com/media-center/press-releases/johnson-johnsons-varipulse-pro-platform-receives-fda-approval-for-the-treatment-of-atrial-fibrillation",
+            "final_url": "https://www.jnj.com/media-center/press-releases/johnson-johnsons-varipulse-pro-platform-receives-fda-approval-for-the-treatment-of-atrial-fibrillation",
+            "http_status": 200,
+            "method": "requests",
+            "fetched_jst": "2026-12-04T04:26:54.304036+09:00",
+            "sha256": "523b70adce25296335a628c445641cadf8b0d366f91101efe9dc5eac3afa4250",
+            "response_date": "2026-12-03T19:26:54+00:00",
+            "age_seconds": 0,
+            "last_modified": null,
+            "snapshot_path": "data/evidence/2026-12-04/JNJ/requests-523b70adce252963--approval-for-the-treatment-of-atrial-fibrillation_96c2d2880eef97739f.html.gz"
+          },
+          "new_status": "KNOWN_PREVIOUSLY_CONFIRMED"
+        },
+        {
+          "ticker": "JNJ",
+          "name": "JNJ",
+          "url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-positive-topline-results-for-investigational-bispecific-antibody-jnj-7528-in-atopic-dermatitis",
+          "listing_title": "Johnson & Johnson announces positive topline results for investigational bispecific antibody JNJ-7528 in atopic dermatitis",
+          "listing_date": "2026-11-30",
+          "original_title": "Johnson & Johnson announces positive topline results for investigational bispecific antibody JNJ-7528 in atopic dermatitis",
+          "published_date": "2026-11-30",
+          "body_excerpt": "New Brunswick, N.J. (November 30, 2026) – Johnson & Johnson (NYSE: JNJ) today announced positive topline results from a Phase 2b study of JNJ-7528, an investigational bispecific antibody targeting interleukin-13 (IL-13) and thymic stromal lymphopoietin (TSLP), in adults with moderate-to-severe atopic dermatitis. The READY-AD study met its primary endpoint, demonstrating a statistically significant and clinically meaningful increase in the percentage of participants achieving EASI-75 (75% or greater reduction in the Eczema Area and Severity Index) a compared to placebo at Week 12. JNJ-7528 was ",
+          "original_confirmed": true,
+          "receipt": {
+            "requested_url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-positive-topline-results-for-investigational-bispecific-antibody-jnj-7528-in-atopic-dermatitis",
+            "final_url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-positive-topline-results-for-investigational-bispecific-antibody-jnj-7528-in-atopic-dermatitis",
+            "http_status": 200,
+            "method": "requests",
+            "fetched_jst": "2026-12-04T04:26:54.823576+09:00",
+            "sha256": "31b2602c4d4e29a244d280d7f9d33f740697a6f7af053d7e284e3bef993f8ad3",
+            "response_date": "2026-12-03T19:26:54+00:00",
+            "age_seconds": 0,
+            "last_modified": null,
+            "snapshot_path": "data/evidence/2026-12-04/JNJ/requests-31b2602c4d4e29a2--bispecific-antibody-jnj-7528-in-atopic-dermatitis_8aac119e631af7608c.html.gz"
+          },
+          "new_status": "KNOWN_PREVIOUSLY_CONFIRMED"
+        }
+      ],
+      "new_success_jst": null,
+      "stale_cache_status": null,
+      "source_classification": "UNVERIFIED",
+      "index_attempts": [
+        {
+          "official_listing_url": "https://www.jnj.com/media-center/press-releases",
+          "fetched_any": true,
+          "page_receipts": [
+            {
+              "requested_url": "https://www.jnj.com/media-center/press-releases",
+              "final_url": "https://www.jnj.com/media-center/press-releases",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-04T04:26:49.387828+09:00",
+              "sha256": "76c6db43f6e10b410884f3b070c7a28f20556d44468cc1fadd35cb147d7be183",
+              "response_date": "2026-12-03T19:26:49+00:00",
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-04/JNJ/requests-76c6db43f6e10b41-_media-center_press-releases_8903cdfc553407823d.html.gz"
+            }
+          ],
+          "listing_page_urls_checked": [
+            "https://www.jnj.com/media-center/press-releases"
+          ],
+          "latest_publication_date": "2026-12-03",
+          "oldest_publication_date": "2026-11-19",
+          "dated_entries_count": 10,
+          "pagination_complete": false,
+          "found_baseline_boundary": true,
+          "stale_cache": [],
+          "errors": [],
+          "page_date_bounds": [
+            {
+              "url": "https://www.jnj.com/media-center/press-releases",
+              "latest": "2026-12-03",
+              "oldest": "2026-11-19",
+              "count": 10,
+              "descending_order": true
+            }
+          ],
+          "candidate_releases": [
+            {
+              "ticker": "JNJ",
+              "name": "JNJ",
+              "url": "https://www.jnj.com/media-center/press-releases/medical-technologies",
+              "listing_title": "Medical technologies",
+              "listing_date": "2026-12-03",
+              "original_title": "Medical technology press releases | Johnson & Johnson",
+              "published_date": "2026-12-03",
+              "body_excerpt": "Medical technologies Medical technologies December 3, 2026 Johnson & Johnson Launches MONARCH™ Platform for Urology in the U.S.; First Commercial Cases Completed The MONARCH Platform for Urology is the first integrated flexible robotic platform for endourology cleared to provide both endoscopic and percutaneous access to the urinary tract Commercial cases performed at UCI Health, marking a new era in robotically-assisted urology Learn more Medical technologies November 30, 2026 Johnson & Johnson’s VARIPULSE Pro Platform Receives FDA Approval for the Treatment of Atrial Fibrillation New pulse s",
+              "original_confirmed": true,
+              "receipt": {
+                "requested_url": "https://www.jnj.com/media-center/press-releases/medical-technologies",
+                "final_url": "https://www.jnj.com/media-center/press-releases/medical-technologies",
+                "http_status": 200,
+                "method": "requests",
+                "fetched_jst": "2026-12-04T04:26:50.455590+09:00",
+                "sha256": "8cc6e70276fa4d2f65d58a4006002f7361283b689b85b2e29acb97d2c85c9adc",
+                "response_date": "2026-12-03T19:26:50+00:00",
+                "age_seconds": 0,
+                "last_modified": null,
+                "snapshot_path": "data/evidence/2026-12-04/JNJ/requests-8cc6e70276fa4d2f-_media-center_press-releases_medical-technologies_32278c2ae18a3effee.html.gz"
+              },
+              "new_status": "KNOWN_PREVIOUSLY_CONFIRMED"
+            },
+            {
+              "ticker": "JNJ",
+              "name": "JNJ",
+              "url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-launches-monarch-platform-for-urology-in-the-u-s-first-commercial-cases-completed",
+              "listing_title": "Johnson & Johnson Launches MONARCH™ Platform for Urology in the U.S.; First Commercial Cases Completed",
+              "listing_date": "2026-12-03",
+              "original_title": "Johnson & Johnson Launches MONARCH™ Platform for Urology in the U.S.; First Commercial Cases Completed",
+              "published_date": "2026-12-03",
+              "body_excerpt": "Weinberg-Clark Photography SANTA CLARA, Calif. – December 3, 2026 – Johnson & Johnson today announced the U.S. launch of the MONARCH Platform for Urology and the completion of the first commercial cases at UCI Health, the clinical enterprise of the University of California Irvine. Cleared by the U.S. Food and Drug Administration (FDA) to provide both endoscopic and percutaneous access to the urinary tract, the MONARCH Platform is designed to help urologists overcome procedural challenges with flexibility and control. “With the first clinical cases completed and the MONARCH™ Platform for Urolog",
+              "original_confirmed": true,
+              "receipt": {
+                "requested_url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-launches-monarch-platform-for-urology-in-the-u-s-first-commercial-cases-completed",
+                "final_url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-launches-monarch-platform-for-urology-in-the-u-s-first-commercial-cases-completed",
+                "http_status": 200,
+                "method": "requests",
+                "fetched_jst": "2026-12-04T04:26:51.153074+09:00",
+                "sha256": "d29eb6ff0df6d33b1606fe7e8735ea35d38036d1eec25d68ab3bb0bca0ad736f",
+                "response_date": "2026-12-03T19:26:50+00:00",
+                "age_seconds": 0,
+                "last_modified": null,
+                "snapshot_path": "data/evidence/2026-12-04/JNJ/requests-d29eb6ff0df6d33b-rology-in-the-u-s-first-commercial-cases-completed_37fbc1a41dfd46d070.html.gz"
+              },
+              "new_status": "UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN"
+            },
+            {
+              "ticker": "JNJ",
+              "name": "JNJ",
+              "url": "https://www.jnj.com/media-center/press-releases/innovative-medicine",
+              "listing_title": "Innovative Medicine",
+              "listing_date": "2026-12-03",
+              "original_title": "Pharmaceutical press releases | Johnson & Johnson",
+              "published_date": "2026-12-03",
+              "body_excerpt": null,
+              "original_confirmed": false,
+              "receipt": {
+                "requested_url": "https://www.jnj.com/media-center/press-releases/innovative-medicine",
+                "final_url": "https://www.jnj.com/media-center/press-releases/innovative-medicine",
+                "http_status": 200,
+                "method": "requests",
+                "fetched_jst": "2026-12-04T04:26:51.583281+09:00",
+                "sha256": "c4240e59fa46f3158dd1ba58a0a9608714aec0297af022eea00e1f2395dcdcf3",
+                "response_date": "2026-12-03T19:26:51+00:00",
+                "age_seconds": 0,
+                "last_modified": null,
+                "snapshot_path": "data/evidence/2026-12-04/JNJ/requests-c4240e59fa46f315-_media-center_press-releases_innovative-medicine_6ca61b4cc956b1d0b6.html.gz"
+              }
+            },
+            {
+              "ticker": "JNJ",
+              "name": "JNJ",
+              "url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-reports-24-month-data-for-inlexzo-gemcitabine-intravesical-system-in-bcg-unresponsive-papillary-only-high-risk-nmibc",
+              "listing_title": "Johnson & Johnson reports 24-month data for INLEXZO (gemcitabine intravesical system) in BCG-unresponsive papillary-only high-risk NMIBC",
+              "listing_date": "2026-12-02",
+              "original_title": "Johnson & Johnson reports 24-month data for INLEXZO (gemcitabine intravesical system) in BCG-unresponsive papillary-only high-risk NMIBC",
+              "published_date": "2026-12-03",
+              "body_excerpt": "New Brunswick, N.J. (December 2, 2026) /PRNewswire/ – Johnson & Johnson (NYSE: JNJ) today announced new two-year results from Cohort 4 of the Phase 2b SunRISe-1 study evaluating INLEXZO (gemcitabine intravesical system) in patients with Bacillus Calmette-Guérin (BCG)-unresponsive, high-risk, papillary-only non-muscle-invasive bladder cancer (NMIBC). The primary endpoint was disease-free survival (DFS), and at 24 months, the DFS rate was 60.0% (95% confidence interval [CI], 44.2-72.7) with consistent rates in high-grade Ta and T1 disease. Among secondary endpoints, 71.8% did not require any fur",
+              "original_confirmed": true,
+              "receipt": {
+                "requested_url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-reports-24-month-data-for-inlexzo-gemcitabine-intravesical-system-in-bcg-unresponsive-papillary-only-high-risk-nmibc",
+                "final_url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-reports-24-month-data-for-inlexzo-gemcitabine-intravesical-system-in-bcg-unresponsive-papillary-only-high-risk-nmibc",
+                "http_status": 200,
+                "method": "requests",
+                "fetched_jst": "2026-12-04T04:26:52.294983+09:00",
+                "sha256": "ba655961061a7ee481c281a5e2d5abf722954ca81448c3462a0cf411dcd0ce49",
+                "response_date": "2026-12-03T19:26:52+00:00",
+                "age_seconds": 0,
+                "last_modified": null,
+                "snapshot_path": "data/evidence/2026-12-04/JNJ/requests-ba655961061a7ee4-in-bcg-unresponsive-papillary-only-high-risk-nmibc_0926d78c11a15872ab.html.gz"
+              },
+              "new_status": "UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN"
+            },
+            {
+              "ticker": "JNJ",
+              "name": "JNJ",
+              "url": "https://www.jnj.com/media-center/press-releases/inaugural-time-johnson-johnson-healthcare-champion-of-the-year-announced",
+              "listing_title": "Inaugural TIME + Johnson & Johnson Healthcare Champion of the Year Announced",
+              "listing_date": "2026-12-02",
+              "original_title": "Inaugural TIME + Johnson & Johnson Healthcare Champion of the Year Announced",
+              "published_date": "2026-12-02",
+              "body_excerpt": "New Brunswick, N.J., (December 2, 2026) – Johnson & Johnson today announced that Matt Ostroff, an advanced practice nurse practitioner at St. Joseph’s Health in New Jersey, has been named the inaugural Healthcare Champion of the Year. The branded award recognizes Ostroff’s pioneering approach to vascular access that helps patients with complex medical conditions receive essential treatments when conventional options are limited. “The most meaningful advances in healthcare begin with understanding the needs of patients,” said Joaquin Duato, Chairman and Chief Executive Officer, Johnson & Johnso",
+              "original_confirmed": true,
+              "receipt": {
+                "requested_url": "https://www.jnj.com/media-center/press-releases/inaugural-time-johnson-johnson-healthcare-champion-of-the-year-announced",
+                "final_url": "https://www.jnj.com/media-center/press-releases/inaugural-time-johnson-johnson-healthcare-champion-of-the-year-announced",
+                "http_status": 200,
+                "method": "requests",
+                "fetched_jst": "2026-12-04T04:26:52.811121+09:00",
+                "sha256": "d223c23f52f811a375bc3fa6d34d3363b0df75cd5394249a90dbfd265edb9b66",
+                "response_date": "2026-12-03T19:26:52+00:00",
+                "age_seconds": 0,
+                "last_modified": null,
+                "snapshot_path": "data/evidence/2026-12-04/JNJ/requests-d223c23f52f811a3--johnson-healthcare-champion-of-the-year-announced_4fc805774b9572fb9b.html.gz"
+              },
+              "new_status": "KNOWN_PREVIOUSLY_CONFIRMED"
+            },
+            {
+              "ticker": "JNJ",
+              "name": "JNJ",
+              "url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-new-manufacturing-and-r-d-investments-as-part-of-its-unprecedented-55b-u-s-commitment",
+              "listing_title": "Johnson & Johnson Announces New Manufacturing and R&D Investments as Part of its Unprecedented $55B U.S. Commitment",
+              "listing_date": "2026-12-01",
+              "original_title": "Johnson & Johnson Announces New Manufacturing and R&D Investments as Part of its Unprecedented $55B U.S. Commitment",
+              "published_date": "2026-12-01",
+              "body_excerpt": "NEW BRUNSWICK, N.J., DECEMBER 1, 2026 – Johnson & Johnson (NYSE: JNJ) (the “Company”) today announced more than $850 million in new investments across sites in California and Puerto Rico, advancing its $55 billion investment in United States manufacturing, research and development, and technology through early 2029. As a part of the Company’s largest-ever U.S. expansion, Johnson & Johnson has steadily increased its investment in the U.S. and strengthened the American workforce for nearly a decade. The Company expects to have invested or committed approximately $25 billion by the end of 2026, k",
+              "original_confirmed": true,
+              "receipt": {
+                "requested_url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-new-manufacturing-and-r-d-investments-as-part-of-its-unprecedented-55b-u-s-commitment",
+                "final_url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-new-manufacturing-and-r-d-investments-as-part-of-its-unprecedented-55b-u-s-commitment",
+                "http_status": 200,
+                "method": "requests",
+                "fetched_jst": "2026-12-04T04:26:53.317062+09:00",
+                "sha256": "5d8675a25da3daf3f0636395fd78a8ae9c00c33cc350c92e8176f14b0f95acc5",
+                "response_date": "2026-12-03T19:26:53+00:00",
+                "age_seconds": 0,
+                "last_modified": null,
+                "snapshot_path": "data/evidence/2026-12-04/JNJ/requests-5d8675a25da3daf3-ts-as-part-of-its-unprecedented-55b-u-s-commitment_893d3f2d1d06ac9553.html.gz"
+              },
+              "new_status": "KNOWN_PREVIOUSLY_CONFIRMED"
+            },
+            {
+              "ticker": "JNJ",
+              "name": "JNJ",
+              "url": "https://www.jnj.com/media-center/press-releases/corporate",
+              "listing_title": "Johnson & Johnson Announces New Manufacturing and R&D Investments as Part of its Unprecedented $55B U.S. Commitment",
+              "listing_date": "2026-12-01",
+              "original_title": "Corporate press releases | Johnson & Johnson",
+              "published_date": "2026-12-02",
+              "body_excerpt": null,
+              "original_confirmed": false,
+              "receipt": {
+                "requested_url": "https://www.jnj.com/media-center/press-releases/corporate",
+                "final_url": "https://www.jnj.com/media-center/press-releases/corporate",
+                "http_status": 200,
+                "method": "requests",
+                "fetched_jst": "2026-12-04T04:26:53.863241+09:00",
+                "sha256": "fe105979f2cd1dfc4970baebd89154b6dd530b309df4fe6414e4ba1995162a07",
+                "response_date": "2026-12-03T19:26:53+00:00",
+                "age_seconds": 0,
+                "last_modified": null,
+                "snapshot_path": "data/evidence/2026-12-04/JNJ/requests-fe105979f2cd1dfc-_media-center_press-releases_corporate_408342a2419d8036e4.html.gz"
+              }
+            },
+            {
+              "ticker": "JNJ",
+              "name": "JNJ",
+              "url": "https://www.jnj.com/media-center/press-releases/johnson-johnsons-varipulse-pro-platform-receives-fda-approval-for-the-treatment-of-atrial-fibrillation",
+              "listing_title": "Johnson & Johnson’s VARIPULSE Pro Platform Receives FDA Approval for the Treatment of Atrial Fibrillation",
+              "listing_date": "2026-11-30",
+              "original_title": "Johnson & Johnson's VARIPULSE Pro Platform Receives FDA Approval for the Treatment of Atrial Fibrillation",
+              "published_date": "2026-11-30",
+              "body_excerpt": "VARIPULSE Pro Platform Irvine, CA – November 30, 2026 – Johnson & Johnson today announced that the U.S. Food and Drug Administration (FDA) has approved the VARIPULSE Pro Platform, further advancing its pulsed field ablation (PFA) portfolio in the United States. Featuring a new pulse sequence innovation, VARIPULSE Pro combines faster ablation times and precise lesions with the power of CARTO System integration to support more efficient procedures. 4,i,iv,v The VARIPULSE Pro Platform features a 3.8-second energy application with a lower temperature profile, and ablation that is five times faster",
+              "original_confirmed": true,
+              "receipt": {
+                "requested_url": "https://www.jnj.com/media-center/press-releases/johnson-johnsons-varipulse-pro-platform-receives-fda-approval-for-the-treatment-of-atrial-fibrillation",
+                "final_url": "https://www.jnj.com/media-center/press-releases/johnson-johnsons-varipulse-pro-platform-receives-fda-approval-for-the-treatment-of-atrial-fibrillation",
+                "http_status": 200,
+                "method": "requests",
+                "fetched_jst": "2026-12-04T04:26:54.304036+09:00",
+                "sha256": "523b70adce25296335a628c445641cadf8b0d366f91101efe9dc5eac3afa4250",
+                "response_date": "2026-12-03T19:26:54+00:00",
+                "age_seconds": 0,
+                "last_modified": null,
+                "snapshot_path": "data/evidence/2026-12-04/JNJ/requests-523b70adce252963--approval-for-the-treatment-of-atrial-fibrillation_96c2d2880eef97739f.html.gz"
+              },
+              "new_status": "KNOWN_PREVIOUSLY_CONFIRMED"
+            },
+            {
+              "ticker": "JNJ",
+              "name": "JNJ",
+              "url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-positive-topline-results-for-investigational-bispecific-antibody-jnj-7528-in-atopic-dermatitis",
+              "listing_title": "Johnson & Johnson announces positive topline results for investigational bispecific antibody JNJ-7528 in atopic dermatitis",
+              "listing_date": "2026-11-30",
+              "original_title": "Johnson & Johnson announces positive topline results for investigational bispecific antibody JNJ-7528 in atopic dermatitis",
+              "published_date": "2026-11-30",
+              "body_excerpt": "New Brunswick, N.J. (November 30, 2026) – Johnson & Johnson (NYSE: JNJ) today announced positive topline results from a Phase 2b study of JNJ-7528, an investigational bispecific antibody targeting interleukin-13 (IL-13) and thymic stromal lymphopoietin (TSLP), in adults with moderate-to-severe atopic dermatitis. The READY-AD study met its primary endpoint, demonstrating a statistically significant and clinically meaningful increase in the percentage of participants achieving EASI-75 (75% or greater reduction in the Eczema Area and Severity Index) a compared to placebo at Week 12. JNJ-7528 was ",
+              "original_confirmed": true,
+              "receipt": {
+                "requested_url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-positive-topline-results-for-investigational-bispecific-antibody-jnj-7528-in-atopic-dermatitis",
+                "final_url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-positive-topline-results-for-investigational-bispecific-antibody-jnj-7528-in-atopic-dermatitis",
+                "http_status": 200,
+                "method": "requests",
+                "fetched_jst": "2026-12-04T04:26:54.823576+09:00",
+                "sha256": "31b2602c4d4e29a244d280d7f9d33f740697a6f7af053d7e284e3bef993f8ad3",
+                "response_date": "2026-12-03T19:26:54+00:00",
+                "age_seconds": 0,
+                "last_modified": null,
+                "snapshot_path": "data/evidence/2026-12-04/JNJ/requests-31b2602c4d4e29a2--bispecific-antibody-jnj-7528-in-atopic-dermatitis_8aac119e631af7608c.html.gz"
+              },
+              "new_status": "KNOWN_PREVIOUSLY_CONFIRMED"
+            }
+          ],
+          "article_receipts": [
+            {
+              "requested_url": "https://www.jnj.com/media-center/press-releases/medical-technologies",
+              "final_url": "https://www.jnj.com/media-center/press-releases/medical-technologies",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-04T04:26:50.455590+09:00",
+              "sha256": "8cc6e70276fa4d2f65d58a4006002f7361283b689b85b2e29acb97d2c85c9adc",
+              "response_date": "2026-12-03T19:26:50+00:00",
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-04/JNJ/requests-8cc6e70276fa4d2f-_media-center_press-releases_medical-technologies_32278c2ae18a3effee.html.gz"
+            },
+            {
+              "requested_url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-launches-monarch-platform-for-urology-in-the-u-s-first-commercial-cases-completed",
+              "final_url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-launches-monarch-platform-for-urology-in-the-u-s-first-commercial-cases-completed",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-04T04:26:51.153074+09:00",
+              "sha256": "d29eb6ff0df6d33b1606fe7e8735ea35d38036d1eec25d68ab3bb0bca0ad736f",
+              "response_date": "2026-12-03T19:26:50+00:00",
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-04/JNJ/requests-d29eb6ff0df6d33b-rology-in-the-u-s-first-commercial-cases-completed_37fbc1a41dfd46d070.html.gz"
+            },
+            {
+              "requested_url": "https://www.jnj.com/media-center/press-releases/innovative-medicine",
+              "final_url": "https://www.jnj.com/media-center/press-releases/innovative-medicine",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-04T04:26:51.583281+09:00",
+              "sha256": "c4240e59fa46f3158dd1ba58a0a9608714aec0297af022eea00e1f2395dcdcf3",
+              "response_date": "2026-12-03T19:26:51+00:00",
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-04/JNJ/requests-c4240e59fa46f315-_media-center_press-releases_innovative-medicine_6ca61b4cc956b1d0b6.html.gz"
+            },
+            {
+              "requested_url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-reports-24-month-data-for-inlexzo-gemcitabine-intravesical-system-in-bcg-unresponsive-papillary-only-high-risk-nmibc",
+              "final_url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-reports-24-month-data-for-inlexzo-gemcitabine-intravesical-system-in-bcg-unresponsive-papillary-only-high-risk-nmibc",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-04T04:26:52.294983+09:00",
+              "sha256": "ba655961061a7ee481c281a5e2d5abf722954ca81448c3462a0cf411dcd0ce49",
+              "response_date": "2026-12-03T19:26:52+00:00",
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-04/JNJ/requests-ba655961061a7ee4-in-bcg-unresponsive-papillary-only-high-risk-nmibc_0926d78c11a15872ab.html.gz"
+            },
+            {
+              "requested_url": "https://www.jnj.com/media-center/press-releases/inaugural-time-johnson-johnson-healthcare-champion-of-the-year-announced",
+              "final_url": "https://www.jnj.com/media-center/press-releases/inaugural-time-johnson-johnson-healthcare-champion-of-the-year-announced",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-04T04:26:52.811121+09:00",
+              "sha256": "d223c23f52f811a375bc3fa6d34d3363b0df75cd5394249a90dbfd265edb9b66",
+              "response_date": "2026-12-03T19:26:52+00:00",
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-04/JNJ/requests-d223c23f52f811a3--johnson-healthcare-champion-of-the-year-announced_4fc805774b9572fb9b.html.gz"
+            },
+            {
+              "requested_url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-new-manufacturing-and-r-d-investments-as-part-of-its-unprecedented-55b-u-s-commitment",
+              "final_url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-new-manufacturing-and-r-d-investments-as-part-of-its-unprecedented-55b-u-s-commitment",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-04T04:26:53.317062+09:00",
+              "sha256": "5d8675a25da3daf3f0636395fd78a8ae9c00c33cc350c92e8176f14b0f95acc5",
+              "response_date": "2026-12-03T19:26:53+00:00",
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-04/JNJ/requests-5d8675a25da3daf3-ts-as-part-of-its-unprecedented-55b-u-s-commitment_893d3f2d1d06ac9553.html.gz"
+            },
+            {
+              "requested_url": "https://www.jnj.com/media-center/press-releases/corporate",
+              "final_url": "https://www.jnj.com/media-center/press-releases/corporate",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-04T04:26:53.863241+09:00",
+              "sha256": "fe105979f2cd1dfc4970baebd89154b6dd530b309df4fe6414e4ba1995162a07",
+              "response_date": "2026-12-03T19:26:53+00:00",
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-04/JNJ/requests-fe105979f2cd1dfc-_media-center_press-releases_corporate_408342a2419d8036e4.html.gz"
+            },
+            {
+              "requested_url": "https://www.jnj.com/media-center/press-releases/johnson-johnsons-varipulse-pro-platform-receives-fda-approval-for-the-treatment-of-atrial-fibrillation",
+              "final_url": "https://www.jnj.com/media-center/press-releases/johnson-johnsons-varipulse-pro-platform-receives-fda-approval-for-the-treatment-of-atrial-fibrillation",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-04T04:26:54.304036+09:00",
+              "sha256": "523b70adce25296335a628c445641cadf8b0d366f91101efe9dc5eac3afa4250",
+              "response_date": "2026-12-03T19:26:54+00:00",
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-04/JNJ/requests-523b70adce252963--approval-for-the-treatment-of-atrial-fibrillation_96c2d2880eef97739f.html.gz"
+            },
+            {
+              "requested_url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-positive-topline-results-for-investigational-bispecific-antibody-jnj-7528-in-atopic-dermatitis",
+              "final_url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-positive-topline-results-for-investigational-bispecific-antibody-jnj-7528-in-atopic-dermatitis",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-04T04:26:54.823576+09:00",
+              "sha256": "31b2602c4d4e29a244d280d7f9d33f740697a6f7af053d7e284e3bef993f8ad3",
+              "response_date": "2026-12-03T19:26:54+00:00",
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-04/JNJ/requests-31b2602c4d4e29a2--bispecific-antibody-jnj-7528-in-atopic-dermatitis_8aac119e631af7608c.html.gz"
+            }
+          ],
+          "newer_listing_count": 9,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        }
+      ]
+    },
+    {
+      "ticker": "MRK",
+      "company_name": "MRK",
+      "batch_id": "A",
+      "audit_date_jst": "2026-12-04",
+      "official_listing_url": "https://www.merck.com/media/news/",
+      "official_urls_configured": [
+        "https://www.merck.com/media/news/",
+        "https://www.merck.com/news"
+      ],
+      "homepage_visit_status": "成功",
+      "attempt_start_jst": "2026-12-04T04:26:50.287373+09:00",
+      "attempt_end_jst": "2026-12-04T04:26:51.325546+09:00",
+      "tool_evidence_ref": "ef9a43dcb3fdf9e75f6801e4f2cee3be9d3cce4c95ca3500be303e500fca3588",
+      "previous_success_jst": "2026-12-03T00:18:35.268018+09:00",
+      "comparison_period": {
+        "start_jst": "2026-12-03T00:18:35.268018+09:00",
+        "end_jst": "2026-12-04T04:26:43.739881+09:00",
+        "type": "last_success"
+      },
+      "status": "あり",
+      "reason": "COMPLETE_DATED_LISTING_AND_ORIGINALS",
+      "latest_publication_date": "2026-12-03",
+      "oldest_publication_date": "2026-11-13",
+      "listing_page_urls_checked": [
+        "https://www.merck.com/media/news/"
+      ],
+      "pagination_complete": true,
+      "alternative_attempts": [],
+      "primary_releases": [
+        {
+          "ticker": "MRK",
+          "name": "MRK",
+          "url": "https://www.merck.com/news/u-s-fda-accepts-mercks-sblas-for-review-for-keytruda-pembrolizumab-and-keytruda-qlex-pembrolizumab-and-berahyaluronidase-alfa-pmph-each-as-monotherapy-for-certain-patien/",
+          "listing_title": "U.S. FDA Accepts Merck’s sBLAs for Review for KEYTRUDA® (pembrolizumab) and KEYTRUDA QLEX™ (pembrolizumab and berahyaluronidase alfa-pmph), Each as Monotherapy, for Certain Patients With dMMR Advanced or Recurrent Endometrial Cancer",
+          "listing_date": "2026-12-03",
+          "original_title": "U.S. FDA Accepts Merck’s sBLAs for Review for KEYTRUDA® (pembrolizumab) and KEYTRUDA QLEX™ (pembrolizumab and berahyaluronidase alfa-pmph), Each as Monotherapy, for Certain Patients With dMMR Advanced or Recurrent Endometrial Cancer - Merck.com",
+          "published_date": "2026-12-03",
+          "body_excerpt": "U.S. FDA Accepts Merck’s sBLAs for Review for KEYTRUDA® (pembrolizumab) and KEYTRUDA QLEX™ (pembrolizumab and berahyaluronidase alfa-pmph), Each as Monotherapy, for Certain Patients With dMMR Advanced or Recurrent Endometrial Cancer Save December 3, 2026 6:45 am EST Reviews are based on results from the Phase 3 KEYNOTE-C93 trial, in which KEYTRUDA reduced the risk of disease progression or death by 43% compared to chemotherapy in these patients If approved, KEYTRUDA and KEYTRUDA QLEX would be the first anti-PD-1 therapies available as chemotherapy-free frontline treatment options for this pati",
+          "original_confirmed": true,
+          "receipt": {
+            "requested_url": "https://www.merck.com/news/u-s-fda-accepts-mercks-sblas-for-review-for-keytruda-pembrolizumab-and-keytruda-qlex-pembrolizumab-and-berahyaluronidase-alfa-pmph-each-as-monotherapy-for-certain-patien/",
+            "final_url": "https://www.merck.com/news/u-s-fda-accepts-mercks-sblas-for-review-for-keytruda-pembrolizumab-and-keytruda-qlex-pembrolizumab-and-berahyaluronidase-alfa-pmph-each-as-monotherapy-for-certain-patien/",
+            "http_status": 200,
+            "method": "requests",
+            "fetched_jst": "2026-12-04T04:26:51.281644+09:00",
+            "sha256": "f822e65e317350a22f3fbb4438e2877fc04b9b76fc14a9f6f33d3eb141df0175",
+            "response_date": "2026-12-03T19:26:50+00:00",
+            "age_seconds": 0,
+            "last_modified": null,
+            "snapshot_path": "data/evidence/2026-12-04/MRK/requests-f822e65e317350a2--alfa-pmph-each-as-monotherapy-for-certain-patien__908e73db38d83bfc29.html.gz"
+          },
+          "new_status": "UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN"
+        }
+      ],
+      "new_success_jst": "2026-12-04T04:26:43.739881+09:00",
+      "stale_cache_status": null,
+      "source_classification": "PERIOD_VERIFIED",
+      "index_attempts": [
+        {
+          "official_listing_url": "https://www.merck.com/media/news/",
+          "fetched_any": true,
+          "page_receipts": [
+            {
+              "requested_url": "https://www.merck.com/media/news/",
+              "final_url": "https://www.merck.com/media/news/",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-04T04:26:50.364273+09:00",
+              "sha256": "ef9a43dcb3fdf9e75f6801e4f2cee3be9d3cce4c95ca3500be303e500fca3588",
+              "response_date": "2026-12-03T19:26:50+00:00",
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-04/MRK/requests-ef9a43dcb3fdf9e7-_media_news__f29800e469e20b62b5.html.gz"
+            }
+          ],
+          "listing_page_urls_checked": [
+            "https://www.merck.com/media/news/"
+          ],
+          "latest_publication_date": "2026-12-03",
+          "oldest_publication_date": "2026-11-13",
+          "dated_entries_count": 10,
+          "pagination_complete": true,
+          "found_baseline_boundary": true,
+          "stale_cache": [],
+          "errors": [],
+          "page_date_bounds": [
+            {
+              "url": "https://www.merck.com/media/news/",
+              "latest": "2026-12-03",
+              "oldest": "2026-11-13",
+              "count": 10,
+              "descending_order": true
+            }
+          ],
+          "candidate_releases": [
+            {
+              "ticker": "MRK",
+              "name": "MRK",
+              "url": "https://www.merck.com/news/u-s-fda-accepts-mercks-sblas-for-review-for-keytruda-pembrolizumab-and-keytruda-qlex-pembrolizumab-and-berahyaluronidase-alfa-pmph-each-as-monotherapy-for-certain-patien/",
+              "listing_title": "U.S. FDA Accepts Merck’s sBLAs for Review for KEYTRUDA® (pembrolizumab) and KEYTRUDA QLEX™ (pembrolizumab and berahyaluronidase alfa-pmph), Each as Monotherapy, for Certain Patients With dMMR Advanced or Recurrent Endometrial Cancer",
+              "listing_date": "2026-12-03",
+              "original_title": "U.S. FDA Accepts Merck’s sBLAs for Review for KEYTRUDA® (pembrolizumab) and KEYTRUDA QLEX™ (pembrolizumab and berahyaluronidase alfa-pmph), Each as Monotherapy, for Certain Patients With dMMR Advanced or Recurrent Endometrial Cancer - Merck.com",
+              "published_date": "2026-12-03",
+              "body_excerpt": "U.S. FDA Accepts Merck’s sBLAs for Review for KEYTRUDA® (pembrolizumab) and KEYTRUDA QLEX™ (pembrolizumab and berahyaluronidase alfa-pmph), Each as Monotherapy, for Certain Patients With dMMR Advanced or Recurrent Endometrial Cancer Save December 3, 2026 6:45 am EST Reviews are based on results from the Phase 3 KEYNOTE-C93 trial, in which KEYTRUDA reduced the risk of disease progression or death by 43% compared to chemotherapy in these patients If approved, KEYTRUDA and KEYTRUDA QLEX would be the first anti-PD-1 therapies available as chemotherapy-free frontline treatment options for this pati",
+              "original_confirmed": true,
+              "receipt": {
+                "requested_url": "https://www.merck.com/news/u-s-fda-accepts-mercks-sblas-for-review-for-keytruda-pembrolizumab-and-keytruda-qlex-pembrolizumab-and-berahyaluronidase-alfa-pmph-each-as-monotherapy-for-certain-patien/",
+                "final_url": "https://www.merck.com/news/u-s-fda-accepts-mercks-sblas-for-review-for-keytruda-pembrolizumab-and-keytruda-qlex-pembrolizumab-and-berahyaluronidase-alfa-pmph-each-as-monotherapy-for-certain-patien/",
+                "http_status": 200,
+                "method": "requests",
+                "fetched_jst": "2026-12-04T04:26:51.281644+09:00",
+                "sha256": "f822e65e317350a22f3fbb4438e2877fc04b9b76fc14a9f6f33d3eb141df0175",
+                "response_date": "2026-12-03T19:26:50+00:00",
+                "age_seconds": 0,
+                "last_modified": null,
+                "snapshot_path": "data/evidence/2026-12-04/MRK/requests-f822e65e317350a2--alfa-pmph-each-as-monotherapy-for-certain-patien__908e73db38d83bfc29.html.gz"
+              },
+              "new_status": "UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN"
+            }
+          ],
+          "article_receipts": [
+            {
+              "requested_url": "https://www.merck.com/news/u-s-fda-accepts-mercks-sblas-for-review-for-keytruda-pembrolizumab-and-keytruda-qlex-pembrolizumab-and-berahyaluronidase-alfa-pmph-each-as-monotherapy-for-certain-patien/",
+              "final_url": "https://www.merck.com/news/u-s-fda-accepts-mercks-sblas-for-review-for-keytruda-pembrolizumab-and-keytruda-qlex-pembrolizumab-and-berahyaluronidase-alfa-pmph-each-as-monotherapy-for-certain-patien/",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-04T04:26:51.281644+09:00",
+              "sha256": "f822e65e317350a22f3fbb4438e2877fc04b9b76fc14a9f6f33d3eb141df0175",
+              "response_date": "2026-12-03T19:26:50+00:00",
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-04/MRK/requests-f822e65e317350a2--alfa-pmph-each-as-monotherapy-for-certain-patien__908e73db38d83bfc29.html.gz"
+            }
+          ],
+          "newer_listing_count": 1,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        }
+      ]
+    },
+    {
+      "ticker": "PFE",
+      "company_name": "PFE",
+      "batch_id": "A",
+      "audit_date_jst": "2026-12-04",
+      "official_listing_url": "https://www.pfizer.com/newsroom/press-releases",
+      "official_urls_configured": [
+        "https://www.pfizer.com/news",
+        "https://www.pfizer.com/newsroom/press-releases"
+      ],
+      "homepage_visit_status": "成功",
+      "attempt_start_jst": "2026-12-04T04:26:51.149244+09:00",
+      "attempt_end_jst": "2026-12-04T04:27:13.174768+09:00",
+      "tool_evidence_ref": "9461c2cf1915335809aa466df7868b48f17bbabcdcb0849e5168293f57a630e3",
+      "previous_success_jst": "2026-12-02T08:48:56.526052+09:00",
+      "comparison_period": {
+        "start_jst": "2026-12-02T08:48:56.526052+09:00",
+        "end_jst": "2026-12-04T04:26:43.739881+09:00",
+        "type": "last_success"
+      },
+      "status": "未確認",
+      "reason": "INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL",
+      "latest_publication_date": "2026-12-02",
+      "oldest_publication_date": "2026-10-06",
+      "listing_page_urls_checked": [
+        "https://www.pfizer.com/newsroom/press-releases"
+      ],
+      "pagination_complete": false,
+      "alternative_attempts": [
+        {
+          "url": "https://www.pfizer.com/newsroom/press-releases",
+          "method": "direct_http_or_playwright",
+          "fetched_any": true,
+          "pagination_complete": false,
+          "errors": []
+        }
+      ],
+      "primary_releases": [
+        {
+          "ticker": "PFE",
+          "name": "PFE",
+          "url": "https://www.pfizer.com/news/press-release/press-release-detail/fda-accepts-pfizers-application-litfulo-adults-nonsegmental",
+          "listing_title": "FDA Accepts Pfizer’s Application for LITFULO for Adults with Nonsegmental Vitiligo",
+          "listing_date": "2026-12-02",
+          "original_title": "Article",
+          "published_date": "2026-12-02",
+          "body_excerpt": null,
+          "original_confirmed": false,
+          "receipt": {
+            "requested_url": "https://www.pfizer.com/news/press-release/press-release-detail/fda-accepts-pfizers-application-litfulo-adults-nonsegmental",
+            "final_url": "https://www.pfizer.com/news/press-release/press-release-detail/fda-accepts-pfizers-application-litfulo-adults-nonsegmental",
+            "http_status": 200,
+            "method": "playwright",
+            "fetched_jst": "2026-12-04T04:27:02.234217+09:00",
+            "sha256": "6f379fcd9d5d4dfe6e4983b8d720303a0380b1be51543e5651dbe963ba04c365",
+            "response_date": null,
+            "age_seconds": 0,
+            "last_modified": null,
+            "snapshot_path": "data/evidence/2026-12-04/PFE/playwright-6f379fcd9d5d4dfe-ts-pfizers-application-litfulo-adults-nonsegmental_53fcb329150a7e6c5f.html.gz"
+          }
+        }
+      ],
+      "new_success_jst": null,
+      "stale_cache_status": null,
+      "source_classification": "UNVERIFIED",
+      "index_attempts": [
+        {
+          "official_listing_url": "https://www.pfizer.com/news",
+          "fetched_any": true,
+          "page_receipts": [
+            {
+              "requested_url": "https://www.pfizer.com/news",
+              "final_url": "https://www.pfizer.com/newsroom",
+              "http_status": 200,
+              "method": "playwright",
+              "fetched_jst": "2026-12-04T04:26:56.674760+09:00",
+              "sha256": "fbd9cfa4feb33529f055b4e94ea6017a14db8548461d0cc4043cbc1d7e9e1194",
+              "response_date": null,
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-04/PFE/playwright-fbd9cfa4feb33529-_newsroom_84457c11e92d33b8a8.html.gz"
+            }
+          ],
+          "listing_page_urls_checked": [
+            "https://www.pfizer.com/newsroom"
+          ],
+          "latest_publication_date": "2026-12-02",
+          "oldest_publication_date": "2026-11-11",
+          "dated_entries_count": 3,
+          "pagination_complete": false,
+          "found_baseline_boundary": true,
+          "stale_cache": [],
+          "errors": [],
+          "page_date_bounds": [
+            {
+              "url": "https://www.pfizer.com/newsroom",
+              "latest": "2026-12-02",
+              "oldest": "2026-11-11",
+              "count": 3,
+              "descending_order": true
+            }
+          ],
+          "candidate_releases": [
+            {
+              "ticker": "PFE",
+              "name": "PFE",
+              "url": "https://www.pfizer.com/news/press-release/press-release-detail/fda-accepts-pfizers-application-litfulo-adults-nonsegmental",
+              "listing_title": "FDA Accepts Pfizer’s Application for LITFULO for Adults with Nonsegmental Vitiligo",
+              "listing_date": "2026-12-02",
+              "original_title": "Article",
+              "published_date": "2026-12-02",
+              "body_excerpt": null,
+              "original_confirmed": false,
+              "receipt": {
+                "requested_url": "https://www.pfizer.com/news/press-release/press-release-detail/fda-accepts-pfizers-application-litfulo-adults-nonsegmental",
+                "final_url": "https://www.pfizer.com/news/press-release/press-release-detail/fda-accepts-pfizers-application-litfulo-adults-nonsegmental",
+                "http_status": 200,
+                "method": "playwright",
+                "fetched_jst": "2026-12-04T04:27:02.234217+09:00",
+                "sha256": "6f379fcd9d5d4dfe6e4983b8d720303a0380b1be51543e5651dbe963ba04c365",
+                "response_date": null,
+                "age_seconds": 0,
+                "last_modified": null,
+                "snapshot_path": "data/evidence/2026-12-04/PFE/playwright-6f379fcd9d5d4dfe-ts-pfizers-application-litfulo-adults-nonsegmental_53fcb329150a7e6c5f.html.gz"
+              }
+            }
+          ],
+          "article_receipts": [
+            {
+              "requested_url": "https://www.pfizer.com/news/press-release/press-release-detail/fda-accepts-pfizers-application-litfulo-adults-nonsegmental",
+              "final_url": "https://www.pfizer.com/news/press-release/press-release-detail/fda-accepts-pfizers-application-litfulo-adults-nonsegmental",
+              "http_status": 200,
+              "method": "playwright",
+              "fetched_jst": "2026-12-04T04:27:02.234217+09:00",
+              "sha256": "6f379fcd9d5d4dfe6e4983b8d720303a0380b1be51543e5651dbe963ba04c365",
+              "response_date": null,
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-04/PFE/playwright-6f379fcd9d5d4dfe-ts-pfizers-application-litfulo-adults-nonsegmental_53fcb329150a7e6c5f.html.gz"
+            }
+          ],
+          "newer_listing_count": 1,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        },
+        {
+          "official_listing_url": "https://www.pfizer.com/newsroom/press-releases",
+          "fetched_any": true,
+          "page_receipts": [
+            {
+              "requested_url": "https://www.pfizer.com/newsroom/press-releases",
+              "final_url": "https://www.pfizer.com/newsroom/press-releases",
+              "http_status": 200,
+              "method": "playwright",
+              "fetched_jst": "2026-12-04T04:27:07.496082+09:00",
+              "sha256": "9461c2cf1915335809aa466df7868b48f17bbabcdcb0849e5168293f57a630e3",
+              "response_date": null,
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-04/PFE/playwright-9461c2cf19153358-_newsroom_press-releases_61f2d163f315a656f9.html.gz"
+            }
+          ],
+          "listing_page_urls_checked": [
+            "https://www.pfizer.com/newsroom/press-releases"
+          ],
+          "latest_publication_date": "2026-12-02",
+          "oldest_publication_date": "2026-10-06",
+          "dated_entries_count": 12,
+          "pagination_complete": false,
+          "found_baseline_boundary": true,
+          "stale_cache": [],
+          "errors": [],
+          "page_date_bounds": [
+            {
+              "url": "https://www.pfizer.com/newsroom/press-releases",
+              "latest": "2026-12-02",
+              "oldest": "2026-10-06",
+              "count": 12,
+              "descending_order": true
+            }
+          ],
+          "candidate_releases": [
+            {
+              "ticker": "PFE",
+              "name": "PFE",
+              "url": "https://www.pfizer.com/news/press-release/press-release-detail/fda-accepts-pfizers-application-litfulo-adults-nonsegmental",
+              "listing_title": "FDA Accepts Pfizer’s Application for LITFULO for Adults with Nonsegmental Vitiligo",
+              "listing_date": "2026-12-02",
+              "original_title": "Article",
+              "published_date": "2026-12-02",
+              "body_excerpt": null,
+              "original_confirmed": false,
+              "receipt": {
+                "requested_url": "https://www.pfizer.com/news/press-release/press-release-detail/fda-accepts-pfizers-application-litfulo-adults-nonsegmental",
+                "final_url": "https://www.pfizer.com/news/press-release/press-release-detail/fda-accepts-pfizers-application-litfulo-adults-nonsegmental",
+                "http_status": 200,
+                "method": "playwright",
+                "fetched_jst": "2026-12-04T04:27:13.039615+09:00",
+                "sha256": "9c55b01b88c30c662163a4beeb23a50e2557710673ed0a41ddc0397290a1b6d1",
+                "response_date": null,
+                "age_seconds": 0,
+                "last_modified": null,
+                "snapshot_path": "data/evidence/2026-12-04/PFE/playwright-9c55b01b88c30c66-ts-pfizers-application-litfulo-adults-nonsegmental_53fcb329150a7e6c5f.html.gz"
+              }
+            }
+          ],
+          "article_receipts": [
+            {
+              "requested_url": "https://www.pfizer.com/news/press-release/press-release-detail/fda-accepts-pfizers-application-litfulo-adults-nonsegmental",
+              "final_url": "https://www.pfizer.com/news/press-release/press-release-detail/fda-accepts-pfizers-application-litfulo-adults-nonsegmental",
+              "http_status": 200,
+              "method": "playwright",
+              "fetched_jst": "2026-12-04T04:27:13.039615+09:00",
+              "sha256": "9c55b01b88c30c662163a4beeb23a50e2557710673ed0a41ddc0397290a1b6d1",
+              "response_date": null,
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-04/PFE/playwright-9c55b01b88c30c66-ts-pfizers-application-litfulo-adults-nonsegmental_53fcb329150a7e6c5f.html.gz"
+            }
+          ],
+          "newer_listing_count": 1,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        }
+      ]
+    },
+    {
+      "ticker": "REGN",
+      "company_name": "REGN",
+      "batch_id": "A",
+      "audit_date_jst": "2026-12-04",
+      "official_listing_url": "https://investor.regeneron.com/news/press-releases",
+      "official_urls_configured": [
+        "https://investor.regeneron.com/news/press-releases",
+        "https://www.regeneron.com/newsroom"
+      ],
+      "homepage_visit_status": "失敗",
+      "attempt_start_jst": "2026-12-04T04:26:51.325592+09:00",
+      "attempt_end_jst": "2026-12-04T04:26:53.663877+09:00",
+      "tool_evidence_ref": null,
+      "previous_success_jst": "2026-12-01T17:44:15.328879+09:00",
+      "comparison_period": {
+        "start_jst": "2026-12-01T17:44:15.328879+09:00",
+        "end_jst": "2026-12-04T04:26:43.739881+09:00",
+        "type": "last_success"
+      },
+      "status": "未確認",
+      "reason": "INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL",
+      "latest_publication_date": null,
+      "oldest_publication_date": null,
+      "listing_page_urls_checked": [],
+      "pagination_complete": false,
+      "alternative_attempts": [
+        {
+          "url": "https://www.regeneron.com/newsroom",
+          "method": "direct_http_or_playwright",
+          "fetched_any": false,
+          "pagination_complete": false,
+          "errors": [
+            {
+              "url": "https://www.regeneron.com/newsroom",
+              "failure": "HTTP_403 | BROWSER_RuntimeError:HTTP_404",
+              "error_class": "FETCH_ERROR"
+            }
+          ]
+        }
+      ],
+      "primary_releases": [],
+      "new_success_jst": null,
+      "stale_cache_status": null,
+      "source_classification": "UNVERIFIED",
+      "index_attempts": [
+        {
+          "official_listing_url": "https://investor.regeneron.com/news/press-releases",
+          "fetched_any": false,
+          "page_receipts": [],
+          "listing_page_urls_checked": [],
+          "latest_publication_date": null,
+          "oldest_publication_date": null,
+          "dated_entries_count": 0,
+          "pagination_complete": false,
+          "found_baseline_boundary": false,
+          "stale_cache": [],
+          "errors": [
+            {
+              "url": "https://investor.regeneron.com/news/press-releases",
+              "failure": "HTTP_403 | BROWSER_RuntimeError:HTTP_403",
+              "error_class": "FETCH_ERROR"
+            }
+          ],
+          "page_date_bounds": [],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        },
+        {
+          "official_listing_url": "https://www.regeneron.com/newsroom",
+          "fetched_any": false,
+          "page_receipts": [],
+          "listing_page_urls_checked": [],
+          "latest_publication_date": null,
+          "oldest_publication_date": null,
+          "dated_entries_count": 0,
+          "pagination_complete": false,
+          "found_baseline_boundary": false,
+          "stale_cache": [],
+          "errors": [
+            {
+              "url": "https://www.regeneron.com/newsroom",
+              "failure": "HTTP_403 | BROWSER_RuntimeError:HTTP_404",
+              "error_class": "FETCH_ERROR"
+            }
+          ],
+          "page_date_bounds": [],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        }
+      ]
+    },
+    {
+      "ticker": "AZN",
+      "company_name": "AZN",
+      "batch_id": "A",
+      "audit_date_jst": "2026-12-04",
+      "official_listing_url": "https://www.astrazeneca.com/media-centre.html?type=pressrelease",
+      "official_urls_configured": [
+        "https://www.astrazeneca.com/media-centre.html?type=pressrelease",
+        "https://www.astrazeneca.com/media-centre/press-releases.html"
+      ],
+      "homepage_visit_status": "成功",
+      "attempt_start_jst": "2026-12-04T04:26:52.011486+09:00",
+      "attempt_end_jst": "2026-12-04T04:26:55.118538+09:00",
+      "tool_evidence_ref": "9016a68a1f85b9d6f9813d254e199d99820a4d3c39d25f18f378c6ecf0ce1ce9",
+      "previous_success_jst": "2026-12-03T00:18:35.268018+09:00",
+      "comparison_period": {
+        "start_jst": "2026-12-03T00:18:35.268018+09:00",
+        "end_jst": "2026-12-04T04:26:43.739881+09:00",
+        "type": "last_success"
+      },
+      "status": "なし",
+      "reason": "COMPLETE_DATED_LISTING_NO_NEW_RELEASES",
+      "latest_publication_date": "2026-11-30",
+      "oldest_publication_date": "2026-11-13",
+      "listing_page_urls_checked": [
+        "https://www.astrazeneca.com/media-centre.html?type=pressrelease"
+      ],
+      "pagination_complete": true,
+      "alternative_attempts": [],
+      "primary_releases": [],
+      "new_success_jst": "2026-12-04T04:26:43.739881+09:00",
+      "stale_cache_status": null,
+      "source_classification": "PERIOD_VERIFIED",
+      "index_attempts": [
+        {
+          "official_listing_url": "https://www.astrazeneca.com/media-centre.html?type=pressrelease",
+          "fetched_any": true,
+          "page_receipts": [
+            {
+              "requested_url": "https://www.astrazeneca.com/media-centre.html?type=pressrelease",
+              "final_url": "https://www.astrazeneca.com/media-centre.html?type=pressrelease",
+              "http_status": 200,
+              "method": "playwright",
+              "fetched_jst": "2026-12-04T04:26:54.727628+09:00",
+              "sha256": "9016a68a1f85b9d6f9813d254e199d99820a4d3c39d25f18f378c6ecf0ce1ce9",
+              "response_date": null,
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-04/AZN/playwright-9016a68a1f85b9d6-_media-centre_html_7a28c8c5f19598bbda.html.gz"
+            }
+          ],
+          "listing_page_urls_checked": [
+            "https://www.astrazeneca.com/media-centre.html?type=pressrelease"
+          ],
+          "latest_publication_date": "2026-11-30",
+          "oldest_publication_date": "2026-11-13",
+          "dated_entries_count": 6,
+          "pagination_complete": true,
+          "found_baseline_boundary": true,
+          "stale_cache": [],
+          "errors": [],
+          "page_date_bounds": [
+            {
+              "url": "https://www.astrazeneca.com/media-centre.html?type=pressrelease",
+              "latest": "2026-11-30",
+              "oldest": "2026-11-13",
+              "count": 6,
+              "descending_order": true
+            }
+          ],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        }
+      ]
+    },
+    {
+      "ticker": "GSK",
+      "company_name": "GSK",
+      "batch_id": "A",
+      "audit_date_jst": "2026-12-04",
+      "official_listing_url": "https://www.gsk.com/en-gb/media/press-releases/",
+      "official_urls_configured": [
+        "https://www.gsk.com/en-gb/media/press-releases/",
+        "https://www.gsk.com/en-gb/media/press-releases"
+      ],
+      "homepage_visit_status": "成功",
+      "attempt_start_jst": "2026-12-04T04:26:53.663924+09:00",
+      "attempt_end_jst": "2026-12-04T04:27:01.620847+09:00",
+      "tool_evidence_ref": "02f59e2fd885327d563eef414b66934c50cc77336be1e4b78b241017e12d29aa",
+      "previous_success_jst": "2026-12-03T00:18:35.268018+09:00",
+      "comparison_period": {
+        "start_jst": "2026-12-03T00:18:35.268018+09:00",
+        "end_jst": "2026-12-04T04:26:43.739881+09:00",
+        "type": "last_success"
+      },
+      "status": "未確認",
+      "reason": "INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL",
+      "latest_publication_date": "2026-12-03",
+      "oldest_publication_date": "2026-09-13",
+      "listing_page_urls_checked": [
+        "https://www.gsk.com/en-gb/media/press-releases/",
+        "https://www.gsk.com/en-gb/media/press-releases/?ps=20&latestArticles=true"
+      ],
+      "pagination_complete": false,
+      "alternative_attempts": [
+        {
+          "url": "https://www.gsk.com/en-gb/media/press-releases",
+          "method": "direct_http_or_playwright",
+          "fetched_any": true,
+          "pagination_complete": false,
+          "errors": []
+        }
+      ],
+      "primary_releases": [
+        {
+          "ticker": "GSK",
+          "name": "GSK",
+          "url": "https://www.gsk.com/en-gb/media/press-releases/gsk-starts-phase-iii-trial-to-determine-if-shingrix-recombinant-zoster-vaccine-reduces-risk-of-heart-attack-and-stroke/",
+          "listing_title": "03 December 2026 GSK starts phase III trial to determine if Shingrix (Recombinant Zoster Vaccine) reduces risk of heart attack and stroke Phase III trial designed to support potential label expansion",
+          "listing_date": "2026-12-03",
+          "original_title": "GSK starts phase III trial to determine if Shingrix (Recombinant Zoster Vaccine) reduces risk of heart attack and stroke | GSK",
+          "published_date": "2026-03-12",
+          "body_excerpt": null,
+          "original_confirmed": false,
+          "receipt": {
+            "requested_url": "https://www.gsk.com/en-gb/media/press-releases/gsk-starts-phase-iii-trial-to-determine-if-shingrix-recombinant-zoster-vaccine-reduces-risk-of-heart-attack-and-stroke/",
+            "final_url": "https://www.gsk.com/en-gb/media/press-releases/gsk-starts-phase-iii-trial-to-determine-if-shingrix-recombinant-zoster-vaccine-reduces-risk-of-heart-attack-and-stroke/",
+            "http_status": 200,
+            "method": "requests",
+            "fetched_jst": "2026-12-04T04:26:57.549585+09:00",
+            "sha256": "5efdbdf37f02b818cfe048f9d08ab1f5831c0dd4fc1869cdcbc34b7b3dcfbdfb",
+            "response_date": "2026-12-03T19:26:57+00:00",
+            "age_seconds": 0,
+            "last_modified": null,
+            "snapshot_path": "data/evidence/2026-12-04/GSK/requests-5efdbdf37f02b818-r-vaccine-reduces-risk-of-heart-attack-and-stroke__aa1630e2273d94f689.html.gz"
+          }
+        }
+      ],
+      "new_success_jst": null,
+      "stale_cache_status": null,
+      "source_classification": "UNVERIFIED",
+      "index_attempts": [
+        {
+          "official_listing_url": "https://www.gsk.com/en-gb/media/press-releases/",
+          "fetched_any": true,
+          "page_receipts": [
+            {
+              "requested_url": "https://www.gsk.com/en-gb/media/press-releases/",
+              "final_url": "https://www.gsk.com/en-gb/media/press-releases/",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-04T04:26:54.157960+09:00",
+              "sha256": "02f59e2fd885327d563eef414b66934c50cc77336be1e4b78b241017e12d29aa",
+              "response_date": "2026-12-03T19:26:54+00:00",
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-04/GSK/requests-02f59e2fd885327d-_en-gb_media_press-releases__ce5a3984ef6543a795.html.gz"
+            },
+            {
+              "requested_url": "https://www.gsk.com/en-gb/media/press-releases/",
+              "final_url": "https://www.gsk.com/en-gb/media/press-releases/?ps=20&latestArticles=true",
+              "http_status": 200,
+              "method": "playwright",
+              "fetched_jst": "2026-12-04T04:26:57.128046+09:00",
+              "sha256": "bcb34d30eb96c334c0445d1075d69a2359388634d61169c323d67f79f8fc082b",
+              "response_date": null,
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-04/GSK/playwright-bcb34d30eb96c334-_en-gb_media_press-releases__ee5da7b10a134bbc4a.html.gz"
+            }
+          ],
+          "listing_page_urls_checked": [
+            "https://www.gsk.com/en-gb/media/press-releases/",
+            "https://www.gsk.com/en-gb/media/press-releases/?ps=20&latestArticles=true"
+          ],
+          "latest_publication_date": "2026-12-03",
+          "oldest_publication_date": "2026-09-13",
+          "dated_entries_count": 20,
+          "pagination_complete": false,
+          "found_baseline_boundary": true,
+          "stale_cache": [],
+          "errors": [],
+          "page_date_bounds": [
+            {
+              "url": "https://www.gsk.com/en-gb/media/press-releases/?ps=20&latestArticles=true",
+              "latest": "2026-12-03",
+              "oldest": "2026-09-13",
+              "count": 20,
+              "descending_order": true
+            }
+          ],
+          "candidate_releases": [
+            {
+              "ticker": "GSK",
+              "name": "GSK",
+              "url": "https://www.gsk.com/en-gb/media/press-releases/gsk-starts-phase-iii-trial-to-determine-if-shingrix-recombinant-zoster-vaccine-reduces-risk-of-heart-attack-and-stroke/",
+              "listing_title": "03 December 2026 GSK starts phase III trial to determine if Shingrix (Recombinant Zoster Vaccine) reduces risk of heart attack and stroke Phase III trial designed to support potential label expansion",
+              "listing_date": "2026-12-03",
+              "original_title": "GSK starts phase III trial to determine if Shingrix (Recombinant Zoster Vaccine) reduces risk of heart attack and stroke | GSK",
+              "published_date": "2026-03-12",
+              "body_excerpt": null,
+              "original_confirmed": false,
+              "receipt": {
+                "requested_url": "https://www.gsk.com/en-gb/media/press-releases/gsk-starts-phase-iii-trial-to-determine-if-shingrix-recombinant-zoster-vaccine-reduces-risk-of-heart-attack-and-stroke/",
+                "final_url": "https://www.gsk.com/en-gb/media/press-releases/gsk-starts-phase-iii-trial-to-determine-if-shingrix-recombinant-zoster-vaccine-reduces-risk-of-heart-attack-and-stroke/",
+                "http_status": 200,
+                "method": "requests",
+                "fetched_jst": "2026-12-04T04:26:57.549585+09:00",
+                "sha256": "5efdbdf37f02b818cfe048f9d08ab1f5831c0dd4fc1869cdcbc34b7b3dcfbdfb",
+                "response_date": "2026-12-03T19:26:57+00:00",
+                "age_seconds": 0,
+                "last_modified": null,
+                "snapshot_path": "data/evidence/2026-12-04/GSK/requests-5efdbdf37f02b818-r-vaccine-reduces-risk-of-heart-attack-and-stroke__aa1630e2273d94f689.html.gz"
+              }
+            }
+          ],
+          "article_receipts": [
+            {
+              "requested_url": "https://www.gsk.com/en-gb/media/press-releases/gsk-starts-phase-iii-trial-to-determine-if-shingrix-recombinant-zoster-vaccine-reduces-risk-of-heart-attack-and-stroke/",
+              "final_url": "https://www.gsk.com/en-gb/media/press-releases/gsk-starts-phase-iii-trial-to-determine-if-shingrix-recombinant-zoster-vaccine-reduces-risk-of-heart-attack-and-stroke/",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-04T04:26:57.549585+09:00",
+              "sha256": "5efdbdf37f02b818cfe048f9d08ab1f5831c0dd4fc1869cdcbc34b7b3dcfbdfb",
+              "response_date": "2026-12-03T19:26:57+00:00",
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-04/GSK/requests-5efdbdf37f02b818-r-vaccine-reduces-risk-of-heart-attack-and-stroke__aa1630e2273d94f689.html.gz"
+            }
+          ],
+          "newer_listing_count": 1,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        },
+        {
+          "official_listing_url": "https://www.gsk.com/en-gb/media/press-releases",
+          "fetched_any": true,
+          "page_receipts": [
+            {
+              "requested_url": "https://www.gsk.com/en-gb/media/press-releases",
+              "final_url": "https://www.gsk.com/en-gb/media/press-releases",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-04T04:26:57.953736+09:00",
+              "sha256": "e0702eac2711acd713d0b39c82a08f3b3b71235b4106b0f35634058ce6f463c8",
+              "response_date": "2026-12-03T19:26:57+00:00",
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-04/GSK/requests-e0702eac2711acd7-_en-gb_media_press-releases_6fa522f27b3086818c.html.gz"
+            },
+            {
+              "requested_url": "https://www.gsk.com/en-gb/media/press-releases",
+              "final_url": "https://www.gsk.com/en-gb/media/press-releases?ps=20&latestArticles=true",
+              "http_status": 200,
+              "method": "playwright",
+              "fetched_jst": "2026-12-04T04:27:01.101134+09:00",
+              "sha256": "fb8056fe375e94f165c5b30f37036b557f7a375f69d5fc74d7a679d792996265",
+              "response_date": null,
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-04/GSK/playwright-fb8056fe375e94f1-_en-gb_media_press-releases_5669a57f545ead071d.html.gz"
+            }
+          ],
+          "listing_page_urls_checked": [
+            "https://www.gsk.com/en-gb/media/press-releases",
+            "https://www.gsk.com/en-gb/media/press-releases?ps=20&latestArticles=true"
+          ],
+          "latest_publication_date": "2026-12-03",
+          "oldest_publication_date": "2026-09-13",
+          "dated_entries_count": 20,
+          "pagination_complete": false,
+          "found_baseline_boundary": true,
+          "stale_cache": [],
+          "errors": [],
+          "page_date_bounds": [
+            {
+              "url": "https://www.gsk.com/en-gb/media/press-releases?ps=20&latestArticles=true",
+              "latest": "2026-12-03",
+              "oldest": "2026-09-13",
+              "count": 20,
+              "descending_order": true
+            }
+          ],
+          "candidate_releases": [
+            {
+              "ticker": "GSK",
+              "name": "GSK",
+              "url": "https://www.gsk.com/en-gb/media/press-releases/gsk-starts-phase-iii-trial-to-determine-if-shingrix-recombinant-zoster-vaccine-reduces-risk-of-heart-attack-and-stroke/",
+              "listing_title": "03 December 2026 GSK starts phase III trial to determine if Shingrix (Recombinant Zoster Vaccine) reduces risk of heart attack and stroke Phase III trial designed to support potential label expansion",
+              "listing_date": "2026-12-03",
+              "original_title": "GSK starts phase III trial to determine if Shingrix (Recombinant Zoster Vaccine) reduces risk of heart attack and stroke | GSK",
+              "published_date": "2026-03-12",
+              "body_excerpt": null,
+              "original_confirmed": false,
+              "receipt": {
+                "requested_url": "https://www.gsk.com/en-gb/media/press-releases/gsk-starts-phase-iii-trial-to-determine-if-shingrix-recombinant-zoster-vaccine-reduces-risk-of-heart-attack-and-stroke/",
+                "final_url": "https://www.gsk.com/en-gb/media/press-releases/gsk-starts-phase-iii-trial-to-determine-if-shingrix-recombinant-zoster-vaccine-reduces-risk-of-heart-attack-and-stroke/",
+                "http_status": 200,
+                "method": "requests",
+                "fetched_jst": "2026-12-04T04:27:01.567861+09:00",
+                "sha256": "5efdbdf37f02b818cfe048f9d08ab1f5831c0dd4fc1869cdcbc34b7b3dcfbdfb",
+                "response_date": "2026-12-03T19:27:01+00:00",
+                "age_seconds": 0,
+                "last_modified": null,
+                "snapshot_path": "data/evidence/2026-12-04/GSK/requests-5efdbdf37f02b818-r-vaccine-reduces-risk-of-heart-attack-and-stroke__aa1630e2273d94f689.html.gz"
+              }
+            }
+          ],
+          "article_receipts": [
+            {
+              "requested_url": "https://www.gsk.com/en-gb/media/press-releases/gsk-starts-phase-iii-trial-to-determine-if-shingrix-recombinant-zoster-vaccine-reduces-risk-of-heart-attack-and-stroke/",
+              "final_url": "https://www.gsk.com/en-gb/media/press-releases/gsk-starts-phase-iii-trial-to-determine-if-shingrix-recombinant-zoster-vaccine-reduces-risk-of-heart-attack-and-stroke/",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-04T04:27:01.567861+09:00",
+              "sha256": "5efdbdf37f02b818cfe048f9d08ab1f5831c0dd4fc1869cdcbc34b7b3dcfbdfb",
+              "response_date": "2026-12-03T19:27:01+00:00",
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-04/GSK/requests-5efdbdf37f02b818-r-vaccine-reduces-risk-of-heart-attack-and-stroke__aa1630e2273d94f689.html.gz"
+            }
+          ],
+          "newer_listing_count": 1,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        }
+      ]
+    },
+    {
+      "ticker": "NOVN",
+      "company_name": "NOVN",
+      "batch_id": "A",
+      "audit_date_jst": "2026-12-04",
+      "official_listing_url": "https://www.novartis.com/news",
+      "official_urls_configured": [
+        "https://www.novartis.com/news",
+        "https://www.novartis.com/news/media-releases"
+      ],
+      "homepage_visit_status": "成功",
+      "attempt_start_jst": "2026-12-04T04:26:55.018151+09:00",
+      "attempt_end_jst": "2026-12-04T04:26:55.671352+09:00",
+      "tool_evidence_ref": "19531d1c440820abd5f4c84e8e850150de327b766585db64d61645113540b964",
+      "previous_success_jst": "2026-12-03T00:18:35.268018+09:00",
+      "comparison_period": {
+        "start_jst": "2026-12-03T00:18:35.268018+09:00",
+        "end_jst": "2026-12-04T04:26:43.739881+09:00",
+        "type": "last_success"
+      },
+      "status": "なし",
+      "reason": "COMPLETE_DATED_LISTING_NO_NEW_RELEASES",
+      "latest_publication_date": "2026-12-02",
+      "oldest_publication_date": "2026-11-09",
+      "listing_page_urls_checked": [
+        "https://www.novartis.com/news"
+      ],
+      "pagination_complete": true,
+      "alternative_attempts": [],
+      "primary_releases": [],
+      "new_success_jst": "2026-12-04T04:26:43.739881+09:00",
+      "stale_cache_status": null,
+      "source_classification": "PERIOD_VERIFIED",
+      "index_attempts": [
+        {
+          "official_listing_url": "https://www.novartis.com/news",
+          "fetched_any": true,
+          "page_receipts": [
+            {
+              "requested_url": "https://www.novartis.com/news",
+              "final_url": "https://www.novartis.com/news",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-04T04:26:55.175009+09:00",
+              "sha256": "19531d1c440820abd5f4c84e8e850150de327b766585db64d61645113540b964",
+              "response_date": "2026-12-03T19:26:55+00:00",
+              "age_seconds": 3297,
+              "last_modified": "2026-12-03T18:31:53+00:00",
+              "snapshot_path": "data/evidence/2026-12-04/NOVN/requests-19531d1c440820ab-_news_803a717424016bf0ec.html.gz"
+            }
+          ],
+          "listing_page_urls_checked": [
+            "https://www.novartis.com/news"
+          ],
+          "latest_publication_date": "2026-12-02",
+          "oldest_publication_date": "2026-11-09",
+          "dated_entries_count": 12,
+          "pagination_complete": true,
+          "found_baseline_boundary": true,
+          "stale_cache": [],
+          "errors": [],
+          "page_date_bounds": [
+            {
+              "url": "https://www.novartis.com/news",
+              "latest": "2026-12-02",
+              "oldest": "2026-11-09",
+              "count": 12,
+              "descending_order": true
+            }
+          ],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        }
+      ]
+    },
+    {
+      "ticker": "NOVOB",
+      "company_name": "NOVOB",
+      "batch_id": "A",
+      "audit_date_jst": "2026-12-04",
+      "official_listing_url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials.html",
+      "official_urls_configured": [
+        "https://www.novonordisk.com/news-and-media/news-and-ir-materials.html"
+      ],
+      "homepage_visit_status": "成功",
+      "attempt_start_jst": "2026-12-04T04:26:55.118585+09:00",
+      "attempt_end_jst": "2026-12-04T04:26:59.725205+09:00",
+      "tool_evidence_ref": "f32581a274bc4d534892d31b1fbb8c963d29f77ce5ed51b7761c8d0f17971ab2",
+      "previous_success_jst": "2026-11-30T09:43:45.901269+09:00",
+      "comparison_period": {
+        "start_jst": "2026-11-30T09:43:45.901269+09:00",
+        "end_jst": "2026-12-04T04:26:43.739881+09:00",
+        "type": "last_success"
+      },
+      "status": "未確認",
+      "reason": "INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL",
+      "latest_publication_date": null,
+      "oldest_publication_date": null,
+      "listing_page_urls_checked": [
+        "https://www.novonordisk.com/news-and-media/news-and-ir-materials.html",
+        "https://www.novonordisk.com/news-and-media/news-and-ir-materials.html"
+      ],
+      "pagination_complete": false,
+      "alternative_attempts": [
+        {
+          "method": "official_newsroom_api",
+          "coverage_credit": false,
+          "url": "https://www.novonordisk.com/bin/nncorp/news-search?searchtext=null&start=2025-12-03&end=2026-12-04&newspath=%2Fcontent%2Fdam%2Fnncorp%2Fglobal%2Fen%2Finvestors%2Fcontent-fragments%2Fir-materials&limit=50&currentresults=0&function=search&language=all&type=all&disablesearchfromdb=false",
+          "http_status": 200,
+          "sha256": "6b6a92e58a7ec66eeb71c1b708cfc400727e4b546ecd88e5e694c7c2b1b7c6ed",
+          "snapshot_path": "data/evidence/2026-12-04/NOVOB/official_api.json.raw",
+          "fetched_jst": "2026-12-04T04:27:31.546017+09:00",
+          "response_date": "Thu, 03 Dec 2026 19:27:31 GMT",
+          "age": null,
+          "record_count": 50,
+          "record_keys": [
+            "attachmentType",
+            "date",
+            "fromIntegration",
+            "id",
+            "language",
+            "newsContent",
+            "pdfLink",
+            "title",
+            "type"
+          ],
+          "dated_candidate_count": 50,
+          "candidate_releases": [
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=921440",
+              "title": "Novo’s Ozempic® pill, the only oral GLP-1 peptide for adults with type 2 diabetes, now FDA-approved in a higher 25 mg dose",
+              "listing_date": "2026-12-02"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=921438",
+              "title": "Novo Nordisk A/S - share repurchase programme",
+              "listing_date": "2026-11-30"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=921288",
+              "title": "Novo Nordisk A/S - share repurchase programme",
+              "listing_date": "2026-11-23"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=920733",
+              "title": "Novo presents preclinical and human data suggesting a role for amylin and calcitonin receptor activation in preserving bone during weight loss at ObesityWeek®",
+              "listing_date": "2026-11-16"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=920731",
+              "title": "Wegovy® resulted in a BMI reduction of 10% or more in almost 80% of children with obesity aged 6 to under 12, compared to 0% with placebo in STEP Young trial, published in The New England Journal of Medicine",
+              "listing_date": "2026-11-16"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=920730",
+              "title": "Novo Nordisk A/S - share repurchase programme",
+              "listing_date": "2026-11-16"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=920645",
+              "title": "Novo's CagriSema was associated with 25% mean weight loss among early responders in a post hoc analysis of REDEFINE 1 presented at ObesityWeek® 2026",
+              "listing_date": "2026-11-15"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=920563",
+              "title": "Novo’s Wegovy® was associated with a reduction in food noise according to real-world studies at ObesityWeek® 2026",
+              "listing_date": "2026-11-14"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=920561",
+              "title": "Novo’s investigational CagriSema, a GLP-1 and amylin analogue, demonstrated ~21% average weight loss with lower doses in the REDEFINE 9 trial, presented at ObesityWeek® 2026 and published in The Lancet Diabetes & Endocrinology",
+              "listing_date": "2026-11-14"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=920487",
+              "title": "FREHEMGO® (denecimig) approved in the EU for haemophilia A, with a choice of monthly, every-two-weeks or weekly dosing",
+              "listing_date": "2026-11-13"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=920485",
+              "title": "Novo submits etavopivat, an investigational once-daily therapy for adolescents and adults living with sickle cell disease, to the FDA and EMA for approval",
+              "listing_date": "2026-11-13"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=920320",
+              "title": "Novo commits USD 200 million over 10 years to support the World Diabetes Foundation to strengthen diabetes prevention and care",
+              "listing_date": "2026-11-11"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=920158",
+              "title": "Novo Nordisk A/S - share repurchase programme",
+              "listing_date": "2026-11-09"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=920080",
+              "title": "Novo post hoc analysis finds Wegovy 2.4 mg was associated with improvements in liver markers in adults with MASH with liver scarring and a BMI less than 27 kg/m2, presented at The Liver Meeting® (AASLD) 2026",
+              "listing_date": "2026-11-08"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=919926",
+              "title": "Novo real-world studies link Wegovy® 2.4 mg to reductions in liver enzymes, weight, and blood sugar in adults with MASH at The Liver Meeting® (AASLD) 2026",
+              "listing_date": "2026-11-06"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=919846",
+              "title": "Novo Nordisk A/S: Trading in Novo Nordisk shares by board members, executives and associated persons",
+              "listing_date": "2026-11-05"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=919765",
+              "title": "Novo raises full-year outlook on continued GLP-1 momentum, with third-quarter adjusted operating profit increasing 27% at CER to DKK 31,720 million",
+              "listing_date": "2026-11-04"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=919685",
+              "title": "Novo Nordisk A/S - share repurchase programme",
+              "listing_date": "2026-11-03"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=919290",
+              "title": "Novo to present new CagriSema and Wegovy® data at ObesityWeek® 2026, including data on treatment experience with Wegovy® pill in the real world",
+              "listing_date": "2026-10-29"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=919208",
+              "title": "Novo to present new liver data across Wegovy 2.4 mg and investigational efruxifermin at The Liver Meeting® (AASLD) 2026",
+              "listing_date": "2026-10-28"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=919048",
+              "title": "Novo Nordisk A/S - share repurchase programme",
+              "listing_date": "2026-10-26"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=918569",
+              "title": "Novo’s CagriSema was associated with 25% weight loss on average for women in a post hoc analysis of REDEFINE 1 presented at The Menopause Society Annual Meeting",
+              "listing_date": "2026-10-20"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=918485",
+              "title": "Novo Nordisk A/S - share repurchase programme",
+              "listing_date": "2026-10-19"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=918011",
+              "title": "Novo Nordisk A/S - share repurchase programme",
+              "listing_date": "2026-10-12"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=917537",
+              "title": "Novo Nordisk A/S – Share repurchase programme",
+              "listing_date": "2026-10-05"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=917287",
+              "title": "Novo provides update on the denecimig Biologics License Application (BLA) in the US",
+              "listing_date": "2026-10-02"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=917205",
+              "title": "Novo’s Wegovy® (semaglutide) reduced liver fat to normal levels in 9 out of 10 adults with obesity and excess liver fat – EASD2026",
+              "listing_date": "2026-10-01"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=917138",
+              "title": "Novo’s investigational obesity and diabetes drug CagriSema reduces ‘food noise’ and shows benefits in organ and bone health – EASD 2026",
+              "listing_date": "2026-09-30"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=917136",
+              "title": "People switching from weight-loss injections to Novo's Wegovy® pill lost 4.1% body weight on average after three months, according to real-world data presented at EASD2026",
+              "listing_date": "2026-09-30"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=917053",
+              "title": "Novo’s Ozempic® (semaglutide) 2 mg associated with lower risk of major adverse cardiovascular events (death, heart attack, and stroke) in adults with type 2 diabetes compared to switching to Mounjaro® (tirzepatide), in real-world analysis ",
+              "listing_date": "2026-09-29"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=917052",
+              "title": "Novo and Hengrui Pharma enter exclusive license agreement for once-weekly oral GLP-1/GIP dual receptor agonist HRS-1596",
+              "listing_date": "2026-09-29"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=917051",
+              "title": "Novo Nordisk A/S - share repurchase programme",
+              "listing_date": "2026-09-28"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=916776",
+              "title": "Novo and UNICEF expand partnership to support a healthier start for more than 80 million children",
+              "listing_date": "2026-09-22"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=916775",
+              "title": "Novo Nordisk A/S - share repurchase programme",
+              "listing_date": "2026-09-21"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=916774",
+              "title": "Novo's CagriSema delivers superior weight loss versus tirzepatide in REIMAGINE 5 trial",
+              "listing_date": "2026-09-21"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=916773",
+              "title": "Highlights to be presented at Novo’s Capital Markets Day 2026",
+              "listing_date": "2026-09-21"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=916772",
+              "title": "Novo’s once-weekly Sogroya® (somapacitan) receives positive CHMP opinion in Europe for children with idiopathic short stature (unexplained shortness)",
+              "listing_date": "2026-09-18"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=916771",
+              "title": "Novo: CHMP recommends EU approval of FREHEMGO® (denecimig), the first factor VIIIa mimetic offering monthly, once every two weeks and weekly dosing in a pre-filled pen, for the treatment of haemophilia A",
+              "listing_date": "2026-09-17"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=916769",
+              "title": "Novo’s denecimig demonstrates tolerability after switch from emicizumab in FRONTIER5 study of people with haemophilia A as published in the Journal of Thrombosis and Haemostasis",
+              "listing_date": "2026-09-17"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=916768",
+              "title": "Novo and Anthropic will collaborate to advance drug discovery with Claude",
+              "listing_date": "2026-09-16"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=916767",
+              "title": "Novo to share real-world and clinical data including Wegovy® pill, and cardiometabolic pipeline progress with next-generation amylin treatments at EASD 2026",
+              "listing_date": "2026-09-16"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=916766",
+              "title": "Novo Nordisk A/S - share repurchase programme",
+              "listing_date": "2026-09-14"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=916765",
+              "title": "Novo Nordisk enters next chapter to bring better health to more people, supported by ‘Novo’ rebrand and updated corporate culture",
+              "listing_date": "2026-09-14"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=916601",
+              "title": "Novo Nordisk A/S - share repurchase programme",
+              "listing_date": "2026-09-07"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=916600",
+              "title": " Novo Nordisk STEP Young phase 3 data: 40.4% of children living with obesity achieved a BMI below the obesity threshold with semaglutide and lifestyle modification ",
+              "listing_date": "2026-09-07"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=916599",
+              "title": "Novo Nordisk A/S - share repurchase programme",
+              "listing_date": "2026-08-31"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=916598",
+              "title": "Novo Nordisk A/S - share repurchase programme",
+              "listing_date": "2026-08-24"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=916597",
+              "title": "Novo Nordisk A/S - share repurchase programme",
+              "listing_date": "2026-08-17"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=916595",
+              "title": "Novo Nordisk A/S - share repurchase programme",
+              "listing_date": "2026-08-10"
+            },
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=916594",
+              "title": "Novo Nordisk and AWS enter strategic partnership to accelerate drug discovery through AI",
+              "listing_date": "2026-08-10"
+            }
+          ],
+          "coverage_reason": "API_PRIMARY_ORIGINALS_INCOMPLETE"
+        }
+      ],
+      "primary_releases": [],
+      "new_success_jst": null,
+      "stale_cache_status": null,
+      "source_classification": "UNVERIFIED",
+      "index_attempts": [
+        {
+          "official_listing_url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials.html",
+          "fetched_any": true,
+          "page_receipts": [
+            {
+              "requested_url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials.html",
+              "final_url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials.html",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-04T04:26:55.602107+09:00",
+              "sha256": "f32581a274bc4d534892d31b1fbb8c963d29f77ce5ed51b7761c8d0f17971ab2",
+              "response_date": "2026-12-03T19:26:55+00:00",
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-04/NOVOB/requests-f32581a274bc4d53-_news-and-media_news-and-ir-materials_html_58bc9f9d2d421843e3.html.gz"
+            },
+            {
+              "requested_url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials.html",
+              "final_url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials.html",
+              "http_status": 200,
+              "method": "playwright",
+              "fetched_jst": "2026-12-04T04:26:59.639732+09:00",
+              "sha256": "72b9ecbd21099a0d64388bfcdfb864277fcb7f94cff691564fc983a3b74e5b62",
+              "response_date": null,
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-04/NOVOB/playwright-72b9ecbd21099a0d-_news-and-media_news-and-ir-materials_html_58bc9f9d2d421843e3.html.gz"
+            }
+          ],
+          "listing_page_urls_checked": [
+            "https://www.novonordisk.com/news-and-media/news-and-ir-materials.html",
+            "https://www.novonordisk.com/news-and-media/news-and-ir-materials.html"
+          ],
+          "latest_publication_date": null,
+          "oldest_publication_date": null,
+          "dated_entries_count": 0,
+          "pagination_complete": false,
+          "found_baseline_boundary": false,
+          "stale_cache": [],
+          "errors": [
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials.html",
+              "failure": "NO_DATED_ARTICLE_LISTING"
+            }
+          ],
+          "page_date_bounds": [],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        }
+      ]
+    },
+    {
+      "ticker": "ROP",
+      "company_name": "Roche",
+      "batch_id": "A",
+      "audit_date_jst": "2026-12-04",
+      "official_listing_url": "https://www.roche.com/media/releases",
+      "official_urls_configured": [
+        "https://www.roche.com/media/releases"
+      ],
+      "homepage_visit_status": "成功",
+      "attempt_start_jst": "2026-12-04T04:26:55.671404+09:00",
+      "attempt_end_jst": "2026-12-04T04:27:00.348235+09:00",
+      "tool_evidence_ref": "b964ec05e327a57470e3e68c43f276a48d76293b28d803315eadec27ad72487f",
+      "previous_success_jst": "2026-12-03T00:18:35.268018+09:00",
+      "comparison_period": {
+        "start_jst": "2026-12-03T00:18:35.268018+09:00",
+        "end_jst": "2026-12-04T04:26:43.739881+09:00",
+        "type": "last_success"
+      },
+      "status": "なし",
+      "reason": "COMPLETE_DATED_LISTING_NO_NEW_RELEASES",
+      "latest_publication_date": "2026-11-30",
+      "oldest_publication_date": "2026-10-23",
+      "listing_page_urls_checked": [
+        "https://www.roche.com/media/releases",
+        "https://www.roche.com/media/releases"
+      ],
+      "pagination_complete": true,
+      "alternative_attempts": [],
+      "primary_releases": [],
+      "new_success_jst": "2026-12-04T04:26:43.739881+09:00",
+      "stale_cache_status": null,
+      "source_classification": "PERIOD_VERIFIED",
+      "index_attempts": [
+        {
+          "official_listing_url": "https://www.roche.com/media/releases",
+          "fetched_any": true,
+          "page_receipts": [
+            {
+              "requested_url": "https://www.roche.com/media/releases",
+              "final_url": "https://www.roche.com/media/releases",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-04T04:26:55.826055+09:00",
+              "sha256": "b964ec05e327a57470e3e68c43f276a48d76293b28d803315eadec27ad72487f",
+              "response_date": "2026-12-03T19:26:55+00:00",
+              "age_seconds": 1485,
+              "last_modified": "2026-12-03T15:59:38+00:00",
+              "snapshot_path": "data/evidence/2026-12-04/ROP/requests-b964ec05e327a574-_media_releases_bf7cb84cba3cdedc5f.html.gz"
+            },
+            {
+              "requested_url": "https://www.roche.com/media/releases",
+              "final_url": "https://www.roche.com/media/releases",
+              "http_status": 200,
+              "method": "playwright",
+              "fetched_jst": "2026-12-04T04:27:00.249599+09:00",
+              "sha256": "a449bf8a1b68aed0fcea9245acf6959190d397069647a1d2576c32ddb06d197e",
+              "response_date": null,
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-04/ROP/playwright-a449bf8a1b68aed0-_media_releases_bf7cb84cba3cdedc5f.html.gz"
+            }
+          ],
+          "listing_page_urls_checked": [
+            "https://www.roche.com/media/releases",
+            "https://www.roche.com/media/releases"
+          ],
+          "latest_publication_date": "2026-11-30",
+          "oldest_publication_date": "2026-10-23",
+          "dated_entries_count": 10,
+          "pagination_complete": true,
+          "found_baseline_boundary": true,
+          "stale_cache": [],
+          "errors": [],
+          "page_date_bounds": [
+            {
+              "url": "https://www.roche.com/media/releases",
+              "latest": "2026-11-30",
+              "oldest": "2026-10-23",
+              "count": 10,
+              "descending_order": true
+            }
+          ],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        }
+      ]
+    },
+    {
+      "ticker": "SAN",
+      "company_name": "SAN",
+      "batch_id": "A",
+      "audit_date_jst": "2026-12-04",
+      "official_listing_url": "https://www.sanofi.com/en/media-room/press-releases",
+      "official_urls_configured": [
+        "https://www.sanofi.com/en/media-room/press-releases"
+      ],
+      "homepage_visit_status": "成功",
+      "attempt_start_jst": "2026-12-04T04:26:59.725249+09:00",
+      "attempt_end_jst": "2026-12-04T04:27:00.218584+09:00",
+      "tool_evidence_ref": "b22c33fe0e98d699a08fcb9366097a4e8fb99cd074efc995bc23ccb69e0f79d2",
+      "previous_success_jst": "2026-12-02T08:48:56.526052+09:00",
+      "comparison_period": {
+        "start_jst": "2026-12-02T08:48:56.526052+09:00",
+        "end_jst": "2026-12-04T04:26:43.739881+09:00",
+        "type": "last_success"
+      },
+      "status": "未確認",
+      "reason": "INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL",
+      "latest_publication_date": "2026-12-02",
+      "oldest_publication_date": "2026-06-30",
+      "listing_page_urls_checked": [
+        "https://www.sanofi.com/en/media-room/press-releases"
+      ],
+      "pagination_complete": false,
+      "alternative_attempts": [],
+      "primary_releases": [
+        {
+          "ticker": "SAN",
+          "name": "SAN",
+          "url": "https://www.sanofi.com/en/media-room/press-releases/2026/2026-12-02-06-30-00-3413647",
+          "listing_title": "Read the Press Release",
+          "listing_date": "2026-12-02",
+          "original_title": "Press Release: Sanofi appoints Khadija Ben Hammada as Chief People Officer",
+          "published_date": "2026-12-02",
+          "body_excerpt": null,
+          "original_confirmed": false,
+          "receipt": {
+            "requested_url": "https://www.sanofi.com/en/media-room/press-releases/2026/2026-12-02-06-30-00-3413647",
+            "final_url": "https://www.sanofi.com/en/media-room/press-releases/2026/2026-12-02-06-30-00-3413647",
+            "http_status": 200,
+            "method": "requests",
+            "fetched_jst": "2026-12-04T04:27:00.194189+09:00",
+            "sha256": "de9bc9377fe4019cf1e88aee9e1900bb156ea030c05d92b92af9010bde4e980a",
+            "response_date": "2026-12-03T19:26:53+00:00",
+            "age_seconds": 7,
+            "last_modified": null,
+            "snapshot_path": "data/evidence/2026-12-04/SAN/requests-de9bc9377fe4019c-om_press-releases_2026_2026-12-02-06-30-00-3413647_bf7cfc30c860cdc24c.html.gz"
+          }
+        }
+      ],
+      "new_success_jst": null,
+      "stale_cache_status": null,
+      "source_classification": "UNVERIFIED",
+      "index_attempts": [
+        {
+          "official_listing_url": "https://www.sanofi.com/en/media-room/press-releases",
+          "fetched_any": true,
+          "page_receipts": [
+            {
+              "requested_url": "https://www.sanofi.com/en/media-room/press-releases",
+              "final_url": "https://www.sanofi.com/en/media-room/press-releases",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-04T04:26:59.972558+09:00",
+              "sha256": "b22c33fe0e98d699a08fcb9366097a4e8fb99cd074efc995bc23ccb69e0f79d2",
+              "response_date": "2026-12-03T19:25:16+00:00",
+              "age_seconds": 103,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-04/SAN/requests-b22c33fe0e98d699-_en_media-room_press-releases_25e9c5013fb1ccfcd7.html.gz"
+            }
+          ],
+          "listing_page_urls_checked": [
+            "https://www.sanofi.com/en/media-room/press-releases"
+          ],
+          "latest_publication_date": "2026-12-02",
+          "oldest_publication_date": "2026-06-30",
+          "dated_entries_count": 20,
+          "pagination_complete": false,
+          "found_baseline_boundary": true,
+          "stale_cache": [],
+          "errors": [],
+          "page_date_bounds": [
+            {
+              "url": "https://www.sanofi.com/en/media-room/press-releases",
+              "latest": "2026-12-02",
+              "oldest": "2026-06-30",
+              "count": 20,
+              "descending_order": true
+            }
+          ],
+          "candidate_releases": [
+            {
+              "ticker": "SAN",
+              "name": "SAN",
+              "url": "https://www.sanofi.com/en/media-room/press-releases/2026/2026-12-02-06-30-00-3413647",
+              "listing_title": "Read the Press Release",
+              "listing_date": "2026-12-02",
+              "original_title": "Press Release: Sanofi appoints Khadija Ben Hammada as Chief People Officer",
+              "published_date": "2026-12-02",
+              "body_excerpt": null,
+              "original_confirmed": false,
+              "receipt": {
+                "requested_url": "https://www.sanofi.com/en/media-room/press-releases/2026/2026-12-02-06-30-00-3413647",
+                "final_url": "https://www.sanofi.com/en/media-room/press-releases/2026/2026-12-02-06-30-00-3413647",
+                "http_status": 200,
+                "method": "requests",
+                "fetched_jst": "2026-12-04T04:27:00.194189+09:00",
+                "sha256": "de9bc9377fe4019cf1e88aee9e1900bb156ea030c05d92b92af9010bde4e980a",
+                "response_date": "2026-12-03T19:26:53+00:00",
+                "age_seconds": 7,
+                "last_modified": null,
+                "snapshot_path": "data/evidence/2026-12-04/SAN/requests-de9bc9377fe4019c-om_press-releases_2026_2026-12-02-06-30-00-3413647_bf7cfc30c860cdc24c.html.gz"
+              }
+            }
+          ],
+          "article_receipts": [
+            {
+              "requested_url": "https://www.sanofi.com/en/media-room/press-releases/2026/2026-12-02-06-30-00-3413647",
+              "final_url": "https://www.sanofi.com/en/media-room/press-releases/2026/2026-12-02-06-30-00-3413647",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-04T04:27:00.194189+09:00",
+              "sha256": "de9bc9377fe4019cf1e88aee9e1900bb156ea030c05d92b92af9010bde4e980a",
+              "response_date": "2026-12-03T19:26:53+00:00",
+              "age_seconds": 7,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-04/SAN/requests-de9bc9377fe4019c-om_press-releases_2026_2026-12-02-06-30-00-3413647_bf7cfc30c860cdc24c.html.gz"
+            }
+          ],
+          "newer_listing_count": 1,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        }
+      ]
+    }
+  ],
+  "qa_errors": []
+}
