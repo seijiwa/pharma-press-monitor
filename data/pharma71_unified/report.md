@@ -1,23 +1,13 @@
-# 製薬公式監視 2026-12-05【暫定・未確認32社】
+# 製薬公式監視 2026-12-05【暫定・未確認33社】
 
-- レポート日付(JST): 2026-12-05T04:25:35.670804+09:00
-- 対象71社 / 直接取得試行記録 71社 / 期間網羅確認 39社 / 未確認 32社
-- 一次原文で確認した発表: 14件 / 新規、既報、初回観測を別々に表示
+- レポート日付(JST): 2026-12-05T08:31:16.406275+09:00
+- 対象71社 / 直接取得試行記録 71社 / 期間網羅確認 38社 / 未確認 33社
+- 一次原文で確認した発表: 9件 / 新規、既報、初回観測を別々に表示
 - 収集エンジン: GitHub Pharma71 unified staging / 構造QAコード: 実行済み（エラー0件） / 期間網羅QA: 未達
 - キャッシュ疑い: 2社
 - 注意: 未確認は「新規発表なし」を意味しない。GitHub上の直接HTTP収集はweb.openのクロールキャッシュとは別。
 
 ## 一次原文が確認できた発表（一覧QA不合格でも保持）
-- ROP | UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN | 2026-12-04 | FDA approves Rocheâs Gazyva/Gazyvaro for systemic lupus erythematosus, the most common form of lupus | https://www.roche.com/media/releases/med-cor-2026-12-04
-  原文要旨: FDA approves Rocheâs Gazyva/Gazyvaro for systemic lupus erythematosus, the most common form of lupus December 04, 2026 Approval based on phase III ALLEGORY data showing twice-yearly Gazyva/Gazyvaro provided superior, sustained disease control and reduced steroid use vs. placebo
-- AZN | UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN | 2026-12-04 | Tagrisso plus chemotherapy demonstrated unprecedented landmark survival in EGFR-mutated advanced lung cancer with more than 40% of patients alive at five years | https://www.astrazeneca.com/media-centre/press-releases/2026/tagrisso-plus-chemotherapy-demonstrated-unprecedented-landmark-survival-in-egfr-mutated-advanced-lung-cancer.html
-  原文要旨: Tagrisso plus chemotherapy demonstrated unprecedented landmark survival in EGFR-mutated advanced lung cancer with more than 40% of patients alive at five years PUBLISHED 4 December 2026 For investor audience and the media only Data reinforce Tagrisso plus chemotherapy as the 1st-
-- ALVO | UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN | 2026-12-04 | Alvotech Receives U.S. FDA Approval for AVT06, its Biosimilar to Eylea® | https://www.alvotech.com/newsroom/alvotech-receives-u-s-fda-approval-for-avt06-its-biosimilar-to-eylea
-  原文要旨: Back Alvotech Receives U.S. FDA Approval for AVT06, its Biosimilar to Eylea® Company Announcement 04 December 2026 AVT06 is approved as JYELEI TM , an interchangeable biosimilar to Eylea Approval marks the third in partnership with Teva which holds exclusive commercialization rig
-- ALVO | UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN | 2026-12-04 | Alvotech Receives U.S. FDA Approval for AVT05, its Biosimilar to Simponi® and Simponi Aria® | https://www.alvotech.com/newsroom/alvotech-receives-u-s-fda-approval-for-avt05-its-biosimilar-to-simponi-and-simponi-aria
-  原文要旨: Back Alvotech Receives U.S. FDA Approval for AVT05, its Biosimilar to Simponi® and Simponi Aria® Company Announcement 04 December 2026 AVT05 is approved as GOMOSDI™ (biosimilar to Simponi® in autoinjector and pre-filled syringe presentations), and GOMOSDI VICI™ (single-dose vial 
-- ABBV | UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN | 2026-12-04 | AbbVie and Genmab Provide Update on Epcoritamab Regulatory Timeline | https://news.abbvie.com/2026-12-04-AbbVie-and-Genmab-Provide-Update-on-Epcoritamab-Regulatory-Timeline
-  原文要旨: AbbVie and Genmab expect a delay to U.S. regulatory submission of epcoritamab plus R-CHOP in newly diagnosed diffuse large B-cell lymphoma NORTH CHICAGO, Ill. and COPENHAGEN, Denmark , Dec. 4, 2026 / PRNewswire / -- AbbVie (NYSE: ABBV) and Genmab A/S (Nasdaq: GMAB) announced toda
 - JNJ | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-03 | Medical technology press releases | Johnson & Johnson | https://www.jnj.com/media-center/press-releases/medical-technologies
   原文要旨: Medical technologies Medical technologies December 3, 2026 Johnson & Johnson Launches MONARCH™ Platform for Urology in the U.S.; First Commercial Cases Completed The MONARCH Platform for Urology is the first integrated flexible robotic platform for endourology cleared to provide 
 - JNJ | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-03 | Johnson & Johnson Launches MONARCH™ Platform for Urology in the U.S.; First Commercial Cases Completed | https://www.jnj.com/media-center/press-releases/johnson-johnson-launches-monarch-platform-for-urology-in-the-u-s-first-commercial-cases-completed
@@ -42,8 +32,8 @@
 |Ticker|判定|一覧取得|最新記事|ページ網羅|原因|
 |---|---|---|---|---|---|
 |LLY|なし|成功|2026-12-02|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|ABBV|あり|成功|2026-12-04|True|COMPLETE_DATED_LISTING_AND_ORIGINALS|
-|AMGN|なし|成功|2026-11-24|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
+|ABBV|なし|成功|2026-12-04|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
+|AMGN|未確認|成功|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
 |BIIB|未確認|成功|null|False|STALE_CACHE_OR_SOURCE_DIVERGENCE|
 |BMY|なし|成功|2026-12-03|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |GILD|なし|成功|2026-12-01|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
@@ -51,11 +41,11 @@
 |MRK|なし|成功|2026-12-03|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |PFE|未確認|成功|2026-12-02|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
 |REGN|未確認|失敗|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
-|AZN|あり|成功|2026-12-04|True|COMPLETE_DATED_LISTING_AND_ORIGINALS|
+|AZN|なし|成功|2026-12-04|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |GSK|未確認|成功|2026-12-03|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
 |NOVN|なし|成功|2026-12-02|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |NOVOB|未確認|成功|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
-|ROP|あり|成功|2026-12-04|True|COMPLETE_DATED_LISTING_AND_ORIGINALS|
+|ROP|なし|成功|2026-12-04|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |SAN|未確認|成功|2026-12-02|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
 |GALD|なし|成功|2026-12-03|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |LONN|未確認|失敗|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
@@ -80,7 +70,7 @@
 |CGEM|未確認|成功|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
 |IMNM|なし|成功|2026-12-03|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |GPCR|未確認|失敗|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
-|ALVO|あり|成功|2026-12-04|True|COMPLETE_DATED_LISTING_AND_ORIGINALS|
+|ALVO|なし|成功|2026-12-04|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |DNLI|未確認|失敗|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
 |6990 HK|未確認|成功|2026-10-28|True|STALE_CACHE_OR_SOURCE_DIVERGENCE|
 |9926 HK|なし|成功|2026-11-16|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
@@ -110,24 +100,24 @@
 |REATA|未確認|失敗|null|False|HISTORICAL_PARENT_SCOPE_NOT_INDEPENDENT|
 |4536 JP|なし|成功|2026-11-02|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |4506 JP|なし|成功|2026-11-25|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|TEVA|なし|成功|2026-11-20|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
+|TEVA|なし|成功|2026-12-04|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |RARE|なし|成功|2026-11-24|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 
 ## QAエラー
 - 構造上のエラーなし。期間網羅の達成とは別。
 
 ## SEC規制開示（独立補完経路・公式ニュース一覧の網羅判定とは別）
-- 状態: COLLECTION_FINISHED / SEC対象マッピング 50 / 開示期間確認 50 / 未確認 0 / 開示 9件 / 原文添付資料 4件
+- 状態: COLLECTION_FINISHED / SEC対象マッピング 50 / 開示期間確認 50 / 未確認 0 / 開示 12件 / 原文添付資料 5件
 |Ticker|SEC判定|開示件数|確認済み添付資料|
 |---|---|---:|---:|
 |LLY|FILING_METADATA_RETRIEVED|0|0|
 |ABBV|FILING_METADATA_RETRIEVED|0|0|
 |AMGN|FILING_METADATA_RETRIEVED|0|0|
 |BIIB|FILING_METADATA_RETRIEVED|0|0|
-|BMY|FILING_METADATA_RETRIEVED|0|0|
+|BMY|FILING_METADATA_RETRIEVED|1|0|
 |GILD|FILING_METADATA_RETRIEVED|0|0|
 |JNJ|FILING_METADATA_RETRIEVED|0|0|
-|MRK|FILING_METADATA_RETRIEVED|0|0|
+|MRK|FILING_METADATA_RETRIEVED|1|0|
 |PFE|FILING_METADATA_RETRIEVED|0|0|
 |REGN|FILING_METADATA_RETRIEVED|0|0|
 |AZN|FILING_METADATA_RETRIEVED|0|0|
@@ -159,7 +149,7 @@
 |CGEM|FILING_METADATA_RETRIEVED|0|0|
 |IMNM|FILING_METADATA_RETRIEVED|0|0|
 |GPCR|FILING_METADATA_RETRIEVED|0|0|
-|ALVO|FILING_METADATA_RETRIEVED|2|2|
+|ALVO|FILING_METADATA_RETRIEVED|3|3|
 |DNLI|FILING_METADATA_RETRIEVED|0|0|
 |6990 HK|NO_CURRENT_SEC_TICKER_MAPPING|0|0|
 |9926 HK|NO_CURRENT_SEC_TICKER_MAPPING|0|0|
@@ -195,6 +185,7 @@
 ### SECで確認した添付資料（公開日は提出日と区別）
 - SUPN | 提出日 2026-12-02 | EX-99.1 | https://www.sec.gov/Archives/edgar/data/1625297/000162529726000038/ex991projecteasel.htm
 - HRMY | 提出日 2026-12-03 | EX-99.1 | https://www.sec.gov/Archives/edgar/data/1802665/000110465926134108/hrmy-ex99d1.htm
+- ALVO | 提出日 2026-12-04 | PRESS RELEASE | https://www.sec.gov/Archives/edgar/data/1898416/000117184326007910/exh_991.htm
 - ALVO | 提出日 2026-12-04 | PRESS RELEASE | https://www.sec.gov/Archives/edgar/data/1898416/000117184326007905/exh_991.htm
 - ALVO | 提出日 2026-12-04 | PRESS RELEASE | https://www.sec.gov/Archives/edgar/data/1898416/000117184326007899/exh_991.htm
 
@@ -214,14 +205,14 @@
 - LONN: ARCHIVE_CANDIDATES_ONLY, 原文 0件
 
 ## 複数取得経路の統合監査（71対象、範囲別）
-- 独立企業 68 / 公式一覧確認 39 / SECのみ確認 22 / いずれも未確認 7
+- 独立企業 68 / 公式一覧確認 38 / SECのみ確認 23 / いずれも未確認 7
 - 買収済み監視対象 3 / 親会社一覧の限定確認 2 / 未確認 1
 - SECのみの確認は公式ニュースの不存在証明ではありません。
 |Ticker|監視範囲|判定|SEC|TDnet候補|HKEX候補|
 |---|---|---|---|---:|---:|
 |LLY|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
 |ABBV|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
-|AMGN|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
+|AMGN|INDEPENDENT|SEC_WINDOW_ONLY_NEWSROOM_UNCONFIRMED|FILING_METADATA_RETRIEVED|0|0|
 |BIIB|INDEPENDENT|SEC_WINDOW_ONLY_NEWSROOM_UNCONFIRMED|FILING_METADATA_RETRIEVED|0|0|
 |BMY|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
 |GILD|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
@@ -295,41 +286,42 @@
 - JNANA: 親会社 Otsuka / PARENT_LISTING_VERIFIED_KEYWORD_SCOPE_LIMITED / 原文候補 0件 / SEC添付資料内の関連候補 0件
 
 ## 前回朝05:30から今回取得基準時刻までの公式一覧期間連結
-- 2026-12-04T05:30:00+09:00 ～ 2026-12-05T04:25:35.670804+09:00 / 連続確認 39 / 未確認区間あり 32
-- 過去監査の復元記録に依存しない連続確認: 39社。復元した監査記録の原文は再照合していない。
+- 2026-12-04T05:30:00+09:00 ～ 2026-12-05T08:31:16.406275+09:00 / 連続確認 38 / 未確認区間あり 33
+- 過去監査の復元記録に依存しない連続確認: 38社。復元した監査記録の原文は再照合していない。
 - SEC・親会社限定確認はこの網羅率に加算しない。取得基準時刻から実配信までの区間は未確認。
-- BIIB: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T04:25:35.670804+09:00
-- JNJ: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T04:25:35.670804+09:00
-- PFE: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T04:25:35.670804+09:00
-- REGN: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T04:25:35.670804+09:00
-- GSK: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T04:25:35.670804+09:00
-- NOVOB: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T04:25:35.670804+09:00
-- SAN: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T04:25:35.670804+09:00
-- LONN: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T04:25:35.670804+09:00
-- VRTX: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T04:25:35.670804+09:00
-- JAZZ: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T04:25:35.670804+09:00
-- KURA: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T04:25:35.670804+09:00
-- SUPN: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T04:25:35.670804+09:00
-- HRMY: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T04:25:35.670804+09:00
-- RVMD: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T04:25:35.670804+09:00
-- ERAS: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T04:25:35.670804+09:00
-- CGEM: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T04:25:35.670804+09:00
-- GPCR: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T04:25:35.670804+09:00
-- DNLI: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T04:25:35.670804+09:00
-- 6990 HK: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T04:25:35.670804+09:00
-- 207940 KS: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T04:25:35.670804+09:00
-- ARWR: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T04:25:35.670804+09:00
-- RNA: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T04:25:35.670804+09:00
-- BAYN: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T04:25:35.670804+09:00
-- 4568 JP: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T04:25:35.670804+09:00
-- EXEL: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T04:25:35.670804+09:00
-- GENENTECH: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T04:25:35.670804+09:00
-- GRF: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T04:25:35.670804+09:00
-- IONS: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T04:25:35.670804+09:00
-- JNANA: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T04:25:35.670804+09:00
-- HLUN: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T04:25:35.670804+09:00
-- NBIX: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T04:25:35.670804+09:00
-- REATA: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T04:25:35.670804+09:00
+- AMGN: 2026-12-05T04:25:35.670804+09:00 ～ 2026-12-05T08:31:16.406275+09:00
+- BIIB: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T08:31:16.406275+09:00
+- JNJ: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T08:31:16.406275+09:00
+- PFE: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T08:31:16.406275+09:00
+- REGN: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T08:31:16.406275+09:00
+- GSK: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T08:31:16.406275+09:00
+- NOVOB: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T08:31:16.406275+09:00
+- SAN: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T08:31:16.406275+09:00
+- LONN: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T08:31:16.406275+09:00
+- VRTX: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T08:31:16.406275+09:00
+- JAZZ: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T08:31:16.406275+09:00
+- KURA: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T08:31:16.406275+09:00
+- SUPN: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T08:31:16.406275+09:00
+- HRMY: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T08:31:16.406275+09:00
+- RVMD: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T08:31:16.406275+09:00
+- ERAS: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T08:31:16.406275+09:00
+- CGEM: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T08:31:16.406275+09:00
+- GPCR: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T08:31:16.406275+09:00
+- DNLI: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T08:31:16.406275+09:00
+- 6990 HK: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T08:31:16.406275+09:00
+- 207940 KS: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T08:31:16.406275+09:00
+- ARWR: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T08:31:16.406275+09:00
+- RNA: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T08:31:16.406275+09:00
+- BAYN: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T08:31:16.406275+09:00
+- 4568 JP: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T08:31:16.406275+09:00
+- EXEL: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T08:31:16.406275+09:00
+- GENENTECH: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T08:31:16.406275+09:00
+- GRF: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T08:31:16.406275+09:00
+- IONS: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T08:31:16.406275+09:00
+- JNANA: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T08:31:16.406275+09:00
+- HLUN: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T08:31:16.406275+09:00
+- NBIX: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T08:31:16.406275+09:00
+- REATA: 2026-12-04T05:30:00+09:00 ～ 2026-12-05T08:31:16.406275+09:00
 
 ## SEC添付資料の先行取得履歴（今回未再確認・補完のみ）
 - SMMT | 提出日 2026-11-30 | 確認時刻 2026-12-03T06:34:50.636435+09:00 | run 46918725359 | EX-99.1 | https://www.sec.gov/Archives/edgar/data/1599298/000159929826000097/a2026_prx1130xharmoni-3s.htm
