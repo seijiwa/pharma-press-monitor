@@ -1373,6 +1373,27 @@
         "scripts/pharma71_unified_mail.py",
         "tests_mail/test_unified_mail.py"
       ]
+    },
+    {
+      "id": "R014",
+      "type": "result",
+      "plan_id": "M014",
+      "scope": "unified71",
+      "families": [
+        "coverage",
+        "delivery",
+        "dedupe",
+        "parser",
+        "testing"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/commit/c4dd214ed4c70aa78266ebd1a897b4d3517dc514",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/47704578340",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/47690000868"
+      ],
+      "measurements": "Three new isolated regression tests passed in local Python using the candidate function excerpts, including exact category URL exclusion, bounded older receipts and duplicate suppression. PR 68 maintenance preflight and regression jobs passed at commit c4dd214. Dec 7 verified actual Gmail receipt 06:23:31 JST with 71 rows and 10/10 article URLs; 40/68 independent continuity. Public branch ruleset requires App 5973304's Maintenance ledger gate. The PR was blocked and the App check was absent.",
+      "remaining": "Full repository test execution blocked by unavailable DNS/network in local environment. The protected pull_request_target workflow has recent startup failures without job logs; no authenticated admin settings access or proof of required App check. Do not merge before required check and full regression validation. No collector coverage change, no production mail or 46 changes. Seven-day recovery intentionally allows prior-day repeats because the normal GitHub sender cannot verify Gmail receipt."
     }
   ]
 }
