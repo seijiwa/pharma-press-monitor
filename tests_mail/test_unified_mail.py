@@ -200,3 +200,47 @@ class TestFreshness(unittest.TestCase):
         self.assertIn('今回未再確認',text)
         self.assertNotIn('example.org',text)
         self.assertNotIn(url,'\n'.join(sec_history_lines(a,now,{('LLY',url)})))
+
+
+class TestMissedDayRecovery(unittest.TestCase):
+    def test_recovery_interval_boundary_dedupe_and_category(self):
+        from pharma71_unified_mail import rolling_originals,is_release_original
+        now=datetime(2026,12,7,5,24,tzinfo=ZoneInfo('Asia/Tokyo'))
+        def item(url,stamp,confirmed=True):
+            return {'url':url,'original_confirmed':confirmed,'receipt':{'fetched_jst':stamp},'original_title':'fixture'}
+        old=item('https://example.org/missed','2026-12-03T00:00:00+09:00')
+        boundary=item('https://example.org/boundary','2026-12-06T05:10:00+09:00')
+        current=item('https://example.org/current','2026-12-06T05:11:00+09:00')
+        stale=item('https://example.org/stale','2026-11-30T05:24:00+09:00')
+        future=item('https://example.org/future','2026-12-07T05:25:00+09:00')
+        unknown=item('https://example.org/unknown','2026-12-03T00:00:00')
+        category=item('https://www.jnj.com/media-center/press-releases/medical-technologies/?foo=1#section','2026-12-03T00:00:00+09:00')
+        article=item('https://www.jnj.com/media-center/press-releases/medical-technologies-product-release','2026-12-03T00:00:00+09:00')
+        self.assertFalse(is_release_original('JNJ',category))
+        self.assertTrue(is_release_original('JNJ',article))
+        with tempfile.TemporaryDirectory() as t:
+            (Path(t)/'verified_original_history.json').write_text(json.dumps({'LLY':[old,old,boundary,current,stale,future,unknown],'JNJ':[category,article]}))
+            seen=set()
+            self.assertEqual([r[2]['url'] for r in rolling_originals(t,now,seen)],[current['url']])
+            self.assertEqual(set(r[2]['url'] for r in rolling_originals(t,now,seen,recovery=True)),{old['url'],boundary['url'],article['url']})
+            self.assertEqual(rolling_originals(t,now,seen,recovery=True),[])
+
+    def test_unavailable_audit_has_older_recovery_section(self):
+        from pharma71_unified_mail import unavailable_section
+        now=datetime(2026,12,7,5,24,tzinfo=ZoneInfo('Asia/Tokyo'))
+        with tempfile.TemporaryDirectory() as t:
+            q=Path(t)
+            release={'original_confirmed':True,'url':'https://example.org/missed','receipt':{'fetched_jst':'2026-12-03T00:00:00+09:00'},'original_title':'fixture'}
+            (q/'verified_original_history.json').write_text(json.dumps({'LLY':[release,release]}))
+            body=unavailable_section(now,q,q/'missing.csv','test')
+            self.assertIn('過去7日間の欠配対策補完',body)
+            self.assertIn('実受信・過去メール本文はこの送信経路では未照合',body)
+            self.assertEqual(body.count(release['url']),1)
+
+    def test_recovery_lines_respect_current_url_dedupe(self):
+        from pharma71_unified_mail import recovery_lines
+        now=datetime(2026,12,7,5,24,tzinfo=ZoneInfo('Asia/Tokyo'))
+        with tempfile.TemporaryDirectory() as t:
+            p={'original_confirmed':True,'url':'https://example.org/seen','receipt':{'fetched_jst':'2026-12-03T00:00:00+09:00'}}
+            (Path(t)/'verified_original_history.json').write_text(json.dumps({'LLY':[p]}))
+            self.assertNotIn(p['url'],'\n'.join(recovery_lines(t,now,{p['url']})))

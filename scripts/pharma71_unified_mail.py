@@ -81,17 +81,26 @@ def validate_scope_counts(scope,passed):
         if r['scope']!='HISTORICAL_PARENT' or r['newsroom_period_verified']:
             raise ValueError('INTEGRATED_SCOPE_MISMATCH')
 
-def rolling_originals(root,now,seen,warnings=None):
+def is_release_original(ticker,p):
+    """Reject the observed J&J category page, not articles below the same prefix."""
+    if p.get('original_confirmed') is not True or not p.get('url'):return False
+    url=urlparse(p['url'])
+    return not (ticker=='JNJ' and url.hostname in ('www.jnj.com','jnj.com')
+                and url.path.rstrip('/')=='/media-center/press-releases/medical-technologies')
+
+def rolling_originals(root,now,seen,warnings=None,*,recovery=False):
     """Retain first observations across multiple collection runs. Date-only
     publications are not represented as exact publication timestamps."""
     history=json.loads((Path(root)/'verified_original_history.json').read_text(encoding='utf-8'))
     if not isinstance(history,dict):raise ValueError('invalid original history')
     # Include the 20-minute gap between yesterday's earliest allowed send and nominal cutoff.
     cutoff=(now-timedelta(days=1)).replace(hour=5,minute=10,second=0,microsecond=0)
+    lower=now-timedelta(days=7) if recovery else cutoff
+    upper=cutoff if recovery else now
     rows=[]
     for ticker,items in history.items():
         for p in items:
-            if p.get('original_confirmed') is not True or not p.get('url') or p['url'] in seen:continue
+            if not is_release_original(ticker,p) or p['url'] in seen:continue
             stamp=p.get('receipt',{}).get('fetched_jst')
             if not stamp:continue
             try:
@@ -101,10 +110,26 @@ def rolling_originals(root,now,seen,warnings=None):
                 if warnings is not None:warnings.append(ticker)
                 continue
             dt=dt.astimezone(TOKYO)
-            if cutoff<dt<=now:
+            if lower<dt<=upper:
                 rows.append((dt,ticker,p))
                 seen.add(p['url'])
     return sorted(rows,key=lambda x:x[0],reverse=True)
+
+def recovery_lines(root,now,seen):
+    # The normal GitHub sender has no Gmail receipt access. Always preserve the
+    # bounded older history in a separate section rather than assume delivery.
+    lines=['','【過去7日間の欠配対策補完（前日05:10以前・再掲可能性あり）】',
+           'Gmailの実受信・過去メール本文はこの送信経路では未照合。新規発表・未配信とは断定しません。']
+    try:
+        warnings=[]
+        rows=rolling_originals(root,now,seen,warnings,recovery=True)
+        if warnings:lines.append('一部履歴の確認時刻不正: '+', '.join(sorted(set(warnings))))
+        for dt,ticker,p in rows:
+            lines.append(f'・{ticker} | 初回確認 {dt:%m/%d %H:%M} JST | 発表日 {p.get("published_date")} | {p.get("original_title")}\n  {p["url"]}')
+        if not rows:lines.append('今回分・前日以降と重複しない補完原文なし（保存履歴内のみ）。')
+    except (OSError,ValueError,TypeError,KeyError,AttributeError):
+        lines.append('過去7日間の原文履歴未確認。')
+    return lines
 
 def sec_history_lines(a,now,seen):
     lines=['','【先行取得SEC添付資料（今回未再確認・補完のみ）】']
@@ -131,15 +156,17 @@ def sec_history_lines(a,now,seen):
 def unavailable_section(now,root,csv_path,reason):
     lines=[f'統合監査: 当日分の検証済み結果を取得できませんでした ({reason})。発表なしとは判定しません。',
            '【取得済み原文の履歴（当日監査未確認、前日05:10以降の初回確認・再掲可能性あり）】']
+    seen=set()
     try:
         warnings=[]
-        rows=rolling_originals(root,now,set(),warnings)
+        rows=rolling_originals(root,now,seen,warnings)
         if warnings:lines.append('一部履歴の確認時刻不正: '+', '.join(sorted(set(warnings))))
         for stamp,ticker,p in rows:
             lines.append(f'・{ticker} | 初回確認 {stamp:%m/%d %H:%M} JST | 発表日 {p.get("published_date")} | {p.get("original_title")}\n  {p["url"]}')
         if not rows:lines.append('該当原文なし（保存履歴の範囲のみ）。')
     except (OSError,ValueError,TypeError,KeyError,AttributeError):
         lines.append('原文履歴未確認。')
+    lines.extend(recovery_lines(root,now,seen))
     try:
         old=json.loads((Path(root)/'audit.json').read_text(encoding='utf-8'))
         lines.extend(sec_history_lines(old,now,set()))
@@ -199,7 +226,7 @@ def section(now,root='unified-staging/data/pharma71_unified',csv_path='companies
     seen=set()
     for e in a['entries']:
         for p in e.get('primary_releases',[]):
-            if p.get('original_confirmed') is not True or not p.get('url') or p['url'] in seen:continue
+            if not is_release_original(e['ticker'],p) or p['url'] in seen:continue
             seen.add(p['url']);lines.append(f'・{e["ticker"]} | {p.get("new_status","新規性未判定")} | {p.get("published_date")} | {p.get("original_title")}\n  {p["url"]}')
     if not seen:lines.append('今回取得分の確認原文0件。未確認企業で発表がないことを意味しません。')
     lines+=['','【前日05:10以降に初回確認した原文（先行取得分を含む、再掲可能性あり）】','確認時刻を基準とした履歴です。発表日がそれ以前のものもあり、新規発表とは限りません。']
@@ -212,6 +239,7 @@ def section(now,root='unified-staging/data/pharma71_unified',csv_path='companies
         if not earlier:lines.append('今回分以外の該当する確認原文なし（履歴内のみ）。')
     except (OSError,ValueError,TypeError,KeyError,AttributeError):
         lines.append('取得履歴未確認。先行取得分の完全性を保証できません。')
+    lines.extend(recovery_lines(root,now,seen))
     lines.append('以下の企業別期間判定は最新取得分の比較期間であり、前回配信以降全体の網羅性ではありません。')
     lines+=['','【SEC提出書類・原文添付資料（会社発表とは別）】']
     sec_seen=set()
