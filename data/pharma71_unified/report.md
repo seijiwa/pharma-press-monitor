@@ -1,13 +1,15 @@
-# 製薬公式監視 2026-12-06【暫定・未確認31社】
+# 製薬公式監視 2026-12-07【暫定・未確認31社】
 
-- レポート日付(JST): 2026-12-06T10:15:19.745459+09:00
+- レポート日付(JST): 2026-12-07T04:28:47.858343+09:00
 - 対象71社 / 直接取得試行記録 71社 / 期間網羅確認 40社 / 未確認 31社
-- 一次原文で確認した発表: 9件 / 新規、既報、初回観測を別々に表示
+- 一次原文で確認した発表: 11件 / 新規、既報、初回観測を別々に表示
 - 収集エンジン: GitHub Pharma71 unified staging / 構造QAコード: 実行済み（エラー0件） / 期間網羅QA: 未達
-- キャッシュ疑い: 2社
+- キャッシュ疑い: 3社
 - 注意: 未確認は「新規発表なし」を意味しない。GitHub上の直接HTTP収集はweb.openのクロールキャッシュとは別。
 
 ## 一次原文が確認できた発表（一覧QA不合格でも保持）
+- HLUN | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-04 | Lundbeck presents new clinical trial data and highlights broad DEE representation in the DEEp OCEAN Phase III population at AES 2026 | https://news.cision.com/h--lundbeck-a-s/r/lundbeck-presents-new-clinical-trial-data-and-highlights-broad-dee-representation-in-the-deep-ocean-,c4433105
+  原文要旨: Lundbeck presents new clinical trial data and highlights broad DEE representation in the DEEp OCEAN Phase III population at AES 2026 Fri, Dec 04, 2026 17:00 CET Report this content DEEp OCEAN baseline data highlight the breadth and diversity of the 367-participant Phase III popul
 - JNJ | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-03 | Medical technology press releases | Johnson & Johnson | https://www.jnj.com/media-center/press-releases/medical-technologies
   原文要旨: Medical technologies Medical technologies December 3, 2026 Johnson & Johnson Launches MONARCH™ Platform for Urology in the U.S.; First Commercial Cases Completed The MONARCH Platform for Urology is the first integrated flexible robotic platform for endourology cleared to provide 
 - JNJ | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-03 | Johnson & Johnson Launches MONARCH™ Platform for Urology in the U.S.; First Commercial Cases Completed | https://www.jnj.com/media-center/press-releases/johnson-johnson-launches-monarch-platform-for-urology-in-the-u-s-first-commercial-cases-completed
@@ -16,6 +18,8 @@
   原文要旨: New Brunswick, N.J. (December 2, 2026) /PRNewswire/ – Johnson & Johnson (NYSE: JNJ) today announced new two-year results from Cohort 4 of the Phase 2b SunRISe-1 study evaluating INLEXZO (gemcitabine intravesical system) in patients with Bacillus Calmette-Guérin (BCG)-unresponsive
 - JNJ | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-03 | Johnson & Johnson reports statistically significant improvement in disease-free survival with erda-iDRS, the first locally delivered targeted therapy in intermediate-risk bladder cancer | https://www.jnj.com/media-center/press-releases/johnson-johnson-reports-statistically-significant-improvement-in-disease-free-survival-with-erda-idrs-the-first-locally-delivered-targeted-therapy-in-intermediate-risk-bladder-cancer
   原文要旨: New Brunswick, N.J. (December 3, 2026) /PRNewswire/ – Johnson & Johnson (NYSE: JNJ) today announced positive topline results from the Phase 3 MoonRISe-1 study evaluating investigational erdafitinib intravesical drug-releasing system (erda-iDRS) in patients with fibroblast growth 
+- HLUN | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-03 | Lundbeck advances PACAP-targeting bocunebart into Phase 3 with ESTABLISH trials in chronic migraine | https://news.cision.com/h--lundbeck-a-s/r/lundbeck-advances-pacap-targeting-bocunebart-into-phase-3-with-establish-trials-in-chronic-migraine,c4431718
+  原文要旨: Lundbeck advances PACAP-targeting bocunebart into Phase 3 with ESTABLISH trials in chronic migraine Thu, Dec 03, 2026 09:00 CET Report this content Phase 3 development initiated for investigational bocunebart, the first PACAP-targeting biologic to reach this stage of clinical dev
 - JNJ | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-02 | Inaugural TIME + Johnson & Johnson Healthcare Champion of the Year Announced | https://www.jnj.com/media-center/press-releases/inaugural-time-johnson-johnson-healthcare-champion-of-the-year-announced
   原文要旨: New Brunswick, N.J., (December 2, 2026) – Johnson & Johnson today announced that Matt Ostroff, an advanced practice nurse practitioner at St. Joseph’s Health in New Jersey, has been named the inaugural Healthcare Champion of the Year. The branded award recognizes Ostroff’s pionee
 - JNJ | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-01 | Johnson & Johnson Announces New Manufacturing and R&D Investments as Part of its Unprecedented $55B U.S. Commitment | https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-new-manufacturing-and-r-d-investments-as-part-of-its-unprecedented-55b-u-s-commitment
@@ -94,7 +98,7 @@
 |IONS|未確認|失敗|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
 |JNANA|未確認|成功|2026-10-15|True|HISTORICAL_PARENT_SCOPE_NOT_INDEPENDENT|
 |4151 JP|なし|成功|2026-09-01|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|HLUN|未確認|失敗|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
+|HLUN|未確認|成功|null|False|STALE_CACHE_OR_SOURCE_DIVERGENCE|
 |LUPIN|なし|成功|2026-12-03|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |NBIX|未確認|成功|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
 |REATA|未確認|失敗|null|False|HISTORICAL_PARENT_SCOPE_NOT_INDEPENDENT|
@@ -107,7 +111,7 @@
 - 構造上のエラーなし。期間網羅の達成とは別。
 
 ## SEC規制開示（独立補完経路・公式ニュース一覧の網羅判定とは別）
-- 状態: COLLECTION_FINISHED / SEC対象マッピング 50 / 開示期間確認 50 / 未確認 0 / 開示 11件 / 原文添付資料 4件
+- 状態: COLLECTION_FINISHED / SEC対象マッピング 50 / 開示期間確認 50 / 未確認 0 / 開示 6件 / 原文添付資料 3件
 |Ticker|SEC判定|開示件数|確認済み添付資料|
 |---|---|---:|---:|
 |LLY|FILING_METADATA_RETRIEVED|0|0|
@@ -121,9 +125,9 @@
 |PFE|FILING_METADATA_RETRIEVED|0|0|
 |REGN|FILING_METADATA_RETRIEVED|0|0|
 |AZN|FILING_METADATA_RETRIEVED|0|0|
-|GSK|FILING_METADATA_RETRIEVED|2|0|
+|GSK|FILING_METADATA_RETRIEVED|1|0|
 |NOVN|FILING_METADATA_RETRIEVED|0|0|
-|NOVOB|FILING_METADATA_RETRIEVED|1|0|
+|NOVOB|FILING_METADATA_RETRIEVED|0|0|
 |ROP|NO_CURRENT_SEC_TICKER_MAPPING|0|0|
 |SAN|FILING_METADATA_RETRIEVED|0|0|
 |GALD|FILING_METADATA_RETRIEVED|0|0|
@@ -140,7 +144,7 @@
 |ZEAL|FILING_METADATA_RETRIEVED|0|0|
 |SUPN|FILING_METADATA_RETRIEVED|0|0|
 |ALMS|FILING_METADATA_RETRIEVED|0|0|
-|HRMY|FILING_METADATA_RETRIEVED|1|1|
+|HRMY|FILING_METADATA_RETRIEVED|0|0|
 |HIMS|FILING_METADATA_RETRIEVED|0|0|
 |RVMD|FILING_METADATA_RETRIEVED|0|0|
 |SRRK|FILING_METADATA_RETRIEVED|0|0|
@@ -164,7 +168,7 @@
 |CSL|FILING_METADATA_RETRIEVED|0|0|
 |CATALENT|NO_CURRENT_SEC_TICKER_MAPPING|0|0|
 |4568 JP|NO_CURRENT_SEC_TICKER_MAPPING|0|0|
-|ENTA|FILING_METADATA_RETRIEVED|1|0|
+|ENTA|FILING_METADATA_RETRIEVED|0|0|
 |EXEL|FILING_METADATA_RETRIEVED|0|0|
 |FUJIFILM-CDMO|NO_CURRENT_SEC_TICKER_MAPPING|0|0|
 |FRE|FILING_METADATA_RETRIEVED|0|0|
@@ -180,10 +184,9 @@
 |4536 JP|NO_CURRENT_SEC_TICKER_MAPPING|0|0|
 |4506 JP|NO_CURRENT_SEC_TICKER_MAPPING|0|0|
 |TEVA|FILING_METADATA_RETRIEVED|0|0|
-|RARE|FILING_METADATA_RETRIEVED|1|0|
+|RARE|FILING_METADATA_RETRIEVED|0|0|
 
 ### SECで確認した添付資料（公開日は提出日と区別）
-- HRMY | 提出日 2026-12-03 | EX-99.1 | https://www.sec.gov/Archives/edgar/data/1802665/000110465926134108/hrmy-ex99d1.htm
 - ALVO | 提出日 2026-12-04 | PRESS RELEASE | https://www.sec.gov/Archives/edgar/data/1898416/000117184326007910/exh_991.htm
 - ALVO | 提出日 2026-12-04 | PRESS RELEASE | https://www.sec.gov/Archives/edgar/data/1898416/000117184326007905/exh_991.htm
 - ALVO | 提出日 2026-12-04 | PRESS RELEASE | https://www.sec.gov/Archives/edgar/data/1898416/000117184326007899/exh_991.htm
@@ -285,42 +288,43 @@
 - JNANA: 親会社 Otsuka / PARENT_LISTING_VERIFIED_KEYWORD_SCOPE_LIMITED / 原文候補 0件 / SEC添付資料内の関連候補 0件
 
 ## 前回朝05:30から今回取得基準時刻までの公式一覧期間連結
-- 2026-12-05T05:30:00+09:00 ～ 2026-12-06T10:15:19.745459+09:00 / 連続確認 40 / 未確認区間あり 31
+- 2026-12-06T05:30:00+09:00 ～ 2026-12-07T04:28:47.858343+09:00 / 連続確認 40 / 未確認区間あり 31
 - 過去監査の復元記録に依存しない連続確認: 40社。復元した監査記録の原文は再照合していない。
 - SEC・親会社限定確認はこの網羅率に加算しない。取得基準時刻から実配信までの区間は未確認。
-- BIIB: 2026-12-05T11:06:35.558312+09:00 ～ 2026-12-06T10:15:19.745459+09:00
-- JNJ: 2026-12-05T05:30:00+09:00 ～ 2026-12-06T10:15:19.745459+09:00
-- PFE: 2026-12-05T05:30:00+09:00 ～ 2026-12-06T10:15:19.745459+09:00
-- REGN: 2026-12-05T11:06:35.558312+09:00 ～ 2026-12-06T10:15:19.745459+09:00
-- GSK: 2026-12-05T05:30:00+09:00 ～ 2026-12-06T10:15:19.745459+09:00
-- NOVOB: 2026-12-05T05:30:00+09:00 ～ 2026-12-06T10:15:19.745459+09:00
-- SAN: 2026-12-05T05:30:00+09:00 ～ 2026-12-06T10:15:19.745459+09:00
-- LONN: 2026-12-05T05:30:00+09:00 ～ 2026-12-06T10:15:19.745459+09:00
-- VRTX: 2026-12-05T11:06:35.558312+09:00 ～ 2026-12-06T10:15:19.745459+09:00
-- KURA: 2026-12-05T11:06:35.558312+09:00 ～ 2026-12-06T10:15:19.745459+09:00
-- SUPN: 2026-12-05T11:06:35.558312+09:00 ～ 2026-12-06T10:15:19.745459+09:00
-- HRMY: 2026-12-05T11:06:35.558312+09:00 ～ 2026-12-06T10:15:19.745459+09:00
-- RVMD: 2026-12-05T05:30:00+09:00 ～ 2026-12-06T10:15:19.745459+09:00
-- ERAS: 2026-12-05T11:06:35.558312+09:00 ～ 2026-12-06T10:15:19.745459+09:00
-- CGEM: 2026-12-05T11:06:35.558312+09:00 ～ 2026-12-06T10:15:19.745459+09:00
-- GPCR: 2026-12-05T11:06:35.558312+09:00 ～ 2026-12-06T10:15:19.745459+09:00
-- DNLI: 2026-12-05T11:06:35.558312+09:00 ～ 2026-12-06T10:15:19.745459+09:00
-- 6990 HK: 2026-12-05T05:30:00+09:00 ～ 2026-12-06T10:15:19.745459+09:00
-- 207940 KS: 2026-12-05T05:30:00+09:00 ～ 2026-12-06T10:15:19.745459+09:00
-- ARWR: 2026-12-05T05:30:00+09:00 ～ 2026-12-06T10:15:19.745459+09:00
-- RNA: 2026-12-05T05:30:00+09:00 ～ 2026-12-06T10:15:19.745459+09:00
-- BAYN: 2026-12-05T05:30:00+09:00 ～ 2026-12-06T10:15:19.745459+09:00
-- 4568 JP: 2026-12-05T05:30:00+09:00 ～ 2026-12-06T10:15:19.745459+09:00
-- EXEL: 2026-12-05T11:06:35.558312+09:00 ～ 2026-12-06T10:15:19.745459+09:00
-- GENENTECH: 2026-12-05T05:30:00+09:00 ～ 2026-12-06T10:15:19.745459+09:00
-- GRF: 2026-12-05T05:30:00+09:00 ～ 2026-12-06T10:15:19.745459+09:00
-- IONS: 2026-12-05T11:06:35.558312+09:00 ～ 2026-12-06T10:15:19.745459+09:00
-- JNANA: 2026-12-05T05:30:00+09:00 ～ 2026-12-06T10:15:19.745459+09:00
-- HLUN: 2026-12-05T05:30:00+09:00 ～ 2026-12-06T10:15:19.745459+09:00
-- NBIX: 2026-12-05T11:06:35.558312+09:00 ～ 2026-12-06T10:15:19.745459+09:00
-- REATA: 2026-12-05T05:30:00+09:00 ～ 2026-12-06T10:15:19.745459+09:00
+- BIIB: 2026-12-06T05:30:00+09:00 ～ 2026-12-07T04:28:47.858343+09:00
+- JNJ: 2026-12-06T05:30:00+09:00 ～ 2026-12-07T04:28:47.858343+09:00
+- PFE: 2026-12-06T05:30:00+09:00 ～ 2026-12-07T04:28:47.858343+09:00
+- REGN: 2026-12-06T05:30:00+09:00 ～ 2026-12-07T04:28:47.858343+09:00
+- GSK: 2026-12-06T05:30:00+09:00 ～ 2026-12-07T04:28:47.858343+09:00
+- NOVOB: 2026-12-06T05:30:00+09:00 ～ 2026-12-07T04:28:47.858343+09:00
+- SAN: 2026-12-06T05:30:00+09:00 ～ 2026-12-07T04:28:47.858343+09:00
+- LONN: 2026-12-06T05:30:00+09:00 ～ 2026-12-07T04:28:47.858343+09:00
+- VRTX: 2026-12-06T05:30:00+09:00 ～ 2026-12-07T04:28:47.858343+09:00
+- KURA: 2026-12-06T05:30:00+09:00 ～ 2026-12-07T04:28:47.858343+09:00
+- SUPN: 2026-12-06T05:30:00+09:00 ～ 2026-12-07T04:28:47.858343+09:00
+- HRMY: 2026-12-06T05:30:00+09:00 ～ 2026-12-07T04:28:47.858343+09:00
+- RVMD: 2026-12-06T05:30:00+09:00 ～ 2026-12-07T04:28:47.858343+09:00
+- ERAS: 2026-12-06T05:30:00+09:00 ～ 2026-12-07T04:28:47.858343+09:00
+- CGEM: 2026-12-06T05:30:00+09:00 ～ 2026-12-07T04:28:47.858343+09:00
+- GPCR: 2026-12-06T05:30:00+09:00 ～ 2026-12-07T04:28:47.858343+09:00
+- DNLI: 2026-12-06T05:30:00+09:00 ～ 2026-12-07T04:28:47.858343+09:00
+- 6990 HK: 2026-12-06T05:30:00+09:00 ～ 2026-12-07T04:28:47.858343+09:00
+- 207940 KS: 2026-12-06T05:30:00+09:00 ～ 2026-12-07T04:28:47.858343+09:00
+- ARWR: 2026-12-06T05:30:00+09:00 ～ 2026-12-07T04:28:47.858343+09:00
+- RNA: 2026-12-06T05:30:00+09:00 ～ 2026-12-07T04:28:47.858343+09:00
+- BAYN: 2026-12-06T05:30:00+09:00 ～ 2026-12-07T04:28:47.858343+09:00
+- 4568 JP: 2026-12-06T05:30:00+09:00 ～ 2026-12-07T04:28:47.858343+09:00
+- EXEL: 2026-12-06T05:30:00+09:00 ～ 2026-12-07T04:28:47.858343+09:00
+- GENENTECH: 2026-12-06T05:30:00+09:00 ～ 2026-12-07T04:28:47.858343+09:00
+- GRF: 2026-12-06T05:30:00+09:00 ～ 2026-12-07T04:28:47.858343+09:00
+- IONS: 2026-12-06T05:30:00+09:00 ～ 2026-12-07T04:28:47.858343+09:00
+- JNANA: 2026-12-06T05:30:00+09:00 ～ 2026-12-07T04:28:47.858343+09:00
+- HLUN: 2026-12-06T05:30:00+09:00 ～ 2026-12-07T04:28:47.858343+09:00
+- NBIX: 2026-12-06T05:30:00+09:00 ～ 2026-12-07T04:28:47.858343+09:00
+- REATA: 2026-12-06T05:30:00+09:00 ～ 2026-12-07T04:28:47.858343+09:00
 
 ## SEC添付資料の先行取得履歴（今回未再確認・補完のみ）
+- HRMY | 提出日 2026-12-03 | 確認時刻 2026-12-06T10:15:01.258568+09:00 | run 47591950496 | EX-99.1 | https://www.sec.gov/Archives/edgar/data/1802665/000110465926134108/hrmy-ex99d1.htm
 - SUPN | 提出日 2026-12-02 | 確認時刻 2026-12-05T11:06:14.330747+09:00 | run 47465254669 | EX-99.1 | https://www.sec.gov/Archives/edgar/data/1625297/000162529726000038/ex991projecteasel.htm
 - SMMT | 提出日 2026-11-30 | 確認時刻 2026-12-03T06:34:50.636435+09:00 | run 46918725359 | EX-99.1 | https://www.sec.gov/Archives/edgar/data/1599298/000159929826000097/a2026_prx1130xharmoni-3s.htm
 - SMMT | 提出日 2026-11-30 | 確認時刻 2026-12-03T06:34:51.272222+09:00 | run 46918725359 | EX-99.2 | https://www.sec.gov/Archives/edgar/data/1599298/000159929826000097/a20261130h-3updatecallde.htm
