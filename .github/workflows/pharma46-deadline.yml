@@ -7,6 +7,7 @@ on:
     paths:
       - '.github/workflows/pharma46-deadline.yml'
       - 'pharma46/deadline.py'
+      - 'pharma46/artifact_handoff.py'
       - 'pharma46/delivery.py'
   schedule:
     - cron: '12 20 * * *' # 05:12 JST
@@ -14,6 +15,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   deadline:
@@ -28,6 +30,8 @@ jobs:
           python-version: '3.12'
       - run: pip install -r requirements-pharma46.txt
       - name: Generate deadline preview (no mail)
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python -m pharma46.deadline
       - uses: actions/upload-artifact@v4
         if: always()
@@ -39,6 +43,7 @@ jobs:
     if: github.event_name == 'schedule' && vars.PHARMA46_DEADLINE_DELIVERY != 'false' && vars.PHARMA_ENABLE_DELIVERY != 'false'
     permissions:
       contents: write
+      actions: read
     concurrency:
       group: pharma46-deadline-send
       cancel-in-progress: false

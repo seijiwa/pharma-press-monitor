@@ -1295,6 +1295,106 @@
         "pharma46/engine.py",
         "tests_pharma46/test_report_handoff.py"
       ]
+    },
+    {
+      "id": "M014",
+      "type": "plan",
+      "scope": "pharma46",
+      "families": [
+        "persistence",
+        "delivery",
+        "schedule",
+        "testing",
+        "coverage"
+      ],
+      "base_ledger": "2a2d2e000cdbf9e66f2c757307c321e62440a022",
+      "reviewed": [
+        "H001",
+        "H002",
+        "H003",
+        "H004",
+        "H005",
+        "H006",
+        "H007",
+        "I001",
+        "I002",
+        "I003",
+        "M001",
+        "R001",
+        "M002",
+        "R002",
+        "M003",
+        "M004",
+        "R003",
+        "R004",
+        "M005",
+        "R005",
+        "M007",
+        "R007",
+        "M008",
+        "R008",
+        "M009",
+        "R009",
+        "M010",
+        "R010",
+        "M011",
+        "R011",
+        "M012",
+        "R012",
+        "M013"
+      ],
+      "prior_failure": "H003/H004 and M003/M004 kept delivery readers on main; M010 triggers collection; M013 enriched the main report and instructed fallback but did not remove this dependency. Dec 11 run 48753947514 and Dec 12 run 48857137527 each attempted 46, verified 21, uploaded evidence, then publish failed with No trusted gate result within 180 seconds. Dec 12 trusted gate run 48857611666 was startup_failure with zero jobs. Exact retained staged snapshot and late recovery demonstrate that data existed despite main 404. No full morning success is established.",
+      "new_mechanism": "Read-only consumer of immutable GitHub artifacts from the independent main collector, not another scheduler, publisher, URL or prompt change. Verify run provenance, collector and upload steps, repository and main ref, artifact name/ID/digest/ZIP contents, fixed order, source scope, date/time and evidence/QA. Reuse render and continuity rules; invalid artifact stays unknown. Implement and test in isolated branch; proposed integration only existing deadline reader and actions:read permission. No bypass of main protection, no baseline update from fallback, no real mail during PR. Do not close scheduler, coverage or publication incidents from this repair.",
+      "target": "A validated partial report remains usable when main publication fails; no unrelated run, stale data, digest mismatch, 71 scope, duplicate rows or future records enter. Retain valid main as preferred source and identify artifact provenance.",
+      "acceptance": "Replay actual Dec 11/12 ZIP archives with SHA256 digests when available; demonstrate main-only reader has no current audit and artifact reader accepts valid current snapshot. At least ten valid/negative cases: same-run duplicate artifact, stale/future, wrong repo/scope, malformed/duplicate ZIP paths, failed collect/upload, digest mismatch and no coverage promotion. PR checks and main gate before production. Actual timed delivery and 46/46 for three mornings remain separate acceptance. Record failures; no out-of-window mail or new sender.",
+      "cost": "Existing GitHub artifacts and runner only; no extra paid infrastructure or 71 changes.",
+      "files": [
+        "pharma46/artifact_handoff.py",
+        "pharma46/deadline.py",
+        "tests_pharma46/test_artifact_handoff.py",
+        ".github/workflows/pharma46-deadline.yml"
+      ],
+      "fingerprints": [
+        {
+          "company": "repository",
+          "route": "immutable-run-artifact",
+          "failure": "main-publication-gate-startup-failure",
+          "environment": "github-actions",
+          "mechanism": "digest-verified-artifact-deadline-reader"
+        }
+      ],
+      "comparisons": {},
+      "new_evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/48857137527",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/48857611666",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/48753947514",
+        "https://github.com/seijiwa/pharma-press-monitor/blob/a047e689781daf4a49ae64a0da998a23f21af0c1/data/pharma_monitor_2026-12-12_audit.json"
+      ]
+    },
+    {
+      "id": "R014",
+      "type": "result",
+      "plan_id": "M014",
+      "scope": "pharma46",
+      "families": [
+        "persistence",
+        "delivery",
+        "schedule",
+        "testing",
+        "coverage"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/48753947514",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/48857137527",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/48857611666",
+        "https://github.com/seijiwa/pharma-press-monitor/pull/87",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/bfc9a250e411a13c9dfa2624df78cb6bddac08e6",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/48880950134",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/48880950195"
+      ],
+      "measurements": "Actual artifact ZIP IDs 16504574569 and 16560957101 matched GitHub's SHA256; 89/89 and 91/91 unique raw evidence files matched the per-receipt digests, respectively. Decoder replay accepted the two archived 46-company audits with 21/46 engine-classified period coverage, 25 unconfirmed, 30 and 33 originals; Dec 11 replay was after the morning cutoff, Dec 12 was evaluated as of 05:12 JST. Isolated local module unit tests: 22 passed; local and committed module blob SHA identical. At tested PR head bfc9a250e411a13c9dfa2624df78cb6bddac08e6, GitHub Maintenance ledger preflight and regression tests and Pharma46 fixture/schema step all succeeded; live collector step was still running at readback. Both dates have the exact same 25 unconfirmed names; on Dec 12 11 had no listing receipts and an HTTP 403, 4 partial listing plus HTTP 403, and 10 partial listing without 403. The existing Railway service is 71 staging only, not a scheduled 46 service. No actual send or production cutover was attempted by this PR.",
+      "remaining": "Draft PR #87; trusted App gate and administrator exact-head approval for workflow file, live collector result, authenticated real API artifact discovery in the deadline job, normal receipt timing, main publication startup failure and 25 source completeness failures are unresolved. No production code merged; no additional paid infrastructure, new schedule, or 71 changes. Re-check CI on the ledger-only result commit. The ZIP validation proves integrity and carries over engine classifications; independent issuer scope, full interval continuity and coverage through the delivery cutoff are not established. Ten separate live runs and three successful mornings still required."
     }
   ]
 }
