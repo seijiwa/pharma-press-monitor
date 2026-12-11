@@ -125,3 +125,28 @@ def test_api_error_degrades_without_raising():
         def read(self,*args,**kwargs):raise RuntimeError('unavailable')
     got,status=find_artifact(DAY,NOW,ORDER,Bad())
     assert got is None and 'RuntimeError' in status
+
+
+def test_deadline_uses_artifact_without_main(tmp_path):
+    from pharma46.deadline import build_report
+    registry = {'companies': [{'ticker': t} for t in ORDER]}
+    client = FakeAPI()
+    a, m, r, j = example()
+    for row in a['entries']:
+        row.setdefault('stale_cache_status', None)
+        row.setdefault('tool_evidence_ref', None)
+        row.setdefault('pagination_complete', False)
+        row.setdefault('reason', 'fixture')
+    client.meta, client.run, client.jobs = m, r, j
+    client.blob = pack(a,m)
+    before = build_report(tmp_path, registry, NOW)
+    assert before[2]['period_verified'] == 0
+    def lookup(day, now, order):
+        return find_artifact(day, now, order, client)
+    _, body, summary = build_report(tmp_path, registry, NOW, artifact_lookup=lookup)
+    assert summary['period_verified'] == 1 and summary['unconfirmed'] == 45
+    assert '独立run 123 の成果物 456' in body
+    assert 'mainへの保存・基準更新は行っていません' in body
+    assert [line.split('|')[1] for line in body.splitlines()
+            if line.startswith('|') and line.split('|')[1] in ORDER] == ORDER
+    assert not list(tmp_path.iterdir())
