@@ -1371,6 +1371,26 @@
         "https://github.com/seijiwa/pharma-press-monitor/actions/runs/48881237980",
         "https://github.com/seijiwa/pharma-press-monitor/actions/runs/48933615100"
       ]
+    },
+    {
+      "id": "R015",
+      "type": "result",
+      "plan_id": "M015",
+      "scope": "pharma46",
+      "families": [
+        "parser",
+        "coverage",
+        "testing"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/48881237980",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/48954330126",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/48954330168",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/96d8087958f2cf9b21fab5fb053f6ed9709a470a"
+      ],
+      "measurements": "Baseline artifact 16570214931 SHA256 matched; re-extracted five unique BMY/PFE original receipts with matching raw hashes, release title/date/body, unchanged origin/title/date agreement and original index boundary/error/cache/order/load-more conditions. Other 71 original receipt observations did not match new routes. PR #88 exact head 96d8087958f2cf9b21fab5fb053f6ed9709a470a passed App gate and 58 fixture/schema tests; live run 48954330126 collected from 17:50:42 to 17:51:52 JST, 46 attempts, 35/46 verified, 11 unconfirmed, 59 unique originals, structural QA 0. ZIP artifact 16608072446 digest matched 7409a100083ed92a02fb0a3f1c73bbcc84351da9762bb198722778b4a7fef101. BMY 3 and PFE 2 originals verified and both complete dated listing and originals. IMNM independently recovered without code change. No previously verified issuer regressed in this one comparison. No mail requested.",
+      "remaining": "Full coverage fails as intended; JNJ,GSK,NOVOB,SAN,LONN,ZEAL,RVMD,ORKA,6990 HK,1801 HK,207940 KS remain unconfirmed. Reproducibility across times and production receipt unverified. Draft only; M014 exact-head approval on PR #87 preserved and main unchanged. Recheck on appended result head. Do not conflate after-cutoff PR data with production or loosen coverage. No extra infrastructure or 71 changes."
     }
   ]
 }
