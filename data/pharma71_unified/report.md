@@ -1,17 +1,13 @@
-# 製薬公式監視 2026-12-12【暫定・未確認23社】
+# 製薬公式監視 2026-12-12【暫定・未確認24社】
 
-- レポート日付(JST): 2026-12-12T18:53:40.934368+09:00
-- 対象71社 / 直接取得試行記録 71社 / 期間網羅確認 48社 / 未確認 23社
-- 一次原文で確認した発表: 21件 / 新規、既報、初回観測を別々に表示
+- レポート日付(JST): 2026-12-12T19:20:11.789598+09:00
+- 対象71社 / 直接取得試行記録 71社 / 期間網羅確認 47社 / 未確認 24社
+- 一次原文で確認した発表: 19件 / 新規、既報、初回観測を別々に表示
 - 収集エンジン: GitHub Pharma71 unified staging / 構造QAコード: 実行済み（エラー0件） / 期間網羅QA: 未達
-- キャッシュ疑い: 3社
+- キャッシュ疑い: 4社
 - 注意: 未確認は「新規発表なし」を意味しない。GitHub上の直接HTTP収集はweb.openのクロールキャッシュとは別。
 
 ## 一次原文が確認できた発表（一覧QA不合格でも保持）
-- REGN | UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN | 2026-12-11 | Pasatru® (garetosmab) Recommended for EU Approval by the CHMP to Prevent Heterotopic Ossification (HO) in Adults with Fibrodysplasia Ossificans Progressiva (FOP) | Regeneron Pharmaceuticals Inc. | https://investor.regeneron.com/news-releases/news-release-details/pasatrur-garetosmab-recommended-eu-approval-chmp-prevent
-  原文要旨: Pasatru® (garetosmab) Recommended for EU Approval by the CHMP to Prevent Heterotopic Ossification (HO) in Adults with Fibrodysplasia Ossificans Progressiva (FOP) December 11, 2026 at 6:00 AM EST PDF Version If approved, Pasatru would be the first and only approved therapy for FOP
-- LLY | UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN | 2026-12-11 | FDA approves Lilly's Foundayo (orforglipron), a once-daily GLP-1 pill, for adults with type 2 diabetes | Eli Lilly and Company | https://investor.lilly.com/news-releases/news-release-details/fda-approves-lillys-foundayo-orforglipron-once-daily-glp-1-pill
-  原文要旨: FDA approves Lilly's Foundayo (orforglipron), a once-daily GLP-1 pill, for adults with type 2 diabetes December 11, 2026 Facebook LinkedIn Twitter Mail PDF Version In two head-to-head Phase 3 trials in adults with type 2 diabetes, Foundayo 9 mg and 17.2 mg delivered superior A1C 
 - JNJ | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-10 | Johnson & Johnson receives FDA approval for TALVEY (talquetamab-tgvs) plus DARZALEX FASPRO (daratumumab and hyaluronidase-fihj), the first and only GPRC5D-targeted regimen, as early as second-line relapsed or refractory multiple myeloma | https://www.jnj.com/media-center/press-releases/johnson-johnson-receives-fda-approval-for-talvey-talquetamab-tgvs-plus-darzalex-faspro-daratumumab-and-hyaluronidase-fihj-the-first-and-only-gprc5d-targeted-regimen-as-early-as-second-line-relapsed-or-refractory-multiple-myeloma
   原文要旨: New Brunswick, N.J., (December 10, 2026 ) – Johnson & Johnson (NYSE:JNJ), a worldwide leader in multiple myeloma therapies, today announced the U.S. Food and Drug Administration (FDA) approved TALVEY (talquetamab-tgvs) in combination with DARZALEX FASPRO (daratumumab and hyaluron
 - JNJ | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-09 | Johnson & Johnson to Participate in the 45th Annual J.P. Morgan Healthcare Conference | https://www.jnj.com/media-center/press-releases/johnson-johnson-to-participate-in-the-45th-annual-j-p-morgan-healthcare-conference
@@ -55,16 +51,16 @@
 
 |Ticker|判定|一覧取得|最新記事|ページ網羅|原因|
 |---|---|---|---|---|---|
-|LLY|あり|成功|2026-12-11|True|COMPLETE_DATED_LISTING_AND_ORIGINALS|
+|LLY|なし|成功|2026-12-11|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |ABBV|なし|成功|2026-12-10|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |AMGN|なし|成功|2026-12-08|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |BIIB|なし|成功|2026-12-08|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|BMY|未確認|成功|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
+|BMY|未確認|成功|2026-12-10|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
 |GILD|なし|成功|2026-12-01|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |JNJ|未確認|成功|2026-12-10|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
 |MRK|なし|成功|2026-12-11|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |PFE|未確認|成功|2026-12-08|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
-|REGN|あり|成功|2026-12-11|True|COMPLETE_DATED_LISTING_AND_ORIGINALS|
+|REGN|なし|成功|2026-12-11|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |AZN|なし|成功|2026-12-08|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |GSK|未確認|成功|null|False|STALE_CACHE_OR_SOURCE_DIVERGENCE|
 |NOVN|なし|成功|2026-12-02|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
@@ -92,7 +88,7 @@
 |ORKA|未確認|成功|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
 |ERAS|なし|成功|2026-11-24|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |CGEM|なし|成功|2026-11-12|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|IMNM|なし|成功|2026-12-03|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
+|IMNM|未確認|成功|null|False|STALE_CACHE_OR_SOURCE_DIVERGENCE|
 |GPCR|なし|成功|2026-11-09|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |ALVO|なし|成功|2026-12-04|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |DNLI|なし|成功|2026-12-07|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
@@ -227,7 +223,7 @@
 - LONN: ARCHIVE_CANDIDATES_ONLY, 原文 0件
 
 ## 複数取得経路の統合監査（71対象、範囲別）
-- 独立企業 68 / 公式一覧確認 48 / SECのみ確認 12 / いずれも未確認 8
+- 独立企業 68 / 公式一覧確認 47 / SECのみ確認 13 / いずれも未確認 8
 - 買収済み監視対象 3 / 親会社一覧の限定確認 3 / 未確認 0
 - SECのみの確認は公式ニュースの不存在証明ではありません。
 |Ticker|監視範囲|判定|SEC|TDnet候補|HKEX候補|
@@ -269,7 +265,7 @@
 |ORKA|INDEPENDENT|SEC_WINDOW_ONLY_NEWSROOM_UNCONFIRMED|FILING_METADATA_RETRIEVED|0|0|
 |ERAS|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
 |CGEM|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
-|IMNM|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
+|IMNM|INDEPENDENT|SEC_WINDOW_ONLY_NEWSROOM_UNCONFIRMED|FILING_METADATA_RETRIEVED|0|0|
 |GPCR|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
 |ALVO|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
 |DNLI|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
@@ -308,32 +304,33 @@
 - JNANA: 親会社 Otsuka / PARENT_LISTING_VERIFIED_KEYWORD_SCOPE_LIMITED / 原文候補 0件 / SEC添付資料内の関連候補 0件
 
 ## 前回朝05:30から今回取得基準時刻までの公式一覧期間連結
-- 2026-12-11T05:30:00+09:00 ～ 2026-12-12T18:53:40.934368+09:00 / 連続確認 48 / 未確認区間あり 23
-- 過去監査の復元記録に依存しない連続確認: 48社。復元した監査記録の原文は再照合していない。
+- 2026-12-11T05:30:00+09:00 ～ 2026-12-12T19:20:11.789598+09:00 / 連続確認 47 / 未確認区間あり 24
+- 過去監査の復元記録に依存しない連続確認: 47社。復元した監査記録の原文は再照合していない。
 - SEC・親会社限定確認はこの網羅率に加算しない。取得基準時刻から実配信までの区間は未確認。
-- BMY: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T18:53:40.934368+09:00
-- JNJ: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T18:53:40.934368+09:00
-- PFE: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T18:53:40.934368+09:00
-- GSK: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T18:53:40.934368+09:00
-- NOVOB: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T18:53:40.934368+09:00
-- SAN: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T18:53:40.934368+09:00
-- LONN: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T18:53:40.934368+09:00
-- ZEAL: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T18:53:40.934368+09:00
-- RVMD: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T18:53:40.934368+09:00
-- ORKA: 2026-12-11T18:53:48.355179+09:00 ～ 2026-12-12T18:53:40.934368+09:00
-- 6990 HK: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T18:53:40.934368+09:00
-- 1801 HK: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T18:53:40.934368+09:00
-- 207940 KS: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T18:53:40.934368+09:00
-- ARWR: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T18:53:40.934368+09:00
-- RNA: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T18:53:40.934368+09:00
-- BAYN: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T18:53:40.934368+09:00
-- 4568 JP: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T18:53:40.934368+09:00
-- FRE: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T18:53:40.934368+09:00
-- GENENTECH: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T18:53:40.934368+09:00
-- GRF: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T18:53:40.934368+09:00
-- JNANA: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T18:53:40.934368+09:00
-- HLUN: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T18:53:40.934368+09:00
-- REATA: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T18:53:40.934368+09:00
+- BMY: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T19:20:11.789598+09:00
+- JNJ: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T19:20:11.789598+09:00
+- PFE: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T19:20:11.789598+09:00
+- GSK: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T19:20:11.789598+09:00
+- NOVOB: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T19:20:11.789598+09:00
+- SAN: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T19:20:11.789598+09:00
+- LONN: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T19:20:11.789598+09:00
+- ZEAL: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T19:20:11.789598+09:00
+- RVMD: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T19:20:11.789598+09:00
+- ORKA: 2026-12-11T18:53:48.355179+09:00 ～ 2026-12-12T19:20:11.789598+09:00
+- IMNM: 2026-12-12T18:53:40.934368+09:00 ～ 2026-12-12T19:20:11.789598+09:00
+- 6990 HK: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T19:20:11.789598+09:00
+- 1801 HK: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T19:20:11.789598+09:00
+- 207940 KS: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T19:20:11.789598+09:00
+- ARWR: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T19:20:11.789598+09:00
+- RNA: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T19:20:11.789598+09:00
+- BAYN: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T19:20:11.789598+09:00
+- 4568 JP: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T19:20:11.789598+09:00
+- FRE: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T19:20:11.789598+09:00
+- GENENTECH: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T19:20:11.789598+09:00
+- GRF: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T19:20:11.789598+09:00
+- JNANA: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T19:20:11.789598+09:00
+- HLUN: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T19:20:11.789598+09:00
+- REATA: 2026-12-11T05:30:00+09:00 ～ 2026-12-12T19:20:11.789598+09:00
 
 ## SEC添付資料の先行取得履歴（今回未再確認・補完のみ）
 - JNJ | 提出日 2026-12-08 | 確認時刻 2026-12-11T18:53:17.580470+09:00 | run 48758092372 | EX-99.1 | https://www.sec.gov/Archives/edgar/data/200406/000020040626000207/a2026ebrpressrelease1282.htm
