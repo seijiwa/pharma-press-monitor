@@ -308,7 +308,7 @@ def issuer_original_fields(url, soup):
                 'body_confirmed': False}
     title, date_text, body = [' '.join(nodes[0].get_text(' ', strip=True).split())
                               for nodes in fields]
-    published = parse_date(date_text)
+    published = parse_date(date_text) if len(DATE_RE.findall(date_text)) == 1 else None
     return {'url': url, 'title': title[:500], 'published_date': published,
             'body': body[:15000],
             'body_confirmed': bool(published and len(body) > 180 and len(title) > 12)}
