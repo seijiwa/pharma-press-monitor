@@ -1295,6 +1295,102 @@
         "pharma46/engine.py",
         "tests_pharma46/test_report_handoff.py"
       ]
+    },
+    {
+      "id": "M015",
+      "type": "plan",
+      "scope": "pharma46",
+      "families": [
+        "parser",
+        "coverage",
+        "testing"
+      ],
+      "base_ledger": "2a2d2e000cdbf9e66f2c757307c321e62440a022",
+      "reviewed": [
+        "H001",
+        "H002",
+        "H003",
+        "H004",
+        "H005",
+        "H006",
+        "H007",
+        "I001",
+        "I002",
+        "I003",
+        "M001",
+        "R001",
+        "M002",
+        "R002",
+        "M003",
+        "M004",
+        "R003",
+        "R004",
+        "M005",
+        "R005",
+        "M007",
+        "R007",
+        "M008",
+        "R008",
+        "M009",
+        "R009",
+        "M010",
+        "R010",
+        "M011",
+        "R011",
+        "M012",
+        "R012",
+        "M013"
+      ],
+      "prior_failure": "H001-H003 already tried generic company-specific extraction and alternative routes. Actual PR run 48881237980 had 32/46 coverage. Its archived artifact 16570214931 SHA256 matched; BMY exact official index reached baseline and three originals were rejected because published date was absent or an unrelated dividend payment date; PFE exact index reached baseline, two originals rejected because generic heading Article was chosen. Archived originals have unique observed release title/date/body triplets. No URL changes or threshold relaxation.",
+      "new_mechanism": "Only on exact observed issuer host and article path, use unique release-specific DOM title/date/body selectors as a single fail-closed triplet. Missing, conflicting, short, or invalid fields are rejected rather than using navigation or body date guesses. Existing listing date/title agreement, origin, body length, interval, QA and pagination requirements remain. Replay all five original HTML receipts and all other archived articles to detect unintended changes; add fixture regression tests including negative cases. Independent draft branch from main, leave approved M014 head untouched.",
+      "target": "BMY three and PFE two observed originals match dated listings and substantive body; no other issuer or nonmatching URL behavior changes. Separate retrospective replay from live production coverage.",
+      "acceptance": "Verify artifact hash and raw receipt hashes; report old/new original and full per-index replay results; add tests for exact host/path, duplicate/missing/invalid fields, short body, false generic titles, and existing title/date/origin checks. CI and live collection-only evidence required before production. No mail, no new scheduler, no costs, no 71 changes.",
+      "cost": "Existing GitHub runner and saved HTML only; no extra paid infrastructure.",
+      "files": [
+        "pharma46/extract.py",
+        "tests_pharma46/test_issuer_original_fields.py"
+      ],
+      "fingerprints": [
+        {
+          "company": "bmy",
+          "route": "news-bms-original",
+          "failure": "dividend-date-or-missing-publication-date",
+          "environment": "immutable-html-replay",
+          "mechanism": "issuer-specific-title-date-body-triplet"
+        },
+        {
+          "company": "pfe",
+          "route": "pfizer-original",
+          "failure": "generic-article-heading",
+          "environment": "immutable-html-replay",
+          "mechanism": "issuer-specific-title-date-body-triplet"
+        }
+      ],
+      "comparisons": {},
+      "new_evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/48881237980",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/48933615100"
+      ]
+    },
+    {
+      "id": "R015",
+      "type": "result",
+      "plan_id": "M015",
+      "scope": "pharma46",
+      "families": [
+        "parser",
+        "coverage",
+        "testing"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/48881237980",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/48954330126",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/48954330168",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/96d8087958f2cf9b21fab5fb053f6ed9709a470a"
+      ],
+      "measurements": "Baseline artifact 16570214931 SHA256 matched; re-extracted five unique BMY/PFE original receipts with matching raw hashes, release title/date/body, unchanged origin/title/date agreement and original index boundary/error/cache/order/load-more conditions. Other 71 original receipt observations did not match new routes. PR #88 exact head 96d8087958f2cf9b21fab5fb053f6ed9709a470a passed App gate and 58 fixture/schema tests; live run 48954330126 collected from 17:50:42 to 17:51:52 JST, 46 attempts, 35/46 verified, 11 unconfirmed, 59 unique originals, structural QA 0. ZIP artifact 16608072446 digest matched 7409a100083ed92a02fb0a3f1c73bbcc84351da9762bb198722778b4a7fef101. BMY 3 and PFE 2 originals verified and both complete dated listing and originals. IMNM independently recovered without code change. No previously verified issuer regressed in this one comparison. No mail requested.",
+      "remaining": "Full coverage fails as intended; JNJ,GSK,NOVOB,SAN,LONN,ZEAL,RVMD,ORKA,6990 HK,1801 HK,207940 KS remain unconfirmed. Reproducibility across times and production receipt unverified. Draft only; M014 exact-head approval on PR #87 preserved and main unchanged. Recheck on appended result head. Do not conflate after-cutoff PR data with production or loosen coverage. No extra infrastructure or 71 changes."
     }
   ]
 }
