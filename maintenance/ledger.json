@@ -1362,6 +1362,23 @@
         "maintenance/pharma46_wakeup.py",
         "maintenance/test_pharma46_wakeup.py"
       ]
+    },
+    {
+      "id": "R017",
+      "type": "result",
+      "plan_id": "M017",
+      "scope": "pharma46",
+      "families": [
+        "schedule",
+        "testing"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/commit/3e29661efd1040ffe5cb85bab5825e70b55979d4",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/fc123b86e0e76c6d8c331418d2cdfa85fc0f3281"
+      ],
+      "measurements": "Exact main wakeup blob 2287d28b42a912a605df6432273bd1d4b959c005: 14/15 local preflight tests passed, exact 04:30 cutoff failed. Patched blob 24251b3a44871b77c11a1b55b0afacbfa9d7033d verified byte-identical to remote and 15/15 preflight tests passed. Exact patched repository test blob 3f1372aa08743c4293728d48d6a95e4c036537a3: 20/20 passed. Current-main delivery and shared lock blobs independently matched and existing 16/16 mock tests passed. No real dispatch, SMTP, or 71 operations.",
+      "remaining": "Protected gate and administrator exact-head approval required before main merge; full repository suite and live morning acceptance not established. Boundary correction is preventive, not evidence that earlier delivery failures were caused by this edge case."
     }
   ]
 }
