@@ -1295,6 +1295,73 @@
         "pharma46/engine.py",
         "tests_pharma46/test_report_handoff.py"
       ]
+    },
+    {
+      "id": "M017",
+      "type": "plan",
+      "scope": "pharma46",
+      "families": [
+        "schedule",
+        "testing"
+      ],
+      "base_ledger": "2a2d2e000cdbf9e66f2c757307c321e62440a022",
+      "reviewed": [
+        "H001",
+        "H002",
+        "H003",
+        "H004",
+        "H005",
+        "H006",
+        "H007",
+        "I001",
+        "I002",
+        "I003",
+        "M001",
+        "R001",
+        "M002",
+        "R002",
+        "M003",
+        "M004",
+        "R003",
+        "R004",
+        "M005",
+        "R005",
+        "M007",
+        "R007",
+        "M008",
+        "R008",
+        "M009",
+        "R009",
+        "M010",
+        "R010",
+        "M011",
+        "R011",
+        "M012",
+        "R012",
+        "M013"
+      ],
+      "fingerprints": [
+        {
+          "company": "repository",
+          "route": "external-wakeup",
+          "failure": "exclusive-cutoff-mismatch",
+          "environment": "chatgpt-github",
+          "mechanism": "half-open-authorization-boundary"
+        }
+      ],
+      "comparisons": {},
+      "new_evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/blob/bb85449e20516629cf6b3c70df73ab398044dee5/maintenance/pharma46_wakeup.py"
+      ],
+      "prior_failure": "M010's wakeup mechanism is already working. Local tests on exact main blob 2287d28b42a912a605df6432273bd1d4b959c005 found 14 of 15 pass; a comment created 04:29:59 can authorize collection at precisely 04:30:00 because the closing inequality is inclusive. The current operator rule excludes 04:30. No live time-boundary incident is claimed.",
+      "new_mechanism": "Use the same half-open interval [04:10,04:30) in both authorization and completed-dispatch detection, retaining owner-only scope, event date, duplicate safeguards and probe behavior. Add regression tests for opening/closing boundaries. Unlike M010, this tightens the cutoff rather than introducing a new schedule or dispatch mechanism.",
+      "target": "Reject exactly 04:30 and later, permit valid 04:10 and 04:29:59, preserve duplicate suppression for valid window dispatches.",
+      "acceptance": "Run current and candidate tests offline, verify changed blobs, protected gate and exact-head administrator approval before merge. No new collection or delivery run requested.",
+      "cost": "No new paid services, no live collection or mail, no 71 change. Branch-only until approved.",
+      "files": [
+        "maintenance/pharma46_wakeup.py",
+        "maintenance/test_pharma46_wakeup.py"
+      ]
     }
   ]
 }
