@@ -38,7 +38,7 @@ def authorization(event, now):
     if comment.get("body") == "/pharma46-probe " + day:
         return "probe"
     if (comment.get("body") == "/pharma46-collect " + day
-            and OPEN <= created.time() <= CLOSE and OPEN <= now.time() <= CLOSE):
+            and OPEN <= created.time() < CLOSE and OPEN <= now.time() < CLOSE):
         return "collect"
     return None
 
@@ -99,7 +99,7 @@ def check_runs(data, now):
             raise ValueError("Inconsistent workflow time")
         if r.get("status") != "completed":
             return "active-main-collector"
-        if r.get("event") == "workflow_dispatch" and OPEN <= created.time() <= CLOSE:
+        if r.get("event") == "workflow_dispatch" and OPEN <= created.time() < CLOSE:
             return "already-dispatched-in-wakeup-window"
     return None
 
