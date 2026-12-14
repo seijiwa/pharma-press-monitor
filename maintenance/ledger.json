@@ -1383,6 +1383,77 @@
       ],
       "measurements": "Branch diff confirms JNJ-only max_primary=20, all other issuers 15; four full-fixture pytest cases added but not executed. Local isolated unittest of copied budget expression and original-checking source block with mocked fetcher and listing evidence ran ten cases successfully (16/20/21, non-JNJ 15/16, missing/invalid originals, incomplete listing, zero candidates complete/incomplete). This is not a full repository test or live coverage proof. Local git connection failed DNS resolution. No additional live collection, SMTP, merge or production change.",
       "remaining": "Full repository pytest and current-base protected PR gate not run. Opening a PR triggers a separate live collection, so branch retained without opening today. Need measured actual JNJ evidence, original validation and runtime before closure; 27 unconfirmed remain. No claim of complete coverage."
+    },
+    {
+      "id": "M017",
+      "type": "plan",
+      "scope": "pharma46",
+      "families": [
+        "source_routes",
+        "parser",
+        "coverage",
+        "testing"
+      ],
+      "base_ledger": "2a2d2e000cdbf9e66f2c757307c321e62440a022",
+      "reviewed": [
+        "H001",
+        "H002",
+        "H003",
+        "H004",
+        "H005",
+        "H006",
+        "H007",
+        "I001",
+        "I002",
+        "I003",
+        "M001",
+        "R001",
+        "M002",
+        "R002",
+        "M003",
+        "M004",
+        "R003",
+        "R004",
+        "M005",
+        "R005",
+        "M007",
+        "R007",
+        "M008",
+        "R008",
+        "M009",
+        "R009",
+        "M010",
+        "R010",
+        "M011",
+        "R011",
+        "M012",
+        "R012",
+        "M013",
+        "M016",
+        "R016"
+      ],
+      "fingerprints": [
+        {
+          "company": "jnj",
+          "route": "official-release-search-results",
+          "failure": "category-link-misclassified-as-article",
+          "environment": "pharma46",
+          "mechanism": "captured-card-selector-with-four-category-rejection"
+        }
+      ],
+      "comparisons": {},
+      "new_evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/blob/05dda29a15e281593a9ff7c65b447e00cdddf2e5/data/pharma_monitor_2026-12-13_audit.json"
+      ],
+      "prior_failure": "Dec 13 and 14 audits show four failed JNJ original candidates: financial, innovative-medicine, corporate, medical-technologies. Dec 13 had 15 candidates without cap error; Dec 14 had 16. M016 budget alone cannot fix false categories. Open PR #46 on older base introduced captured PagePromo card selectors but omitted explicit financial slug in its rejection set; not deployed. Reuse that evidenced selector mechanism rather than create another generic parser. M016 review includes its result and does not claim source coverage.",
+      "new_mechanism": "Consolidate the existing PR #46 exact-route selector on the M016 branch, adding explicit financial category rejection alongside the three previously recognized categories. Missing dedicated rows or dates still fails closed; preserve original verification, interval boundary and all other issuer routes. Reuse previous fixture and add parameterized test covering all four category paths.",
+      "target": "Remove category candidates only when dedicated release rows support actual article URLs; reject malformed title rows and generic adjacent-date fallback.",
+      "acceptance": "Offline tests with four category routes, missing dates, genuine release rows and no generic fallback. Full repository suite and current-base protected PR gate required before merge; later measured real JNJ audit with originals and baseline before closure.",
+      "cost": "No added paid infrastructure, no additional live collection or mail; branch-only until approved gate.",
+      "files": [
+        "pharma46/extract.py",
+        "tests_pharma46/test_jnj_listing_rows.py"
+      ]
     }
   ]
 }
