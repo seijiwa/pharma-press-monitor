@@ -284,8 +284,41 @@ def page_has_unresolved_load_more(html,page_url=None,found_boundary=False):
             except (ValueError,TypeError):pass
     return present
 
+def issuer_original_fields(url, soup):
+    """Use observed release-only fields for two exact issuer article routes.
+
+    A matched route with missing/ambiguous fields fails closed. Never substitute
+    a generic page title or a date from the body (e.g. dividend payment date).
+    """
+    parsed = urlparse(url)
+    if parsed.scheme != 'https' or parsed.username or parsed.password:
+        return None
+    if (parsed.hostname == 'news.bms.com' and
+            re.fullmatch(r'/news/[^/]+/20\d{2}/[^/]+/default\.aspx', parsed.path)):
+        selectors = ('.module-details_title', '.module_date-text',
+                     '.module-news-details .module_body')
+    elif (parsed.hostname in ('www.pfizer.com', 'pfizer.com') and
+          re.fullmatch(r'/news/press-release/press-release-detail/[^/]+/?', parsed.path)):
+        selectors = ('.article-title', '.article-date', '.article-body.copy-clipboard')
+    else:
+        return None
+    fields = [soup.select(selector) for selector in selectors]
+    if any(len(nodes) != 1 for nodes in fields):
+        return {'url': url, 'title': '', 'published_date': None, 'body': '',
+                'body_confirmed': False}
+    title, date_text, body = [' '.join(nodes[0].get_text(' ', strip=True).split())
+                              for nodes in fields]
+    published = parse_date(date_text) if len(DATE_RE.findall(date_text)) == 1 else None
+    return {'url': url, 'title': title[:500], 'published_date': published,
+            'body': body[:15000],
+            'body_confirmed': bool(published and len(body) > 180 and len(title) > 12)}
+
+
 def article_details(url,html):
     soup=BeautifulSoup(html,'html.parser')
+    issuer = issuer_original_fields(url, soup)
+    if issuer is not None:
+        return issuer
     title=(soup.find('meta',attrs={'property':'og:title'}) or {}).get('content')
     if not title:
         h=soup.find('h1')
