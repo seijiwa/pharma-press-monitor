@@ -1295,6 +1295,75 @@
         "pharma46/engine.py",
         "tests_pharma46/test_report_handoff.py"
       ]
+    },
+    {
+      "id": "M016",
+      "type": "plan",
+      "scope": "pharma46",
+      "families": [
+        "coverage",
+        "runtime",
+        "testing"
+      ],
+      "base_ledger": "2a2d2e000cdbf9e66f2c757307c321e62440a022",
+      "reviewed": [
+        "H001",
+        "H002",
+        "H003",
+        "H004",
+        "H005",
+        "H006",
+        "H007",
+        "I001",
+        "I002",
+        "I003",
+        "M001",
+        "R001",
+        "M002",
+        "R002",
+        "M003",
+        "M004",
+        "R003",
+        "R004",
+        "M005",
+        "R005",
+        "M007",
+        "R007",
+        "M008",
+        "R008",
+        "M009",
+        "R009",
+        "M010",
+        "R010",
+        "M011",
+        "R011",
+        "M012",
+        "R012",
+        "M013"
+      ],
+      "fingerprints": [
+        {
+          "company": "jnj",
+          "route": "official-newsroom",
+          "failure": "recent-article-cap-exceeded",
+          "environment": "pharma46",
+          "mechanism": "issuer-bounded-original-budget"
+        }
+      ],
+      "comparisons": {},
+      "new_evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/49152862710",
+        "https://github.com/seijiwa/pharma-press-monitor/blob/17e7656b7ef45dc1565a6ea900a578ffbb77f567/data/pharma_monitor_2026-12-14_audit.json"
+      ],
+      "prior_failure": "Dec 14 independent audit recorded 16 JNJ candidates with RECENT_ARTICLE_CAP_EXCEEDED against the default 15, 11 confirmed originals and an oldest listing date Nov 17. Existing open PRs #46/#49 address extraction of listing rows, not this explicit budget cap. M011 showed variable runner access; this change does not claim to resolve access denial. M013 improved report handoff, not collection completeness.",
+      "new_mechanism": "Set an explicit bounded JNJ-only original-fetch budget of 20 at the process_company call site. Keep default 15 for all other issuers and preserve all existing original checks, pagination, fail-closed behavior above budget and the collection deadline. Add offline regression cases for 16 and 21 candidates and non-JNJ default. No production run or mail requested.",
+      "target": "Eliminate only the demonstrated JNJ cap failure for 16 candidates without falsely passing missing originals or enlarging other issuer budgets.",
+      "acceptance": "Offline fixtures must demonstrate 16 candidates attempted for JNJ, 21 still unconfirmed, non-JNJ 16 still unconfirmed, missing original still unconfirmed. Gate and current-main PR review before any merge. Later scheduled measurement must establish complete evidence and runtime before incident closure.",
+      "cost": "No new paid infrastructure or additional live collection. Branch-only changes; no 71 changes.",
+      "files": [
+        "pharma46/engine.py",
+        "tests_pharma46/test_audit.py"
+      ]
     }
   ]
 }
