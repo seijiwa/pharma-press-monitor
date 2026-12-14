@@ -1454,6 +1454,25 @@
         "pharma46/extract.py",
         "tests_pharma46/test_jnj_listing_rows.py"
       ]
+    },
+    {
+      "id": "R017",
+      "type": "result",
+      "plan_id": "M017",
+      "scope": "pharma46",
+      "families": [
+        "source_routes",
+        "parser",
+        "coverage",
+        "testing"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/commit/6d1e9632a77b5c23dbcd8b8452cea4b9fd8ebbdc",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/e03f1f196970e403fb1fcbb4baf35af204857de7"
+      ],
+      "measurements": "Dec 13/14 immutable audits both contain four category candidates, with Dec 14 also exceeding budget. Dedicated JNJ selectors reused from prior unmerged PR #46, financial added to explicit rejection list; added full-module pytest fixture variants. Isolated reconstructed selector path tested ten mock HTML cases successfully including four categories, genuine release per category, date missing, generic fallback, conflicting duplicate, order and nested invalid route. The isolated smoke test is not a byte-identical full-module execution. Separate main delivery.py and scripts/pharma71_delivery_lock.py were reconstructed with exact Git blob hashes 00e026c8d7326a53a7ca01d066513ed8cdeb99cd and 5bfbd070b10f9caa8635847b2ec36a4ced4fde6a; sixteen offline SMTP/IMAP/lock and timing/subject unittest cases passed with mocked side effects. No production mutation or mail.",
+      "remaining": "Full repository pytest, current-main protected gate, real JNJ coverage and elapsed time not verified. Branch unmerged; opening a PR triggers live collection, so no PR created in this no-additional-live-run session. I002/I003 remain open."
     }
   ]
 }
