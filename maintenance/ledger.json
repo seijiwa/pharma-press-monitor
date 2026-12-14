@@ -1473,6 +1473,24 @@
       ],
       "measurements": "Dec 13/14 immutable audits both contain four category candidates, with Dec 14 also exceeding budget. Dedicated JNJ selectors reused from prior unmerged PR #46, financial added to explicit rejection list; added full-module pytest fixture variants. Isolated reconstructed selector path tested ten mock HTML cases successfully including four categories, genuine release per category, date missing, generic fallback, conflicting duplicate, order and nested invalid route. The isolated smoke test is not a byte-identical full-module execution. Separate main delivery.py and scripts/pharma71_delivery_lock.py were reconstructed with exact Git blob hashes 00e026c8d7326a53a7ca01d066513ed8cdeb99cd and 5bfbd070b10f9caa8635847b2ec36a4ced4fde6a; sixteen offline SMTP/IMAP/lock and timing/subject unittest cases passed with mocked side effects. No production mutation or mail.",
       "remaining": "Full repository pytest, current-main protected gate, real JNJ coverage and elapsed time not verified. Branch unmerged; opening a PR triggers live collection, so no PR created in this no-additional-live-run session. I002/I003 remain open."
+    },
+    {
+      "id": "R016A",
+      "type": "result",
+      "plan_id": "M016",
+      "scope": "pharma46",
+      "families": [
+        "coverage",
+        "runtime",
+        "testing"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/49152862710/artifacts/16692462869",
+        "https://github.com/seijiwa/pharma-press-monitor/blob/17e7656b7ef45dc1565a6ea900a578ffbb77f567/data/pharma_monitor_2026-12-14_audit.json"
+      ],
+      "measurements": "Read-only replay of exact production ZIP: ZIP SHA256 verified against GitHub, 162 receipt references (96 unique evidence files) all hash-verified. Reparsed both stored JNJ listing HTML pages using release-card title/date selectors; 20 genuine cards, 16 genuine within baseline Nov 30-Dec 14, only 11 of those with confirmed originals in saved audit. Four category routes were erroneously considered candidate originals. Thus both listing extraction (existing PR #46/#49) and bounded original fetch budget (M016) are necessary; cap alone cannot resolve JNJ. Ten local artifact validation checks passed after correcting test-harness run_id normalization (JSON string).",
+      "remaining": "Five genuine recent originals not independently confirmed in artifact. No new HTTP fetch, no main change, no claim of coverage. Review existing parser PR and M016 together on current main, run full tests and protected gate before merge; actual coverage and runtime require future measured evidence."
     }
   ]
 }
