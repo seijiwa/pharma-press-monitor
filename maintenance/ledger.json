@@ -1364,6 +1364,25 @@
         "pharma46/engine.py",
         "tests_pharma46/test_audit.py"
       ]
+    },
+    {
+      "id": "R016",
+      "type": "result",
+      "plan_id": "M016",
+      "scope": "pharma46",
+      "families": [
+        "coverage",
+        "runtime",
+        "testing"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/commit/6d7a11c11650d029f597742a7ea150edd319433c",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/71957ebf42d0655caec9b8fc48efe8e1242a8717",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/49152862710"
+      ],
+      "measurements": "Branch diff confirms JNJ-only max_primary=20, all other issuers 15; four full-fixture pytest cases added but not executed. Local isolated unittest of copied budget expression and original-checking source block with mocked fetcher and listing evidence ran ten cases successfully (16/20/21, non-JNJ 15/16, missing/invalid originals, incomplete listing, zero candidates complete/incomplete). This is not a full repository test or live coverage proof. Local git connection failed DNS resolution. No additional live collection, SMTP, merge or production change.",
+      "remaining": "Full repository pytest and current-base protected PR gate not run. Opening a PR triggers a separate live collection, so branch retained without opening today. Need measured actual JNJ evidence, original validation and runtime before closure; 27 unconfirmed remain. No claim of complete coverage."
     }
   ]
 }
