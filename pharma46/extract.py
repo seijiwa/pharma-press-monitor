@@ -73,6 +73,10 @@ def _row_listing(page_url,soup):
     spec=None
     if host=='news.abbvie.com':
         spec=('.wd_item_wrapper','.wd_title a[href]','.wd_date',None,'mdy')
+    elif host=='www.jnj.com' and path.rstrip('/')=='/media-center/press-releases':
+        # Captured official search-results cards, Dec 2 run 46726185184.
+        # The PagePromo-category and CTA links are not release headlines.
+        spec=('li.SearchResultsModule-results-item','.PagePromo-title a[href]','.PagePromo-date',None,'mdy')
     elif host=='ir.vikingtherapeutics.com':
         spec=('li.wd_item','.wd_title a[href]','.wd_date',None,'mdy')
     elif host=='www.novartis.com' and path.rstrip('/')=='/news':
@@ -141,6 +145,8 @@ def _row_listing(page_url,soup):
     else:
         nodes=soup.select(rows)
     if not nodes:
+        if host=='www.jnj.com' and path.rstrip('/')=='/media-center/press-releases':
+            return []  # do not fall back to category/adjacent-date guessing
         return None if soup.select('main article time[datetime]') else []
     result={}
     for row in nodes:
@@ -154,6 +160,13 @@ def _row_listing(page_url,soup):
             dn=tn.select_one('strong span')
         if a is None or dn is None or tn is None or not a.get('href'):return []
         url=canonical(urljoin(page_url,a['href']))
+        if host=='www.jnj.com' and path.rstrip('/')=='/media-center/press-releases':
+            release_path=urlparse(url).path.rstrip('/')
+            slug=release_path.removeprefix('/media-center/press-releases/')
+            if (not release_path.startswith('/media-center/press-releases/')
+                    or not slug or '/' in slug
+                    or slug in {'corporate','innovative-medicine','medical-technologies'}):
+                return []
         # Zealand's own archive directly links its published releases on
         # GlobeNewswire. Allow those links as listing evidence only; the
         # independent original-body verifier still enforces its host check.
