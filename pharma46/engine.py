@@ -198,7 +198,10 @@ def process_company(company,fetcher,now_dt,state,evidence_dir,max_pages=12):
             old_floor=previous.get('latest_verified_original')
             if old_floor and (not current_floor or old_floor.get('date','')>current_floor.get('date','')):
                 company_with_floor['known_official_release_floor']=old_floor
-            scan=scan_index(fetcher,company_with_floor,url,baseline,now_dt,evidence_dir,max_pages=max_pages)
+            # JNJ's observed 16-candidate listing exceeded the generic limit of 15.
+            # Keep a bounded issuer-specific budget and all existing completeness checks.
+            scan=scan_index(fetcher,company_with_floor,url,baseline,now_dt,evidence_dir,
+                            max_pages=max_pages,max_primary=20 if company['ticker']=='JNJ' else 15)
             candidates.append(scan)
             result['index_attempts'].append(scan)
             if scan['fetched_any']:result['homepage_visit_status']='成功'
