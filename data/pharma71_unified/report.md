@@ -1,16 +1,16 @@
 # 製薬公式監視 2026-12-15【暫定・未確認39社】
 
-- レポート日付(JST): 2026-12-15T23:20:02.827192+09:00
+- レポート日付(JST): 2026-12-15T23:50:20.897298+09:00
 - 対象71社 / 直接取得試行記録 71社 / 期間網羅確認 32社 / 未確認 39社
 - 一次原文で確認した発表: 24件 / 新規、既報、初回観測を別々に表示
 - 収集エンジン: GitHub Pharma71 unified staging / 構造QAコード: 実行済み（エラー0件） / 期間網羅QA: 未達
-- キャッシュ疑い: 4社
+- キャッシュ疑い: 5社
 - 注意: 未確認は「新規発表なし」を意味しない。GitHub上の直接HTTP収集はweb.openのクロールキャッシュとは別。
 
 ## 一次原文が確認できた発表（一覧QA不合格でも保持）
 - TEVA | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-15 | Teva Broadens U.S. Access to Denosumab with Launch of Interchangeable Biosimilars PONLIMSI™ and DEGEVMA™ | https://ir.tevapharm.com/news-and-events/press-releases/press-release-details/2026/Teva-Broadens-U-S--Access-to-Denosumab-with-Launch-of-Interchangeable-Biosimilars-PONLIMSI-and-DEGEVMA/default.aspx
   原文要旨: The launches of both PONLIMSI and DEGEVMA establish Teva's comprehensive denosumab biosimilar portfolio across all indications of reference products Prolia ® , targeting osteoporosis, and Xgeva ® , targeting cancer-related bone complications. Together, these launches demonstrate 
-- ROP | UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN | 2026-12-15 | Rocheâs two-drug Lunsumio-based regimen keeps nearly two-thirds of people with previously treated follicular lymphoma progression-free at three years | https://www.roche.com/media/releases/med-cor-2026-12-15
+- ROP | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-15 | Rocheâs two-drug Lunsumio-based regimen keeps nearly two-thirds of people with previously treated follicular lymphoma progression-free at three years | https://www.roche.com/media/releases/med-cor-2026-12-15
   原文要旨: Rocheâs two-drug Lunsumio-based regimen keeps nearly two-thirds of people with previously treated follicular lymphoma progression-free at three years December 15, 2026 Lunsumio plus lenalidomide reduced the risk of disease progression or death by 30% in people with follicular l
 - NOVN | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-15 | Novartis receives FDA approval for Khondaya® (ianalumab), first targeted treatment for Sjögren's disease | https://www.novartis.com/news/media-releases/novartis-receives-fda-approval-khondaya-ianalumab-first-targeted-treatment-sjogrens-disease
   原文要旨: Dec 15, 2026 Ad hoc announcement pursuant to Art. 53 LR Sjögren’s is the second most prevalent rheumatic autoimmune disease with no FDA-approved treatments until Khondaya, approved for adults with severe disease ¹˒² Khondaya achieved statistically significant reductions in diseas
@@ -18,7 +18,7 @@
   原文要旨: Merck’s Tulisokibart Met Primary and Ranked Secondary Endpoints in Phase 3 ATLAS-UC Induction and Maintenance Study in Patients With Moderately to Severely Active Ulcerative Colitis (UC) Save December 15, 2026 6:45 am EST In ATLAS-UC, tulisokibart demonstrated a safety profile co
 - AZN | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-15 | AstraZeneca to acquire Rhythm Pharmaceuticals, expanding its rare disease platform to rare obesity | https://www.astrazeneca.com/media-centre/press-releases/2026/astrazeneca-to-acquire-rhythm-pharmaceuticals.html
   原文要旨: AstraZeneca to acquire Rhythm Pharmaceuticals, expanding its rare disease platform to rare obesity PUBLISHED 15 December 2026 For investor audience and the media only AstraZeneca will pay approximately $10.1 billion in cash upfront and a contingent value right (CVR) entitling hol
-- ABBV | UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN | 2026-12-15 | Andy Cohen and Julia Stiles Put a New Spin on an Old Rivalry with BOTOX® Cosmetic (onabotulinumtoxinA) | https://news.abbvie.com/2026-12-15-Andy-Cohen-and-Julia-Stiles-Put-a-New-Spin-on-an-Old-Rivalry-with-BOTOX-R-Cosmetic-onabotulinumtoxinA
+- ABBV | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-15 | Andy Cohen and Julia Stiles Put a New Spin on an Old Rivalry with BOTOX® Cosmetic (onabotulinumtoxinA) | https://news.abbvie.com/2026-12-15-Andy-Cohen-and-Julia-Stiles-Put-a-New-Spin-on-an-Old-Rivalry-with-BOTOX-R-Cosmetic-onabotulinumtoxinA
   原文要旨: BOTOX ® Cosmetic is the only product of its kind FDA approved to temporarily improve the appearance of moderate to severe frown lines, crow's feet, forehead lines and vertical bands connecting the neck and jaw in adults. Smooth It Over™ is a culturally driven initiative from the 
 - JNJ | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-14 | Update on LIBREXIA Stroke Trial | https://www.jnj.com/media-center/press-releases/update-on-librexia-stroke-trial
   原文要旨: The Phase 3 LIBREXIA Stroke trial evaluating milvexian in addition to single or dual antiplatelet therapy did not meet its primary efficacy endpoint of reducing recurrent stroke in patients following a non-cardioembolic ischemic stroke or high-risk transient ischemic attack. Whil
@@ -62,7 +62,7 @@
 |Ticker|判定|一覧取得|最新記事|ページ網羅|原因|
 |---|---|---|---|---|---|
 |LLY|なし|成功|2026-12-12|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|ABBV|あり|成功|2026-12-15|True|COMPLETE_DATED_LISTING_AND_ORIGINALS|
+|ABBV|なし|成功|2026-12-15|True|COMPLETE_LISTING_ALL_RELEASES_ALREADY_REPORTED|
 |AMGN|なし|成功|2026-12-08|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |BIIB|未確認|成功|null|False|STALE_CACHE_OR_SOURCE_DIVERGENCE|
 |BMY|未確認|成功|2026-12-14|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
@@ -72,10 +72,10 @@
 |PFE|未確認|成功|2026-12-15|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
 |REGN|未確認|失敗|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
 |AZN|なし|成功|2026-12-15|True|COMPLETE_LISTING_ALL_RELEASES_ALREADY_REPORTED|
-|GSK|未確認|成功|2026-12-09|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
+|GSK|未確認|成功|null|False|STALE_CACHE_OR_SOURCE_DIVERGENCE|
 |NOVN|なし|成功|2026-12-15|True|COMPLETE_LISTING_ALL_RELEASES_ALREADY_REPORTED|
 |NOVOB|未確認|成功|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
-|ROP|あり|成功|2026-12-15|True|COMPLETE_DATED_LISTING_AND_ORIGINALS|
+|ROP|なし|成功|2026-12-15|True|COMPLETE_LISTING_ALL_RELEASES_ALREADY_REPORTED|
 |SAN|未確認|成功|2026-12-09|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
 |GALD|なし|成功|2026-12-07|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |LONN|未確認|失敗|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
@@ -319,48 +319,48 @@
 - JNANA: 親会社 Otsuka / PARENT_LISTING_VERIFIED_KEYWORD_SCOPE_LIMITED / 原文候補 0件 / SEC添付資料内の関連候補 0件
 
 ## 前回朝05:30から今回取得基準時刻までの公式一覧期間連結
-- 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:20:02.827192+09:00 / 連続確認 32 / 未確認区間あり 39
+- 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:50:20.897298+09:00 / 連続確認 32 / 未確認区間あり 39
 - 過去監査の復元記録に依存しない連続確認: 32社。復元した監査記録の原文は再照合していない。
 - SEC・親会社限定確認はこの網羅率に加算しない。取得基準時刻から実配信までの区間は未確認。
-- BIIB: 2026-12-15T22:01:25.643220+09:00 ～ 2026-12-15T23:20:02.827192+09:00
-- BMY: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:20:02.827192+09:00
-- JNJ: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:20:02.827192+09:00
-- PFE: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:20:02.827192+09:00
-- REGN: 2026-12-15T22:01:25.643220+09:00 ～ 2026-12-15T23:20:02.827192+09:00
-- GSK: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:20:02.827192+09:00
-- NOVOB: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:20:02.827192+09:00
-- SAN: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:20:02.827192+09:00
-- LONN: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:20:02.827192+09:00
-- VRTX: 2026-12-15T22:01:25.643220+09:00 ～ 2026-12-15T23:20:02.827192+09:00
-- JAZZ: 2026-12-15T22:01:25.643220+09:00 ～ 2026-12-15T23:20:02.827192+09:00
-- KURA: 2026-12-15T22:01:25.643220+09:00 ～ 2026-12-15T23:20:02.827192+09:00
-- ZEAL: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:20:02.827192+09:00
-- SUPN: 2026-12-15T22:01:25.643220+09:00 ～ 2026-12-15T23:20:02.827192+09:00
-- HRMY: 2026-12-15T22:01:25.643220+09:00 ～ 2026-12-15T23:20:02.827192+09:00
-- RVMD: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:20:02.827192+09:00
-- ORKA: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:20:02.827192+09:00
-- ERAS: 2026-12-15T22:01:25.643220+09:00 ～ 2026-12-15T23:20:02.827192+09:00
-- CGEM: 2026-12-15T22:01:25.643220+09:00 ～ 2026-12-15T23:20:02.827192+09:00
-- GPCR: 2026-12-15T22:01:25.643220+09:00 ～ 2026-12-15T23:20:02.827192+09:00
-- DNLI: 2026-12-15T22:01:25.643220+09:00 ～ 2026-12-15T23:20:02.827192+09:00
-- 6990 HK: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:20:02.827192+09:00
-- 1801 HK: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:20:02.827192+09:00
-- 207940 KS: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:20:02.827192+09:00
-- ARWR: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:20:02.827192+09:00
-- RNA: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:20:02.827192+09:00
-- BAYN: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:20:02.827192+09:00
-- CATALENT: 2026-12-15T04:25:03.680103+09:00 ～ 2026-12-15T23:20:02.827192+09:00
-- 4568 JP: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:20:02.827192+09:00
-- EXEL: 2026-12-15T22:01:25.643220+09:00 ～ 2026-12-15T23:20:02.827192+09:00
-- FRE: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:20:02.827192+09:00
-- GENENTECH: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:20:02.827192+09:00
-- GRF: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:20:02.827192+09:00
-- IONS: 2026-12-15T22:01:25.643220+09:00 ～ 2026-12-15T23:20:02.827192+09:00
-- JNANA: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:20:02.827192+09:00
-- HLUN: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:20:02.827192+09:00
-- NBIX: 2026-12-15T22:01:25.643220+09:00 ～ 2026-12-15T23:20:02.827192+09:00
-- REATA: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:20:02.827192+09:00
-- 4506 JP: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:20:02.827192+09:00
+- BIIB: 2026-12-15T22:01:25.643220+09:00 ～ 2026-12-15T23:50:20.897298+09:00
+- BMY: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:50:20.897298+09:00
+- JNJ: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:50:20.897298+09:00
+- PFE: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:50:20.897298+09:00
+- REGN: 2026-12-15T22:01:25.643220+09:00 ～ 2026-12-15T23:50:20.897298+09:00
+- GSK: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:50:20.897298+09:00
+- NOVOB: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:50:20.897298+09:00
+- SAN: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:50:20.897298+09:00
+- LONN: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:50:20.897298+09:00
+- VRTX: 2026-12-15T22:01:25.643220+09:00 ～ 2026-12-15T23:50:20.897298+09:00
+- JAZZ: 2026-12-15T22:01:25.643220+09:00 ～ 2026-12-15T23:50:20.897298+09:00
+- KURA: 2026-12-15T22:01:25.643220+09:00 ～ 2026-12-15T23:50:20.897298+09:00
+- ZEAL: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:50:20.897298+09:00
+- SUPN: 2026-12-15T22:01:25.643220+09:00 ～ 2026-12-15T23:50:20.897298+09:00
+- HRMY: 2026-12-15T22:01:25.643220+09:00 ～ 2026-12-15T23:50:20.897298+09:00
+- RVMD: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:50:20.897298+09:00
+- ORKA: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:50:20.897298+09:00
+- ERAS: 2026-12-15T22:01:25.643220+09:00 ～ 2026-12-15T23:50:20.897298+09:00
+- CGEM: 2026-12-15T22:01:25.643220+09:00 ～ 2026-12-15T23:50:20.897298+09:00
+- GPCR: 2026-12-15T22:01:25.643220+09:00 ～ 2026-12-15T23:50:20.897298+09:00
+- DNLI: 2026-12-15T22:01:25.643220+09:00 ～ 2026-12-15T23:50:20.897298+09:00
+- 6990 HK: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:50:20.897298+09:00
+- 1801 HK: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:50:20.897298+09:00
+- 207940 KS: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:50:20.897298+09:00
+- ARWR: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:50:20.897298+09:00
+- RNA: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:50:20.897298+09:00
+- BAYN: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:50:20.897298+09:00
+- CATALENT: 2026-12-15T04:25:03.680103+09:00 ～ 2026-12-15T23:50:20.897298+09:00
+- 4568 JP: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:50:20.897298+09:00
+- EXEL: 2026-12-15T22:01:25.643220+09:00 ～ 2026-12-15T23:50:20.897298+09:00
+- FRE: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:50:20.897298+09:00
+- GENENTECH: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:50:20.897298+09:00
+- GRF: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:50:20.897298+09:00
+- IONS: 2026-12-15T22:01:25.643220+09:00 ～ 2026-12-15T23:50:20.897298+09:00
+- JNANA: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:50:20.897298+09:00
+- HLUN: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:50:20.897298+09:00
+- NBIX: 2026-12-15T22:01:25.643220+09:00 ～ 2026-12-15T23:50:20.897298+09:00
+- REATA: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:50:20.897298+09:00
+- 4506 JP: 2026-12-14T05:30:00+09:00 ～ 2026-12-15T23:50:20.897298+09:00
 
 ## SEC添付資料の先行取得履歴（今回未再確認・補完のみ）
 - SAN | 提出日 2026-12-10 | 確認時刻 2026-12-13T17:12:09.624324+09:00 | run 49085652507 | EX-99.1 | https://www.sec.gov/Archives/edgar/data/1121404/000119312526492860/d203112dex991.htm
