@@ -1,35 +1,19 @@
-# 製薬公式監視 2026-12-16【暫定・未確認25社】
+# 製薬公式監視 2026-12-16【暫定・未確認26社】
 
-- レポート日付(JST): 2026-12-16T16:48:41.055219+09:00
-- 対象71社 / 直接取得試行記録 71社 / 期間網羅確認 46社 / 未確認 25社
-- 一次原文で確認した発表: 34件 / 新規、既報、初回観測を別々に表示
+- レポート日付(JST): 2026-12-16T17:48:02.507789+09:00
+- 対象71社 / 直接取得試行記録 71社 / 期間網羅確認 45社 / 未確認 26社
+- 一次原文で確認した発表: 26件 / 新規、既報、初回観測を別々に表示
 - 収集エンジン: GitHub Pharma71 unified staging / 構造QAコード: 実行済み（エラー0件） / 期間網羅QA: 未達
-- キャッシュ疑い: 2社
+- キャッシュ疑い: 3社
 - 注意: 未確認は「新規発表なし」を意味しない。GitHub上の直接HTTP収集はweb.openのクロールキャッシュとは別。
 
 ## 一次原文が確認できた発表（一覧QA不合格でも保持）
-- TEVA | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-15 | Teva Broadens U.S. Access to Denosumab with Launch of Interchangeable Biosimilars PONLIMSI™ and DEGEVMA™ | https://ir.tevapharm.com/news-and-events/press-releases/press-release-details/2026/Teva-Broadens-U-S--Access-to-Denosumab-with-Launch-of-Interchangeable-Biosimilars-PONLIMSI-and-DEGEVMA/default.aspx
-  原文要旨: The launches of both PONLIMSI and DEGEVMA establish Teva's comprehensive denosumab biosimilar portfolio across all indications of reference products Prolia ® , targeting osteoporosis, and Xgeva ® , targeting cancer-related bone complications. Together, these launches demonstrate 
-- ROP | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-15 | Rocheâs two-drug Lunsumio-based regimen keeps nearly two-thirds of people with previously treated follicular lymphoma progression-free at three years | https://www.roche.com/media/releases/med-cor-2026-12-15
-  原文要旨: Rocheâs two-drug Lunsumio-based regimen keeps nearly two-thirds of people with previously treated follicular lymphoma progression-free at three years December 15, 2026 Lunsumio plus lenalidomide reduced the risk of disease progression or death by 30% in people with follicular l
-- NOVN | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-15 | Novartis receives FDA approval for Khondaya® (ianalumab), first targeted treatment for Sjögren's disease | https://www.novartis.com/news/media-releases/novartis-receives-fda-approval-khondaya-ianalumab-first-targeted-treatment-sjogrens-disease
-  原文要旨: Dec 15, 2026 Ad hoc announcement pursuant to Art. 53 LR Sjögren’s is the second most prevalent rheumatic autoimmune disease with no FDA-approved treatments until Khondaya, approved for adults with severe disease ¹˒² Khondaya achieved statistically significant reductions in diseas
-- NBIX | UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN | 2026-12-15 | Neurocrine Biosciences Highlights Proven R&D Execution and Multiple New Growth Opportunities at 2026 R&D Day | Neurocrine Biosciences | https://neurocrine.gcs-web.com/news-releases/news-release-details/neurocrine-biosciences-highlights-proven-rd-execution-and
-  原文要旨: Neurocrine Biosciences Highlights Proven R&D Execution and Multiple New Growth Opportunities at 2026 R&D Day 12/15/26 Download PDF version Three Growing Commercial Medicines Generating More Than $4 Billion in Annualized Revenue Provide Strong Foundation for Continued Innovation H
-- MRK | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-15 | Merck’s Tulisokibart Met Primary and Ranked Secondary Endpoints in Phase 3 ATLAS-UC Induction and Maintenance Study in Patients With Moderately to Severely Active Ulcerative Colitis (UC) - Merck.com | https://www.merck.com/news/mercks-tulisokibart-met-primary-and-ranked-secondary-endpoints-in-phase-3-atlas-uc-induction-and-maintenance-study-in-patients-with-moderately-to-severely-active-ulcerative-colitis-uc/
-  原文要旨: Merck’s Tulisokibart Met Primary and Ranked Secondary Endpoints in Phase 3 ATLAS-UC Induction and Maintenance Study in Patients With Moderately to Severely Active Ulcerative Colitis (UC) Save December 15, 2026 6:45 am EST Editor’s note: The data table was updated within the follo
-- AZN | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-15 | AstraZeneca to acquire Rhythm Pharmaceuticals, expanding its rare disease platform to rare obesity | https://www.astrazeneca.com/media-centre/press-releases/2026/astrazeneca-to-acquire-rhythm-pharmaceuticals.html
-  原文要旨: AstraZeneca to acquire Rhythm Pharmaceuticals, expanding its rare disease platform to rare obesity PUBLISHED 15 December 2026 For investor audience and the media only AstraZeneca will pay approximately $10.1 billion in cash upfront and a contingent value right (CVR) entitling hol
-- ABBV | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-15 | Andy Cohen and Julia Stiles Put a New Spin on an Old Rivalry with BOTOX® Cosmetic (onabotulinumtoxinA) | https://news.abbvie.com/2026-12-15-Andy-Cohen-and-Julia-Stiles-Put-a-New-Spin-on-an-Old-Rivalry-with-BOTOX-R-Cosmetic-onabotulinumtoxinA
-  原文要旨: BOTOX ® Cosmetic is the only product of its kind FDA approved to temporarily improve the appearance of moderate to severe frown lines, crow's feet, forehead lines and vertical bands connecting the neck and jaw in adults. Smooth It Over™ is a culturally driven initiative from the 
 - JNJ | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-14 | Update on LIBREXIA Stroke Trial | https://www.jnj.com/media-center/press-releases/update-on-librexia-stroke-trial
   原文要旨: The Phase 3 LIBREXIA Stroke trial evaluating milvexian in addition to single or dual antiplatelet therapy did not meet its primary efficacy endpoint of reducing recurrent stroke in patients following a non-cardioembolic ischemic stroke or high-risk transient ischemic attack. Whil
 - JNJ | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-14 | Johnson & Johnson reports promising first data for novel investigational CALRmut×CD3 T-cell engaging antibody in essential thrombocythemia | https://www.jnj.com/media-center/press-releases/johnson-johnson-reports-promising-first-data-for-novel-investigational-calrmut-cd3-t-cell-engaging-antibody-in-essential-thrombocythemia
   原文要旨: New Brunswick, N.J. (December 14, 2026) – Johnson & Johnson (NYSE: JNJ) today announced data from a Phase 1 study evaluating JNJ-9968, an investigational, first-in-class mutant calreticulin (CALRmut)×CD3 T-cell-engaging antibody, in patients with CALRmut essential thrombocythemia
 - JNJ | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-14 | Johnson & Johnson Announces Executive Committee Retirements and Appointments | https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-executive-committee-retirements-and-appointments
   原文要旨: New Brunswick, N.J. (December 14, 2026) – Johnson & Johnson (NYSE: JNJ) today announced that Tim Schmid will retire from his position as Executive Vice President, Worldwide Chairman, MedTech following a distinguished career and over 30-year tenure at Johnson & Johnson. His career
-- BIIB | UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN | 2026-12-14 | Biogen to Present at the J.P. Morgan 2027 Healthcare Conference | Biogen | https://investors.biogen.com/news-releases/news-release-details/biogen-present-jp-morgan-2027-healthcare-conference
-  原文要旨: Biogen to Present at the J.P. Morgan 2027 Healthcare Conference December 15, 2026 PDF Version Cambridge, MA, - - Biogen Inc . (Nasdaq: BIIB) announced today that Christopher A. Viehbacher, President and Chief Executive Officer, will present during the J.P. Morgan 2027 Healthcare 
 - ARWR | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-14 | Arrowhead Pharmaceuticals Sells FDA Priority Review Voucher for $210 Million | Arrowhead Pharmaceuticals, Inc. | https://arrowheadpharma.com/en-us/newsroom/arrowhead-pharmaceuticals-sells-fda-priority-review-voucher-210
   原文要旨: Arrowhead Pharmaceuticals Sells FDA Priority Review Voucher for $210 Million Home / Newsroom / Arrowhead Pharmaceuticals Sells FDA Priority Review Voucher for $210 Million PDF Version PASADENA, Calif. --(BUSINESS WIRE)--Dec. 14, 2026-- Arrowhead Pharmaceuticals, Inc. (NASDAQ: ARW
 - ARWR | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-14 | Arrowhead Pharmaceuticals Sells FDA Priority Review Voucher for $210 Million | Arrowhead Pharmaceuticals Inc. | https://ir.arrowheadpharma.com/news-releases/news-release-details/arrowhead-pharmaceuticals-sells-fda-priority-review-voucher-210
@@ -82,20 +66,20 @@
 |Ticker|判定|一覧取得|最新記事|ページ網羅|原因|
 |---|---|---|---|---|---|
 |LLY|なし|成功|2026-12-12|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|ABBV|なし|成功|2026-12-15|True|COMPLETE_LISTING_ALL_RELEASES_ALREADY_REPORTED|
+|ABBV|なし|成功|2026-12-15|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |AMGN|なし|成功|2026-12-08|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|BIIB|あり|成功|2026-12-15|True|COMPLETE_DATED_LISTING_AND_ORIGINALS|
+|BIIB|なし|成功|2026-12-15|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |BMY|未確認|成功|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
 |GILD|なし|成功|2026-12-14|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |JNJ|未確認|成功|2026-12-14|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
-|MRK|なし|成功|2026-12-15|True|COMPLETE_LISTING_ALL_RELEASES_ALREADY_REPORTED|
+|MRK|なし|成功|2026-12-15|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |PFE|未確認|成功|2026-12-15|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
 |REGN|なし|成功|2026-12-14|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|AZN|なし|成功|2026-12-15|True|COMPLETE_LISTING_ALL_RELEASES_ALREADY_REPORTED|
+|AZN|なし|成功|2026-12-15|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |GSK|未確認|成功|2026-12-09|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
-|NOVN|なし|成功|2026-12-15|True|COMPLETE_LISTING_ALL_RELEASES_ALREADY_REPORTED|
+|NOVN|なし|成功|2026-12-15|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |NOVOB|未確認|成功|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
-|ROP|なし|成功|2026-12-15|True|COMPLETE_LISTING_ALL_RELEASES_ALREADY_REPORTED|
+|ROP|なし|成功|2026-12-15|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |SAN|未確認|成功|2026-12-09|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
 |GALD|なし|成功|2026-12-07|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |LONN|未確認|失敗|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
@@ -118,7 +102,7 @@
 |ORKA|未確認|成功|2026-12-15|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
 |ERAS|なし|成功|2026-12-14|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |CGEM|なし|成功|2026-12-13|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|IMNM|なし|成功|2026-12-14|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
+|IMNM|未確認|成功|null|False|STALE_CACHE_OR_SOURCE_DIVERGENCE|
 |GPCR|なし|成功|2026-11-09|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |ALVO|なし|成功|2026-12-04|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |DNLI|なし|成功|2026-12-07|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
@@ -146,11 +130,11 @@
 |4151 JP|なし|成功|2026-09-01|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |HLUN|未確認|成功|null|False|STALE_CACHE_OR_SOURCE_DIVERGENCE|
 |LUPIN|なし|成功|2026-12-03|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|NBIX|あり|成功|2026-12-15|True|COMPLETE_DATED_LISTING_AND_ORIGINALS|
+|NBIX|なし|成功|2026-12-15|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |REATA|未確認|成功|2026-12-15|True|HISTORICAL_PARENT_SCOPE_NOT_INDEPENDENT|
 |4536 JP|なし|成功|2026-11-02|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |4506 JP|未確認|成功|2026-12-14|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
-|TEVA|なし|成功|2026-12-15|True|COMPLETE_LISTING_ALL_RELEASES_ALREADY_REPORTED|
+|TEVA|なし|成功|2026-12-15|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |RARE|なし|成功|2026-12-07|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 
 ## QAエラー
@@ -260,7 +244,7 @@
 - LONN: ARCHIVE_CANDIDATES_ONLY, 原文 0件
 
 ## 複数取得経路の統合監査（71対象、範囲別）
-- 独立企業 68 / 公式一覧確認 46 / SECのみ確認 12 / いずれも未確認 10
+- 独立企業 68 / 公式一覧確認 45 / SECのみ確認 13 / いずれも未確認 10
 - 買収済み監視対象 3 / 親会社一覧の限定確認 3 / 未確認 0
 - SECのみの確認は公式ニュースの不存在証明ではありません。
 |Ticker|監視範囲|判定|SEC|TDnet候補|HKEX候補|
@@ -302,7 +286,7 @@
 |ORKA|INDEPENDENT|SEC_WINDOW_ONLY_NEWSROOM_UNCONFIRMED|FILING_METADATA_RETRIEVED|0|0|
 |ERAS|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
 |CGEM|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
-|IMNM|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
+|IMNM|INDEPENDENT|SEC_WINDOW_ONLY_NEWSROOM_UNCONFIRMED|FILING_METADATA_RETRIEVED|0|0|
 |GPCR|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
 |ALVO|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
 |DNLI|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
@@ -341,34 +325,35 @@
 - JNANA: 親会社 Otsuka / PARENT_LISTING_VERIFIED_KEYWORD_SCOPE_LIMITED / 原文候補 0件 / SEC添付資料内の関連候補 0件
 
 ## 前回朝05:30から今回取得基準時刻までの公式一覧期間連結
-- 2026-12-15T05:30:00+09:00 ～ 2026-12-16T16:48:41.055219+09:00 / 連続確認 46 / 未確認区間あり 25
-- 過去監査の復元記録に依存しない連続確認: 46社。復元した監査記録の原文は再照合していない。
+- 2026-12-15T05:30:00+09:00 ～ 2026-12-16T17:48:02.507789+09:00 / 連続確認 45 / 未確認区間あり 26
+- 過去監査の復元記録に依存しない連続確認: 45社。復元した監査記録の原文は再照合していない。
 - SEC・親会社限定確認はこの網羅率に加算しない。取得基準時刻から実配信までの区間は未確認。
-- BMY: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T16:48:41.055219+09:00
-- JNJ: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T16:48:41.055219+09:00
-- PFE: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T16:48:41.055219+09:00
-- GSK: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T16:48:41.055219+09:00
-- NOVOB: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T16:48:41.055219+09:00
-- SAN: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T16:48:41.055219+09:00
-- LONN: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T16:48:41.055219+09:00
-- ZEAL: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T16:48:41.055219+09:00
-- RVMD: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T16:48:41.055219+09:00
-- ORKA: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T16:48:41.055219+09:00
-- 6990 HK: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T16:48:41.055219+09:00
-- 1801 HK: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T16:48:41.055219+09:00
-- 207940 KS: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T16:48:41.055219+09:00
-- ARWR: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T16:48:41.055219+09:00
-- RNA: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T16:48:41.055219+09:00
-- BAYN: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T16:48:41.055219+09:00
-- CATALENT: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T16:48:41.055219+09:00
-- 4568 JP: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T16:48:41.055219+09:00
-- FRE: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T16:48:41.055219+09:00
-- GENENTECH: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T16:48:41.055219+09:00
-- GRF: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T16:48:41.055219+09:00
-- JNANA: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T16:48:41.055219+09:00
-- HLUN: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T16:48:41.055219+09:00
-- REATA: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T16:48:41.055219+09:00
-- 4506 JP: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T16:48:41.055219+09:00
+- BMY: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T17:48:02.507789+09:00
+- JNJ: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T17:48:02.507789+09:00
+- PFE: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T17:48:02.507789+09:00
+- GSK: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T17:48:02.507789+09:00
+- NOVOB: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T17:48:02.507789+09:00
+- SAN: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T17:48:02.507789+09:00
+- LONN: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T17:48:02.507789+09:00
+- ZEAL: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T17:48:02.507789+09:00
+- RVMD: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T17:48:02.507789+09:00
+- ORKA: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T17:48:02.507789+09:00
+- IMNM: 2026-12-16T16:48:41.055219+09:00 ～ 2026-12-16T17:48:02.507789+09:00
+- 6990 HK: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T17:48:02.507789+09:00
+- 1801 HK: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T17:48:02.507789+09:00
+- 207940 KS: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T17:48:02.507789+09:00
+- ARWR: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T17:48:02.507789+09:00
+- RNA: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T17:48:02.507789+09:00
+- BAYN: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T17:48:02.507789+09:00
+- CATALENT: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T17:48:02.507789+09:00
+- 4568 JP: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T17:48:02.507789+09:00
+- FRE: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T17:48:02.507789+09:00
+- GENENTECH: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T17:48:02.507789+09:00
+- GRF: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T17:48:02.507789+09:00
+- JNANA: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T17:48:02.507789+09:00
+- HLUN: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T17:48:02.507789+09:00
+- REATA: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T17:48:02.507789+09:00
+- 4506 JP: 2026-12-15T05:30:00+09:00 ～ 2026-12-16T17:48:02.507789+09:00
 
 ## SEC添付資料の先行取得履歴（今回未再確認・補完のみ）
 - SAN | 提出日 2026-12-10 | 確認時刻 2026-12-13T17:12:09.624324+09:00 | run 49085652507 | EX-99.1 | https://www.sec.gov/Archives/edgar/data/1121404/000119312526492860/d203112dex991.htm
