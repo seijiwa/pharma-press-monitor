@@ -1,21 +1,15 @@
-# 製薬公式監視 2026-12-17【暫定・未確認41社】
+# 製薬公式監視 2026-12-17【暫定・未確認40社】
 
-- レポート日付(JST): 2026-12-17T08:16:09.073335+09:00
-- 対象71社 / 直接取得試行記録 71社 / 期間網羅確認 30社 / 未確認 41社
-- 一次原文で確認した発表: 21件 / 新規、既報、初回観測を別々に表示
+- レポート日付(JST): 2026-12-17T09:32:25.503539+09:00
+- 対象71社 / 直接取得試行記録 71社 / 期間網羅確認 31社 / 未確認 40社
+- 一次原文で確認した発表: 18件 / 新規、既報、初回観測を別々に表示
 - 収集エンジン: GitHub Pharma71 unified staging / 構造QAコード: 実行済み（エラー0件） / 期間網羅QA: 未達
 - キャッシュ疑い: 4社
 - 注意: 未確認は「新規発表なし」を意味しない。GitHub上の直接HTTP収集はweb.openのクロールキャッシュとは別。
 
 ## 一次原文が確認できた発表（一覧QA不合格でも保持）
-- MRK | UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN | 2026-12-16 | Merck’s LIPFENDRA® (enlicitide) Coadministered with Rosuvastatin Met All Primary and Key Secondary Endpoints in Phase 3 CORALreef Combination Study in Adults with Hypercholesterolemia - Merck.com | https://www.merck.com/news/mercks-lipfendra-enlicitide-coadministered-with-rosuvastatin-met-all-primary-and-key-secondary-endpoints-in-phase-3-coralreef-combination-study-in-adults-with-hypercholesterolemia/
-  原文要旨: Merck’s LIPFENDRA® (enlicitide) Coadministered with Rosuvastatin Met All Primary and Key Secondary Endpoints in Phase 3 CORALreef Combination Study in Adults with Hypercholesterolemia Save December 16, 2026 6:45 am EST LIPFENDRA coadministered with rosuvastatin showed statistical
-- MRK | UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN | 2026-12-16 | European Commission Approves ENFLONSIA® (clesrovimab) to Help Protect Children Up to 24 Months of Age Who Remain Vulnerable to Severe RSV Disease Through Their Second Season - Merck.com | https://www.merck.com/news/european-commission-approves-enflonsia-clesrovimab-to-help-protect-children-up-to-24-months-of-age-who-remain-vulnerable-to-severe-rsv-disease-through-their-second-season/
-  原文要旨: European Commission Approves ENFLONSIA® (clesrovimab) to Help Protect Children Up to 24 Months of Age Who Remain Vulnerable to Severe RSV Disease Through Their Second Season Save December 16, 2026 6:40 am EST Expanded indication builds on Merck’s legacy in infectious disease rese
-- JNJ | UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN | 2026-12-16 | Johnson & Johnson to Host Investor Conference Call on Fourth-Quarter Results | https://www.jnj.com/media-center/press-releases/johnson-johnson-to-host-investor-conference-call-on-fourth-quarter-results-2027
+- JNJ | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-16 | Johnson & Johnson to Host Investor Conference Call on Fourth-Quarter Results | https://www.jnj.com/media-center/press-releases/johnson-johnson-to-host-investor-conference-call-on-fourth-quarter-results-2027
   原文要旨: New Brunswick, N.J., December 16th, 2026 – Johnson & Johnson (NYSE: JNJ) will host a conference call for investors at 8:30 a.m. (Eastern Time) on Tuesday, January 26th to review fourth-quarter results. Joaquin Duato, Chairman and Chief Executive Officer, Joseph J. Wolk, Executive
-- GALD | UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN | 2026-12-16 | Rising expectations in anti-wrinkle treatments: What are patients and clinicians really looking for? | https://www.galderma.com/news/rising-expectations-anti-wrinkle-treatments-what-are-patients-and-clinicians-really-looking
-  原文要旨: Rising expectations in anti-wrinkle treatments: What are patients and clinicians really looking for? December 16, 2026 News story Worldwide, anti-wrinkle injectables remain the most established non-surgical cosmetic procedure. 1 As more people explore these treatments, expectatio
 - JNJ | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-14 | Update on LIBREXIA Stroke Trial | https://www.jnj.com/media-center/press-releases/update-on-librexia-stroke-trial
   原文要旨: The Phase 3 LIBREXIA Stroke trial evaluating milvexian in addition to single or dual antiplatelet therapy did not meet its primary efficacy endpoint of reducing recurrent stroke in patients following a non-cardioembolic ischemic stroke or high-risk transient ischemic attack. Whil
 - JNJ | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-14 | Johnson & Johnson reports promising first data for novel investigational CALRmut×CD3 T-cell engaging antibody in essential thrombocythemia | https://www.jnj.com/media-center/press-releases/johnson-johnson-reports-promising-first-data-for-novel-investigational-calrmut-cd3-t-cell-engaging-antibody-in-essential-thrombocythemia
@@ -57,12 +51,12 @@
 |---|---|---|---|---|---|
 |LLY|未確認|成功|2026-12-16|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
 |ABBV|なし|成功|2026-12-15|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|AMGN|未確認|成功|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
+|AMGN|なし|成功|2026-12-08|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |BIIB|未確認|成功|null|False|STALE_CACHE_OR_SOURCE_DIVERGENCE|
 |BMY|未確認|成功|2026-12-14|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
 |GILD|なし|成功|2026-12-14|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |JNJ|未確認|成功|2026-12-16|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
-|MRK|あり|成功|2026-12-16|True|COMPLETE_DATED_LISTING_AND_ORIGINALS|
+|MRK|なし|成功|2026-12-16|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |PFE|未確認|成功|2026-12-16|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
 |REGN|未確認|失敗|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
 |AZN|なし|成功|2026-12-15|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
@@ -71,7 +65,7 @@
 |NOVOB|未確認|成功|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
 |ROP|なし|成功|2026-12-15|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |SAN|未確認|成功|2026-12-09|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
-|GALD|あり|成功|2026-12-16|True|COMPLETE_DATED_LISTING_AND_ORIGINALS|
+|GALD|なし|成功|2026-12-16|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |LONN|未確認|失敗|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
 |VRTX|未確認|失敗|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
 |JAZZ|なし|成功|2026-12-04|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
@@ -237,14 +231,14 @@
 - LONN: ARCHIVE_CANDIDATES_ONLY, 原文 0件
 
 ## 複数取得経路の統合監査（71対象、範囲別）
-- 独立企業 68 / 公式一覧確認 30 / SECのみ確認 28 / いずれも未確認 10
+- 独立企業 68 / 公式一覧確認 31 / SECのみ確認 27 / いずれも未確認 10
 - 買収済み監視対象 3 / 親会社一覧の限定確認 2 / 未確認 1
 - SECのみの確認は公式ニュースの不存在証明ではありません。
 |Ticker|監視範囲|判定|SEC|TDnet候補|HKEX候補|
 |---|---|---|---|---:|---:|
 |LLY|INDEPENDENT|SEC_WINDOW_ONLY_NEWSROOM_UNCONFIRMED|FILING_METADATA_RETRIEVED|0|0|
 |ABBV|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
-|AMGN|INDEPENDENT|SEC_WINDOW_ONLY_NEWSROOM_UNCONFIRMED|FILING_METADATA_RETRIEVED|0|0|
+|AMGN|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
 |BIIB|INDEPENDENT|SEC_WINDOW_ONLY_NEWSROOM_UNCONFIRMED|FILING_METADATA_RETRIEVED|0|0|
 |BMY|INDEPENDENT|SEC_WINDOW_ONLY_NEWSROOM_UNCONFIRMED|FILING_METADATA_RETRIEVED|0|0|
 |GILD|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
@@ -318,50 +312,49 @@
 - JNANA: 親会社 Otsuka / PARENT_LISTING_VERIFIED_KEYWORD_SCOPE_LIMITED / 原文候補 0件 / SEC添付資料内の関連候補 0件
 
 ## 前回朝05:30から今回取得基準時刻までの公式一覧期間連結
-- 2026-12-16T05:30:00+09:00 ～ 2026-12-17T08:16:09.073335+09:00 / 連続確認 30 / 未確認区間あり 41
-- 過去監査の復元記録に依存しない連続確認: 30社。復元した監査記録の原文は再照合していない。
+- 2026-12-16T05:30:00+09:00 ～ 2026-12-17T09:32:25.503539+09:00 / 連続確認 31 / 未確認区間あり 40
+- 過去監査の復元記録に依存しない連続確認: 31社。復元した監査記録の原文は再照合していない。
 - SEC・親会社限定確認はこの網羅率に加算しない。取得基準時刻から実配信までの区間は未確認。
-- LLY: 2026-12-16T18:01:14.912684+09:00 ～ 2026-12-17T08:16:09.073335+09:00
-- AMGN: 2026-12-16T18:01:14.912684+09:00 ～ 2026-12-17T08:16:09.073335+09:00
-- BIIB: 2026-12-16T18:01:14.912684+09:00 ～ 2026-12-17T08:16:09.073335+09:00
-- BMY: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T08:16:09.073335+09:00
-- JNJ: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T08:16:09.073335+09:00
-- PFE: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T08:16:09.073335+09:00
-- REGN: 2026-12-16T18:01:14.912684+09:00 ～ 2026-12-17T08:16:09.073335+09:00
-- GSK: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T08:16:09.073335+09:00
-- NOVOB: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T08:16:09.073335+09:00
-- SAN: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T08:16:09.073335+09:00
-- LONN: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T08:16:09.073335+09:00
-- VRTX: 2026-12-16T18:01:14.912684+09:00 ～ 2026-12-17T08:16:09.073335+09:00
-- ALKS: 2026-12-16T18:01:14.912684+09:00 ～ 2026-12-17T08:16:09.073335+09:00
-- KURA: 2026-12-16T18:01:14.912684+09:00 ～ 2026-12-17T08:16:09.073335+09:00
-- ZEAL: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T08:16:09.073335+09:00
-- SUPN: 2026-12-16T18:01:14.912684+09:00 ～ 2026-12-17T08:16:09.073335+09:00
-- HRMY: 2026-12-16T18:01:14.912684+09:00 ～ 2026-12-17T08:16:09.073335+09:00
-- RVMD: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T08:16:09.073335+09:00
-- ORKA: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T08:16:09.073335+09:00
-- ERAS: 2026-12-16T18:01:14.912684+09:00 ～ 2026-12-17T08:16:09.073335+09:00
-- CGEM: 2026-12-16T18:01:14.912684+09:00 ～ 2026-12-17T08:16:09.073335+09:00
-- GPCR: 2026-12-16T18:01:14.912684+09:00 ～ 2026-12-17T08:16:09.073335+09:00
-- DNLI: 2026-12-16T18:01:14.912684+09:00 ～ 2026-12-17T08:16:09.073335+09:00
-- 6990 HK: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T08:16:09.073335+09:00
-- 1801 HK: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T08:16:09.073335+09:00
-- 207940 KS: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T08:16:09.073335+09:00
-- ARWR: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T08:16:09.073335+09:00
-- RNA: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T08:16:09.073335+09:00
-- BAYN: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T08:16:09.073335+09:00
-- CATALENT: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T08:16:09.073335+09:00
-- 4568 JP: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T08:16:09.073335+09:00
-- EXEL: 2026-12-16T18:01:14.912684+09:00 ～ 2026-12-17T08:16:09.073335+09:00
-- FRE: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T08:16:09.073335+09:00
-- GENENTECH: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T08:16:09.073335+09:00
-- GRF: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T08:16:09.073335+09:00
-- IONS: 2026-12-16T18:01:14.912684+09:00 ～ 2026-12-17T08:16:09.073335+09:00
-- JNANA: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T08:16:09.073335+09:00
-- HLUN: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T08:16:09.073335+09:00
-- NBIX: 2026-12-16T18:01:14.912684+09:00 ～ 2026-12-17T08:16:09.073335+09:00
-- REATA: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T08:16:09.073335+09:00
-- 4506 JP: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T08:16:09.073335+09:00
+- LLY: 2026-12-16T18:01:14.912684+09:00 ～ 2026-12-17T09:32:25.503539+09:00
+- BIIB: 2026-12-16T18:01:14.912684+09:00 ～ 2026-12-17T09:32:25.503539+09:00
+- BMY: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T09:32:25.503539+09:00
+- JNJ: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T09:32:25.503539+09:00
+- PFE: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T09:32:25.503539+09:00
+- REGN: 2026-12-16T18:01:14.912684+09:00 ～ 2026-12-17T09:32:25.503539+09:00
+- GSK: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T09:32:25.503539+09:00
+- NOVOB: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T09:32:25.503539+09:00
+- SAN: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T09:32:25.503539+09:00
+- LONN: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T09:32:25.503539+09:00
+- VRTX: 2026-12-16T18:01:14.912684+09:00 ～ 2026-12-17T09:32:25.503539+09:00
+- ALKS: 2026-12-16T18:01:14.912684+09:00 ～ 2026-12-17T09:32:25.503539+09:00
+- KURA: 2026-12-16T18:01:14.912684+09:00 ～ 2026-12-17T09:32:25.503539+09:00
+- ZEAL: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T09:32:25.503539+09:00
+- SUPN: 2026-12-16T18:01:14.912684+09:00 ～ 2026-12-17T09:32:25.503539+09:00
+- HRMY: 2026-12-16T18:01:14.912684+09:00 ～ 2026-12-17T09:32:25.503539+09:00
+- RVMD: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T09:32:25.503539+09:00
+- ORKA: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T09:32:25.503539+09:00
+- ERAS: 2026-12-16T18:01:14.912684+09:00 ～ 2026-12-17T09:32:25.503539+09:00
+- CGEM: 2026-12-16T18:01:14.912684+09:00 ～ 2026-12-17T09:32:25.503539+09:00
+- GPCR: 2026-12-16T18:01:14.912684+09:00 ～ 2026-12-17T09:32:25.503539+09:00
+- DNLI: 2026-12-16T18:01:14.912684+09:00 ～ 2026-12-17T09:32:25.503539+09:00
+- 6990 HK: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T09:32:25.503539+09:00
+- 1801 HK: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T09:32:25.503539+09:00
+- 207940 KS: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T09:32:25.503539+09:00
+- ARWR: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T09:32:25.503539+09:00
+- RNA: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T09:32:25.503539+09:00
+- BAYN: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T09:32:25.503539+09:00
+- CATALENT: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T09:32:25.503539+09:00
+- 4568 JP: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T09:32:25.503539+09:00
+- EXEL: 2026-12-16T18:01:14.912684+09:00 ～ 2026-12-17T09:32:25.503539+09:00
+- FRE: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T09:32:25.503539+09:00
+- GENENTECH: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T09:32:25.503539+09:00
+- GRF: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T09:32:25.503539+09:00
+- IONS: 2026-12-16T18:01:14.912684+09:00 ～ 2026-12-17T09:32:25.503539+09:00
+- JNANA: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T09:32:25.503539+09:00
+- HLUN: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T09:32:25.503539+09:00
+- NBIX: 2026-12-16T18:01:14.912684+09:00 ～ 2026-12-17T09:32:25.503539+09:00
+- REATA: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T09:32:25.503539+09:00
+- 4506 JP: 2026-12-16T05:30:00+09:00 ～ 2026-12-17T09:32:25.503539+09:00
 
 ## SEC添付資料の先行取得履歴（今回未再確認・補完のみ）
 - SAN | 提出日 2026-12-10 | 確認時刻 2026-12-13T17:12:09.624324+09:00 | run 49085652507 | EX-99.1 | https://www.sec.gov/Archives/edgar/data/1121404/000119312526492860/d203112dex991.htm
