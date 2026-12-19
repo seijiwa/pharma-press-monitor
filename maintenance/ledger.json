@@ -2375,6 +2375,25 @@
         "run.py",
         "validate.py"
       ]
+    },
+    {
+      "id": "R028",
+      "type": "result",
+      "scope": "legacy71",
+      "families": [
+        "source_routes",
+        "parser",
+        "testing",
+        "persistence"
+      ],
+      "plan_id": "M028",
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50464848960",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/a9de5cfd7857ad63b032a3ebc7bea06b53af6b77"
+      ],
+      "measurements": "Both Python files compiled. Offline lxml adapter with network and feed writers mocked: BMS subscription-only and lookalike host rejected, actual Q4-shaped detail accepted, mixed feed rejected alert. Two Bayer link/title pairs accepted, unrelated titles and off-domain links rejected. IR preview retained only issuer detail, HTTP 403 retained FAIL. Event-state regression passed.",
+      "remaining": "Production dependency and live runner tests still needed at this point. Some networks may deny both paths. No coverage credit for IR previews. No mail changes."
     }
   ]
 }
