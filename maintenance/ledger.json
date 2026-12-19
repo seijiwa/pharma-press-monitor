@@ -1295,6 +1295,74 @@
         "pharma46/engine.py",
         "tests_pharma46/test_report_handoff.py"
       ]
+    },
+    {
+      "id": "M019",
+      "type": "plan",
+      "scope": "pharma46",
+      "families": [
+        "parser",
+        "coverage",
+        "testing"
+      ],
+      "base_ledger": "2a2d2e000cdbf9e66f2c757307c321e62440a022",
+      "reviewed": [
+        "H001",
+        "H002",
+        "H003",
+        "H004",
+        "H005",
+        "H006",
+        "H007",
+        "I001",
+        "I002",
+        "I003",
+        "M001",
+        "R001",
+        "M002",
+        "R002",
+        "M003",
+        "M004",
+        "R003",
+        "R004",
+        "M005",
+        "R005",
+        "M007",
+        "R007",
+        "M008",
+        "R008",
+        "M009",
+        "R009",
+        "M010",
+        "R010",
+        "M011",
+        "R011",
+        "M012",
+        "R012",
+        "M013"
+      ],
+      "fingerprints": [
+        {
+          "company": "multiple",
+          "route": "issuer-article-masthead",
+          "failure": "event-date-or-banner-captured",
+          "environment": "github-hosted",
+          "mechanism": "issuer-scoped-release-header-and-calendar-crosscheck"
+        }
+      ],
+      "comparisons": {},
+      "new_evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50370602241"
+      ],
+      "prior_failure": "The Dec 19 independent 04:22 audit reached baseline for BMY, PFE, GSK and HIMS. Article matching rejected 7, 8, 3 and 1 originals respectively. BMY used event dates, Pfizer used a banner heading, GSK day/month values flipped, HIMS lacked a selected date.",
+      "new_mechanism": "Select exact publisher-specific original-page title or date fields with host/path and uniqueness checks. Require both date representations to agree for GSK. Preserve body, listing, origin, range and title gates. No retry, new source, workflow or delivery change.",
+      "target": "Verify all 19 original headers against retained Dec 19 snapshots and fixed listing titles and dates. Avoid generic or ambiguous field substitution.",
+      "acceptance": "Positive and negative fixtures, retained snapshot comparison and protected PR collection outcome recorded separately. No credit to past mail or complete coverage.",
+      "cost": "No new service or scheduled collection. Standard PR checks only.",
+      "files": [
+        "pharma46/extract.py",
+        "tests_pharma46/test_issuer_headers.py"
+      ]
     }
   ]
 }
