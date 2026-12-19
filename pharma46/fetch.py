@@ -89,6 +89,14 @@ class LiveFetcher:
                 raise RuntimeError('HTTP_'+str(resp.status))
             try:page.wait_for_load_state('networkidle',timeout=3500)
             except Exception:pass
+            current=urlparse(page.url)
+            if current.hostname=='www.gsk.com' and current.path.rstrip('/')=='/en-gb/media/press-releases':
+                from playwright.sync_api import TimeoutError as BrowserTimeout
+                try:
+                    page.wait_for_selector('#latest-releases li.simple-listing__item a.simple-listing__link[href]:has(h2) time[datetime]',
+                                           state='attached',timeout=7000)
+                except BrowserTimeout:
+                    pass  # preserve the actual empty response for audit
             page.evaluate('window.scrollTo(0, document.body.scrollHeight)')
             page.wait_for_timeout(350)
             html=page.content();final=page.url

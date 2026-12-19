@@ -1679,6 +1679,302 @@
         "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50412587652",
         "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46775445593"
       ]
+    },
+    {
+      "id": "M022",
+      "type": "plan",
+      "scope": "pharma46",
+      "families": [
+        "parser",
+        "source_routes",
+        "coverage",
+        "testing"
+      ],
+      "base_ledger": "443d4a633fb78a740fdc82513d7270ff19a8ad72",
+      "reviewed": [
+        "H001",
+        "H002",
+        "H003",
+        "H004",
+        "H005",
+        "H006",
+        "H007",
+        "I001",
+        "I002",
+        "I003",
+        "M001",
+        "R001",
+        "M002",
+        "R002",
+        "M003",
+        "M004",
+        "R003",
+        "R004",
+        "M005",
+        "R005",
+        "M007",
+        "R007",
+        "M008",
+        "R008",
+        "M009",
+        "R009",
+        "M010",
+        "R010",
+        "M011",
+        "R011",
+        "M012",
+        "R012",
+        "M013",
+        "M019",
+        "R019",
+        "M020",
+        "R020",
+        "M021",
+        "R021",
+        "M015",
+        "R013",
+        "R015"
+      ],
+      "fingerprints": [
+        {
+          "company": "multiple",
+          "route": "issuer-ir-rows-and-rendered-details",
+          "failure": "event-date-and-shell-link-mismatch",
+          "environment": "github-hosted",
+          "mechanism": "local-ir-date-cards-and-issuer-discovered-archive-receipts"
+        }
+      ],
+      "comparisons": {},
+      "new_evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50428839067"
+      ],
+      "prior_failure": "The independent 11:01 collection could not verify 11 periods. REGN captured event dates, RVMD IR uses icon anchors, Samsung has a mixed-content AJAX list, AbbVie serves only teasers and Oruka advertises a different IR archive. Innovent detail GET yielded only an application shell.",
+      "new_mechanism": "Use observed official archive links for ABBV and ORKA; bind local headline/date/article fields for REGN, RVMD IR and Samsung. Request the rendered Innovent original when the initial page has no body, validating both date and heading. No homepage-only promotion. Preserve scope, status and all article checks.",
+      "target": "Review six independent routes in retained evidence, then measure original and period outcomes separately on PR CI.",
+      "acceptance": "Fixture checks for heading versus date, invalid rows, exact hosts and rendered detail identity. Live PR report and verified artifacts. Retain incomplete status whenever direct evidence fails.",
+      "cost": "No extra scheduler or paid service; bounded fetches within normal PR checks.",
+      "files": [
+        "pharma46/sources.json",
+        "pharma46/extract.py",
+        "pharma46/engine.py",
+        "tests_pharma46/test_ir_fields.py"
+      ]
+    },
+    {
+      "id": "R022",
+      "type": "result",
+      "plan_id": "M022",
+      "scope": "pharma46",
+      "families": [
+        "parser",
+        "source_routes",
+        "coverage",
+        "testing"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50428839067",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/eb07e3a5f9e361d49ce4ac1e2f8aafb1dc7bb3c4"
+      ],
+      "measurements": "Independent retained HTML lxml replay found 10 REGN, 10 RVMD and 12 Samsung unique ordered rows with separate dates, titles and links. ABBV and Oruka paths appeared on issuer pages. Syntax checks passed. No delivery or original coverage credit given from this replay.",
+      "remaining": "Validate fixtures and live originals on GitHub; render-dependent sources may still fail. Production coverage, daily continuity and Gmail delivery remain separate."
+    },
+    {
+      "id": "M023",
+      "type": "plan",
+      "scope": "pharma46",
+      "families": [
+        "parser",
+        "coverage",
+        "testing"
+      ],
+      "base_ledger": "443d4a633fb78a740fdc82513d7270ff19a8ad72",
+      "reviewed": [
+        "H001",
+        "H002",
+        "H003",
+        "H004",
+        "H005",
+        "H006",
+        "H007",
+        "I001",
+        "I002",
+        "I003",
+        "M001",
+        "R001",
+        "M002",
+        "R002",
+        "M003",
+        "M004",
+        "R003",
+        "R004",
+        "M005",
+        "R005",
+        "M007",
+        "R007",
+        "M008",
+        "R008",
+        "M009",
+        "R009",
+        "M010",
+        "R010",
+        "M011",
+        "R011",
+        "M012",
+        "R012",
+        "M013",
+        "M019",
+        "R019",
+        "M020",
+        "R020",
+        "M021",
+        "R021",
+        "M015",
+        "R013",
+        "R015",
+        "M022",
+        "R022"
+      ],
+      "fingerprints": [
+        {
+          "company": "gsk",
+          "route": "latest-tab-press-archive",
+          "failure": "empty-client-render-after-network-idle",
+          "environment": "github-hosted",
+          "mechanism": "wait-for-current-tab-publication-marker-and-scope-active-rows"
+        }
+      ],
+      "comparisons": {},
+      "new_evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/commit/95ffcfaf2928b90e3633c74db18f45dd3a2f4196"
+      ],
+      "prior_failure": "Dec 19 independent 10:07 browser capture had 20 dated GSK headlines but 11:01 had an empty tab despite generic networkidle. Four links per headline appear in the live DOM. Hidden archive tabs are not evidence of current releases.",
+      "new_mechanism": "Bounded browser wait for a publication time on a headline-bearing link under #latest-releases only, using the exact GSK archive. Reject partial rows. The existing generic fallback remains available only on unrelated pages.",
+      "target": "Compare the four actual DOM snapshots and preserve failure on the empty one. No generic repeated URL polling.",
+      "acceptance": "Verify strict tab fixtures and delayed-page signal, then inspect CI evidence. No credit for waiting or a shell.",
+      "cost": "At most 7 seconds for each GSK archive browser render in the existing jobs. No added schedule or service.",
+      "files": [
+        "pharma46/extract.py",
+        "pharma46/fetch.py",
+        "tests_pharma46/test_gsk_latest.py"
+      ]
+    },
+    {
+      "id": "R023",
+      "plan_id": "M023",
+      "type": "result",
+      "scope": "pharma46",
+      "families": [
+        "parser",
+        "coverage",
+        "testing"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50423020556",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50428839067"
+      ],
+      "measurements": "Offline lxml examination of four independent and PR archive snapshots found 20/20/20/0 latest tab rows; one headline link with time and h2 per populated row. Empty archive remains unverified.",
+      "remaining": "Actual website latency and content vary. Validate new fixtures and new collector artifact. No daily receipt evidence from PR."
+    },
+    {
+      "id": "M024",
+      "type": "plan",
+      "scope": "pharma46",
+      "families": [
+        "parser",
+        "coverage",
+        "testing"
+      ],
+      "base_ledger": "443d4a633fb78a740fdc82513d7270ff19a8ad72",
+      "reviewed": [
+        "H001",
+        "H002",
+        "H003",
+        "H004",
+        "H005",
+        "H006",
+        "H007",
+        "I001",
+        "I002",
+        "I003",
+        "M001",
+        "R001",
+        "M002",
+        "R002",
+        "M003",
+        "M004",
+        "R003",
+        "R004",
+        "M005",
+        "R005",
+        "M007",
+        "R007",
+        "M008",
+        "R008",
+        "M009",
+        "R009",
+        "M010",
+        "R010",
+        "M011",
+        "R011",
+        "M012",
+        "R012",
+        "M013",
+        "M019",
+        "R019",
+        "M020",
+        "R020",
+        "M021",
+        "R021",
+        "M015",
+        "R013",
+        "R015",
+        "M022",
+        "R022",
+        "M023",
+        "R023"
+      ],
+      "fingerprints": [
+        {
+          "company": "multiple",
+          "route": "asia-issuer-original",
+          "failure": "rendered-dateline-ignored",
+          "environment": "github-hosted",
+          "mechanism": "bind-stp-published-at-and-board-dateline-to-validated-body"
+        }
+      ],
+      "comparisons": {},
+      "new_evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50430880984"
+      ],
+      "prior_failure": "M022 recovered two Innovent originals but generic Press Release banner won over the actual headline; Samsung article was recovered but navigation displaced its visible release dateline.",
+      "new_mechanism": "Parse the rendered article container, scoped headline and visible published-at date or anchored dateline. Require unique fields, matched body, and unchanged listing validation. Also render only the exact RVMD issuer detail path on a generic Media shell.",
+      "target": "Recover 2 Innovent and 1 Samsung matched article; no transfer of coverage from fixtures.",
+      "acceptance": "Negative fixtures for incomplete and conflicting dates, retained title and date checks, PR audit distinct from live mail.",
+      "cost": "Existing Chromium only for one additional scoped detail pattern, no new infrastructure or schedule.",
+      "files": [
+        "pharma46/engine.py",
+        "pharma46/extract.py",
+        "tests_pharma46/test_detail_body.py"
+      ]
+    },
+    {
+      "id": "R024",
+      "type": "result",
+      "plan_id": "M024",
+      "scope": "pharma46",
+      "families": [
+        "parser",
+        "coverage",
+        "testing"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50430880984"
+      ],
+      "measurements": "Inspected two Innovent rendered receipts and one Samsung receipt. Local lxml adapter replay of scoped parsing, including superscript day ordinals, matched three headings, publication dates and body lengths. PR collection remains a separate measurement.",
+      "remaining": "PR fixtures and fresh live original verification required. Access errors and date-window completeness remain open."
     }
   ]
 }
