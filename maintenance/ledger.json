@@ -1679,6 +1679,86 @@
         "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50412587652",
         "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46775445593"
       ]
+    },
+    {
+      "id": "M022",
+      "type": "plan",
+      "scope": "pharma46",
+      "families": [
+        "parser",
+        "source_routes",
+        "coverage",
+        "testing"
+      ],
+      "base_ledger": "443d4a633fb78a740fdc82513d7270ff19a8ad72",
+      "reviewed": [
+        "H001",
+        "H002",
+        "H003",
+        "H004",
+        "H005",
+        "H006",
+        "H007",
+        "I001",
+        "I002",
+        "I003",
+        "M001",
+        "R001",
+        "M002",
+        "R002",
+        "M003",
+        "M004",
+        "R003",
+        "R004",
+        "M005",
+        "R005",
+        "M007",
+        "R007",
+        "M008",
+        "R008",
+        "M009",
+        "R009",
+        "M010",
+        "R010",
+        "M011",
+        "R011",
+        "M012",
+        "R012",
+        "M013",
+        "M019",
+        "R019",
+        "M020",
+        "R020",
+        "M021",
+        "R021",
+        "M015",
+        "R013",
+        "R015"
+      ],
+      "fingerprints": [
+        {
+          "company": "multiple",
+          "route": "issuer-ir-rows-and-rendered-details",
+          "failure": "event-date-and-shell-link-mismatch",
+          "environment": "github-hosted",
+          "mechanism": "local-ir-date-cards-and-issuer-discovered-archive-receipts"
+        }
+      ],
+      "comparisons": {},
+      "new_evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50428839067"
+      ],
+      "prior_failure": "The independent 11:01 collection could not verify 11 periods. REGN captured event dates, RVMD IR uses icon anchors, Samsung has a mixed-content AJAX list, AbbVie serves only teasers and Oruka advertises a different IR archive. Innovent detail GET yielded only an application shell.",
+      "new_mechanism": "Use observed official archive links for ABBV and ORKA; bind local headline/date/article fields for REGN, RVMD IR and Samsung. Request the rendered Innovent original when the initial page has no body, validating both date and heading. No homepage-only promotion. Preserve scope, status and all article checks.",
+      "target": "Review six independent routes in retained evidence, then measure original and period outcomes separately on PR CI.",
+      "acceptance": "Fixture checks for heading versus date, invalid rows, exact hosts and rendered detail identity. Live PR report and verified artifacts. Retain incomplete status whenever direct evidence fails.",
+      "cost": "No extra scheduler or paid service; bounded fetches within normal PR checks.",
+      "files": [
+        "pharma46/sources.json",
+        "pharma46/extract.py",
+        "pharma46/engine.py",
+        "tests_pharma46/test_ir_fields.py"
+      ]
     }
   ]
 }
