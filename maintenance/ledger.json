@@ -2143,6 +2143,41 @@
         "pharma46/extract.py",
         "tests_pharma46/test_nir_event_dates.py"
       ]
+    },
+    {
+      "id": "R025",
+      "plan_id": "M025",
+      "type": "result",
+      "scope": "pharma46",
+      "families": [
+        "parser",
+        "coverage",
+        "testing"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50431270989",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/e5c1d397d2ade443c3d96b83d942f07e6a071fff"
+      ],
+      "measurements": "Replayed the scoped parser via an lxml selector adapter on retained original snapshots. Bare HTTP shell unconfirmed with zero body length. Rendered article: 14052 characters, Dec 4 visible and ISO dates agree, unchanged listing title comparator matched.",
+      "remaining": "Fresh independent live listing and original checks remain necessary; no coverage or delivery credited from replay."
+    },
+    {
+      "id": "R026",
+      "type": "result",
+      "plan_id": "M026",
+      "scope": "pharma46",
+      "families": [
+        "parser",
+        "coverage",
+        "testing"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50431496349"
+      ],
+      "measurements": "Original date selector replay against actual independent receipts via local lxml adapter matched 3/3 REGN and 5/5 ORKA dates from ten independently extracted headline rows per archive. The release archive selectors exclude non-headline links. No historical coverage upgrade.",
+      "remaining": "Live network and complete original verification still required. No delivery changes."
     }
   ]
 }
