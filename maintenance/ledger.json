@@ -1759,6 +1759,25 @@
         "pharma46/engine.py",
         "tests_pharma46/test_ir_fields.py"
       ]
+    },
+    {
+      "id": "R022",
+      "type": "result",
+      "plan_id": "M022",
+      "scope": "pharma46",
+      "families": [
+        "parser",
+        "source_routes",
+        "coverage",
+        "testing"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50428839067",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/eb07e3a5f9e361d49ce4ac1e2f8aafb1dc7bb3c4"
+      ],
+      "measurements": "Independent retained HTML lxml replay found 10 REGN, 10 RVMD and 12 Samsung unique ordered rows with separate dates, titles and links. ABBV and Oruka paths appeared on issuer pages. Syntax checks passed. No delivery or original coverage credit given from this replay.",
+      "remaining": "Validate fixtures and live originals on GitHub; render-dependent sources may still fail. Production coverage, daily continuity and Gmail delivery remain separate."
     }
   ]
 }

@@ -49,6 +49,10 @@ def title_matches(listing_title,article_title):
     return left in right or right in left or SequenceMatcher(None,left,right).ratio()>=0.50
 
 
+def innovent_detail(url):
+    return bool(re.fullmatch(r'https://en\.innoventbio\.com/InvestorsAndMedia/PressReleaseDetail\?key=[0-9]+',url))
+
+
 def scan_index(fetcher,company,index_url,baseline,run_dt,evidence_dir,max_pages=12,max_primary=15):
     """Try one official listing. Complete only on a chain of dated pages reaching baseline."""
     queue=[index_url];seen=set();receipts=[];all_entries={};earliest=None
@@ -142,6 +146,19 @@ def scan_index(fetcher,company,index_url,baseline,run_dt,evidence_dir,max_pages=
             pr=fetch_receipt(article,sr)
             primary_receipts.append(pr)
             details=article_details(article.final_url,article.html)
+            if (company['ticker']=='1801 HK' and innovent_detail(item['url'])
+                    and article.final_url==item['url'] and article.method=='requests'
+                    and not details['body_confirmed'] and hasattr(fetcher,'browser_get')):
+                try:
+                    rendered=fetcher.browser_get(item['url'])
+                except Exception as exc:
+                    raise ValueError('DETAIL_RENDER_FAILED: '+type(exc).__name__) from exc
+                if rendered.final_url!=item['url'] or rendered.http_status!=200 or suspect_cache(rendered,run_dt):
+                    raise ValueError('DETAIL_RENDER_IDENTITY_OR_FRESHNESS')
+                article=rendered
+                pr=fetch_receipt(article,store_snapshot(evidence_dir,company['ticker'],article))
+                primary_receipts.append(pr)
+                details=article_details(article.final_url,article.html)
             # Exact official URL origin is part of evidence. Date must be present in original.
             verified=bool(details['body_confirmed'] and host_matches(index_url,article.final_url) and
                           title_matches(item['title'],details['title']) and

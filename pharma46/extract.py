@@ -101,7 +101,16 @@ def _row_listing(page_url,soup):
     host=(urlparse(page_url).hostname or '').lower()
     path=urlparse(page_url).path
     spec=None
-    if host=='news.abbvie.com':
+    strict_ir = False
+    if host=='investor.regeneron.com' and path.rstrip('/')=='/news/press-releases':
+        spec=('div.pressReleaseItem','a[href*="/news-releases/news-release-details/"]','p.small','h2','mdy')
+    elif host=='ir.revmed.com' and path.rstrip('/')=='/press-releases':
+        spec=('div.single-release','.right-area a[href*="/news-releases/news-release-details/"]','.left-area .date','.left-area .title','mdy')
+    elif host=='samsungbiologics.com' and path.rstrip('/') in ('/media/company-news','/front/en/mediaCenter/pressReleasesList.do'):
+        spec=('ul.ajaxlist li.tagClass','a.tr[href*="/media/company-news/"]','span.date','dt.tit-box p','mdy')
+    if spec is not None:
+        strict_ir = True
+    elif host=='news.abbvie.com':
         spec=('.wd_item_wrapper','.wd_title a[href]','.wd_date',None,'mdy')
     elif host=='www.jnj.com' and path.rstrip('/')=='/media-center/press-releases':
         # Captured official search-results cards, Dec 2 run 46726185184.
@@ -175,11 +184,14 @@ def _row_listing(page_url,soup):
     else:
         nodes=soup.select(rows)
     if not nodes:
+        if strict_ir:return []
         if host=='www.jnj.com' and path.rstrip('/')=='/media-center/press-releases':
             return []  # do not fall back to category/adjacent-date guessing
         return None if soup.select('main article time[datetime]') else []
     result={}
     for row in nodes:
+        if strict_ir and any(len(row.select(sel)) != 1 for sel in (anchor_sel,date_sel,title_sel)):
+            return []
         a=row.select_one(anchor_sel) if anchor_sel else row
         dn=row.select_one(date_sel)
         tn=row.select_one(title_sel) if title_sel else a
@@ -190,6 +202,12 @@ def _row_listing(page_url,soup):
             dn=tn.select_one('strong span')
         if a is None or dn is None or tn is None or not a.get('href'):return []
         url=canonical(urljoin(page_url,a['href']))
+        if strict_ir:
+            loc=urlparse(url)
+            prefix='/media/company-news/' if host=='samsungbiologics.com' else '/news-releases/news-release-details/'
+            if (loc.scheme!='https' or loc.hostname!=host or not loc.path.startswith(prefix)
+                    or not loc.path[len(prefix):].strip('/') or url in result):
+                return []
         if host=='www.jnj.com' and path.rstrip('/')=='/media-center/press-releases':
             release_path=urlparse(url).path.rstrip('/')
             slug=release_path.removeprefix('/media-center/press-releases/')
