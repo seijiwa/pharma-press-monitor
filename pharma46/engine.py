@@ -148,7 +148,7 @@ def scan_index(fetcher,company,index_url,baseline,run_dt,evidence_dir,max_pages=
             details=article_details(article.final_url,article.html)
             needs_render = ((company['ticker']=='1801 HK' and innovent_detail(item['url'])
                              and not details['body_confirmed']) or
-                            (company['ticker']=='RVMD' and details['title']=='Media - Revolution Medicines'
+                            (company['ticker']=='RVMD' and not details['body_confirmed']
                              and re.fullmatch(r'https://www\.revmed\.com/media/news/\d+/[a-z0-9-]+/?',item['url'])))
             if (needs_render
                     and article.final_url==item['url'] and article.method=='requests'

@@ -104,6 +104,8 @@ def _row_listing(page_url,soup):
     strict_ir = False
     if host=='www.gsk.com' and path.rstrip('/')=='/en-gb/media/press-releases':
         spec=('#latest-releases li.simple-listing__item','a.simple-listing__link[href]','a.simple-listing__link time[datetime]','a.simple-listing__link h2','mdy')
+    elif host=='ir.orukatx.com' and path.rstrip('/')=='/news-events/press-releases':
+        spec=('article.nir-widget-article','.nir-widget--news--headline a[href*="/news-releases/news-release-details/"]','.nir-widget--news--date-time','.nir-widget--news--headline','mdy')
     elif host=='investor.regeneron.com' and path.rstrip('/')=='/news/press-releases':
         spec=('div.pressReleaseItem','a[href*="/news-releases/news-release-details/"]','p.small','h2','mdy')
     elif host=='ir.revmed.com' and path.rstrip('/')=='/press-releases':
@@ -360,6 +362,14 @@ def _issuer_header(url, soup, title):
     """Use only unique release fields on the observed original-page templates."""
     loc = urlparse(url)
     host, path = loc.hostname, loc.path
+    if (host in {'investor.regeneron.com','ir.orukatx.com'}
+            and re.fullmatch(r'/news-releases/news-release-details/[^/]+/?',path)):
+        stamps=soup.select('div.field--name-field-nir-news-date')
+        if len(stamps)!=1:
+            return title,None
+        value=' '.join(stamps[0].get_text(' ',strip=True).split())
+        m=re.fullmatch(r'([A-Za-z]+ \d{1,2}, 20\d{2})(?: at \d{1,2}:\d{2} [AP]M [A-Z]{2,5})?',value)
+        return title,parse_date(m[1]) if m else None
     if host == 'www.pfizer.com' and path.startswith('/news/press-release/press-release-detail/'):
         headings = soup.select('h1.article-title')
         if len(headings) != 1:
@@ -390,7 +400,31 @@ def _issuer_header(url, soup, title):
             return title, None
     return title, day
 
+def _rvmd_original(url, soup):
+    invalid = {'url':url, 'title':'', 'published_date':None, 'body':'', 'body_confirmed':False}
+    articles = soup.select('article.single-news-article')
+    if len(articles) != 1:
+        return invalid
+    fields = [articles[0].select(selector) for selector in
+              (':scope > header.single-news-header > h1',
+               ':scope > header.single-news-header > time[datetime]',
+               ':scope > div.single-news-body')]
+    if any(len(nodes) != 1 for nodes in fields):
+        return invalid
+    title, visible, body = (' '.join(nodes[0].get_text(' ',strip=True).split()) for nodes in fields)
+    try:
+        day = datetime.fromisoformat(fields[1][0]['datetime']).date().isoformat()
+    except (ValueError,TypeError):
+        return invalid
+    if not DATE_RE.fullmatch(visible) or parse_date(visible) != day:
+        return invalid
+    return {'url':url,'title':title[:500],'published_date':day,'body':body[:15000],
+            'body_confirmed':len(body)>180 and len(title)>12}
+
+
 def _release_body(url, soup):
+    if re.fullmatch(r'https://www\.revmed\.com/media/news/\d+/[a-z0-9-]+/?', url):
+        return _rvmd_original(url, soup)
     if re.fullmatch(r'https://en\.innoventbio\.com/InvestorsAndMedia/PressReleaseDetail\?key=\d+', url):
         selectors = ('div.stp-title-out', 'div.published_at_new', 'div.stp-subtitle-out-html')
         innovent = True

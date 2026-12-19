@@ -1975,6 +1975,209 @@
       ],
       "measurements": "Inspected two Innovent rendered receipts and one Samsung receipt. Local lxml adapter replay of scoped parsing, including superscript day ordinals, matched three headings, publication dates and body lengths. PR collection remains a separate measurement.",
       "remaining": "PR fixtures and fresh live original verification required. Access errors and date-window completeness remain open."
+    },
+    {
+      "id": "M025",
+      "type": "plan",
+      "scope": "pharma46",
+      "families": [
+        "parser",
+        "coverage",
+        "testing"
+      ],
+      "base_ledger": "462c0e04a250debb3c75f7b676177ce579058a3d",
+      "reviewed": [
+        "H001",
+        "H002",
+        "H003",
+        "H004",
+        "H005",
+        "H006",
+        "H007",
+        "I001",
+        "I002",
+        "I003",
+        "M001",
+        "R001",
+        "M002",
+        "R002",
+        "M003",
+        "M004",
+        "R003",
+        "R004",
+        "M005",
+        "R005",
+        "M007",
+        "R007",
+        "M008",
+        "R008",
+        "M009",
+        "R009",
+        "M010",
+        "R010",
+        "M011",
+        "R011",
+        "M012",
+        "R012",
+        "M013",
+        "M019",
+        "R019",
+        "M020",
+        "R020",
+        "M021",
+        "R021",
+        "M015",
+        "R013",
+        "R015",
+        "M022",
+        "R022",
+        "M023",
+        "R023",
+        "M024",
+        "R024"
+      ],
+      "fingerprints": [
+        {
+          "company": "rvmd",
+          "route": "rendered-single-news",
+          "failure": "generic-media-og-title",
+          "environment": "github-hosted",
+          "mechanism": "single-news-article-header-visible-and-iso-time-agreement"
+        }
+      ],
+      "comparisons": {},
+      "new_evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50431270989"
+      ],
+      "prior_failure": "M024 recovered the dated Revolution Medicines article in Chromium but the generic OG title Media - Revolution Medicines displaced the release title. Two H1s exist and the first is a generic Press Releases banner.",
+      "new_mechanism": "Only for the exact www.revmed.com numeric media news path, use the unique single-news-article, its direct header h1 and time and its own body. Cross-check ISO and visible date. Keep rendering the initial shell when these fields are absent. Reject index, ambiguous and contradictory pages.",
+      "target": "Match Dec 4 2026 RVMD dated original and title without credit to the bare shell.",
+      "acceptance": "Scoped positive and negative fixtures and replay against the exact PR article. Assess fresh main coverage separately.",
+      "cost": "No extra traffic over M024 or new infrastructure.",
+      "files": [
+        "pharma46/extract.py",
+        "pharma46/engine.py",
+        "tests_pharma46/test_rvmd_original.py"
+      ]
+    },
+    {
+      "id": "M026",
+      "type": "plan",
+      "scope": "pharma46",
+      "families": [
+        "parser",
+        "coverage",
+        "testing"
+      ],
+      "base_ledger": "462c0e04a250debb3c75f7b676177ce579058a3d",
+      "reviewed": [
+        "H001",
+        "H002",
+        "H003",
+        "H004",
+        "H005",
+        "H006",
+        "H007",
+        "I001",
+        "I002",
+        "I003",
+        "M001",
+        "R001",
+        "M002",
+        "R002",
+        "M003",
+        "M004",
+        "R003",
+        "R004",
+        "M005",
+        "R005",
+        "M007",
+        "R007",
+        "M008",
+        "R008",
+        "M009",
+        "R009",
+        "M010",
+        "R010",
+        "M011",
+        "R011",
+        "M012",
+        "R012",
+        "M013",
+        "M019",
+        "R019",
+        "M020",
+        "R020",
+        "M021",
+        "R021",
+        "M015",
+        "R013",
+        "R015",
+        "M022",
+        "R022",
+        "M023",
+        "R023",
+        "M024",
+        "R024",
+        "M025"
+      ],
+      "fingerprints": [
+        {
+          "company": "multiple",
+          "route": "nir-event-announcements",
+          "failure": "future-event-in-press-title",
+          "environment": "github-hosted",
+          "mechanism": "orkahost-row-dates-and-original-nir-datetimezone-for-regn-and-orka"
+        }
+      ],
+      "comparisons": {},
+      "new_evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50431496349"
+      ],
+      "prior_failure": "The 11:26 independent audit parsed Jan 29 2027 as REGN publication rather than Dec 17. The Oruka headline includes conference date Dec 14 but publication field shows Dec 11, as does the original.",
+      "new_mechanism": "Bind exact IR archive cards on Oruka to their dated field; use unique original NIR date fields on these two exact issuer domains and detail paths. Reject duplicate or invalid fields without generic fallback.",
+      "target": "Match 3 REGN and 5 ORKA original dates against separately parsed listing rows. No event dates as publishing dates.",
+      "acceptance": "Retained receipt replay plus negative tests, then fresh collection distinct from fallback mail.",
+      "cost": "Existing fetch paths only. No services or schedules.",
+      "files": [
+        "pharma46/extract.py",
+        "tests_pharma46/test_nir_event_dates.py"
+      ]
+    },
+    {
+      "id": "R025",
+      "plan_id": "M025",
+      "type": "result",
+      "scope": "pharma46",
+      "families": [
+        "parser",
+        "coverage",
+        "testing"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50431270989",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/e5c1d397d2ade443c3d96b83d942f07e6a071fff"
+      ],
+      "measurements": "Replayed the scoped parser via an lxml selector adapter on retained original snapshots. Bare HTTP shell unconfirmed with zero body length. Rendered article: 14052 characters, Dec 4 visible and ISO dates agree, unchanged listing title comparator matched.",
+      "remaining": "Fresh independent live listing and original checks remain necessary; no coverage or delivery credited from replay."
+    },
+    {
+      "id": "R026",
+      "type": "result",
+      "plan_id": "M026",
+      "scope": "pharma46",
+      "families": [
+        "parser",
+        "coverage",
+        "testing"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50431496349"
+      ],
+      "measurements": "Original date selector replay against actual independent receipts via local lxml adapter matched 3/3 REGN and 5/5 ORKA dates from ten independently extracted headline rows per archive. The release archive selectors exclude non-headline links. No historical coverage upgrade.",
+      "remaining": "Live network and complete original verification still required. No delivery changes."
     }
   ]
 }
