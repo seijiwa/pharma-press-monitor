@@ -1470,6 +1470,78 @@
       ],
       "measurements": "Verified the PR 49 artifact digest and 3 descending pages of 10 JNJ cards, 21 in scope and 15 originals confirmed. The new exact-route budget passed four local checks (30 on intended archive, 15 on all three control cases). No retrospective coverage credit.",
       "remaining": "Live original checks, order and all-company completeness are independently required. No change to email delivery."
+    },
+    {
+      "id": "M021",
+      "type": "plan",
+      "scope": "pharma46",
+      "families": [
+        "parser",
+        "coverage",
+        "testing"
+      ],
+      "base_ledger": "2a2d2e000cdbf9e66f2c757307c321e62440a022",
+      "reviewed": [
+        "H001",
+        "H002",
+        "H003",
+        "H004",
+        "H005",
+        "H006",
+        "H007",
+        "I001",
+        "I002",
+        "I003",
+        "M001",
+        "R001",
+        "M002",
+        "R002",
+        "M003",
+        "M004",
+        "R003",
+        "R004",
+        "M005",
+        "R005",
+        "M007",
+        "R007",
+        "M008",
+        "R008",
+        "M009",
+        "R009",
+        "M010",
+        "R010",
+        "M011",
+        "R011",
+        "M012",
+        "R012",
+        "M013",
+        "M019",
+        "R019",
+        "M020",
+        "R020"
+      ],
+      "fingerprints": [
+        {
+          "company": "san",
+          "route": "mui-press-archive",
+          "failure": "generic-button-instead-of-issuer-title",
+          "environment": "github-hosted",
+          "mechanism": "unique-local-mui-headline-date-and-permalink-date-agreement"
+        }
+      ],
+      "comparisons": {},
+      "new_evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50421940456"
+      ],
+      "prior_failure": "Dec 19 PR 122 reached the Sanofi baseline, but the 4 original comparisons used Read the Press Release instead of the associated title. The four original dates agreed.",
+      "new_mechanism": "Within Sanofi archive only, bind each article path to the unique local heading and display date three ancestors above the button. Require display and permalink dates to agree. Reject ambiguous or incomplete cards.",
+      "target": "Compare the 20 retained rows and four in-period originals without altering any original validation checks.",
+      "acceptance": "Replay retained titles and dates, test ambiguous titles, wrong dates and unrelated hosts, inspect live PR collection separately.",
+      "cost": "No extra sources, infrastructure or schedules.",
+      "files": [
+        "pharma46/extract.py",
+        "tests_pharma46/test_sanofi_card.py"
+      ]
     }
   ]
 }
