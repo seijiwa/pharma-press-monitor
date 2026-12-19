@@ -1,0 +1,2333 @@
+{
+  "batch_id": "C",
+  "audit_date_jst": "2026-12-18",
+  "expected_tickers": [
+    "HIMS",
+    "RVMD",
+    "SRRK",
+    "ORKA",
+    "ERAS",
+    "CGEM",
+    "IMNM",
+    "GPCR",
+    "ALVO",
+    "DNLI",
+    "6990 HK",
+    "9926 HK",
+    "1801 HK",
+    "2269 HK",
+    "207940 KS"
+  ],
+  "entries": [
+    {
+      "ticker": "HIMS",
+      "company_name": "HIMS",
+      "batch_id": "C",
+      "audit_date_jst": "2026-12-18",
+      "official_listing_url": "https://investors.hims.com/news/default.aspx",
+      "official_urls_configured": [
+        "https://investors.hims.com/news/default.aspx",
+        "https://investors.hims.com/news-releases"
+      ],
+      "homepage_visit_status": "成功",
+      "attempt_start_jst": "2026-12-18T07:27:57.546925+09:00",
+      "attempt_end_jst": "2026-12-18T07:28:03.725536+09:00",
+      "tool_evidence_ref": "cd1d7bea700c9f54991101b871ca64eb90a032ae7cb66381c78eb68718bc961e",
+      "previous_success_jst": "2026-12-18T04:17:25.927640+09:00",
+      "comparison_period": {
+        "start_jst": "2026-12-18T04:17:25.927640+09:00",
+        "end_jst": "2026-12-18T07:27:18.913501+09:00",
+        "type": "last_success"
+      },
+      "status": "なし",
+      "reason": "COMPLETE_DATED_LISTING_NO_NEW_RELEASES",
+      "latest_publication_date": "2026-11-18",
+      "oldest_publication_date": "2026-01-29",
+      "listing_page_urls_checked": [
+        "https://investors.hims.com/news/default.aspx",
+        "https://investors.hims.com/news/default.aspx"
+      ],
+      "pagination_complete": true,
+      "alternative_attempts": [],
+      "primary_releases": [],
+      "new_success_jst": "2026-12-18T07:27:18.913501+09:00",
+      "stale_cache_status": null,
+      "source_classification": "PERIOD_VERIFIED",
+      "index_attempts": [
+        {
+          "official_listing_url": "https://investors.hims.com/news/default.aspx",
+          "fetched_any": true,
+          "page_receipts": [
+            {
+              "requested_url": "https://investors.hims.com/news/default.aspx",
+              "final_url": "https://investors.hims.com/news/default.aspx",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-18T07:27:57.921843+09:00",
+              "sha256": "cd1d7bea700c9f54991101b871ca64eb90a032ae7cb66381c78eb68718bc961e",
+              "response_date": "2026-12-17T22:27:57+00:00",
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-18/HIMS/requests-cd1d7bea700c9f54-_news_default_aspx_d35ed89568a7b64dac.html.gz"
+            },
+            {
+              "requested_url": "https://investors.hims.com/news/default.aspx",
+              "final_url": "https://investors.hims.com/news/default.aspx",
+              "http_status": 200,
+              "method": "playwright",
+              "fetched_jst": "2026-12-18T07:28:03.491105+09:00",
+              "sha256": "90154a463a365c7ffb5647260c043dd57f515d6b780422ee3237988effec1dba",
+              "response_date": null,
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-18/HIMS/playwright-90154a463a365c7f-_news_default_aspx_d35ed89568a7b64dac.html.gz"
+            }
+          ],
+          "listing_page_urls_checked": [
+            "https://investors.hims.com/news/default.aspx",
+            "https://investors.hims.com/news/default.aspx"
+          ],
+          "latest_publication_date": "2026-11-18",
+          "oldest_publication_date": "2026-01-29",
+          "dated_entries_count": 34,
+          "pagination_complete": true,
+          "found_baseline_boundary": true,
+          "stale_cache": [],
+          "errors": [],
+          "page_date_bounds": [
+            {
+              "url": "https://investors.hims.com/news/default.aspx",
+              "latest": "2026-11-18",
+              "oldest": "2026-01-29",
+              "count": 34,
+              "descending_order": true
+            }
+          ],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        }
+      ]
+    },
+    {
+      "ticker": "RVMD",
+      "company_name": "RVMD",
+      "batch_id": "C",
+      "audit_date_jst": "2026-12-18",
+      "official_listing_url": "https://www.revmed.com/media/",
+      "official_urls_configured": [
+        "https://www.revmed.com/media/",
+        "https://ir.revmed.com/press-releases"
+      ],
+      "homepage_visit_status": "成功",
+      "attempt_start_jst": "2026-12-18T07:27:59.192976+09:00",
+      "attempt_end_jst": "2026-12-18T07:28:06.062418+09:00",
+      "tool_evidence_ref": "cae19ea7242b96b6bad95f4a992a4ae40a99bf14f8b72743178a2f69c88029c5",
+      "previous_success_jst": "2026-12-03T00:18:35.268018+09:00",
+      "comparison_period": {
+        "start_jst": "2026-12-03T00:18:35.268018+09:00",
+        "end_jst": "2026-12-18T07:27:18.913501+09:00",
+        "type": "last_success"
+      },
+      "status": "未確認",
+      "reason": "INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL",
+      "latest_publication_date": "2026-12-04",
+      "oldest_publication_date": "2026-05-01",
+      "listing_page_urls_checked": [
+        "https://www.revmed.com/media/",
+        "https://www.revmed.com/media/"
+      ],
+      "pagination_complete": false,
+      "alternative_attempts": [
+        {
+          "url": "https://ir.revmed.com/press-releases",
+          "method": "direct_http_or_playwright",
+          "fetched_any": false,
+          "pagination_complete": false,
+          "errors": [
+            {
+              "url": "https://ir.revmed.com/press-releases",
+              "failure": "HTTP_403 | BROWSER_RuntimeError:HTTP_403",
+              "error_class": "FETCH_ERROR"
+            }
+          ]
+        }
+      ],
+      "primary_releases": [
+        {
+          "ticker": "RVMD",
+          "name": "RVMD",
+          "url": "https://www.revmed.com/media/news/13776/revolution-medicines-announces-availability-of-rasonque-daraxonrasib-in-germany-and-austria-the-first-european-union-countries-to-commercialize-the-broad-ras-targeted-medicine-for-metastatic-pancreatic-cancer",
+          "listing_title": "December 4, 2026 Revolution Medicines Announces Availability of RASONQUE® (daraxonrasib) in Germany and Austria, the First European Union Countries to Commercialize the Broad RAS-Targeted Medicine for Metastatic Pancreatic Cancer",
+          "listing_date": "2026-12-04",
+          "original_title": "Media - Revolution Medicines",
+          "published_date": "2026-07-30",
+          "body_excerpt": null,
+          "original_confirmed": false,
+          "receipt": {
+            "requested_url": "https://www.revmed.com/media/news/13776/revolution-medicines-announces-availability-of-rasonque-daraxonrasib-in-germany-and-austria-the-first-european-union-countries-to-commercialize-the-broad-ras-targeted-medicine-for-metastatic-pancreatic-cancer",
+            "final_url": "https://www.revmed.com/media/news/13776/revolution-medicines-announces-availability-of-rasonque-daraxonrasib-in-germany-and-austria-the-first-european-union-countries-to-commercialize-the-broad-ras-targeted-medicine-for-metastatic-pancreatic-cancer",
+            "http_status": 200,
+            "method": "requests",
+            "fetched_jst": "2026-12-18T07:28:04.496462+09:00",
+            "sha256": "be6f4675b930571c62b391fb69e62585ed3ee95071d80b263a8f610e895e6b1e",
+            "response_date": "2026-12-17T22:28:04+00:00",
+            "age_seconds": 0,
+            "last_modified": "2026-12-17T22:28:04+00:00",
+            "snapshot_path": "data/evidence/2026-12-18/RVMD/requests-be6f4675b930571c-targeted-medicine-for-metastatic-pancreatic-cancer_044f7c1c4b949cfeff.html.gz"
+          }
+        }
+      ],
+      "new_success_jst": null,
+      "stale_cache_status": null,
+      "source_classification": "UNVERIFIED",
+      "index_attempts": [
+        {
+          "official_listing_url": "https://www.revmed.com/media/",
+          "fetched_any": true,
+          "page_receipts": [
+            {
+              "requested_url": "https://www.revmed.com/media/",
+              "final_url": "https://www.revmed.com/media/",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-18T07:27:59.419407+09:00",
+              "sha256": "cae19ea7242b96b6bad95f4a992a4ae40a99bf14f8b72743178a2f69c88029c5",
+              "response_date": "2026-12-17T22:27:59+00:00",
+              "age_seconds": 0,
+              "last_modified": "2026-12-17T22:27:59+00:00",
+              "snapshot_path": "data/evidence/2026-12-18/RVMD/requests-cae19ea7242b96b6-_media__d1ca34cb9f3854a0e7.html.gz"
+            },
+            {
+              "requested_url": "https://www.revmed.com/media/",
+              "final_url": "https://www.revmed.com/media/",
+              "http_status": 200,
+              "method": "playwright",
+              "fetched_jst": "2026-12-18T07:28:03.933318+09:00",
+              "sha256": "2c8380a4928c057284d6bc63696dc7d5fc490bff25f167c1ef7f666f9dd9d614",
+              "response_date": null,
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-18/RVMD/playwright-2c8380a4928c0572-_media__d1ca34cb9f3854a0e7.html.gz"
+            }
+          ],
+          "listing_page_urls_checked": [
+            "https://www.revmed.com/media/",
+            "https://www.revmed.com/media/"
+          ],
+          "latest_publication_date": "2026-12-04",
+          "oldest_publication_date": "2026-05-01",
+          "dated_entries_count": 7,
+          "pagination_complete": false,
+          "found_baseline_boundary": true,
+          "stale_cache": [],
+          "errors": [],
+          "page_date_bounds": [
+            {
+              "url": "https://www.revmed.com/media/",
+              "latest": "2026-12-04",
+              "oldest": "2026-05-01",
+              "count": 7,
+              "descending_order": true
+            }
+          ],
+          "candidate_releases": [
+            {
+              "ticker": "RVMD",
+              "name": "RVMD",
+              "url": "https://www.revmed.com/media/news/13776/revolution-medicines-announces-availability-of-rasonque-daraxonrasib-in-germany-and-austria-the-first-european-union-countries-to-commercialize-the-broad-ras-targeted-medicine-for-metastatic-pancreatic-cancer",
+              "listing_title": "December 4, 2026 Revolution Medicines Announces Availability of RASONQUE® (daraxonrasib) in Germany and Austria, the First European Union Countries to Commercialize the Broad RAS-Targeted Medicine for Metastatic Pancreatic Cancer",
+              "listing_date": "2026-12-04",
+              "original_title": "Media - Revolution Medicines",
+              "published_date": "2026-07-30",
+              "body_excerpt": null,
+              "original_confirmed": false,
+              "receipt": {
+                "requested_url": "https://www.revmed.com/media/news/13776/revolution-medicines-announces-availability-of-rasonque-daraxonrasib-in-germany-and-austria-the-first-european-union-countries-to-commercialize-the-broad-ras-targeted-medicine-for-metastatic-pancreatic-cancer",
+                "final_url": "https://www.revmed.com/media/news/13776/revolution-medicines-announces-availability-of-rasonque-daraxonrasib-in-germany-and-austria-the-first-european-union-countries-to-commercialize-the-broad-ras-targeted-medicine-for-metastatic-pancreatic-cancer",
+                "http_status": 200,
+                "method": "requests",
+                "fetched_jst": "2026-12-18T07:28:04.496462+09:00",
+                "sha256": "be6f4675b930571c62b391fb69e62585ed3ee95071d80b263a8f610e895e6b1e",
+                "response_date": "2026-12-17T22:28:04+00:00",
+                "age_seconds": 0,
+                "last_modified": "2026-12-17T22:28:04+00:00",
+                "snapshot_path": "data/evidence/2026-12-18/RVMD/requests-be6f4675b930571c-targeted-medicine-for-metastatic-pancreatic-cancer_044f7c1c4b949cfeff.html.gz"
+              }
+            }
+          ],
+          "article_receipts": [
+            {
+              "requested_url": "https://www.revmed.com/media/news/13776/revolution-medicines-announces-availability-of-rasonque-daraxonrasib-in-germany-and-austria-the-first-european-union-countries-to-commercialize-the-broad-ras-targeted-medicine-for-metastatic-pancreatic-cancer",
+              "final_url": "https://www.revmed.com/media/news/13776/revolution-medicines-announces-availability-of-rasonque-daraxonrasib-in-germany-and-austria-the-first-european-union-countries-to-commercialize-the-broad-ras-targeted-medicine-for-metastatic-pancreatic-cancer",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-18T07:28:04.496462+09:00",
+              "sha256": "be6f4675b930571c62b391fb69e62585ed3ee95071d80b263a8f610e895e6b1e",
+              "response_date": "2026-12-17T22:28:04+00:00",
+              "age_seconds": 0,
+              "last_modified": "2026-12-17T22:28:04+00:00",
+              "snapshot_path": "data/evidence/2026-12-18/RVMD/requests-be6f4675b930571c-targeted-medicine-for-metastatic-pancreatic-cancer_044f7c1c4b949cfeff.html.gz"
+            }
+          ],
+          "newer_listing_count": 1,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        },
+        {
+          "official_listing_url": "https://ir.revmed.com/press-releases",
+          "fetched_any": false,
+          "page_receipts": [],
+          "listing_page_urls_checked": [],
+          "latest_publication_date": null,
+          "oldest_publication_date": null,
+          "dated_entries_count": 0,
+          "pagination_complete": false,
+          "found_baseline_boundary": false,
+          "stale_cache": [],
+          "errors": [
+            {
+              "url": "https://ir.revmed.com/press-releases",
+              "failure": "HTTP_403 | BROWSER_RuntimeError:HTTP_403",
+              "error_class": "FETCH_ERROR"
+            }
+          ],
+          "page_date_bounds": [],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        }
+      ]
+    },
+    {
+      "ticker": "SRRK",
+      "company_name": "SRRK",
+      "batch_id": "C",
+      "audit_date_jst": "2026-12-18",
+      "official_listing_url": "https://scholarrock.com/investors-media/press-releases/",
+      "official_urls_configured": [
+        "https://scholarrock.com/investors-media/press-releases/",
+        "https://investors.scholarrock.com/investors-media/press-releases"
+      ],
+      "homepage_visit_status": "成功",
+      "attempt_start_jst": "2026-12-18T07:28:03.725596+09:00",
+      "attempt_end_jst": "2026-12-18T07:28:04.266188+09:00",
+      "tool_evidence_ref": "7f7217a95907ddcfed0b21850af1f26c1f4b264ee7ae2643404222d25ea26dc1",
+      "previous_success_jst": "2026-12-18T04:17:25.927640+09:00",
+      "comparison_period": {
+        "start_jst": "2026-12-18T04:17:25.927640+09:00",
+        "end_jst": "2026-12-18T07:27:18.913501+09:00",
+        "type": "last_success"
+      },
+      "status": "なし",
+      "reason": "COMPLETE_DATED_LISTING_NO_NEW_RELEASES",
+      "latest_publication_date": "2026-11-17",
+      "oldest_publication_date": "2026-09-21",
+      "listing_page_urls_checked": [
+        "https://scholarrock.com/investors-media/press-releases/"
+      ],
+      "pagination_complete": true,
+      "alternative_attempts": [],
+      "primary_releases": [],
+      "new_success_jst": "2026-12-18T07:27:18.913501+09:00",
+      "stale_cache_status": null,
+      "source_classification": "PERIOD_VERIFIED",
+      "index_attempts": [
+        {
+          "official_listing_url": "https://scholarrock.com/investors-media/press-releases/",
+          "fetched_any": true,
+          "page_receipts": [
+            {
+              "requested_url": "https://scholarrock.com/investors-media/press-releases/",
+              "final_url": "https://scholarrock.com/investors-media/press-releases/",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-18T07:28:04.017618+09:00",
+              "sha256": "7f7217a95907ddcfed0b21850af1f26c1f4b264ee7ae2643404222d25ea26dc1",
+              "response_date": "2026-12-17T22:28:03+00:00",
+              "age_seconds": 0,
+              "last_modified": "2026-12-17T22:28:03+00:00",
+              "snapshot_path": "data/evidence/2026-12-18/SRRK/requests-7f7217a95907ddcf-_investors-media_press-releases__8ae648c7a0c0fbe613.html.gz"
+            }
+          ],
+          "listing_page_urls_checked": [
+            "https://scholarrock.com/investors-media/press-releases/"
+          ],
+          "latest_publication_date": "2026-11-17",
+          "oldest_publication_date": "2026-09-21",
+          "dated_entries_count": 7,
+          "pagination_complete": true,
+          "found_baseline_boundary": true,
+          "stale_cache": [],
+          "errors": [],
+          "page_date_bounds": [
+            {
+              "url": "https://scholarrock.com/investors-media/press-releases/",
+              "latest": "2026-11-17",
+              "oldest": "2026-09-21",
+              "count": 7,
+              "descending_order": true
+            }
+          ],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        }
+      ]
+    },
+    {
+      "ticker": "ORKA",
+      "company_name": "ORKA",
+      "batch_id": "C",
+      "audit_date_jst": "2026-12-18",
+      "official_listing_url": "https://orukatx.com/",
+      "official_urls_configured": [
+        "https://orukatx.com/",
+        "https://ir.orukatx.com/news-releases"
+      ],
+      "homepage_visit_status": "成功",
+      "attempt_start_jst": "2026-12-18T07:28:04.266232+09:00",
+      "attempt_end_jst": "2026-12-18T07:28:07.700312+09:00",
+      "tool_evidence_ref": "afad96f5cf124236498e00d4f3644c9c83b9b4c8d54a6ff93c6be2486900cb3a",
+      "previous_success_jst": "2026-12-03T00:18:35.268018+09:00",
+      "comparison_period": {
+        "start_jst": "2026-12-03T00:18:35.268018+09:00",
+        "end_jst": "2026-12-18T07:27:18.913501+09:00",
+        "type": "last_success"
+      },
+      "status": "未確認",
+      "reason": "INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL",
+      "latest_publication_date": "2026-12-17",
+      "oldest_publication_date": "2026-12-17",
+      "listing_page_urls_checked": [
+        "https://orukatx.com/"
+      ],
+      "pagination_complete": false,
+      "alternative_attempts": [
+        {
+          "url": "https://ir.orukatx.com/news-releases",
+          "method": "direct_http_or_playwright",
+          "fetched_any": false,
+          "pagination_complete": false,
+          "errors": [
+            {
+              "url": "https://ir.orukatx.com/news-releases",
+              "failure": "HTTP_403 | BROWSER_RuntimeError:HTTP_403",
+              "error_class": "FETCH_ERROR"
+            }
+          ]
+        }
+      ],
+      "primary_releases": [
+        {
+          "ticker": "ORKA",
+          "name": "ORKA",
+          "url": "https://ir.orukatx.com/news-releases/news-release-details/oruka-therapeutics-announces-closing-upsized-920-million",
+          "listing_title": "Read Press Release",
+          "listing_date": "2026-12-17",
+          "original_confirmed": false,
+          "error": "HTTP_403 | BROWSER_RuntimeError:HTTP_403"
+        }
+      ],
+      "new_success_jst": null,
+      "stale_cache_status": null,
+      "source_classification": "UNVERIFIED",
+      "index_attempts": [
+        {
+          "official_listing_url": "https://orukatx.com/",
+          "fetched_any": true,
+          "page_receipts": [
+            {
+              "requested_url": "https://orukatx.com/",
+              "final_url": "https://orukatx.com/",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-18T07:28:04.601882+09:00",
+              "sha256": "afad96f5cf124236498e00d4f3644c9c83b9b4c8d54a6ff93c6be2486900cb3a",
+              "response_date": "2026-12-17T22:28:04+00:00",
+              "age_seconds": 251,
+              "last_modified": "2026-12-17T22:28:04+00:00",
+              "snapshot_path": "data/evidence/2026-12-18/ORKA/requests-afad96f5cf124236-__add45a052d72db8ced.html.gz"
+            }
+          ],
+          "listing_page_urls_checked": [
+            "https://orukatx.com/"
+          ],
+          "latest_publication_date": "2026-12-17",
+          "oldest_publication_date": "2026-12-17",
+          "dated_entries_count": 1,
+          "pagination_complete": false,
+          "found_baseline_boundary": false,
+          "stale_cache": [],
+          "errors": [],
+          "page_date_bounds": [
+            {
+              "url": "https://orukatx.com/",
+              "latest": "2026-12-17",
+              "oldest": "2026-12-17",
+              "count": 1,
+              "descending_order": true
+            }
+          ],
+          "candidate_releases": [
+            {
+              "ticker": "ORKA",
+              "name": "ORKA",
+              "url": "https://ir.orukatx.com/news-releases/news-release-details/oruka-therapeutics-announces-closing-upsized-920-million",
+              "listing_title": "Read Press Release",
+              "listing_date": "2026-12-17",
+              "original_confirmed": false,
+              "error": "HTTP_403 | BROWSER_RuntimeError:HTTP_403"
+            }
+          ],
+          "article_receipts": [],
+          "newer_listing_count": 1,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        },
+        {
+          "official_listing_url": "https://ir.orukatx.com/news-releases",
+          "fetched_any": false,
+          "page_receipts": [],
+          "listing_page_urls_checked": [],
+          "latest_publication_date": null,
+          "oldest_publication_date": null,
+          "dated_entries_count": 0,
+          "pagination_complete": false,
+          "found_baseline_boundary": false,
+          "stale_cache": [],
+          "errors": [
+            {
+              "url": "https://ir.orukatx.com/news-releases",
+              "failure": "HTTP_403 | BROWSER_RuntimeError:HTTP_403",
+              "error_class": "FETCH_ERROR"
+            }
+          ],
+          "page_date_bounds": [],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        }
+      ]
+    },
+    {
+      "ticker": "ERAS",
+      "company_name": "ERAS",
+      "batch_id": "C",
+      "audit_date_jst": "2026-12-18",
+      "official_listing_url": "https://investors.erasca.com/news-events/news-releases",
+      "official_urls_configured": [
+        "https://investors.erasca.com/news-events/news-releases",
+        "https://ir.erasca.com/news-releases"
+      ],
+      "homepage_visit_status": "失敗",
+      "attempt_start_jst": "2026-12-18T07:28:06.062468+09:00",
+      "attempt_end_jst": "2026-12-18T07:28:08.749330+09:00",
+      "tool_evidence_ref": null,
+      "previous_success_jst": "2026-12-15T04:27:46.653238+09:00",
+      "comparison_period": {
+        "start_jst": "2026-12-15T04:27:46.653238+09:00",
+        "end_jst": "2026-12-18T07:27:18.913501+09:00",
+        "type": "last_success"
+      },
+      "status": "未確認",
+      "reason": "INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL",
+      "latest_publication_date": null,
+      "oldest_publication_date": null,
+      "listing_page_urls_checked": [],
+      "pagination_complete": false,
+      "alternative_attempts": [
+        {
+          "url": "https://ir.erasca.com/news-releases",
+          "method": "direct_http_or_playwright",
+          "fetched_any": false,
+          "pagination_complete": false,
+          "errors": [
+            {
+              "url": "https://ir.erasca.com/news-releases",
+              "failure": "REQUEST_ConnectionError | BROWSER_Error:Page.goto: net::ERR_NAME_NOT_RESOLVED at https://ir.erasca.com/news-releases\nCall log:\n  - navigating to \"https://ir.era",
+              "error_class": "FETCH_ERROR"
+            }
+          ]
+        }
+      ],
+      "primary_releases": [],
+      "new_success_jst": null,
+      "stale_cache_status": null,
+      "source_classification": "UNVERIFIED",
+      "index_attempts": [
+        {
+          "official_listing_url": "https://investors.erasca.com/news-events/news-releases",
+          "fetched_any": false,
+          "page_receipts": [],
+          "listing_page_urls_checked": [],
+          "latest_publication_date": null,
+          "oldest_publication_date": null,
+          "dated_entries_count": 0,
+          "pagination_complete": false,
+          "found_baseline_boundary": false,
+          "stale_cache": [],
+          "errors": [
+            {
+              "url": "https://investors.erasca.com/news-events/news-releases",
+              "failure": "HTTP_403 | BROWSER_RuntimeError:HTTP_403",
+              "error_class": "FETCH_ERROR"
+            }
+          ],
+          "page_date_bounds": [],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        },
+        {
+          "official_listing_url": "https://ir.erasca.com/news-releases",
+          "fetched_any": false,
+          "page_receipts": [],
+          "listing_page_urls_checked": [],
+          "latest_publication_date": null,
+          "oldest_publication_date": null,
+          "dated_entries_count": 0,
+          "pagination_complete": false,
+          "found_baseline_boundary": false,
+          "stale_cache": [],
+          "errors": [
+            {
+              "url": "https://ir.erasca.com/news-releases",
+              "failure": "REQUEST_ConnectionError | BROWSER_Error:Page.goto: net::ERR_NAME_NOT_RESOLVED at https://ir.erasca.com/news-releases\nCall log:\n  - navigating to \"https://ir.era",
+              "error_class": "FETCH_ERROR"
+            }
+          ],
+          "page_date_bounds": [],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        }
+      ]
+    },
+    {
+      "ticker": "CGEM",
+      "company_name": "CGEM",
+      "batch_id": "C",
+      "audit_date_jst": "2026-12-18",
+      "official_listing_url": "https://investors.cullinantherapeutics.com/news-releases/",
+      "official_urls_configured": [
+        "https://investors.cullinantherapeutics.com/news-releases/"
+      ],
+      "homepage_visit_status": "失敗",
+      "attempt_start_jst": "2026-12-18T07:28:07.700362+09:00",
+      "attempt_end_jst": "2026-12-18T07:28:08.978843+09:00",
+      "tool_evidence_ref": null,
+      "previous_success_jst": "2026-12-15T04:27:46.653238+09:00",
+      "comparison_period": {
+        "start_jst": "2026-12-15T04:27:46.653238+09:00",
+        "end_jst": "2026-12-18T07:27:18.913501+09:00",
+        "type": "last_success"
+      },
+      "status": "未確認",
+      "reason": "INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL",
+      "latest_publication_date": null,
+      "oldest_publication_date": null,
+      "listing_page_urls_checked": [],
+      "pagination_complete": false,
+      "alternative_attempts": [],
+      "primary_releases": [],
+      "new_success_jst": null,
+      "stale_cache_status": null,
+      "source_classification": "UNVERIFIED",
+      "index_attempts": [
+        {
+          "official_listing_url": "https://investors.cullinantherapeutics.com/news-releases/",
+          "fetched_any": false,
+          "page_receipts": [],
+          "listing_page_urls_checked": [],
+          "latest_publication_date": null,
+          "oldest_publication_date": null,
+          "dated_entries_count": 0,
+          "pagination_complete": false,
+          "found_baseline_boundary": false,
+          "stale_cache": [],
+          "errors": [
+            {
+              "url": "https://investors.cullinantherapeutics.com/news-releases/",
+              "failure": "HTTP_403 | BROWSER_RuntimeError:HTTP_403",
+              "error_class": "FETCH_ERROR"
+            }
+          ],
+          "page_date_bounds": [],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        }
+      ]
+    },
+    {
+      "ticker": "IMNM",
+      "company_name": "IMNM",
+      "batch_id": "C",
+      "audit_date_jst": "2026-12-18",
+      "official_listing_url": "https://investors.immunome.com/news-releases/",
+      "official_urls_configured": [
+        "https://investors.immunome.com/news-releases/",
+        "https://investors.immunome.com/",
+        "https://ir.immunome.com/news-releases"
+      ],
+      "homepage_visit_status": "成功",
+      "attempt_start_jst": "2026-12-18T07:28:08.749370+09:00",
+      "attempt_end_jst": "2026-12-18T07:28:09.336376+09:00",
+      "tool_evidence_ref": "8be511f5542ee03cda6319bab7706e465eb4207634339473da61a6b53f48a7cc",
+      "previous_success_jst": "2026-12-18T04:17:25.927640+09:00",
+      "comparison_period": {
+        "start_jst": "2026-12-18T04:17:25.927640+09:00",
+        "end_jst": "2026-12-18T07:27:18.913501+09:00",
+        "type": "last_success"
+      },
+      "status": "なし",
+      "reason": "COMPLETE_DATED_LISTING_NO_NEW_RELEASES",
+      "latest_publication_date": "2026-12-14",
+      "oldest_publication_date": "2026-10-26",
+      "listing_page_urls_checked": [
+        "https://investors.immunome.com/news-releases/"
+      ],
+      "pagination_complete": true,
+      "alternative_attempts": [],
+      "primary_releases": [],
+      "new_success_jst": "2026-12-18T07:27:18.913501+09:00",
+      "stale_cache_status": null,
+      "source_classification": "PERIOD_VERIFIED",
+      "index_attempts": [
+        {
+          "official_listing_url": "https://investors.immunome.com/news-releases/",
+          "fetched_any": true,
+          "page_receipts": [
+            {
+              "requested_url": "https://investors.immunome.com/news-releases/",
+              "final_url": "https://investors.immunome.com/news-releases/",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-18T07:28:09.222955+09:00",
+              "sha256": "8be511f5542ee03cda6319bab7706e465eb4207634339473da61a6b53f48a7cc",
+              "response_date": "2026-12-17T22:28:09+00:00",
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-18/IMNM/requests-8be511f5542ee03c-_news-releases__b1eb4547ab8a5725c9.html.gz"
+            }
+          ],
+          "listing_page_urls_checked": [
+            "https://investors.immunome.com/news-releases/"
+          ],
+          "latest_publication_date": "2026-12-14",
+          "oldest_publication_date": "2026-10-26",
+          "dated_entries_count": 10,
+          "pagination_complete": true,
+          "found_baseline_boundary": true,
+          "stale_cache": [],
+          "errors": [],
+          "page_date_bounds": [
+            {
+              "url": "https://investors.immunome.com/news-releases/",
+              "latest": "2026-12-14",
+              "oldest": "2026-10-26",
+              "count": 10,
+              "descending_order": true
+            }
+          ],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        }
+      ]
+    },
+    {
+      "ticker": "GPCR",
+      "company_name": "GPCR",
+      "batch_id": "C",
+      "audit_date_jst": "2026-12-18",
+      "official_listing_url": "https://ir.structuretx.com/press-releases",
+      "official_urls_configured": [
+        "https://ir.structuretx.com/press-releases"
+      ],
+      "homepage_visit_status": "失敗",
+      "attempt_start_jst": "2026-12-18T07:28:08.978890+09:00",
+      "attempt_end_jst": "2026-12-18T07:28:10.021202+09:00",
+      "tool_evidence_ref": null,
+      "previous_success_jst": "2026-12-15T04:27:46.653238+09:00",
+      "comparison_period": {
+        "start_jst": "2026-12-15T04:27:46.653238+09:00",
+        "end_jst": "2026-12-18T07:27:18.913501+09:00",
+        "type": "last_success"
+      },
+      "status": "未確認",
+      "reason": "INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL",
+      "latest_publication_date": null,
+      "oldest_publication_date": null,
+      "listing_page_urls_checked": [],
+      "pagination_complete": false,
+      "alternative_attempts": [],
+      "primary_releases": [],
+      "new_success_jst": null,
+      "stale_cache_status": null,
+      "source_classification": "UNVERIFIED",
+      "index_attempts": [
+        {
+          "official_listing_url": "https://ir.structuretx.com/press-releases",
+          "fetched_any": false,
+          "page_receipts": [],
+          "listing_page_urls_checked": [],
+          "latest_publication_date": null,
+          "oldest_publication_date": null,
+          "dated_entries_count": 0,
+          "pagination_complete": false,
+          "found_baseline_boundary": false,
+          "stale_cache": [],
+          "errors": [
+            {
+              "url": "https://ir.structuretx.com/press-releases",
+              "failure": "HTTP_403 | BROWSER_RuntimeError:HTTP_403",
+              "error_class": "FETCH_ERROR"
+            }
+          ],
+          "page_date_bounds": [],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        }
+      ]
+    },
+    {
+      "ticker": "ALVO",
+      "company_name": "ALVO",
+      "batch_id": "C",
+      "audit_date_jst": "2026-12-18",
+      "official_listing_url": "https://www.alvotech.com/newsroom",
+      "official_urls_configured": [
+        "https://www.alvotech.com/newsroom",
+        "https://investors.alvotech.com/news-releases"
+      ],
+      "homepage_visit_status": "成功",
+      "attempt_start_jst": "2026-12-18T07:28:09.336441+09:00",
+      "attempt_end_jst": "2026-12-18T07:28:09.972046+09:00",
+      "tool_evidence_ref": "3752f89be682c35598b2944e020c9d57f7d344f492d764652bc9fdcba4810d51",
+      "previous_success_jst": "2026-12-18T04:17:25.927640+09:00",
+      "comparison_period": {
+        "start_jst": "2026-12-18T04:17:25.927640+09:00",
+        "end_jst": "2026-12-18T07:27:18.913501+09:00",
+        "type": "last_success"
+      },
+      "status": "なし",
+      "reason": "COMPLETE_DATED_LISTING_NO_NEW_RELEASES",
+      "latest_publication_date": "2026-12-04",
+      "oldest_publication_date": "2026-10-14",
+      "listing_page_urls_checked": [
+        "https://www.alvotech.com/newsroom"
+      ],
+      "pagination_complete": true,
+      "alternative_attempts": [],
+      "primary_releases": [],
+      "new_success_jst": "2026-12-18T07:27:18.913501+09:00",
+      "stale_cache_status": null,
+      "source_classification": "PERIOD_VERIFIED",
+      "index_attempts": [
+        {
+          "official_listing_url": "https://www.alvotech.com/newsroom",
+          "fetched_any": true,
+          "page_receipts": [
+            {
+              "requested_url": "https://www.alvotech.com/newsroom",
+              "final_url": "https://www.alvotech.com/newsroom",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-18T07:28:09.807185+09:00",
+              "sha256": "3752f89be682c35598b2944e020c9d57f7d344f492d764652bc9fdcba4810d51",
+              "response_date": "2026-12-17T21:06:15+00:00",
+              "age_seconds": 1312,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-18/ALVO/requests-3752f89be682c355-_newsroom_2e023ed47c447a7eab.html.gz"
+            }
+          ],
+          "listing_page_urls_checked": [
+            "https://www.alvotech.com/newsroom"
+          ],
+          "latest_publication_date": "2026-12-04",
+          "oldest_publication_date": "2026-10-14",
+          "dated_entries_count": 6,
+          "pagination_complete": true,
+          "found_baseline_boundary": true,
+          "stale_cache": [],
+          "errors": [],
+          "page_date_bounds": [
+            {
+              "url": "https://www.alvotech.com/newsroom",
+              "latest": "2026-12-04",
+              "oldest": "2026-10-14",
+              "count": 6,
+              "descending_order": true
+            }
+          ],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        }
+      ]
+    },
+    {
+      "ticker": "DNLI",
+      "company_name": "DNLI",
+      "batch_id": "C",
+      "audit_date_jst": "2026-12-18",
+      "official_listing_url": "https://investors.denalitherapeutics.com/investors",
+      "official_urls_configured": [
+        "https://investors.denalitherapeutics.com/investors",
+        "https://investors.denalitherapeutics.com/press-releases"
+      ],
+      "homepage_visit_status": "失敗",
+      "attempt_start_jst": "2026-12-18T07:28:09.972087+09:00",
+      "attempt_end_jst": "2026-12-18T07:28:12.084065+09:00",
+      "tool_evidence_ref": null,
+      "previous_success_jst": "2026-12-15T04:27:46.653238+09:00",
+      "comparison_period": {
+        "start_jst": "2026-12-15T04:27:46.653238+09:00",
+        "end_jst": "2026-12-18T07:27:18.913501+09:00",
+        "type": "last_success"
+      },
+      "status": "未確認",
+      "reason": "INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL",
+      "latest_publication_date": null,
+      "oldest_publication_date": null,
+      "listing_page_urls_checked": [],
+      "pagination_complete": false,
+      "alternative_attempts": [
+        {
+          "url": "https://investors.denalitherapeutics.com/press-releases",
+          "method": "direct_http_or_playwright",
+          "fetched_any": false,
+          "pagination_complete": false,
+          "errors": [
+            {
+              "url": "https://investors.denalitherapeutics.com/press-releases",
+              "failure": "HTTP_403 | BROWSER_RuntimeError:HTTP_403",
+              "error_class": "FETCH_ERROR"
+            }
+          ]
+        }
+      ],
+      "primary_releases": [],
+      "new_success_jst": null,
+      "stale_cache_status": null,
+      "source_classification": "UNVERIFIED",
+      "index_attempts": [
+        {
+          "official_listing_url": "https://investors.denalitherapeutics.com/investors",
+          "fetched_any": false,
+          "page_receipts": [],
+          "listing_page_urls_checked": [],
+          "latest_publication_date": null,
+          "oldest_publication_date": null,
+          "dated_entries_count": 0,
+          "pagination_complete": false,
+          "found_baseline_boundary": false,
+          "stale_cache": [],
+          "errors": [
+            {
+              "url": "https://investors.denalitherapeutics.com/investors",
+              "failure": "HTTP_403 | BROWSER_RuntimeError:HTTP_403",
+              "error_class": "FETCH_ERROR"
+            }
+          ],
+          "page_date_bounds": [],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        },
+        {
+          "official_listing_url": "https://investors.denalitherapeutics.com/press-releases",
+          "fetched_any": false,
+          "page_receipts": [],
+          "listing_page_urls_checked": [],
+          "latest_publication_date": null,
+          "oldest_publication_date": null,
+          "dated_entries_count": 0,
+          "pagination_complete": false,
+          "found_baseline_boundary": false,
+          "stale_cache": [],
+          "errors": [
+            {
+              "url": "https://investors.denalitherapeutics.com/press-releases",
+              "failure": "HTTP_403 | BROWSER_RuntimeError:HTTP_403",
+              "error_class": "FETCH_ERROR"
+            }
+          ],
+          "page_date_bounds": [],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        }
+      ]
+    },
+    {
+      "ticker": "6990 HK",
+      "company_name": "Sichuan Kelun-Biotech",
+      "batch_id": "C",
+      "audit_date_jst": "2026-12-18",
+      "official_listing_url": "https://www.kelun-biotech.com/",
+      "official_urls_configured": [
+        "https://www.kelun-biotech.com/newsCenter.aspx?mid=18",
+        "https://www.kelun-biotech.com/"
+      ],
+      "homepage_visit_status": "成功",
+      "attempt_start_jst": "2026-12-18T07:28:10.021250+09:00",
+      "attempt_end_jst": "2026-12-18T07:28:29.434599+09:00",
+      "tool_evidence_ref": "fab0299568f89d522708e2458bc1bba7ecb462f617ab38aaee28e10804149d7a",
+      "previous_success_jst": "2026-11-30T09:43:45.901269+09:00",
+      "comparison_period": {
+        "start_jst": "2026-11-30T09:43:45.901269+09:00",
+        "end_jst": "2026-12-18T07:27:18.913501+09:00",
+        "type": "last_success"
+      },
+      "status": "未確認",
+      "reason": "INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL",
+      "latest_publication_date": null,
+      "oldest_publication_date": null,
+      "listing_page_urls_checked": [
+        "https://www.kelun-biotech.com/",
+        "https://www.kelun-biotech.com/"
+      ],
+      "pagination_complete": false,
+      "alternative_attempts": [
+        {
+          "url": "https://www.kelun-biotech.com/",
+          "method": "direct_http_or_playwright",
+          "fetched_any": true,
+          "pagination_complete": false,
+          "errors": [
+            {
+              "url": "https://www.kelun-biotech.com/",
+              "failure": "NO_DATED_ARTICLE_LISTING"
+            }
+          ]
+        }
+      ],
+      "primary_releases": [
+        {
+          "ticker": "6990 HK",
+          "name": "Sichuan Kelun-Biotech",
+          "url": "https://mp.weixin.qq.com/s/D81WU-KHJdhNwve3BRNyPw",
+          "listing_title": "科伦博泰博度曲妥珠单抗入选“2026中国价值新药优秀案例”",
+          "listing_date": "2026-12-16",
+          "original_title": "",
+          "published_date": null,
+          "body_excerpt": null,
+          "original_confirmed": false,
+          "receipt": {
+            "requested_url": "https://mp.weixin.qq.com/s/D81WU-KHJdhNwve3BRNyPw",
+            "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HP1hJGujKfDc-YvqCLrT2o9VKTRAXy1aWt2zkSqI&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FD81WU-KHJdhNwve3BRNyPw",
+            "http_status": 200,
+            "method": "requests",
+            "fetched_jst": "2026-12-18T07:28:13.675207+09:00",
+            "sha256": "4328d6e4f0d15223ca48a23a922301b3463c6bea2666a2bc2eed62ffcc309821",
+            "response_date": null,
+            "age_seconds": 0,
+            "last_modified": null,
+            "snapshot_path": "data/evidence/2026-12-18/6990_HK/requests-4328d6e4f0d15223-_mp_wappoc_appmsgcaptcha_4c6e151e735ddeb912.html.gz"
+          }
+        },
+        {
+          "ticker": "6990 HK",
+          "name": "Sichuan Kelun-Biotech",
+          "url": "https://mp.weixin.qq.com/s/N6b_I9D6wmNTIYsiEdmECg",
+          "listing_title": "科伦博泰入选福布斯中国出海全球化“旗舰品牌30”",
+          "listing_date": "2026-12-15",
+          "original_title": "",
+          "published_date": null,
+          "body_excerpt": null,
+          "original_confirmed": false,
+          "receipt": {
+            "requested_url": "https://mp.weixin.qq.com/s/N6b_I9D6wmNTIYsiEdmECg",
+            "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HP5hJGujAzOJLKYZ1TlKjHbd9xEi1hGc1a2DWqbz&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FN6b_I9D6wmNTIYsiEdmECg",
+            "http_status": 200,
+            "method": "requests",
+            "fetched_jst": "2026-12-18T07:28:14.672330+09:00",
+            "sha256": "c147038afe38bd993f0f54bb1dc724c9c9da2453cbd62e9426cdb5007ca39d51",
+            "response_date": null,
+            "age_seconds": 0,
+            "last_modified": null,
+            "snapshot_path": "data/evidence/2026-12-18/6990_HK/requests-c147038afe38bd99-_mp_wappoc_appmsgcaptcha_a7765444f83a86fae1.html.gz"
+          }
+        },
+        {
+          "ticker": "6990 HK",
+          "name": "Sichuan Kelun-Biotech",
+          "url": "https://mp.weixin.qq.com/s/uqfpGiTiTybmb6hDrmqrjw",
+          "listing_title": "一线治疗TNBC数据首次公布！芦康沙妥珠单抗(sac-TMT) OptiTROP-Breast03研究结果同步亮...",
+          "listing_date": "2026-12-10",
+          "original_title": "",
+          "published_date": null,
+          "body_excerpt": null,
+          "original_confirmed": false,
+          "receipt": {
+            "requested_url": "https://mp.weixin.qq.com/s/uqfpGiTiTybmb6hDrmqrjw",
+            "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HP9hJGujGmWuM7zpupH5flBrG8gbnVdUPFrHtIPE&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FuqfpGiTiTybmb6hDrmqrjw",
+            "http_status": 200,
+            "method": "requests",
+            "fetched_jst": "2026-12-18T07:28:15.796841+09:00",
+            "sha256": "025fd674f4f47462629eeb0bce0c5cfba021eb8530dde54ae08ce82fde6644bf",
+            "response_date": null,
+            "age_seconds": 0,
+            "last_modified": null,
+            "snapshot_path": "data/evidence/2026-12-18/6990_HK/requests-025fd674f4f47462-_mp_wappoc_appmsgcaptcha_31b03403997dbb30e5.html.gz"
+          }
+        },
+        {
+          "ticker": "6990 HK",
+          "name": "Sichuan Kelun-Biotech",
+          "url": "https://mp.weixin.qq.com/s/NzWM_V1w5yNkcpmwS2LO1A",
+          "listing_title": "科伦博泰荣获智通财经“最具价值医药公司”",
+          "listing_date": "2026-12-09",
+          "original_title": "",
+          "published_date": null,
+          "body_excerpt": null,
+          "original_confirmed": false,
+          "receipt": {
+            "requested_url": "https://mp.weixin.qq.com/s/NzWM_V1w5yNkcpmwS2LO1A",
+            "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HABiJGujFCUJmoNtB1REZDXnRtnFrDcE8fCMfvAw&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FNzWM_V1w5yNkcpmwS2LO1A",
+            "http_status": 200,
+            "method": "requests",
+            "fetched_jst": "2026-12-18T07:28:16.790817+09:00",
+            "sha256": "827d7f438328061f98cf0f4df734c151645b78cf3a73220f89ac003a4b3fd87e",
+            "response_date": null,
+            "age_seconds": 0,
+            "last_modified": null,
+            "snapshot_path": "data/evidence/2026-12-18/6990_HK/requests-827d7f438328061f-_mp_wappoc_appmsgcaptcha_d568359c12a1ec0925.html.gz"
+          }
+        },
+        {
+          "ticker": "6990 HK",
+          "name": "Sichuan Kelun-Biotech",
+          "url": "https://mp.weixin.qq.com/s/tRUsSSIC8RZgRjSUd1PNZA",
+          "listing_title": "科伦博泰入选“2026中国医药上市公司ESG竞争力TOP20”",
+          "listing_date": "2026-12-03",
+          "original_title": "",
+          "published_date": null,
+          "body_excerpt": null,
+          "original_confirmed": false,
+          "receipt": {
+            "requested_url": "https://mp.weixin.qq.com/s/tRUsSSIC8RZgRjSUd1PNZA",
+            "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HAFiJGujCBfvRxJ9SqKIwKbNfeUNAdBheVm1GBwR&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FtRUsSSIC8RZgRjSUd1PNZA",
+            "http_status": 200,
+            "method": "requests",
+            "fetched_jst": "2026-12-18T07:28:17.760953+09:00",
+            "sha256": "2cf71d21dae10ca55791305d6129818e3f51a55322a6afaef75d2abf75d21274",
+            "response_date": null,
+            "age_seconds": 0,
+            "last_modified": null,
+            "snapshot_path": "data/evidence/2026-12-18/6990_HK/requests-2cf71d21dae10ca5-_mp_wappoc_appmsgcaptcha_305aa9b11018de12a5.html.gz"
+          }
+        },
+        {
+          "ticker": "6990 HK",
+          "name": "Sichuan Kelun-Biotech",
+          "url": "https://mp.weixin.qq.com/s/o_qU_kDdbKJJeNP5nzWngw",
+          "listing_title": "科伦博泰获《证券日报》《证券时报》两大法披媒体双奖认可",
+          "listing_date": "2026-11-30",
+          "original_title": "",
+          "published_date": null,
+          "body_excerpt": null,
+          "original_confirmed": false,
+          "receipt": {
+            "requested_url": "https://mp.weixin.qq.com/s/o_qU_kDdbKJJeNP5nzWngw",
+            "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HAJiJGuj1S4qygfQ0bDjf2CzGduBExMligLW2xnB&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2Fo_qU_kDdbKJJeNP5nzWngw",
+            "http_status": 200,
+            "method": "requests",
+            "fetched_jst": "2026-12-18T07:28:18.772214+09:00",
+            "sha256": "8274562c8023d59bc8030f0b103918c4c9575903ae4c38f1fd265b80ca478d1e",
+            "response_date": null,
+            "age_seconds": 0,
+            "last_modified": null,
+            "snapshot_path": "data/evidence/2026-12-18/6990_HK/requests-8274562c8023d59b-_mp_wappoc_appmsgcaptcha_54a75701740ee175cc.html.gz"
+          }
+        },
+        {
+          "ticker": "6990 HK",
+          "name": "Sichuan Kelun-Biotech",
+          "url": "https://mp.weixin.qq.com/s/WoHe-yDgDTg16gvx1Lx3ZQ",
+          "listing_title": "科伦博泰入选《华夏时报》“2026年度硬核科技创新案例”",
+          "listing_date": "2026-11-30",
+          "original_title": "",
+          "published_date": null,
+          "body_excerpt": null,
+          "original_confirmed": false,
+          "receipt": {
+            "requested_url": "https://mp.weixin.qq.com/s/WoHe-yDgDTg16gvx1Lx3ZQ",
+            "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HANiJGujOF3RjVK_KxqW58adKhXrQORQ1JH-yubB&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FWoHe-yDgDTg16gvx1Lx3ZQ",
+            "http_status": 200,
+            "method": "requests",
+            "fetched_jst": "2026-12-18T07:28:19.812438+09:00",
+            "sha256": "264bc8e8f502cb0d95e1edadd5b975659f75fa3a3ede9e0fee1936d2fbc66d0b",
+            "response_date": null,
+            "age_seconds": 0,
+            "last_modified": null,
+            "snapshot_path": "data/evidence/2026-12-18/6990_HK/requests-264bc8e8f502cb0d-_mp_wappoc_appmsgcaptcha_f1a8fd30731d1d76af.html.gz"
+          }
+        }
+      ],
+      "new_success_jst": null,
+      "stale_cache_status": null,
+      "source_classification": "UNVERIFIED",
+      "index_attempts": [
+        {
+          "official_listing_url": "https://www.kelun-biotech.com/newsCenter.aspx?mid=18",
+          "fetched_any": true,
+          "page_receipts": [
+            {
+              "requested_url": "https://www.kelun-biotech.com/newsCenter.aspx?mid=18",
+              "final_url": "https://www.kelun-biotech.com/newsCenter.aspx?mid=18",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-18T07:28:12.321598+09:00",
+              "sha256": "6dc898ab57d348c48e8d08748b14c99b9fd55de2c14acb37955cc345461cdce5",
+              "response_date": "2026-12-17T22:28:12+00:00",
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-18/6990_HK/requests-6dc898ab57d348c4-_newsCenter_aspx_13cd4a7d1905994a79.html.gz"
+            }
+          ],
+          "listing_page_urls_checked": [
+            "https://www.kelun-biotech.com/newsCenter.aspx?mid=18"
+          ],
+          "latest_publication_date": "2026-12-16",
+          "oldest_publication_date": "2026-11-06",
+          "dated_entries_count": 9,
+          "pagination_complete": false,
+          "found_baseline_boundary": true,
+          "stale_cache": [],
+          "errors": [],
+          "page_date_bounds": [
+            {
+              "url": "https://www.kelun-biotech.com/newsCenter.aspx?mid=18",
+              "latest": "2026-12-16",
+              "oldest": "2026-11-06",
+              "count": 9,
+              "descending_order": true
+            }
+          ],
+          "candidate_releases": [
+            {
+              "ticker": "6990 HK",
+              "name": "Sichuan Kelun-Biotech",
+              "url": "https://mp.weixin.qq.com/s/D81WU-KHJdhNwve3BRNyPw",
+              "listing_title": "科伦博泰博度曲妥珠单抗入选“2026中国价值新药优秀案例”",
+              "listing_date": "2026-12-16",
+              "original_title": "",
+              "published_date": null,
+              "body_excerpt": null,
+              "original_confirmed": false,
+              "receipt": {
+                "requested_url": "https://mp.weixin.qq.com/s/D81WU-KHJdhNwve3BRNyPw",
+                "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HP1hJGujKfDc-YvqCLrT2o9VKTRAXy1aWt2zkSqI&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FD81WU-KHJdhNwve3BRNyPw",
+                "http_status": 200,
+                "method": "requests",
+                "fetched_jst": "2026-12-18T07:28:13.675207+09:00",
+                "sha256": "4328d6e4f0d15223ca48a23a922301b3463c6bea2666a2bc2eed62ffcc309821",
+                "response_date": null,
+                "age_seconds": 0,
+                "last_modified": null,
+                "snapshot_path": "data/evidence/2026-12-18/6990_HK/requests-4328d6e4f0d15223-_mp_wappoc_appmsgcaptcha_4c6e151e735ddeb912.html.gz"
+              }
+            },
+            {
+              "ticker": "6990 HK",
+              "name": "Sichuan Kelun-Biotech",
+              "url": "https://mp.weixin.qq.com/s/N6b_I9D6wmNTIYsiEdmECg",
+              "listing_title": "科伦博泰入选福布斯中国出海全球化“旗舰品牌30”",
+              "listing_date": "2026-12-15",
+              "original_title": "",
+              "published_date": null,
+              "body_excerpt": null,
+              "original_confirmed": false,
+              "receipt": {
+                "requested_url": "https://mp.weixin.qq.com/s/N6b_I9D6wmNTIYsiEdmECg",
+                "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HP5hJGujAzOJLKYZ1TlKjHbd9xEi1hGc1a2DWqbz&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FN6b_I9D6wmNTIYsiEdmECg",
+                "http_status": 200,
+                "method": "requests",
+                "fetched_jst": "2026-12-18T07:28:14.672330+09:00",
+                "sha256": "c147038afe38bd993f0f54bb1dc724c9c9da2453cbd62e9426cdb5007ca39d51",
+                "response_date": null,
+                "age_seconds": 0,
+                "last_modified": null,
+                "snapshot_path": "data/evidence/2026-12-18/6990_HK/requests-c147038afe38bd99-_mp_wappoc_appmsgcaptcha_a7765444f83a86fae1.html.gz"
+              }
+            },
+            {
+              "ticker": "6990 HK",
+              "name": "Sichuan Kelun-Biotech",
+              "url": "https://mp.weixin.qq.com/s/uqfpGiTiTybmb6hDrmqrjw",
+              "listing_title": "一线治疗TNBC数据首次公布！芦康沙妥珠单抗(sac-TMT) OptiTROP-Breast03研究结果同步亮...",
+              "listing_date": "2026-12-10",
+              "original_title": "",
+              "published_date": null,
+              "body_excerpt": null,
+              "original_confirmed": false,
+              "receipt": {
+                "requested_url": "https://mp.weixin.qq.com/s/uqfpGiTiTybmb6hDrmqrjw",
+                "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HP9hJGujGmWuM7zpupH5flBrG8gbnVdUPFrHtIPE&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FuqfpGiTiTybmb6hDrmqrjw",
+                "http_status": 200,
+                "method": "requests",
+                "fetched_jst": "2026-12-18T07:28:15.796841+09:00",
+                "sha256": "025fd674f4f47462629eeb0bce0c5cfba021eb8530dde54ae08ce82fde6644bf",
+                "response_date": null,
+                "age_seconds": 0,
+                "last_modified": null,
+                "snapshot_path": "data/evidence/2026-12-18/6990_HK/requests-025fd674f4f47462-_mp_wappoc_appmsgcaptcha_31b03403997dbb30e5.html.gz"
+              }
+            },
+            {
+              "ticker": "6990 HK",
+              "name": "Sichuan Kelun-Biotech",
+              "url": "https://mp.weixin.qq.com/s/NzWM_V1w5yNkcpmwS2LO1A",
+              "listing_title": "科伦博泰荣获智通财经“最具价值医药公司”",
+              "listing_date": "2026-12-09",
+              "original_title": "",
+              "published_date": null,
+              "body_excerpt": null,
+              "original_confirmed": false,
+              "receipt": {
+                "requested_url": "https://mp.weixin.qq.com/s/NzWM_V1w5yNkcpmwS2LO1A",
+                "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HABiJGujFCUJmoNtB1REZDXnRtnFrDcE8fCMfvAw&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FNzWM_V1w5yNkcpmwS2LO1A",
+                "http_status": 200,
+                "method": "requests",
+                "fetched_jst": "2026-12-18T07:28:16.790817+09:00",
+                "sha256": "827d7f438328061f98cf0f4df734c151645b78cf3a73220f89ac003a4b3fd87e",
+                "response_date": null,
+                "age_seconds": 0,
+                "last_modified": null,
+                "snapshot_path": "data/evidence/2026-12-18/6990_HK/requests-827d7f438328061f-_mp_wappoc_appmsgcaptcha_d568359c12a1ec0925.html.gz"
+              }
+            },
+            {
+              "ticker": "6990 HK",
+              "name": "Sichuan Kelun-Biotech",
+              "url": "https://mp.weixin.qq.com/s/tRUsSSIC8RZgRjSUd1PNZA",
+              "listing_title": "科伦博泰入选“2026中国医药上市公司ESG竞争力TOP20”",
+              "listing_date": "2026-12-03",
+              "original_title": "",
+              "published_date": null,
+              "body_excerpt": null,
+              "original_confirmed": false,
+              "receipt": {
+                "requested_url": "https://mp.weixin.qq.com/s/tRUsSSIC8RZgRjSUd1PNZA",
+                "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HAFiJGujCBfvRxJ9SqKIwKbNfeUNAdBheVm1GBwR&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FtRUsSSIC8RZgRjSUd1PNZA",
+                "http_status": 200,
+                "method": "requests",
+                "fetched_jst": "2026-12-18T07:28:17.760953+09:00",
+                "sha256": "2cf71d21dae10ca55791305d6129818e3f51a55322a6afaef75d2abf75d21274",
+                "response_date": null,
+                "age_seconds": 0,
+                "last_modified": null,
+                "snapshot_path": "data/evidence/2026-12-18/6990_HK/requests-2cf71d21dae10ca5-_mp_wappoc_appmsgcaptcha_305aa9b11018de12a5.html.gz"
+              }
+            },
+            {
+              "ticker": "6990 HK",
+              "name": "Sichuan Kelun-Biotech",
+              "url": "https://mp.weixin.qq.com/s/o_qU_kDdbKJJeNP5nzWngw",
+              "listing_title": "科伦博泰获《证券日报》《证券时报》两大法披媒体双奖认可",
+              "listing_date": "2026-11-30",
+              "original_title": "",
+              "published_date": null,
+              "body_excerpt": null,
+              "original_confirmed": false,
+              "receipt": {
+                "requested_url": "https://mp.weixin.qq.com/s/o_qU_kDdbKJJeNP5nzWngw",
+                "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HAJiJGuj1S4qygfQ0bDjf2CzGduBExMligLW2xnB&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2Fo_qU_kDdbKJJeNP5nzWngw",
+                "http_status": 200,
+                "method": "requests",
+                "fetched_jst": "2026-12-18T07:28:18.772214+09:00",
+                "sha256": "8274562c8023d59bc8030f0b103918c4c9575903ae4c38f1fd265b80ca478d1e",
+                "response_date": null,
+                "age_seconds": 0,
+                "last_modified": null,
+                "snapshot_path": "data/evidence/2026-12-18/6990_HK/requests-8274562c8023d59b-_mp_wappoc_appmsgcaptcha_54a75701740ee175cc.html.gz"
+              }
+            },
+            {
+              "ticker": "6990 HK",
+              "name": "Sichuan Kelun-Biotech",
+              "url": "https://mp.weixin.qq.com/s/WoHe-yDgDTg16gvx1Lx3ZQ",
+              "listing_title": "科伦博泰入选《华夏时报》“2026年度硬核科技创新案例”",
+              "listing_date": "2026-11-30",
+              "original_title": "",
+              "published_date": null,
+              "body_excerpt": null,
+              "original_confirmed": false,
+              "receipt": {
+                "requested_url": "https://mp.weixin.qq.com/s/WoHe-yDgDTg16gvx1Lx3ZQ",
+                "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HANiJGujOF3RjVK_KxqW58adKhXrQORQ1JH-yubB&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FWoHe-yDgDTg16gvx1Lx3ZQ",
+                "http_status": 200,
+                "method": "requests",
+                "fetched_jst": "2026-12-18T07:28:19.812438+09:00",
+                "sha256": "264bc8e8f502cb0d95e1edadd5b975659f75fa3a3ede9e0fee1936d2fbc66d0b",
+                "response_date": null,
+                "age_seconds": 0,
+                "last_modified": null,
+                "snapshot_path": "data/evidence/2026-12-18/6990_HK/requests-264bc8e8f502cb0d-_mp_wappoc_appmsgcaptcha_f1a8fd30731d1d76af.html.gz"
+              }
+            }
+          ],
+          "article_receipts": [
+            {
+              "requested_url": "https://mp.weixin.qq.com/s/D81WU-KHJdhNwve3BRNyPw",
+              "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HP1hJGujKfDc-YvqCLrT2o9VKTRAXy1aWt2zkSqI&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FD81WU-KHJdhNwve3BRNyPw",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-18T07:28:13.675207+09:00",
+              "sha256": "4328d6e4f0d15223ca48a23a922301b3463c6bea2666a2bc2eed62ffcc309821",
+              "response_date": null,
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-18/6990_HK/requests-4328d6e4f0d15223-_mp_wappoc_appmsgcaptcha_4c6e151e735ddeb912.html.gz"
+            },
+            {
+              "requested_url": "https://mp.weixin.qq.com/s/N6b_I9D6wmNTIYsiEdmECg",
+              "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HP5hJGujAzOJLKYZ1TlKjHbd9xEi1hGc1a2DWqbz&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FN6b_I9D6wmNTIYsiEdmECg",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-18T07:28:14.672330+09:00",
+              "sha256": "c147038afe38bd993f0f54bb1dc724c9c9da2453cbd62e9426cdb5007ca39d51",
+              "response_date": null,
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-18/6990_HK/requests-c147038afe38bd99-_mp_wappoc_appmsgcaptcha_a7765444f83a86fae1.html.gz"
+            },
+            {
+              "requested_url": "https://mp.weixin.qq.com/s/uqfpGiTiTybmb6hDrmqrjw",
+              "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HP9hJGujGmWuM7zpupH5flBrG8gbnVdUPFrHtIPE&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FuqfpGiTiTybmb6hDrmqrjw",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-18T07:28:15.796841+09:00",
+              "sha256": "025fd674f4f47462629eeb0bce0c5cfba021eb8530dde54ae08ce82fde6644bf",
+              "response_date": null,
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-18/6990_HK/requests-025fd674f4f47462-_mp_wappoc_appmsgcaptcha_31b03403997dbb30e5.html.gz"
+            },
+            {
+              "requested_url": "https://mp.weixin.qq.com/s/NzWM_V1w5yNkcpmwS2LO1A",
+              "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HABiJGujFCUJmoNtB1REZDXnRtnFrDcE8fCMfvAw&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FNzWM_V1w5yNkcpmwS2LO1A",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-18T07:28:16.790817+09:00",
+              "sha256": "827d7f438328061f98cf0f4df734c151645b78cf3a73220f89ac003a4b3fd87e",
+              "response_date": null,
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-18/6990_HK/requests-827d7f438328061f-_mp_wappoc_appmsgcaptcha_d568359c12a1ec0925.html.gz"
+            },
+            {
+              "requested_url": "https://mp.weixin.qq.com/s/tRUsSSIC8RZgRjSUd1PNZA",
+              "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HAFiJGujCBfvRxJ9SqKIwKbNfeUNAdBheVm1GBwR&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FtRUsSSIC8RZgRjSUd1PNZA",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-18T07:28:17.760953+09:00",
+              "sha256": "2cf71d21dae10ca55791305d6129818e3f51a55322a6afaef75d2abf75d21274",
+              "response_date": null,
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-18/6990_HK/requests-2cf71d21dae10ca5-_mp_wappoc_appmsgcaptcha_305aa9b11018de12a5.html.gz"
+            },
+            {
+              "requested_url": "https://mp.weixin.qq.com/s/o_qU_kDdbKJJeNP5nzWngw",
+              "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HAJiJGuj1S4qygfQ0bDjf2CzGduBExMligLW2xnB&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2Fo_qU_kDdbKJJeNP5nzWngw",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-18T07:28:18.772214+09:00",
+              "sha256": "8274562c8023d59bc8030f0b103918c4c9575903ae4c38f1fd265b80ca478d1e",
+              "response_date": null,
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-18/6990_HK/requests-8274562c8023d59b-_mp_wappoc_appmsgcaptcha_54a75701740ee175cc.html.gz"
+            },
+            {
+              "requested_url": "https://mp.weixin.qq.com/s/WoHe-yDgDTg16gvx1Lx3ZQ",
+              "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HANiJGujOF3RjVK_KxqW58adKhXrQORQ1JH-yubB&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FWoHe-yDgDTg16gvx1Lx3ZQ",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-18T07:28:19.812438+09:00",
+              "sha256": "264bc8e8f502cb0d95e1edadd5b975659f75fa3a3ede9e0fee1936d2fbc66d0b",
+              "response_date": null,
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-18/6990_HK/requests-264bc8e8f502cb0d-_mp_wappoc_appmsgcaptcha_f1a8fd30731d1d76af.html.gz"
+            }
+          ],
+          "newer_listing_count": 7,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        },
+        {
+          "official_listing_url": "https://www.kelun-biotech.com/",
+          "fetched_any": true,
+          "page_receipts": [
+            {
+              "requested_url": "https://www.kelun-biotech.com/",
+              "final_url": "https://www.kelun-biotech.com/",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-18T07:28:21.459081+09:00",
+              "sha256": "fab0299568f89d522708e2458bc1bba7ecb462f617ab38aaee28e10804149d7a",
+              "response_date": "2026-12-17T22:28:21+00:00",
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-18/6990_HK/requests-fab0299568f89d52-__555af2dc90f54db480.html.gz"
+            },
+            {
+              "requested_url": "https://www.kelun-biotech.com/",
+              "final_url": "https://www.kelun-biotech.com/",
+              "http_status": 200,
+              "method": "playwright",
+              "fetched_jst": "2026-12-18T07:28:29.230079+09:00",
+              "sha256": "68e13892f74e39fed96aefbf4e42c2eacc32c8baf8e89318379b794297ab9ffa",
+              "response_date": null,
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-18/6990_HK/playwright-68e13892f74e39fe-__555af2dc90f54db480.html.gz"
+            }
+          ],
+          "listing_page_urls_checked": [
+            "https://www.kelun-biotech.com/",
+            "https://www.kelun-biotech.com/"
+          ],
+          "latest_publication_date": null,
+          "oldest_publication_date": null,
+          "dated_entries_count": 0,
+          "pagination_complete": false,
+          "found_baseline_boundary": false,
+          "stale_cache": [],
+          "errors": [
+            {
+              "url": "https://www.kelun-biotech.com/",
+              "failure": "NO_DATED_ARTICLE_LISTING"
+            }
+          ],
+          "page_date_bounds": [],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        }
+      ]
+    },
+    {
+      "ticker": "9926 HK",
+      "company_name": "Akeso",
+      "batch_id": "C",
+      "audit_date_jst": "2026-12-18",
+      "official_listing_url": "https://akesobio.com/en/media/akeso-news/",
+      "official_urls_configured": [
+        "https://akesobio.com/en/media/akeso-news/"
+      ],
+      "homepage_visit_status": "成功",
+      "attempt_start_jst": "2026-12-18T07:28:12.084119+09:00",
+      "attempt_end_jst": "2026-12-18T07:28:13.399083+09:00",
+      "tool_evidence_ref": "c5603b23cdc17eb0f18f43be75b6107cabef3115e55ce86860b7e10baa87e816",
+      "previous_success_jst": "2026-12-18T04:17:25.927640+09:00",
+      "comparison_period": {
+        "start_jst": "2026-12-18T04:17:25.927640+09:00",
+        "end_jst": "2026-12-18T07:27:18.913501+09:00",
+        "type": "last_success"
+      },
+      "status": "なし",
+      "reason": "COMPLETE_DATED_LISTING_NO_NEW_RELEASES",
+      "latest_publication_date": "2026-11-16",
+      "oldest_publication_date": "2026-08-28",
+      "listing_page_urls_checked": [
+        "https://akesobio.com/en/media/akeso-news/"
+      ],
+      "pagination_complete": true,
+      "alternative_attempts": [],
+      "primary_releases": [],
+      "new_success_jst": "2026-12-18T07:27:18.913501+09:00",
+      "stale_cache_status": null,
+      "source_classification": "PERIOD_VERIFIED",
+      "index_attempts": [
+        {
+          "official_listing_url": "https://akesobio.com/en/media/akeso-news/",
+          "fetched_any": true,
+          "page_receipts": [
+            {
+              "requested_url": "https://akesobio.com/en/media/akeso-news/",
+              "final_url": "https://akesobio.com/en/media/akeso-news/",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-18T07:28:13.170797+09:00",
+              "sha256": "c5603b23cdc17eb0f18f43be75b6107cabef3115e55ce86860b7e10baa87e816",
+              "response_date": "2026-12-17T22:28:13+00:00",
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-18/9926_HK/requests-c5603b23cdc17eb0-_en_media_akeso-news__cf59b89efb564920e6.html.gz"
+            }
+          ],
+          "listing_page_urls_checked": [
+            "https://akesobio.com/en/media/akeso-news/"
+          ],
+          "latest_publication_date": "2026-11-16",
+          "oldest_publication_date": "2026-08-28",
+          "dated_entries_count": 12,
+          "pagination_complete": true,
+          "found_baseline_boundary": true,
+          "stale_cache": [],
+          "errors": [],
+          "page_date_bounds": [
+            {
+              "url": "https://akesobio.com/en/media/akeso-news/",
+              "latest": "2026-11-16",
+              "oldest": "2026-08-28",
+              "count": 12,
+              "descending_order": true
+            }
+          ],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        }
+      ]
+    },
+    {
+      "ticker": "1801 HK",
+      "company_name": "Innovent Biologics",
+      "batch_id": "C",
+      "audit_date_jst": "2026-12-18",
+      "official_listing_url": "https://en.innoventbio.com/InvestorsAndMedia/PressRelease",
+      "official_urls_configured": [
+        "https://en.innoventbio.com/InvestorsAndMedia/PressRelease",
+        "https://www.innoventbio.com"
+      ],
+      "homepage_visit_status": "成功",
+      "attempt_start_jst": "2026-12-18T07:28:13.399140+09:00",
+      "attempt_end_jst": "2026-12-18T07:28:26.314961+09:00",
+      "tool_evidence_ref": "457baf6c3ae7db4f810a0e40b41a15c80725283be976bd546089d419fcbb37bf",
+      "previous_success_jst": "2026-12-03T00:18:35.268018+09:00",
+      "comparison_period": {
+        "start_jst": "2026-12-03T00:18:35.268018+09:00",
+        "end_jst": "2026-12-18T07:27:18.913501+09:00",
+        "type": "last_success"
+      },
+      "status": "未確認",
+      "reason": "INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL",
+      "latest_publication_date": "2026-12-14",
+      "oldest_publication_date": "2026-11-17",
+      "listing_page_urls_checked": [
+        "https://en.innoventbio.com/InvestorsAndMedia/PressRelease",
+        "https://en.innoventbio.com/InvestorsAndMedia/PressRelease"
+      ],
+      "pagination_complete": false,
+      "alternative_attempts": [
+        {
+          "url": "https://www.innoventbio.com",
+          "method": "direct_http_or_playwright",
+          "fetched_any": true,
+          "pagination_complete": false,
+          "errors": [
+            {
+              "url": "https://www.innoventbio.com",
+              "failure": "NO_DATED_ARTICLE_LISTING"
+            }
+          ]
+        }
+      ],
+      "primary_releases": [
+        {
+          "ticker": "1801 HK",
+          "name": "Innovent Biologics",
+          "url": "https://en.innoventbio.com/InvestorsAndMedia/PressReleaseDetail?key=630",
+          "listing_title": "2026 ASH Oral Presentation: Updated Phase 1 Clinical Data of Innovent's IBI3003 (GPRC5D/BCMA/CD3 Trispecific Antibody) in Patients with Relapsed or Refractory Multiple Myeloma",
+          "listing_date": "2026-12-14",
+          "original_title": "innovent",
+          "published_date": null,
+          "body_excerpt": null,
+          "original_confirmed": false,
+          "receipt": {
+            "requested_url": "https://en.innoventbio.com/InvestorsAndMedia/PressReleaseDetail?key=630",
+            "final_url": "https://en.innoventbio.com/InvestorsAndMedia/PressReleaseDetail?key=630",
+            "http_status": 200,
+            "method": "requests",
+            "fetched_jst": "2026-12-18T07:28:16.550169+09:00",
+            "sha256": "457baf6c3ae7db4f810a0e40b41a15c80725283be976bd546089d419fcbb37bf",
+            "response_date": "2026-12-17T22:28:16+00:00",
+            "age_seconds": 0,
+            "last_modified": null,
+            "snapshot_path": "data/evidence/2026-12-18/1801_HK/requests-457baf6c3ae7db4f-_InvestorsAndMedia_PressReleaseDetail_d0f904ed959d4aec30.html.gz"
+          }
+        },
+        {
+          "ticker": "1801 HK",
+          "name": "Innovent Biologics",
+          "url": "https://en.innoventbio.com/InvestorsAndMedia/PressReleaseDetail?key=629",
+          "listing_title": "Innovent Enters into License Agreement with Rani Therapeutics for RaniPill® Delivery of Picankibart and Option to License the RaniPill Technology for up to Eight Programs",
+          "listing_date": "2026-12-11",
+          "original_title": "innovent",
+          "published_date": null,
+          "body_excerpt": null,
+          "original_confirmed": false,
+          "receipt": {
+            "requested_url": "https://en.innoventbio.com/InvestorsAndMedia/PressReleaseDetail?key=629",
+            "final_url": "https://en.innoventbio.com/InvestorsAndMedia/PressReleaseDetail?key=629",
+            "http_status": 200,
+            "method": "requests",
+            "fetched_jst": "2026-12-18T07:28:16.759600+09:00",
+            "sha256": "7b8726e8338aefc2fb41d63117e7e44b09ffbb01fede3610737a8969daa1e949",
+            "response_date": "2026-12-17T22:28:16+00:00",
+            "age_seconds": 0,
+            "last_modified": null,
+            "snapshot_path": "data/evidence/2026-12-18/1801_HK/requests-7b8726e8338aefc2-_InvestorsAndMedia_PressReleaseDetail_3b256652e7911ef581.html.gz"
+          }
+        }
+      ],
+      "new_success_jst": null,
+      "stale_cache_status": null,
+      "source_classification": "UNVERIFIED",
+      "index_attempts": [
+        {
+          "official_listing_url": "https://en.innoventbio.com/InvestorsAndMedia/PressRelease",
+          "fetched_any": true,
+          "page_receipts": [
+            {
+              "requested_url": "https://en.innoventbio.com/InvestorsAndMedia/PressRelease",
+              "final_url": "https://en.innoventbio.com/InvestorsAndMedia/PressRelease",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-18T07:28:13.751220+09:00",
+              "sha256": "457baf6c3ae7db4f810a0e40b41a15c80725283be976bd546089d419fcbb37bf",
+              "response_date": "2026-12-17T22:28:13+00:00",
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-18/1801_HK/requests-457baf6c3ae7db4f-_InvestorsAndMedia_PressRelease_a1a4c93180ec09ff37.html.gz"
+            },
+            {
+              "requested_url": "https://en.innoventbio.com/InvestorsAndMedia/PressRelease",
+              "final_url": "https://en.innoventbio.com/InvestorsAndMedia/PressRelease",
+              "http_status": 200,
+              "method": "playwright",
+              "fetched_jst": "2026-12-18T07:28:16.309466+09:00",
+              "sha256": "196ef16881e3cc9e5c66be8fd4f086ce75d9c61eb4d506343b49aaff4bda81a5",
+              "response_date": null,
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-18/1801_HK/playwright-196ef16881e3cc9e-_InvestorsAndMedia_PressRelease_a1a4c93180ec09ff37.html.gz"
+            }
+          ],
+          "listing_page_urls_checked": [
+            "https://en.innoventbio.com/InvestorsAndMedia/PressRelease",
+            "https://en.innoventbio.com/InvestorsAndMedia/PressRelease"
+          ],
+          "latest_publication_date": "2026-12-14",
+          "oldest_publication_date": "2026-11-17",
+          "dated_entries_count": 3,
+          "pagination_complete": false,
+          "found_baseline_boundary": true,
+          "stale_cache": [],
+          "errors": [],
+          "page_date_bounds": [
+            {
+              "url": "https://en.innoventbio.com/InvestorsAndMedia/PressRelease",
+              "latest": "2026-12-14",
+              "oldest": "2026-11-17",
+              "count": 3,
+              "descending_order": true
+            }
+          ],
+          "candidate_releases": [
+            {
+              "ticker": "1801 HK",
+              "name": "Innovent Biologics",
+              "url": "https://en.innoventbio.com/InvestorsAndMedia/PressReleaseDetail?key=630",
+              "listing_title": "2026 ASH Oral Presentation: Updated Phase 1 Clinical Data of Innovent's IBI3003 (GPRC5D/BCMA/CD3 Trispecific Antibody) in Patients with Relapsed or Refractory Multiple Myeloma",
+              "listing_date": "2026-12-14",
+              "original_title": "innovent",
+              "published_date": null,
+              "body_excerpt": null,
+              "original_confirmed": false,
+              "receipt": {
+                "requested_url": "https://en.innoventbio.com/InvestorsAndMedia/PressReleaseDetail?key=630",
+                "final_url": "https://en.innoventbio.com/InvestorsAndMedia/PressReleaseDetail?key=630",
+                "http_status": 200,
+                "method": "requests",
+                "fetched_jst": "2026-12-18T07:28:16.550169+09:00",
+                "sha256": "457baf6c3ae7db4f810a0e40b41a15c80725283be976bd546089d419fcbb37bf",
+                "response_date": "2026-12-17T22:28:16+00:00",
+                "age_seconds": 0,
+                "last_modified": null,
+                "snapshot_path": "data/evidence/2026-12-18/1801_HK/requests-457baf6c3ae7db4f-_InvestorsAndMedia_PressReleaseDetail_d0f904ed959d4aec30.html.gz"
+              }
+            },
+            {
+              "ticker": "1801 HK",
+              "name": "Innovent Biologics",
+              "url": "https://en.innoventbio.com/InvestorsAndMedia/PressReleaseDetail?key=629",
+              "listing_title": "Innovent Enters into License Agreement with Rani Therapeutics for RaniPill® Delivery of Picankibart and Option to License the RaniPill Technology for up to Eight Programs",
+              "listing_date": "2026-12-11",
+              "original_title": "innovent",
+              "published_date": null,
+              "body_excerpt": null,
+              "original_confirmed": false,
+              "receipt": {
+                "requested_url": "https://en.innoventbio.com/InvestorsAndMedia/PressReleaseDetail?key=629",
+                "final_url": "https://en.innoventbio.com/InvestorsAndMedia/PressReleaseDetail?key=629",
+                "http_status": 200,
+                "method": "requests",
+                "fetched_jst": "2026-12-18T07:28:16.759600+09:00",
+                "sha256": "7b8726e8338aefc2fb41d63117e7e44b09ffbb01fede3610737a8969daa1e949",
+                "response_date": "2026-12-17T22:28:16+00:00",
+                "age_seconds": 0,
+                "last_modified": null,
+                "snapshot_path": "data/evidence/2026-12-18/1801_HK/requests-7b8726e8338aefc2-_InvestorsAndMedia_PressReleaseDetail_3b256652e7911ef581.html.gz"
+              }
+            }
+          ],
+          "article_receipts": [
+            {
+              "requested_url": "https://en.innoventbio.com/InvestorsAndMedia/PressReleaseDetail?key=630",
+              "final_url": "https://en.innoventbio.com/InvestorsAndMedia/PressReleaseDetail?key=630",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-18T07:28:16.550169+09:00",
+              "sha256": "457baf6c3ae7db4f810a0e40b41a15c80725283be976bd546089d419fcbb37bf",
+              "response_date": "2026-12-17T22:28:16+00:00",
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-18/1801_HK/requests-457baf6c3ae7db4f-_InvestorsAndMedia_PressReleaseDetail_d0f904ed959d4aec30.html.gz"
+            },
+            {
+              "requested_url": "https://en.innoventbio.com/InvestorsAndMedia/PressReleaseDetail?key=629",
+              "final_url": "https://en.innoventbio.com/InvestorsAndMedia/PressReleaseDetail?key=629",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-18T07:28:16.759600+09:00",
+              "sha256": "7b8726e8338aefc2fb41d63117e7e44b09ffbb01fede3610737a8969daa1e949",
+              "response_date": "2026-12-17T22:28:16+00:00",
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-18/1801_HK/requests-7b8726e8338aefc2-_InvestorsAndMedia_PressReleaseDetail_3b256652e7911ef581.html.gz"
+            }
+          ],
+          "newer_listing_count": 2,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        },
+        {
+          "official_listing_url": "https://www.innoventbio.com",
+          "fetched_any": true,
+          "page_receipts": [
+            {
+              "requested_url": "https://www.innoventbio.com",
+              "final_url": "https://www.innoventbio.com/",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-18T07:28:17.789402+09:00",
+              "sha256": "a3331ff06e0848f230b0caec2d2e1ce5ee674a3a72e04d43d94785d521bb7eb8",
+              "response_date": "2026-12-17T22:28:17+00:00",
+              "age_seconds": 0,
+              "last_modified": "2026-12-05T12:32:33+00:00",
+              "snapshot_path": "data/evidence/2026-12-18/1801_HK/requests-a3331ff06e0848f2-__3ed0e77dcfa8b2b9ec.html.gz"
+            },
+            {
+              "requested_url": "https://www.innoventbio.com",
+              "final_url": "https://www.innoventbio.com/#/",
+              "http_status": 200,
+              "method": "playwright",
+              "fetched_jst": "2026-12-18T07:28:26.220223+09:00",
+              "sha256": "e6e2bec03328f90dd63d9fd36510e5641e023e806f0f0e64cfae46eb9a4bf371",
+              "response_date": null,
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-18/1801_HK/playwright-e6e2bec03328f90d-__d600d983114184e849.html.gz"
+            }
+          ],
+          "listing_page_urls_checked": [
+            "https://www.innoventbio.com/",
+            "https://www.innoventbio.com/#/"
+          ],
+          "latest_publication_date": null,
+          "oldest_publication_date": null,
+          "dated_entries_count": 0,
+          "pagination_complete": false,
+          "found_baseline_boundary": false,
+          "stale_cache": [],
+          "errors": [
+            {
+              "url": "https://www.innoventbio.com",
+              "failure": "NO_DATED_ARTICLE_LISTING"
+            }
+          ],
+          "page_date_bounds": [],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        }
+      ]
+    },
+    {
+      "ticker": "2269 HK",
+      "company_name": "WuXi Biologics",
+      "batch_id": "C",
+      "audit_date_jst": "2026-12-18",
+      "official_listing_url": "https://www.wuxibiologics.com/press-release/",
+      "official_urls_configured": [
+        "https://www.wuxibiologics.com/press-release/",
+        "https://www.wuxibiologics.com/Press-Release/",
+        "https://www.wuxibiologics.com"
+      ],
+      "homepage_visit_status": "成功",
+      "attempt_start_jst": "2026-12-18T07:28:26.315007+09:00",
+      "attempt_end_jst": "2026-12-18T07:28:29.421624+09:00",
+      "tool_evidence_ref": "9e5945b5c16c4a07f2a5bc75b3e3d50183315d7aebba7c2f80d9102879f50140",
+      "previous_success_jst": "2026-12-18T04:17:25.927640+09:00",
+      "comparison_period": {
+        "start_jst": "2026-12-18T04:17:25.927640+09:00",
+        "end_jst": "2026-12-18T07:27:18.913501+09:00",
+        "type": "last_success"
+      },
+      "status": "なし",
+      "reason": "COMPLETE_DATED_LISTING_NO_NEW_RELEASES",
+      "latest_publication_date": "2026-12-17",
+      "oldest_publication_date": "2026-11-12",
+      "listing_page_urls_checked": [
+        "https://www.wuxibiologics.com/press-release/"
+      ],
+      "pagination_complete": true,
+      "alternative_attempts": [],
+      "primary_releases": [],
+      "new_success_jst": "2026-12-18T07:27:18.913501+09:00",
+      "stale_cache_status": null,
+      "source_classification": "PERIOD_VERIFIED",
+      "index_attempts": [
+        {
+          "official_listing_url": "https://www.wuxibiologics.com/press-release/",
+          "fetched_any": true,
+          "page_receipts": [
+            {
+              "requested_url": "https://www.wuxibiologics.com/press-release/",
+              "final_url": "https://www.wuxibiologics.com/press-release/",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-18T07:28:28.749471+09:00",
+              "sha256": "9e5945b5c16c4a07f2a5bc75b3e3d50183315d7aebba7c2f80d9102879f50140",
+              "response_date": "2026-12-17T22:28:28+00:00",
+              "age_seconds": 0,
+              "last_modified": "2026-12-17T22:28:28+00:00",
+              "snapshot_path": "data/evidence/2026-12-18/2269_HK/requests-9e5945b5c16c4a07-_press-release__a7019a6f1a44046a82.html.gz"
+            }
+          ],
+          "listing_page_urls_checked": [
+            "https://www.wuxibiologics.com/press-release/"
+          ],
+          "latest_publication_date": "2026-12-17",
+          "oldest_publication_date": "2026-11-12",
+          "dated_entries_count": 9,
+          "pagination_complete": true,
+          "found_baseline_boundary": true,
+          "stale_cache": [],
+          "errors": [],
+          "page_date_bounds": [
+            {
+              "url": "https://www.wuxibiologics.com/press-release/",
+              "latest": "2026-12-17",
+              "oldest": "2026-11-12",
+              "count": 9,
+              "descending_order": true
+            }
+          ],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        }
+      ]
+    },
+    {
+      "ticker": "207940 KS",
+      "company_name": "Samsung Biologics",
+      "batch_id": "C",
+      "audit_date_jst": "2026-12-18",
+      "official_listing_url": "https://samsungbiologics.com/front/en/mediaCenter/pressReleasesList.do",
+      "official_urls_configured": [
+        "https://samsungbiologics.com/front/en/mediaCenter/pressReleasesList.do",
+        "https://samsungbiologics.com/media/company-news"
+      ],
+      "homepage_visit_status": "成功",
+      "attempt_start_jst": "2026-12-18T07:28:29.421662+09:00",
+      "attempt_end_jst": "2026-12-18T07:28:42.853594+09:00",
+      "tool_evidence_ref": "c48bad72d41cbeaa88b3268da9fcc1cc929d0c630a451e828c11b7ada374217f",
+      "previous_success_jst": "2026-12-02T08:48:56.526052+09:00",
+      "comparison_period": {
+        "start_jst": "2026-12-02T08:48:56.526052+09:00",
+        "end_jst": "2026-12-18T07:27:18.913501+09:00",
+        "type": "last_success"
+      },
+      "status": "未確認",
+      "reason": "INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL",
+      "latest_publication_date": null,
+      "oldest_publication_date": null,
+      "listing_page_urls_checked": [
+        "https://samsungbiologics.com/front/en/mediaCenter/pressReleasesList.do",
+        "https://samsungbiologics.com/front/en/mediaCenter/pressReleasesList.do"
+      ],
+      "pagination_complete": false,
+      "alternative_attempts": [
+        {
+          "url": "https://samsungbiologics.com/media/company-news",
+          "method": "direct_http_or_playwright",
+          "fetched_any": true,
+          "pagination_complete": false,
+          "errors": [
+            {
+              "url": "https://samsungbiologics.com/media/company-news",
+              "failure": "NO_DATED_ARTICLE_LISTING"
+            }
+          ]
+        },
+        {
+          "method": "official_newsroom_api",
+          "coverage_credit": false,
+          "url": "https://samsungbiologics.com/front/en/mediaCenter/listDataAjax.do",
+          "http_status": 200,
+          "sha256": "b12ec1413c705c2524e9aacbc046eaac1a14def9440382b345b8cbce5f7e6a7b",
+          "snapshot_path": "data/evidence/2026-12-18/207940_KS/official_api.json.raw",
+          "fetched_jst": "2026-12-18T07:29:32.654201+09:00",
+          "response_date": "Thu, 17 Dec 2026 22:29:32 GMT",
+          "age": null,
+          "record_count": 30,
+          "record_keys": [
+            "attOrgFileNm",
+            "attPhgsFileNm",
+            "boardCtgryCcd",
+            "boardCtgryNm",
+            "boardDescription",
+            "boardLink",
+            "boardSbjt",
+            "boardSourceNm",
+            "boardTyp",
+            "boarddtm",
+            "boardseq",
+            "captionText",
+            "contsEvent",
+            "contsSearch",
+            "delYn",
+            "engAttPhgsFileNm",
+            "engBoardDescription",
+            "engCaptionText",
+            "engContsEvent",
+            "engContsSearch",
+            "engOrgFileNm",
+            "engOriginSourceLink",
+            "engSbjt",
+            "engSortcutLink",
+            "engViewYn",
+            "leadformViewYn",
+            "originSourceLink",
+            "regDtm",
+            "sbjt",
+            "sortcutLink",
+            "u2Link",
+            "u2OrgFileNm",
+            "u2PhgsFileNm",
+            "viewYn"
+          ],
+          "dated_candidate_count": 30,
+          "candidate_releases": [
+            {
+              "url": "https://samsungbiologics.com/media/company-news/samsung-biologics-receives-a-rating-from-cdp-for-water-security-2026",
+              "title": "Samsung Biologics Receives ‘A’ Rating from CDP for Water Security",
+              "listing_date": "2026-12-02"
+            },
+            {
+              "url": "https://samsungbiologics.com/media/company-news/samsung-biologics-finalizes-polypeptide-tender-offer-at-97-point-99-percent-participation",
+              "title": "Samsung Biologics Publishes Definitive End Result for PolyPeptide Tender Offer with 97.99% Participation Rate",
+              "listing_date": "2026-11-05"
+            },
+            {
+              "url": "https://samsungbiologics.com/media/company-news/samsung-biologics-achieves-negligible-risk-rating-in-sustainalytics-esg-assessment",
+              "title": "Samsung Biologics Achieves ‘Negligible Risk’ Rating in Sustainalytics ESG Assessment",
+              "listing_date": "2026-11-04"
+            },
+            {
+              "url": "https://samsungbiologics.com/media/company-news/samsung-biologics-publishes-provisional-end-result-for-polypeptide-tender-offer-with-97dot99",
+              "title": "Samsung Biologics Publishes Provisional End Result for PolyPeptide Tender Offer with 97.99% Participation Rate",
+              "listing_date": "2026-11-02"
+            },
+            {
+              "url": "https://samsungbiologics.com/media/company-news/samsung-biologics-reports-third-quarter-2026-financial-results",
+              "title": "Samsung Biologics Reports Third Quarter 2026 Financial Results",
+              "listing_date": "2026-10-21"
+            },
+            {
+              "url": "https://samsungbiologics.com/media/company-news/samsung-biologics-publishes-definitive-interim-result-for-polypeptide-tender-offer",
+              "title": "Samsung Biologics Publishes Definitive Interim Result for PolyPeptide Tender Offer with 87.92% Participation Rate",
+              "listing_date": "2026-10-16"
+            },
+            {
+              "url": "https://samsungbiologics.com/media/company-news/samsung-biologics-publishes-provisional-interim-result-for-polypeptide-public-tender-offer",
+              "title": "Samsung Biologics Publishes Provisional Interim Result for PolyPeptide Public Tender Offer with 87.92% Participation Rate",
+              "listing_date": "2026-10-13"
+            },
+            {
+              "url": "https://samsungbiologics.com/media/company-news/samsung-biologics-publishes-prospectus-for-polypeptide-public-tender-offer",
+              "title": "Samsung Biologics publishes prospectus for PolyPeptide public tender offer",
+              "listing_date": "2026-08-31"
+            },
+            {
+              "url": "https://samsungbiologics.com/media/company-news/samsung-biologics-3-trillion-won-rights-offering",
+              "title": "Samsung Biologics Announces KRW 3 Trillion Rights Offering to Fund Its Next-Phase Expansion",
+              "listing_date": "2026-08-28"
+            },
+            {
+              "url": "https://samsungbiologics.com/media/company-news/samsung-biologics-reports-second-quarter-2026-financial-results",
+              "title": "Samsung Biologics Reports Second Quarter 2026 Financial Results",
+              "listing_date": "2026-07-23"
+            },
+            {
+              "url": "https://samsungbiologics.com/media/company-news/samsung-biologics-announces-all-cash-offer-to-acquire-polypeptide",
+              "title": "Samsung Biologics announces all-cash offer to acquire PolyPeptide, accelerating multi-modality strategy and expanding global network across U.S., Europe, and India",
+              "listing_date": "2026-07-20"
+            },
+            {
+              "url": "https://samsungbiologics.com/media/company-news/samsung-biologics-releases-2026-esg-report",
+              "title": "Samsung Biologics Releases 2026 ESG Report, Highlighting Progress in Sustainable Operations and Responsible Growth",
+              "listing_date": "2026-06-30"
+            },
+            {
+              "url": "https://samsungbiologics.com/media/company-news/samsung-biologics-listed-on-dow-jones-best-in-class-world-index-for-fifth-consecutive-year",
+              "title": "Samsung Biologics listed on Dow Jones best-in-class world index for fifth consecutive year",
+              "listing_date": "2026-05-05"
+            },
+            {
+              "url": "https://samsungbiologics.com/media/company-news/samsung-biologics-reports-first-quarter-2026-financial-results",
+              "title": "Samsung Biologics reports first quarter 2026 financial results",
+              "listing_date": "2026-04-22"
+            },
+            {
+              "url": "https://samsungbiologics.com/media/company-news/samsung-biologics-completes-acquisition-of-gsks-manufacturing-facility-in-rockville-maryland",
+              "title": "Samsung Biologics completes acquisition of GSK’s manufacturing facility in Rockville, Maryland",
+              "listing_date": "2026-03-31"
+            },
+            {
+              "url": "https://samsungbiologics.com/media/company-news/samsung-biologics-recognized-for-advancing-sustainability-at-2026-cdmo-leadership-awards",
+              "title": "Samsung Biologics Recognized for Advancing Sustainability at 2026 CDMO Leadership Awards",
+              "listing_date": "2026-03-26"
+            },
+            {
+              "url": "https://samsungbiologics.com/media/company-news/samsung-biologics-announces-collaboration-with-lilly-to-establish-new-gateway-labs-site-in-korea",
+              "title": "Samsung Biologics Announces Collaboration with Lilly to Establish New Gateway Labs site in Korea ",
+              "listing_date": "2026-03-11"
+            },
+            {
+              "url": "https://samsungbiologics.com/media/company-news/samsung-biologics-leads-climate-transparency-with-independent-validation-of-pcf",
+              "title": "Samsung Biologics leads climate transparency with independent validation of Product Carbon Footprint system",
+              "listing_date": "2026-02-06"
+            },
+            {
+              "url": "https://samsungbiologics.com/media/company-news/cepi-and-samsung-biologics-collaborate-to-vaccine-production-and-global-access",
+              "title": "CEPI and Samsung Biologics collaborate to strengthen outbreak-ready vaccine production and global access",
+              "listing_date": "2026-02-04"
+            },
+            {
+              "url": "https://samsungbiologics.com/media/company-news/samsung-biologics-receives-ecovadis-platinum-2026-the-highest-sustainability-rating",
+              "title": "Samsung Biologics receives EcoVadis Platinum, the highest sustainability rating",
+              "listing_date": "2026-01-29"
+            },
+            {
+              "url": "https://samsungbiologics.com/media/company-news/samsung-biologics-reports-fourth-quarter-and-fiscal-year-2025-financial-results",
+              "title": "Samsung Biologics reports fourth quarter and fiscal year 2025 financial results",
+              "listing_date": "2026-01-21"
+            },
+            {
+              "url": "https://samsungbiologics.com/media/company-news/samsung-biologics-expands-u-s--manufacturing-capabilities-with-strategic-acquisition-from-gsk",
+              "title": "Samsung Biologics expands U.S. manufacturing capabilities with strategic acquisition of Human Genome Sciences from GSK",
+              "listing_date": "2025-12-22"
+            },
+            {
+              "url": "https://samsungbiologics.com/media/company-news/samsung-biologics-recognized-as-a-global-leader-in-water-security",
+              "title": "Samsung Biologics recognized as a global leader in water security",
+              "listing_date": "2025-12-11"
+            },
+            {
+              "url": "https://samsungbiologics.com/media/company-news/samsung-biologics-completes-spin-off-to-strengthen-its-focus-as-a-pure-play-cdmo",
+              "title": "Samsung Biologics completes spin-off to strengthen its focus as a pure-play CDMO",
+              "listing_date": "2025-11-03"
+            },
+            {
+              "url": "https://samsungbiologics.com/media/company-news/samsung-biologics-reports-third-quarter-2025-financial-results",
+              "title": "Samsung Biologics reports third quarter 2025 financial results",
+              "listing_date": "2025-10-28"
+            },
+            {
+              "url": "https://samsungbiologics.com/media/company-news/samsung-biologics-introduces-optimized-manufacturing-framework-exellens",
+              "title": "Samsung Biologics introduces optimized manufacturing framework, ExellenS™",
+              "listing_date": "2025-10-10"
+            },
+            {
+              "url": "https://samsungbiologics.com/media/company-news/samsung-biologics-reports-second-quarter-2025-financial-results",
+              "title": "Samsung Biologics reports second quarter 2025 financial results",
+              "listing_date": "2025-07-23"
+            },
+            {
+              "url": "https://samsungbiologics.com/media/company-news/samsung-biologics-launches-samsung-organoids-services",
+              "title": "Samsung Biologics launches drug screening services, Samsung Organoids",
+              "listing_date": "2025-06-16"
+            },
+            {
+              "url": "https://samsungbiologics.com/media/company-news/samsung-biologics-reports-first-quarter-2025-financial-results",
+              "title": "Samsung Biologics reports first quarter 2025 financial results",
+              "listing_date": "2025-04-23"
+            },
+            {
+              "url": "https://samsungbiologics.com/media/company-news/samsung-biologics-recognized-for-leadership-in-water-security",
+              "title": "Samsung Biologics recognized for leadership in water security",
+              "listing_date": "2025-02-12"
+            }
+          ],
+          "coverage_reason": "API_PRIMARY_ORIGINALS_INCOMPLETE"
+        }
+      ],
+      "primary_releases": [],
+      "new_success_jst": null,
+      "stale_cache_status": null,
+      "source_classification": "UNVERIFIED",
+      "index_attempts": [
+        {
+          "official_listing_url": "https://samsungbiologics.com/front/en/mediaCenter/pressReleasesList.do",
+          "fetched_any": true,
+          "page_receipts": [
+            {
+              "requested_url": "https://samsungbiologics.com/front/en/mediaCenter/pressReleasesList.do",
+              "final_url": "https://samsungbiologics.com/front/en/mediaCenter/pressReleasesList.do",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-18T07:28:30.270662+09:00",
+              "sha256": "c48bad72d41cbeaa88b3268da9fcc1cc929d0c630a451e828c11b7ada374217f",
+              "response_date": "2026-12-17T22:28:29+00:00",
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-18/207940_KS/requests-c48bad72d41cbeaa-_front_en_mediaCenter_pressReleasesList_do_faf1f175e31a1dff01.html.gz"
+            },
+            {
+              "requested_url": "https://samsungbiologics.com/front/en/mediaCenter/pressReleasesList.do",
+              "final_url": "https://samsungbiologics.com/front/en/mediaCenter/pressReleasesList.do",
+              "http_status": 200,
+              "method": "playwright",
+              "fetched_jst": "2026-12-18T07:28:36.302607+09:00",
+              "sha256": "2f55cf28aed1d38419d32f3a7603fd1b6e3163f10d0f90aa72f4654110bf0dc4",
+              "response_date": null,
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-18/207940_KS/playwright-2f55cf28aed1d384-_front_en_mediaCenter_pressReleasesList_do_faf1f175e31a1dff01.html.gz"
+            }
+          ],
+          "listing_page_urls_checked": [
+            "https://samsungbiologics.com/front/en/mediaCenter/pressReleasesList.do",
+            "https://samsungbiologics.com/front/en/mediaCenter/pressReleasesList.do"
+          ],
+          "latest_publication_date": null,
+          "oldest_publication_date": null,
+          "dated_entries_count": 0,
+          "pagination_complete": false,
+          "found_baseline_boundary": false,
+          "stale_cache": [],
+          "errors": [
+            {
+              "url": "https://samsungbiologics.com/front/en/mediaCenter/pressReleasesList.do",
+              "failure": "NO_DATED_ARTICLE_LISTING"
+            }
+          ],
+          "page_date_bounds": [],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        },
+        {
+          "official_listing_url": "https://samsungbiologics.com/media/company-news",
+          "fetched_any": true,
+          "page_receipts": [
+            {
+              "requested_url": "https://samsungbiologics.com/media/company-news",
+              "final_url": "https://samsungbiologics.com/media/company-news",
+              "http_status": 200,
+              "method": "requests",
+              "fetched_jst": "2026-12-18T07:28:37.233728+09:00",
+              "sha256": "5df68fe6d25df7e08ef9190504da4a14219f998922c8e21746abe50b5e07caa6",
+              "response_date": "2026-12-17T22:28:36+00:00",
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-18/207940_KS/requests-5df68fe6d25df7e0-_media_company-news_7a58d10b9d5b7fd134.html.gz"
+            },
+            {
+              "requested_url": "https://samsungbiologics.com/media/company-news",
+              "final_url": "https://samsungbiologics.com/media/company-news",
+              "http_status": 200,
+              "method": "playwright",
+              "fetched_jst": "2026-12-18T07:28:42.679189+09:00",
+              "sha256": "8c80b9b6ef75531a4563188720f40c16e9f2eb883d0310fca52dfc641ae6bb52",
+              "response_date": null,
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-18/207940_KS/playwright-8c80b9b6ef75531a-_media_company-news_7a58d10b9d5b7fd134.html.gz"
+            }
+          ],
+          "listing_page_urls_checked": [
+            "https://samsungbiologics.com/media/company-news",
+            "https://samsungbiologics.com/media/company-news"
+          ],
+          "latest_publication_date": null,
+          "oldest_publication_date": null,
+          "dated_entries_count": 0,
+          "pagination_complete": false,
+          "found_baseline_boundary": false,
+          "stale_cache": [],
+          "errors": [
+            {
+              "url": "https://samsungbiologics.com/media/company-news",
+              "failure": "NO_DATED_ARTICLE_LISTING"
+            }
+          ],
+          "page_date_bounds": [],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        }
+      ]
+    }
+  ],
+  "qa_errors": []
+}

@@ -1461,6 +1461,45 @@
         "pharma46/extract.py",
         "tests_pharma46/test_jnj_listing_rows.py"
       ]
+    },
+    {
+      "id": "R015",
+      "type": "result",
+      "scope": "pharma46",
+      "plan_id": "M015",
+      "families": [
+        "delivery",
+        "schedule",
+        "testing"
+      ],
+      "status": "partial",
+      "measurements": "Dec 19 early independent collection: 18/46, 15 unique originals. Replayed PR delivery_request and delivery with a mocked sender on nine clock values, 05:19 and 05:45 rejected, seven allowed within 05:20–05:44 JST. All 10 delivery tests passed in an isolated harness with collection imports omitted. Existing PR CI passed 54 fixture tests. Both scheduled jobs deferred after 08:39 JST using the later audit. No email or reservation in replay.",
+      "remaining": "Exact revision approval, actual morning transport and recipient receipt unverified. Keep I002 open.",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50370602241",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50412587652",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46775445593"
+      ]
+    },
+    {
+      "id": "R014",
+      "type": "result",
+      "scope": "pharma46",
+      "plan_id": "M014",
+      "families": [
+        "source_routes",
+        "parser",
+        "coverage",
+        "testing"
+      ],
+      "status": "partial",
+      "measurements": "Dec 19 artifact 17257949957 SHA256 validated, audit and report byte-equal to the early snapshot. All 237 hashed snapshot references matched 131 distinct files. Three JNJ archive snapshots each contain ten title cards with ten distinct headline links. Current collector still followed a financial category link and hit its article cap. PR fixture step passed, not an independent full coverage result.",
+      "remaining": "JNJ original completeness and 28 unconfirmed companies remain open. No collection credit added.",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50370602241",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50412587652",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46775445593"
+      ]
     }
   ]
 }
