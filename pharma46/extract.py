@@ -284,6 +284,44 @@ def page_has_unresolved_load_more(html,page_url=None,found_boundary=False):
             except (ValueError,TypeError):pass
     return present
 
+
+_USE_GENERIC_DATE = object()
+
+
+def _issuer_header(url, soup, title):
+    """Use only unique release fields on the observed original-page templates."""
+    loc = urlparse(url)
+    host, path = loc.hostname, loc.path
+    if host == 'www.pfizer.com' and path.startswith('/news/press-release/press-release-detail/'):
+        headings = soup.select('h1.article-title')
+        if len(headings) != 1:
+            return '', _USE_GENERIC_DATE
+        return headings[0].get_text(' ', strip=True), _USE_GENERIC_DATE
+    if host == 'news.bms.com' and path.startswith('/news/corporate-financial/'):
+        selector = 'span.module_date-text'
+    elif host == 'investors.hims.com' and path.startswith('/news/news-details/'):
+        selector = 'span.evergreen-news-date-text'
+    elif host == 'www.gsk.com' and path.startswith('/en-gb/media/press-releases/'):
+        selector = 'time.bts__date'
+    else:
+        return title, _USE_GENERIC_DATE
+    dates = soup.select(selector)
+    if len(dates) != 1:
+        return title, None
+    node = dates[0]
+    visible = node.get_text(' ', strip=True)
+    if not DATE_RE.fullmatch(visible):
+        return title, None
+    day = parse_date(visible)
+    if selector == 'time.bts__date':
+        try:
+            machine = datetime.strptime(node.get('datetime') or '', '%d/%m/%Y %H:%M:%S')
+        except ValueError:
+            return title, None
+        if machine.date().isoformat() != day:
+            return title, None
+    return title, day
+
 def article_details(url,html):
     soup=BeautifulSoup(html,'html.parser')
     title=(soup.find('meta',attrs={'property':'og:title'}) or {}).get('content')
@@ -312,11 +350,15 @@ def article_details(url,html):
                         if datev:break
                 if datev:break
             except (ValueError,TypeError):pass
+    title, header_date = _issuer_header(url, soup, title)
     for el in soup.select('nav,header,footer,script,style,aside'):
         el.decompose()
     main=soup.select_one('article') or soup.select_one('main') or soup.select_one('[class*=body]') or soup.body
     body=' '.join(main.get_text(' ',strip=True).split()) if main else ''
-    # This date fallback is deliberately article-only, not listing; require close to heading
-    if not datev:datev=parse_date(body[:750])
+    # A missing or ambiguous issuer date cannot be rescued by a date in the body.
+    if header_date is not _USE_GENERIC_DATE:
+        datev = header_date
+    elif not datev:
+        datev = parse_date(body[:750])
     return {'url':url,'title':str(title)[:500],'published_date':datev,'body':body[:15000],
             'body_confirmed':bool(datev and len(body)>180 and len(title)>12)}

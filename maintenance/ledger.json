@@ -1363,6 +1363,24 @@
         "pharma46/extract.py",
         "tests_pharma46/test_issuer_headers.py"
       ]
+    },
+    {
+      "id": "R019",
+      "plan_id": "M019",
+      "type": "result",
+      "scope": "pharma46",
+      "families": [
+        "parser",
+        "coverage",
+        "testing"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50370602241",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/7af7e0c70da6eace314a892e21708f57b9ee58e0"
+      ],
+      "measurements": "Dec 19 artifact 17257949957 digest verified, 237/237 snapshot references matched. Isolated header function replay using lxml for DOM selection on retained HTML: dates exactly matched and titles passed existing comparator on 7 BMY, 8 PFE, 3 GSK and 1 HIMS. No retroactive credit.",
+      "remaining": "Verify BeautifulSoup fixture suite and live collector independently. Publication and delivery unproven; denied origin responses and other unresolved sources remain."
     }
   ]
 }
