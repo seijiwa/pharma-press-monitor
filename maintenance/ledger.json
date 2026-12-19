@@ -2178,6 +2178,94 @@
       ],
       "measurements": "Original date selector replay against actual independent receipts via local lxml adapter matched 3/3 REGN and 5/5 ORKA dates from ten independently extracted headline rows per archive. The release archive selectors exclude non-headline links. No historical coverage upgrade.",
       "remaining": "Live network and complete original verification still required. No delivery changes."
+    },
+    {
+      "id": "M027",
+      "type": "plan",
+      "scope": "legacy71",
+      "families": [
+        "source_routes",
+        "parser",
+        "testing",
+        "persistence"
+      ],
+      "base_ledger": "de18f26704cd855c4e53f072b06f10ae77df91ad",
+      "reviewed": [
+        "H001",
+        "H002",
+        "H003",
+        "H004",
+        "H005",
+        "H006",
+        "H007",
+        "I001",
+        "I002",
+        "I003",
+        "M001",
+        "R001",
+        "M002",
+        "R002",
+        "M003",
+        "M004",
+        "R003",
+        "R004",
+        "M005",
+        "R005",
+        "M007",
+        "R007",
+        "M008",
+        "R008",
+        "M009",
+        "R009",
+        "M010",
+        "R010",
+        "M011",
+        "R011",
+        "M012",
+        "R012",
+        "M013",
+        "M019",
+        "R019",
+        "M020",
+        "R020",
+        "M021",
+        "R021",
+        "M015",
+        "R013",
+        "R015",
+        "M022",
+        "R022",
+        "M023",
+        "R023",
+        "M024",
+        "R024",
+        "M025",
+        "M026",
+        "R025",
+        "R026"
+      ],
+      "fingerprints": [
+        {
+          "company": "multiple",
+          "route": "legacy-issuer-cards",
+          "failure": "blocked-primary-lost-card-targets",
+          "environment": "github-hosted",
+          "mechanism": "exact-issuer-link-and-headline-binding-with-route-baseline"
+        }
+      ],
+      "comparisons": {},
+      "new_evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50461252981"
+      ],
+      "prior_failure": "60 OK, four RSS_ONLY, seven FAIL. Two failures share Novartis. Generic parser misses external GlobeNewswire links and separate Read more headings. HTTP rejection is not an empty newsroom. Switching routes resets the single URL baseline.",
+      "new_mechanism": "Use exact issuer-scoped alternate archive paths and adjacent heading binding for Ultragenyx, Zealand, Bayer and Novartis including successor filter for Avidity. Restrict Lonza corporate fallback to dated news paths. Detect Immunome challenge redirects explicitly. Preserve independent route history and count RSS separately without weakening the gate.",
+      "target": "Recover only validated official release links, preserve failed status for blocked pages, avoid suppressing new items on returning routes.",
+      "acceptance": "Fixture tests for terminal failures, foreign links, card association, parent filter, route switch and RSS. Follow with actual scheduled legacy run to check live source access.",
+      "cost": "Bounded public issuer reads during existing collection only. No extra scheduler, paid service, mail or security changes.",
+      "files": [
+        "run.py",
+        "validate.py"
+      ]
     }
   ]
 }
