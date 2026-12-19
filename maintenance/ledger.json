@@ -1858,6 +1858,106 @@
         "pharma46/fetch.py",
         "tests_pharma46/test_gsk_latest.py"
       ]
+    },
+    {
+      "id": "R023",
+      "plan_id": "M023",
+      "type": "result",
+      "scope": "pharma46",
+      "families": [
+        "parser",
+        "coverage",
+        "testing"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50423020556",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50428839067"
+      ],
+      "measurements": "Offline lxml examination of four independent and PR archive snapshots found 20/20/20/0 latest tab rows; one headline link with time and h2 per populated row. Empty archive remains unverified.",
+      "remaining": "Actual website latency and content vary. Validate new fixtures and new collector artifact. No daily receipt evidence from PR."
+    },
+    {
+      "id": "M024",
+      "type": "plan",
+      "scope": "pharma46",
+      "families": [
+        "parser",
+        "coverage",
+        "testing"
+      ],
+      "base_ledger": "443d4a633fb78a740fdc82513d7270ff19a8ad72",
+      "reviewed": [
+        "H001",
+        "H002",
+        "H003",
+        "H004",
+        "H005",
+        "H006",
+        "H007",
+        "I001",
+        "I002",
+        "I003",
+        "M001",
+        "R001",
+        "M002",
+        "R002",
+        "M003",
+        "M004",
+        "R003",
+        "R004",
+        "M005",
+        "R005",
+        "M007",
+        "R007",
+        "M008",
+        "R008",
+        "M009",
+        "R009",
+        "M010",
+        "R010",
+        "M011",
+        "R011",
+        "M012",
+        "R012",
+        "M013",
+        "M019",
+        "R019",
+        "M020",
+        "R020",
+        "M021",
+        "R021",
+        "M015",
+        "R013",
+        "R015",
+        "M022",
+        "R022",
+        "M023",
+        "R023"
+      ],
+      "fingerprints": [
+        {
+          "company": "multiple",
+          "route": "asia-issuer-original",
+          "failure": "rendered-dateline-ignored",
+          "environment": "github-hosted",
+          "mechanism": "bind-stp-published-at-and-board-dateline-to-validated-body"
+        }
+      ],
+      "comparisons": {},
+      "new_evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50430880984"
+      ],
+      "prior_failure": "M022 recovered two Innovent originals but generic Press Release banner won over the actual headline; Samsung article was recovered but navigation displaced its visible release dateline.",
+      "new_mechanism": "Parse the rendered article container, scoped headline and visible published-at date or anchored dateline. Require unique fields, matched body, and unchanged listing validation. Also render only the exact RVMD issuer detail path on a generic Media shell.",
+      "target": "Recover 2 Innovent and 1 Samsung matched article; no transfer of coverage from fixtures.",
+      "acceptance": "Negative fixtures for incomplete and conflicting dates, retained title and date checks, PR audit distinct from live mail.",
+      "cost": "Existing Chromium only for one additional scoped detail pattern, no new infrastructure or schedule.",
+      "files": [
+        "pharma46/engine.py",
+        "pharma46/extract.py",
+        "tests_pharma46/test_detail_body.py"
+      ]
     }
   ]
 }
