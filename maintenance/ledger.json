@@ -2394,6 +2394,25 @@
       ],
       "measurements": "Both Python files compiled. Offline lxml adapter with network and feed writers mocked: BMS subscription-only and lookalike host rejected, actual Q4-shaped detail accepted, mixed feed rejected alert. Two Bayer link/title pairs accepted, unrelated titles and off-domain links rejected. IR preview retained only issuer detail, HTTP 403 retained FAIL. Event-state regression passed.",
       "remaining": "Production dependency and live runner tests still needed at this point. Some networks may deny both paths. No coverage credit for IR previews. No mail changes."
+    },
+    {
+      "id": "R028-live",
+      "type": "result",
+      "plan_id": "M028",
+      "scope": "legacy71",
+      "families": [
+        "source_routes",
+        "parser",
+        "testing",
+        "persistence"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50466728607",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/4a7c61de2b095d40a70c5c77e8b3f91a287cb12e"
+      ],
+      "measurements": "Main 75e1753. All production fixtures including BMS and both Bayer patterns passed. 53 OK + 2 RSS_ONLY + 16 FAIL. BMS RSS 2057 links incl. LIBREXIA, no subscription sample. All six IR preview reads returned HTTP 403. 71 rows and 72 XML files validated. Save and Pages succeeded.",
+      "remaining": "Bayer live access denied. No live secondary IR recovery. No improvement in total yield versus 58 non-fail in run 125 (including one false positive). Do not repeat same-host fallback expansion without new evidence. I001 remains open."
     }
   ]
 }
