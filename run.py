@@ -47,6 +47,67 @@ def fetch(url):
     except Exception: pass
     return fetch_browser(url)
 
+BMS = 'Bristol Myers Squibb'
+
+
+def bms_release(url):
+    return bool(re.fullmatch(
+        r'https://news\.bms\.com/news/(?:details|corporate-financial)/20\d{2}/'
+        r'[\w.%~-]+(?:/default\.aspx)?/?', url, re.I))
+
+
+def bayer_release(link, title):
+    # Product and court releases can omit the issuer's name. Require a
+    # matching headline on the already host- and path-checked newsroom.
+    if 'bayer' in title.lower():
+        return True
+    words = re.findall(r'[a-z0-9]+', title.lower())
+    return len(words) >= 5 and '-'.join(words) == urlparse(link).path.rstrip('/').split('/')[-1].lower()
+
+
+# A short headline list is useful during an archive outage but cannot
+# establish archive health. Never feed it into the normal event baseline.
+IR_HOSTS = {
+    'Eli Lilly': 'investor.lilly.com',
+    'Vertex Pharmaceuticals': 'investors.vrtx.com',
+    'Supernus Pharmaceuticals': 'ir.supernus.com',
+    'Denali Therapeutics': 'investors.denalitherapeutics.com',
+    'Structure Therapeutics': 'ir.structuretx.com',
+    'Regeneron': 'investor.regeneron.com',
+}
+
+
+def ir_preview(name):
+    origin = 'https://' + IR_HOSTS[name]
+    response = requests.get(origin + '/', headers={'User-Agent': UA},
+                            timeout=8, allow_redirects=False)
+    if response.status_code != 200:
+        raise ValueError(f'IR HTTP {response.status_code}')
+    links = {}
+    for item in candidates(origin + '/', response.text):
+        url = item['url']
+        if (re.fullmatch(re.escape(origin) + r'/news-releases/news-release-details/[\w-]+', url)
+                and len(item['title']) >= 20):
+            links[url] = item
+    return list(links.values())[:5]
+
+
+def collect_with_preview(company):
+    try:
+        return collect(company), None
+    except Exception as failure:
+        name = company['Company']
+        record = {'status': 'FAIL', 'checked_at': now(), 'detail': str(failure)[:300],
+                  'source_url': company['Official/Source page'].strip()}
+        if name in IR_HOSTS:
+            try:
+                record['ir_preview'] = ir_preview(name)
+                record['detail'] += f"; limited IR links: {len(record['ir_preview'])}"
+            except Exception as exc:
+                record['detail'] += f'; IR preview unavailable: {str(exc)[:100]}'
+        return None, record
+
+
 def candidates(page_url, raw):
     if urlparse(page_url).hostname == 'investors.immunome.com' and '/.well-known/sgcaptcha' in page_url:
         raise RuntimeError('Immunome returned a verification challenge, not an archive')
@@ -75,6 +136,10 @@ def candidates(page_url, raw):
         if re.search(r'/(privacy|cookie|terms|contact|careers?|jobs?|search|subscribe|governance|sustainability|capabilities|production-systems)(/|$)',path): continue
         # Match article routes, never the mere presence of "news" in a host/menu.
         article=bool(re.search(r'/20[0-9]{2}[-/]\d{2}[-/]\d{2}|news-release-details/|press-release-detail/|news-details/|press-releases/detail/|pressreleasedetail\?|newsdetail|newsdetails|/node/\d+|/media/releases/med-|/news_releases/\d{4}/|/news/\d{4}/|/release/\d+',n,re.I))
+        if host == 'news.bms.com':
+            if not bms_release(n):
+                continue
+            article = True
         if not article:
             article=bool(re.search(r'/(?:news(?:room|-releases)?|press[-_]releases?|media-releases|company-announcements)/[^/?]+',path) and len(path.rstrip('/').split('/')[-1].split('-'))>=4)
         routes={
@@ -152,8 +217,10 @@ def make_site(events,status,companies):
     for c in companies:
         record=status.get(c['Company'],{})
         label={'OK':'取得できています','RSS_ONLY':'公式RSSで補完中','FAIL':'取得できません'}.get(record.get('status'),'未実行')
+        if record.get('ir_preview'):
+            label = '一覧未確認・公式IRの一部記事のみ (新着判定なし)'
         source=html.escape(record.get('source_url') or c['Official/Source page'],quote=True)
-        samples=''.join(f"<li><a href='{html.escape(x['url'],quote=True)}' target='_blank' rel='noopener'>{html.escape(x['title'])}</a></li>" for x in record.get('samples',[]))
+        samples=''.join(f"<li><a href='{html.escape(x['url'],quote=True)}' target='_blank' rel='noopener'>{html.escape(x['title'])}</a></li>" for x in record.get('ir_preview') or record.get('samples',[]))
         slug=re.sub(r'[^a-z0-9]+','-',c['Company'].lower()).strip('-')
         cards+=f"<div class='card {'bad' if record.get('status')!='OK' else ''}'><b>{html.escape(c['Company'])}</b><br><span>{label}</span><br><small>{html.escape(record.get('checked_at',''))}</small><p><a href='{source}' target='_blank' rel='noopener'>公式の取得先</a> · <a href='feeds/{slug}.xml'>この会社のRSS</a></p><details><summary>取得した記事と確認情報</summary><ul>{samples}</ul><small>{html.escape(record.get('detail',''))}</small></details></div>"
     page=f'''<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>製薬会社 公式ニュース監視</title><style>body{{font:14px system-ui;margin:24px;max-width:1400px}}h1{{margin-bottom:4px}}.summary{{padding:12px;background:#f3f3f3;border-radius:8px}}.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin:16px 0}}.card{{border:1px solid #ddd;padding:9px;border-radius:7px}}.bad{{border:2px solid #b00020;background:#fff1f2}}table{{border-collapse:collapse;width:100%}}td,th{{padding:8px;border-bottom:1px solid #ddd;text-align:left}}a{{color:inherit}}</style></head><body><h1>製薬会社 公式ニュース監視</h1><div class="summary"><b>登録:</b> {len(companies)}社 &nbsp; <b>公式ページ取得:</b> {sum(v.get("status")=="OK" for v in status.values())}社 &nbsp; <b>公式RSSのみ:</b> {sum(v.get("status")=="RSS_ONLY" for v in status.values())}社 &nbsp; <b>取得失敗:</b> {sum(v.get("status")=="FAIL" for v in status.values())}社 &nbsp; <a href="feed.xml">全社統合RSS</a></div><p>20分ごとの起動を設定していますが、GitHub側の混雑等で実行が遅れることがあります。実際の最終確認時刻を確認してください。初回は基準値を保存し、その後の新規URLを配信します。「取得できています」は公式サイトの記事候補を取得できた状態です。全記事の網羅は未検証です。公式RSSによる補完と取得失敗は区別して表示します。Kelunは記事の固定URLがないため、見出しと日付で新着を判定し、ニュース一覧にリンクします。</p><p id="freshness" data-checked="{html.escape(max((v.get('checked_at','') for v in status.values()),default=''))}">最終確認: {html.escape(max((v.get('checked_at','') for v in status.values()),default='未実行'))}（UTC）</p><script>const el=document.getElementById('freshness');const stamp=new Date(el.dataset.checked);function showAge(){{const age=Math.floor((Date.now()-stamp.getTime())/60000);if(!Number.isFinite(age))return;el.textContent='最終確認: '+stamp.toLocaleString('ja-JP',{{timeZone:'Asia/Tokyo'}})+'（日本時間） / '+Math.max(0,age)+'分前';if(age>90){{el.textContent+=' — 更新が遅れています。新着なしを意味しません。';el.style.color='#b00020';el.style.fontWeight='bold';}}}}showAge();setInterval(showAge,60000);</script><h2>会社別の取得状況</h2><div class="grid">{cards}</div><h2>検出した新着記事</h2><table><tr><th>Detected</th><th>Company</th><th>Official release</th></tr>{rows}</table></body></html>'''
@@ -301,7 +368,7 @@ def issuer_cards(name, final, raw):
         if name == 'Zealand Pharma' and not (
                 'zealand pharma' in title.lower() and 'zealand-pharma' in link.lower()):
             continue
-        if name == 'Bayer' and 'bayer' not in title.lower():
+        if name == 'Bayer' and not bayer_release(link, title):
             continue
         found[link] = {'url': link, 'title': title[:500], 'score': 5}
     return list(found.values())
@@ -333,6 +400,12 @@ def collect(company):
     url=company['Official/Source page'].strip()
     try:
         result=collect_official_data(company) or collect_page(url)
+        if company['Company'] == BMS:
+            final, method, items = result
+            items = [item for item in items if bms_release(item['url'])]
+            if not items:
+                raise ValueError('BMS archive has no verified detail links')
+            result = final, method, items
     except Exception as source_error:
         result=None
         issuer = SUCCESSORS.get(company['Company'], (company['Company'],))[0]
@@ -358,6 +431,8 @@ def collect(company):
                 for item in root.findall('.//item'):
                     title=(item.findtext('title') or '').strip()
                     link=(item.findtext('link') or '').strip()
+                    if company['Company'] == BMS and not bms_release(link):
+                        continue
                     if title and link.startswith('https://'):
                         items.append({'url':norm(link),'title':title[:500],'score':3})
                 if not items: raise RuntimeError('Official RSS contains no items')
@@ -376,13 +451,22 @@ def main():
     companies=list(csv.DictReader(open(ROOT/'companies.csv',encoding='utf-8-sig')))
     state=load(STATE,{}); events=load(EVENTS,[]); status={}; first_global=not bool(state)
     pool=ThreadPoolExecutor(max_workers=6)
-    pending={c['Company']:pool.submit(collect,c) for c in companies}
+    pending={c['Company']:pool.submit(collect_with_preview,c) for c in companies}
     for i,c in enumerate(companies):
         name=c['Company']; url=c['Official/Source page'].strip(); t=now()
         try:
-            final,method,cand=pending[name].result()
+            result, failure = pending[name].result()
+            if failure is not None:
+                status[name] = failure
+                print(f'{i+1}/71 {name}: {failure}', flush=True)
+                continue
+            final,method,cand=result
             current={x.get('key',x['url']):x for x in cand}
             routes = route_history(state.get(name, {}))
+            if name == BMS:
+                # A subscription-only snapshot is not a valid comparison set.
+                routes = {k: [u for u in links if bms_release(u)] for k, links in routes.items()}
+                routes = {k: links for k, links in routes.items() if links}
             baseline = final in routes
             previous = set(routes.get(final, []))
             new=set(current)-previous if baseline else set()
