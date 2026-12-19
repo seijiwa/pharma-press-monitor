@@ -67,6 +67,34 @@ def _closest_date(anchor):
 
 # Site-scoped row selectors derived from captured official HTML in run 45913588099.
 # Never use dates mentioned in headlines or unrelated tabs as publication dates.
+def _sanofi_archive(page_url, soup):
+    releases = {}
+    for link in soup.select('a[href]'):
+        url = canonical(urljoin(page_url, link['href']))
+        loc = urlparse(url)
+        if not loc.path.startswith('/en/media-room/press-releases/'):
+            continue
+        match = re.fullmatch(r'/en/media-room/press-releases/(20\d{2})/(20\d{2}-\d{2}-\d{2})-\d{2}-\d{2}-\d{2}-\d+/?', loc.path)
+        if not match or loc.hostname != 'www.sanofi.com' or loc.scheme != 'https':
+            return []
+        card = link
+        for _ in range(3):
+            card = card.parent
+            if card is None:
+                return []
+        titles = card.select('div.MuiTypography-h3')
+        dates = card.select('div.MuiTypography-body2')
+        if len(titles) != 1 or len(dates) != 1 or len(card.select('a[href]')) != 1:
+            return []
+        title = ' '.join(titles[0].get_text(' ', strip=True).split())
+        day = parse_date(dates[0].get_text(' ', strip=True))
+        if (day != match[2] or day[:4] != match[1] or len(title) < 16
+                or title.lower() == 'read the press release' or url in releases):
+            return []
+        releases[url] = {'url': url, 'title': title[:500], 'listing_date': day}
+    return list(releases.values())
+
+
 def _row_listing(page_url,soup):
     host=(urlparse(page_url).hostname or '').lower()
     path=urlparse(page_url).path
@@ -199,7 +227,11 @@ def listing_entries(page_url, html, preserve_order=False):
     soup=BeautifulSoup(html,'html.parser')
     for el in soup.select('header,footer,nav,[role="navigation"]'):
         el.decompose()
-    scoped=_row_listing(page_url,soup)
+    loc = urlparse(page_url)
+    if loc.hostname == 'www.sanofi.com' and loc.path.rstrip('/') == '/en/media-room/press-releases':
+        scoped = _sanofi_archive(page_url, soup)
+    else:
+        scoped = _row_listing(page_url,soup)
     if scoped is not None:
         return scoped if preserve_order else sorted(scoped,key=lambda x:(x['listing_date'],x['url']),reverse=True)
     entries={}
