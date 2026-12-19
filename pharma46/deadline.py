@@ -7,6 +7,7 @@ from pathlib import Path
 
 from .engine import JST, ORDER, iso_dt, render_report, validate_report
 from .delivery import send_report
+from .artifact_handoff import find_artifact
 
 
 def add_recent_originals(body, data_dir, cutoff):
@@ -73,10 +74,24 @@ def continuously_verified(intervals, start, end):
     return False
 
 
-def build_report(data_dir, registry, now):
+def build_report(data_dir, registry, now, artifact_lookup=None):
     cutoff = datetime.combine(now.date(), time(5, 30), JST)
     yesterday = cutoff - timedelta(days=1)
     started, entries = load_independent_audit(data_dir, registry, cutoff.date(), min(cutoff, now))
+    source_note = 'mainの保存済み独立監査'
+    lookup_note = '成果物経路未実行'
+    if not started and artifact_lookup is not None:
+        recovered, lookup_note = artifact_lookup(cutoff.date(), min(cutoff, now), ORDER)
+        if recovered:
+            audit, proof = recovered
+            if not validate_report(registry, audit['entries']):
+                started, entries = iso_dt(audit['start_jst']), audit['entries']
+                source_note = (f"main未保存のため独立run {proof['run_id']} の成果物 {proof['artifact_id']} を検証して使用。"
+                               f"ZIP {proof['digest']}、証拠ファイル照合 {proof['receipt_files_verified']} 件。"
+                               f"収集時点の期間網羅 {audit['summary']['period_verified']}/46 (エンジン判定)。"
+                               f"収集完了 {audit['completed_jst']}。mainへの保存・基準更新は行っていません。")
+            else:
+                lookup_note = '成果物の追加構造QA不合格'
     if started:
         earlier_start, earlier = load_independent_audit(data_dir, registry, yesterday.date(), started)
         prior = {item['ticker']: item for item in earlier}
@@ -89,8 +104,8 @@ def build_report(data_dir, registry, now):
                     [prior_interval, current_interval], yesterday, started):
                 entry = dict(entry, status='未確認', pagination_complete=False,
                              reason='前日05:30から収集基準時刻までに未確認区間あり')
-            elif (entry['status'] == 'なし' and current_interval[0] > yesterday
-                  and previous['status'] == 'あり'):
+            elif (entry['status'] == 'なし' and current_interval is not None
+                  and current_interval[0] > yesterday and previous is not None and previous['status'] == 'あり'):
                 # A prior run bridges the interval, but day-only publication dates
                 # cannot establish which side of 05:30 its reports belong to.
                 entry = dict(entry, status='未確認', reason='前回確認記事の公開時刻と05:30境界を照合できず',
@@ -98,7 +113,8 @@ def build_report(data_dir, registry, now):
             rows.append(entry)
         subject, body, summary = render_report(min(cutoff, now), rows, [], 'Pharma46 独立収集の保存済み監査')
         note = (f'報告対象（JST） {yesterday.isoformat()} ～ {min(cutoff, now).isoformat()}（配信目標05:30）。'
-                f'期間網羅の判定は {started.isoformat()} まで。収集基準時刻から締切までは未確認。')
+                f'期間網羅の判定は {started.isoformat()} まで。収集基準時刻から締切までは未確認。'
+                f' 取得元: {source_note}')
         body = body.replace('\n\n', f'\n\n{note}\n\n', 1)
         return subject, add_recent_originals(body, data_dir, min(cutoff, now)), summary
 
@@ -113,6 +129,7 @@ def build_report(data_dir, registry, now):
         'reason': '締切時点で使用可能な当日の独立46社監査なし',
     } for ticker in ORDER]
     subject, body, summary = render_report(cutoff, entries, [], 'Pharma46 締切時点の監査未取得')
+    body = body.replace('\n\n', f'\n\n成果物経路: {lookup_note}\n\n', 1)
     return subject, add_recent_originals(body, data_dir, min(cutoff, now)), summary
 
 
@@ -125,7 +142,7 @@ def main():
         parser.error('real delivery requires the scheduled job and explicit opt-in')
     now = datetime.now(JST)
     registry = json.loads(Path('pharma46/sources.json').read_text(encoding='utf-8'))
-    subject, body, summary = build_report(Path('data'), registry, now)
+    subject, body, summary = build_report(Path('data'), registry, now, artifact_lookup=find_artifact)
     Path('pharma46-deadline-report.md').write_text(body, encoding='utf-8')
     if args.send and not (summary['period_verified'] or summary['primary_originals']):
         outcome = {'status': 'DEFERRED_NO_USABLE_CURRENT_EVIDENCE'}
