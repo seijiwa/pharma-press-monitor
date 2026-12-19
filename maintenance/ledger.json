@@ -1778,6 +1778,86 @@
       ],
       "measurements": "Independent retained HTML lxml replay found 10 REGN, 10 RVMD and 12 Samsung unique ordered rows with separate dates, titles and links. ABBV and Oruka paths appeared on issuer pages. Syntax checks passed. No delivery or original coverage credit given from this replay.",
       "remaining": "Validate fixtures and live originals on GitHub; render-dependent sources may still fail. Production coverage, daily continuity and Gmail delivery remain separate."
+    },
+    {
+      "id": "M023",
+      "type": "plan",
+      "scope": "pharma46",
+      "families": [
+        "parser",
+        "coverage",
+        "testing"
+      ],
+      "base_ledger": "443d4a633fb78a740fdc82513d7270ff19a8ad72",
+      "reviewed": [
+        "H001",
+        "H002",
+        "H003",
+        "H004",
+        "H005",
+        "H006",
+        "H007",
+        "I001",
+        "I002",
+        "I003",
+        "M001",
+        "R001",
+        "M002",
+        "R002",
+        "M003",
+        "M004",
+        "R003",
+        "R004",
+        "M005",
+        "R005",
+        "M007",
+        "R007",
+        "M008",
+        "R008",
+        "M009",
+        "R009",
+        "M010",
+        "R010",
+        "M011",
+        "R011",
+        "M012",
+        "R012",
+        "M013",
+        "M019",
+        "R019",
+        "M020",
+        "R020",
+        "M021",
+        "R021",
+        "M015",
+        "R013",
+        "R015",
+        "M022",
+        "R022"
+      ],
+      "fingerprints": [
+        {
+          "company": "gsk",
+          "route": "latest-tab-press-archive",
+          "failure": "empty-client-render-after-network-idle",
+          "environment": "github-hosted",
+          "mechanism": "wait-for-current-tab-publication-marker-and-scope-active-rows"
+        }
+      ],
+      "comparisons": {},
+      "new_evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/commit/95ffcfaf2928b90e3633c74db18f45dd3a2f4196"
+      ],
+      "prior_failure": "Dec 19 independent 10:07 browser capture had 20 dated GSK headlines but 11:01 had an empty tab despite generic networkidle. Four links per headline appear in the live DOM. Hidden archive tabs are not evidence of current releases.",
+      "new_mechanism": "Bounded browser wait for a publication time on a headline-bearing link under #latest-releases only, using the exact GSK archive. Reject partial rows. The existing generic fallback remains available only on unrelated pages.",
+      "target": "Compare the four actual DOM snapshots and preserve failure on the empty one. No generic repeated URL polling.",
+      "acceptance": "Verify strict tab fixtures and delayed-page signal, then inspect CI evidence. No credit for waiting or a shell.",
+      "cost": "At most 7 seconds for each GSK archive browser render in the existing jobs. No added schedule or service.",
+      "files": [
+        "pharma46/extract.py",
+        "pharma46/fetch.py",
+        "tests_pharma46/test_gsk_latest.py"
+      ]
     }
   ]
 }
