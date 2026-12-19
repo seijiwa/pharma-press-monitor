@@ -2285,6 +2285,96 @@
       ],
       "measurements": "Source incident: 60 OK / 4 RSS_ONLY / 7 FAIL, publication successful. Compiled both files. Offline test using lxml adapter and mocked transport passed issuer URL and heading selection, unsupported host, mismatched distributor, challenge rejection, RSS fallback, successor filtering, blocked pages. Temporary state test with feed/site writers disabled detected the item on return once and retained state across failure. No live collection credited.",
       "remaining": "Production dependency validation and direct access from hosted runners pending. A challenge remains a failure. The gate still requires 71 direct OK statuses. No mail or coverage credit."
+    },
+    {
+      "id": "M028",
+      "type": "plan",
+      "scope": "legacy71",
+      "families": [
+        "source_routes",
+        "parser",
+        "testing",
+        "persistence"
+      ],
+      "base_ledger": "16181e2f72f1093f876e1508f63b2f942334c023",
+      "reviewed": [
+        "H001",
+        "H002",
+        "H003",
+        "H004",
+        "H005",
+        "H006",
+        "H007",
+        "I001",
+        "I002",
+        "I003",
+        "M001",
+        "R001",
+        "M002",
+        "R002",
+        "M003",
+        "M004",
+        "R003",
+        "R004",
+        "M005",
+        "R005",
+        "M007",
+        "R007",
+        "M008",
+        "R008",
+        "M009",
+        "R009",
+        "M010",
+        "R010",
+        "M011",
+        "R011",
+        "M012",
+        "R012",
+        "M013",
+        "M019",
+        "R019",
+        "M020",
+        "R020",
+        "M021",
+        "R021",
+        "M015",
+        "R013",
+        "R015",
+        "M022",
+        "R022",
+        "M023",
+        "R023",
+        "M024",
+        "R024",
+        "M025",
+        "M026",
+        "R025",
+        "R026",
+        "M027",
+        "R027"
+      ],
+      "fingerprints": [
+        {
+          "company": "multiple",
+          "route": "legacy71-detail-identity",
+          "failure": "subscription-only-and-unbranded-headlines",
+          "environment": "github-hosted",
+          "mechanism": "q4-detail-only-and-bayer-slug-binding-with-isolated-ir-preview"
+        }
+      ],
+      "comparisons": {},
+      "new_evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50464848960"
+      ],
+      "prior_failure": "Run 125 on M027 passed fixtures but 56 OK included BMS email subscription alone, two RSS and thirteen failures. The Bayer name rule drops the Roundup settlement and sevabertinib headlines. Eight previously available sources failed. Alternate archives saw HTTP 403 too.",
+      "new_mechanism": "Require BMS issuer detail URLs including the dated Q4 path on page and feed. Discard polluted baselines to avoid a flood. Validate Bayer unbranded titles by article slug. Isolate limited current IR homepage links on six observed issuers after failure, without promoting status or writing partial baselines or feed events.",
+      "target": "Zero BMS subscription-only passes, recover both missing Bayer patterns, report IR leads separately with failed source status retained.",
+      "acceptance": "Replay positive and negative article cases and persistence guards. Run hosted monitor with protected save and inspect outputs. No unconditional recovery claim.",
+      "cost": "No new schedules or services. One bounded issuer IR request only on failed selected sources within existing collection. One production validation.",
+      "files": [
+        "run.py",
+        "validate.py"
+      ]
     }
   ]
 }
