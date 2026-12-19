@@ -1365,22 +1365,74 @@
       ]
     },
     {
-      "id": "R019",
-      "plan_id": "M019",
-      "type": "result",
+      "id": "M020",
+      "type": "plan",
       "scope": "pharma46",
       "families": [
         "parser",
         "coverage",
         "testing"
       ],
-      "status": "partial",
-      "evidence": [
-        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50370602241",
-        "https://github.com/seijiwa/pharma-press-monitor/commit/7af7e0c70da6eace314a892e21708f57b9ee58e0"
+      "base_ledger": "2a2d2e000cdbf9e66f2c757307c321e62440a022",
+      "reviewed": [
+        "H001",
+        "H002",
+        "H003",
+        "H004",
+        "H005",
+        "H006",
+        "H007",
+        "I001",
+        "I002",
+        "I003",
+        "M001",
+        "R001",
+        "M002",
+        "R002",
+        "M003",
+        "M004",
+        "R003",
+        "R004",
+        "M005",
+        "R005",
+        "M007",
+        "R007",
+        "M008",
+        "R008",
+        "M009",
+        "R009",
+        "M010",
+        "R010",
+        "M011",
+        "R011",
+        "M012",
+        "R012",
+        "M013",
+        "M019"
       ],
-      "measurements": "Dec 19 artifact 17257949957 digest verified, 237/237 snapshot references matched. Isolated header function replay using lxml for DOM selection on retained HTML: dates exactly matched and titles passed existing comparator on 7 BMY, 8 PFE, 3 GSK and 1 HIMS. No retroactive credit.",
-      "remaining": "Verify BeautifulSoup fixture suite and live collector independently. Publication and delivery unproven; denied origin responses and other unresolved sources remain."
+      "fingerprints": [
+        {
+          "company": "jnj",
+          "route": "press-release-archive-cards",
+          "failure": "confirmed-headlines-exceed-batch",
+          "environment": "github-hosted",
+          "mechanism": "card-only-and-three-page-bounded-original-budget"
+        }
+      ],
+      "comparisons": {},
+      "new_evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50421667844"
+      ],
+      "prior_failure": "Unmerged PR 49 M014 removes category links but the Dec 19 PR collector still found 21 eligible headlines in three ordered ten-card pages, confirmed 15 and stopped at the original limit. Main had included a financial category link. Prior parser-only change cannot verify the full date range.",
+      "new_mechanism": "Reuse the reviewed JNJ headline-only listing adapter and negative fixtures independently of workflow changes. Also reject financial category; allow at most 30 original fetches only on the exact JNJ archive to cover three ten-card pages. Keep overflow and all missing originals unverified. No changes to transport.",
+      "target": "Process 21 dated JNJ releases if still present; never treat truncation as verified. Other issuers retain their 15-original ceiling.",
+      "acceptance": "Test exact route budget, misleading category and missing date; inspect PR collection results with all existing quality gates. Do not count PR outcomes as delivery.",
+      "cost": "At most 15 additional original requests per JNJ scan in existing job. No new service or schedule.",
+      "files": [
+        "pharma46/engine.py",
+        "pharma46/extract.py",
+        "tests_pharma46/test_jnj_listing_rows.py"
+      ]
     }
   ]
 }
