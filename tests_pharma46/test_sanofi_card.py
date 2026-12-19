@@ -8,7 +8,7 @@ CARD = ('<div><div class="MuiTypography-body2">December 18, 2026</div>' + HEAD +
 
 
 def test_sanofi_local_title_and_date():
-    rows = listing_entries(URL, CARD)
+    rows = listing_entries(URL, '<a href="/en/media-room/press-releases/library">Library</a>' + CARD)
     assert len(rows) == 1 and rows[0]['listing_date'] == '2026-12-18'
     assert rows[0]['title'] == 'Sanofi issues a new announcement'
 

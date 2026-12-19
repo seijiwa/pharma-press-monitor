@@ -72,6 +72,8 @@ def _sanofi_archive(page_url, soup):
     for link in soup.select('a[href]'):
         url = canonical(urljoin(page_url, link['href']))
         loc = urlparse(url)
+        if loc.path.rstrip('/') == '/en/media-room/press-releases/library':
+            continue  # The archive index links to a separate document library.
         if not loc.path.startswith('/en/media-room/press-releases/'):
             continue
         match = re.fullmatch(r'/en/media-room/press-releases/(20\d{2})/(20\d{2}-\d{2}-\d{2})-\d{2}-\d{2}-\d{2}-\d+/?', loc.path)
