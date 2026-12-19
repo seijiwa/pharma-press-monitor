@@ -30,39 +30,25 @@
         "https://investors.hims.com/news-releases"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-19T07:25:15.510503+09:00",
-      "attempt_end_jst": "2026-12-19T07:25:25.211919+09:00",
+      "attempt_start_jst": "2026-12-19T10:08:31.546232+09:00",
+      "attempt_end_jst": "2026-12-19T10:08:37.574737+09:00",
       "tool_evidence_ref": "2868f5e13854b524233d1b3d48f2a4a4548a9650b725e8f63ad35e0a97ae3c51",
       "previous_success_jst": "2026-12-18T07:27:18.913501+09:00",
       "comparison_period": {
         "start_jst": "2026-12-18T07:27:18.913501+09:00",
-        "end_jst": "2026-12-19T07:24:37.716567+09:00",
+        "end_jst": "2026-12-19T10:07:56.663902+09:00",
         "type": "last_success"
       },
-      "status": "未確認",
-      "reason": "INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL",
+      "status": "あり",
+      "reason": "COMPLETE_DATED_LISTING_AND_ORIGINALS",
       "latest_publication_date": "2026-12-18",
       "oldest_publication_date": "2026-01-29",
       "listing_page_urls_checked": [
         "https://investors.hims.com/news/default.aspx",
         "https://investors.hims.com/news/default.aspx"
       ],
-      "pagination_complete": false,
-      "alternative_attempts": [
-        {
-          "url": "https://investors.hims.com/news-releases",
-          "method": "direct_http_or_playwright",
-          "fetched_any": false,
-          "pagination_complete": false,
-          "errors": [
-            {
-              "url": "https://investors.hims.com/news-releases",
-              "failure": "HTTP_404 | BROWSER_RuntimeError:HTTP_404",
-              "error_class": "FETCH_ERROR"
-            }
-          ]
-        }
-      ],
+      "pagination_complete": true,
+      "alternative_attempts": [],
       "primary_releases": [
         {
           "ticker": "HIMS",
@@ -71,21 +57,22 @@
           "listing_title": "Hims Expands Erectile Dysfunction Care With New Daily Tropical Gummy and On-Demand Oral Spray",
           "listing_date": "2026-12-18",
           "original_title": "Hims Expands Erectile Dysfunction Care With New Daily Tropical Gummy and On-Demand Oral Spray",
-          "published_date": null,
-          "body_excerpt": null,
-          "original_confirmed": false,
+          "published_date": "2026-12-18",
+          "body_excerpt": "Hims adds new tadalafil gummy and Aspargo Labs’ minty oral sildenafil spray to its ED lineup, expanding treatment choices for a wider range of men SAN FRANCISCO--(BUSINESS WIRE)-- Hims & Hers Health, Inc. (NYSE: HIMS) today announced two new erectile dysfunction (ED) treatment formats for eligible men: a daily Tropical Tadalafil Gummy and an on-demand Oral Sildenafil Spray, developed by Aspargo Labs and available exclusively through Hims in the U.S. By reimagining how familiar ED treatments are taken, Hims is offering eligible men access to more choices for managing their sexual health, with o",
+          "original_confirmed": true,
           "receipt": {
             "requested_url": "https://investors.hims.com/news/news-details/2026/Hims-Expands-Erectile-Dysfunction-Care-With-New-Daily-Tropical-Gummy-and-On-Demand-Oral-Spray/default.aspx",
             "final_url": "https://investors.hims.com/news/news-details/2026/Hims-Expands-Erectile-Dysfunction-Care-With-New-Daily-Tropical-Gummy-and-On-Demand-Oral-Spray/default.aspx",
             "http_status": 200,
             "method": "requests",
-            "fetched_jst": "2026-12-19T07:25:22.417903+09:00",
+            "fetched_jst": "2026-12-19T10:08:37.267829+09:00",
             "sha256": "a16a5e27a5d57c019a27eea8199868f673472bc0971f23f02d17fb613cf9a6f5",
-            "response_date": "2026-12-18T22:25:22+00:00",
+            "response_date": "2026-12-19T01:08:37+00:00",
             "age_seconds": 0,
             "last_modified": null,
             "snapshot_path": "data/evidence/2026-12-19/HIMS/requests-a16a5e27a5d57c01-opical-Gummy-and-On-Demand-Oral-Spray_default_aspx_f8e13ddbdb92bb282a.html.gz"
-          }
+          },
+          "new_status": "UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN"
         },
         {
           "ticker": "HIMS",
@@ -94,26 +81,27 @@
           "listing_title": "Hims & Hers Adds Novo's Glemway® to Weight Loss Offering Following FDA Approval",
           "listing_date": "2026-12-18",
           "original_title": "Hims & Hers Adds Novo's Glemway® to Weight Loss Offering Following FDA Approval",
-          "published_date": null,
-          "body_excerpt": null,
-          "original_confirmed": false,
+          "published_date": "2026-12-18",
+          "body_excerpt": "By working with Novo, Hims & Hers is making sure eligible customers can access the latest innovation in obesity care SAN FRANCISCO--(BUSINESS WIRE)-- Hims & Hers Health, Inc. (NYSE: HIMS), the leading global health and wellness platform, today announced that Glemway® (semaglutide and cagrilintide), Novo’s newly FDA-approved weight loss medication, is available on the Hims & Hers platform for eligible customers, with shipments expected to begin in early January. The launch is part of the strategic collaboration between the companies and demonstrates how industry leaders are prioritizing near-im",
+          "original_confirmed": true,
           "receipt": {
             "requested_url": "https://investors.hims.com/news/news-details/2026/Hims--Hers-Adds-Novos-Glemway-to-Weight-Loss-Offering-Following-FDA-Approval/default.aspx",
             "final_url": "https://investors.hims.com/news/news-details/2026/Hims--Hers-Adds-Novos-Glemway-to-Weight-Loss-Offering-Following-FDA-Approval/default.aspx",
             "http_status": 200,
             "method": "requests",
-            "fetched_jst": "2026-12-19T07:25:22.911224+09:00",
+            "fetched_jst": "2026-12-19T10:08:37.484305+09:00",
             "sha256": "088995c1303643c0c2abb0ab03dacc08f2379e7210b07af0a5e8b06f9993f70b",
-            "response_date": "2026-12-18T22:25:22+00:00",
+            "response_date": "2026-12-19T01:08:37+00:00",
             "age_seconds": 0,
             "last_modified": null,
             "snapshot_path": "data/evidence/2026-12-19/HIMS/requests-088995c1303643c0--Loss-Offering-Following-FDA-Approval_default_aspx_5a26c33512be667052.html.gz"
-          }
+          },
+          "new_status": "UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN"
         }
       ],
-      "new_success_jst": null,
+      "new_success_jst": "2026-12-19T10:07:56.663902+09:00",
       "stale_cache_status": null,
-      "source_classification": "UNVERIFIED",
+      "source_classification": "PERIOD_VERIFIED",
       "index_attempts": [
         {
           "official_listing_url": "https://investors.hims.com/news/default.aspx",
@@ -124,9 +112,9 @@
               "final_url": "https://investors.hims.com/news/default.aspx",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-19T07:25:15.781564+09:00",
+              "fetched_jst": "2026-12-19T10:08:31.837866+09:00",
               "sha256": "2868f5e13854b524233d1b3d48f2a4a4548a9650b725e8f63ad35e0a97ae3c51",
-              "response_date": "2026-12-18T22:25:15+00:00",
+              "response_date": "2026-12-19T01:08:31+00:00",
               "age_seconds": 0,
               "last_modified": null,
               "snapshot_path": "data/evidence/2026-12-19/HIMS/requests-2868f5e13854b524-_news_default_aspx_d35ed89568a7b64dac.html.gz"
@@ -136,7 +124,7 @@
               "final_url": "https://investors.hims.com/news/default.aspx",
               "http_status": 200,
               "method": "playwright",
-              "fetched_jst": "2026-12-19T07:25:21.844833+09:00",
+              "fetched_jst": "2026-12-19T10:08:36.985787+09:00",
               "sha256": "790b11df04745af289617efc8b8b4d859ec421962797c16b039dfd249e949ea7",
               "response_date": null,
               "age_seconds": 0,
@@ -151,7 +139,7 @@
           "latest_publication_date": "2026-12-18",
           "oldest_publication_date": "2026-01-29",
           "dated_entries_count": 36,
-          "pagination_complete": false,
+          "pagination_complete": true,
           "found_baseline_boundary": true,
           "stale_cache": [],
           "errors": [],
@@ -172,21 +160,22 @@
               "listing_title": "Hims Expands Erectile Dysfunction Care With New Daily Tropical Gummy and On-Demand Oral Spray",
               "listing_date": "2026-12-18",
               "original_title": "Hims Expands Erectile Dysfunction Care With New Daily Tropical Gummy and On-Demand Oral Spray",
-              "published_date": null,
-              "body_excerpt": null,
-              "original_confirmed": false,
+              "published_date": "2026-12-18",
+              "body_excerpt": "Hims adds new tadalafil gummy and Aspargo Labs’ minty oral sildenafil spray to its ED lineup, expanding treatment choices for a wider range of men SAN FRANCISCO--(BUSINESS WIRE)-- Hims & Hers Health, Inc. (NYSE: HIMS) today announced two new erectile dysfunction (ED) treatment formats for eligible men: a daily Tropical Tadalafil Gummy and an on-demand Oral Sildenafil Spray, developed by Aspargo Labs and available exclusively through Hims in the U.S. By reimagining how familiar ED treatments are taken, Hims is offering eligible men access to more choices for managing their sexual health, with o",
+              "original_confirmed": true,
               "receipt": {
                 "requested_url": "https://investors.hims.com/news/news-details/2026/Hims-Expands-Erectile-Dysfunction-Care-With-New-Daily-Tropical-Gummy-and-On-Demand-Oral-Spray/default.aspx",
                 "final_url": "https://investors.hims.com/news/news-details/2026/Hims-Expands-Erectile-Dysfunction-Care-With-New-Daily-Tropical-Gummy-and-On-Demand-Oral-Spray/default.aspx",
                 "http_status": 200,
                 "method": "requests",
-                "fetched_jst": "2026-12-19T07:25:22.417903+09:00",
+                "fetched_jst": "2026-12-19T10:08:37.267829+09:00",
                 "sha256": "a16a5e27a5d57c019a27eea8199868f673472bc0971f23f02d17fb613cf9a6f5",
-                "response_date": "2026-12-18T22:25:22+00:00",
+                "response_date": "2026-12-19T01:08:37+00:00",
                 "age_seconds": 0,
                 "last_modified": null,
                 "snapshot_path": "data/evidence/2026-12-19/HIMS/requests-a16a5e27a5d57c01-opical-Gummy-and-On-Demand-Oral-Spray_default_aspx_f8e13ddbdb92bb282a.html.gz"
-              }
+              },
+              "new_status": "UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN"
             },
             {
               "ticker": "HIMS",
@@ -195,21 +184,22 @@
               "listing_title": "Hims & Hers Adds Novo's Glemway® to Weight Loss Offering Following FDA Approval",
               "listing_date": "2026-12-18",
               "original_title": "Hims & Hers Adds Novo's Glemway® to Weight Loss Offering Following FDA Approval",
-              "published_date": null,
-              "body_excerpt": null,
-              "original_confirmed": false,
+              "published_date": "2026-12-18",
+              "body_excerpt": "By working with Novo, Hims & Hers is making sure eligible customers can access the latest innovation in obesity care SAN FRANCISCO--(BUSINESS WIRE)-- Hims & Hers Health, Inc. (NYSE: HIMS), the leading global health and wellness platform, today announced that Glemway® (semaglutide and cagrilintide), Novo’s newly FDA-approved weight loss medication, is available on the Hims & Hers platform for eligible customers, with shipments expected to begin in early January. The launch is part of the strategic collaboration between the companies and demonstrates how industry leaders are prioritizing near-im",
+              "original_confirmed": true,
               "receipt": {
                 "requested_url": "https://investors.hims.com/news/news-details/2026/Hims--Hers-Adds-Novos-Glemway-to-Weight-Loss-Offering-Following-FDA-Approval/default.aspx",
                 "final_url": "https://investors.hims.com/news/news-details/2026/Hims--Hers-Adds-Novos-Glemway-to-Weight-Loss-Offering-Following-FDA-Approval/default.aspx",
                 "http_status": 200,
                 "method": "requests",
-                "fetched_jst": "2026-12-19T07:25:22.911224+09:00",
+                "fetched_jst": "2026-12-19T10:08:37.484305+09:00",
                 "sha256": "088995c1303643c0c2abb0ab03dacc08f2379e7210b07af0a5e8b06f9993f70b",
-                "response_date": "2026-12-18T22:25:22+00:00",
+                "response_date": "2026-12-19T01:08:37+00:00",
                 "age_seconds": 0,
                 "last_modified": null,
                 "snapshot_path": "data/evidence/2026-12-19/HIMS/requests-088995c1303643c0--Loss-Offering-Following-FDA-Approval_default_aspx_5a26c33512be667052.html.gz"
-              }
+              },
+              "new_status": "UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN"
             }
           ],
           "article_receipts": [
@@ -218,9 +208,9 @@
               "final_url": "https://investors.hims.com/news/news-details/2026/Hims-Expands-Erectile-Dysfunction-Care-With-New-Daily-Tropical-Gummy-and-On-Demand-Oral-Spray/default.aspx",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-19T07:25:22.417903+09:00",
+              "fetched_jst": "2026-12-19T10:08:37.267829+09:00",
               "sha256": "a16a5e27a5d57c019a27eea8199868f673472bc0971f23f02d17fb613cf9a6f5",
-              "response_date": "2026-12-18T22:25:22+00:00",
+              "response_date": "2026-12-19T01:08:37+00:00",
               "age_seconds": 0,
               "last_modified": null,
               "snapshot_path": "data/evidence/2026-12-19/HIMS/requests-a16a5e27a5d57c01-opical-Gummy-and-On-Demand-Oral-Spray_default_aspx_f8e13ddbdb92bb282a.html.gz"
@@ -230,40 +220,15 @@
               "final_url": "https://investors.hims.com/news/news-details/2026/Hims--Hers-Adds-Novos-Glemway-to-Weight-Loss-Offering-Following-FDA-Approval/default.aspx",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-19T07:25:22.911224+09:00",
+              "fetched_jst": "2026-12-19T10:08:37.484305+09:00",
               "sha256": "088995c1303643c0c2abb0ab03dacc08f2379e7210b07af0a5e8b06f9993f70b",
-              "response_date": "2026-12-18T22:25:22+00:00",
+              "response_date": "2026-12-19T01:08:37+00:00",
               "age_seconds": 0,
               "last_modified": null,
               "snapshot_path": "data/evidence/2026-12-19/HIMS/requests-088995c1303643c0--Loss-Offering-Following-FDA-Approval_default_aspx_5a26c33512be667052.html.gz"
             }
           ],
           "newer_listing_count": 2,
-          "incomplete_load_more": false,
-          "date_order_valid": true
-        },
-        {
-          "official_listing_url": "https://investors.hims.com/news-releases",
-          "fetched_any": false,
-          "page_receipts": [],
-          "listing_page_urls_checked": [],
-          "latest_publication_date": null,
-          "oldest_publication_date": null,
-          "dated_entries_count": 0,
-          "pagination_complete": false,
-          "found_baseline_boundary": false,
-          "stale_cache": [],
-          "errors": [
-            {
-              "url": "https://investors.hims.com/news-releases",
-              "failure": "HTTP_404 | BROWSER_RuntimeError:HTTP_404",
-              "error_class": "FETCH_ERROR"
-            }
-          ],
-          "page_date_bounds": [],
-          "candidate_releases": [],
-          "article_receipts": [],
-          "newer_listing_count": 0,
           "incomplete_load_more": false,
           "date_order_valid": true
         }
@@ -280,13 +245,13 @@
         "https://ir.revmed.com/press-releases"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-19T07:25:17.430736+09:00",
-      "attempt_end_jst": "2026-12-19T07:25:23.019692+09:00",
-      "tool_evidence_ref": "07f81e3c6370ef165622bb98d747f72bc0e989abb6c9c9acd300ad5a397e3a9f",
+      "attempt_start_jst": "2026-12-19T10:08:32.627608+09:00",
+      "attempt_end_jst": "2026-12-19T10:08:37.925490+09:00",
+      "tool_evidence_ref": "f3d0f945104a11a32d842af02e888cc334332ec2467acef2b32fce0f56cd01f4",
       "previous_success_jst": "2026-12-03T00:18:35.268018+09:00",
       "comparison_period": {
         "start_jst": "2026-12-03T00:18:35.268018+09:00",
-        "end_jst": "2026-12-19T07:24:37.716567+09:00",
+        "end_jst": "2026-12-19T10:07:56.663902+09:00",
         "type": "last_success"
       },
       "status": "未確認",
@@ -329,12 +294,12 @@
             "final_url": "https://www.revmed.com/media/news/13776/revolution-medicines-announces-availability-of-rasonque-daraxonrasib-in-germany-and-austria-the-first-european-union-countries-to-commercialize-the-broad-ras-targeted-medicine-for-metastatic-pancreatic-cancer",
             "http_status": 200,
             "method": "requests",
-            "fetched_jst": "2026-12-19T07:25:21.929074+09:00",
-            "sha256": "e21137982e6097fe3aeb9ba16680c884a8930faa35a1c752dbbf7e75f8a9a3bc",
-            "response_date": "2026-12-18T22:25:21+00:00",
+            "fetched_jst": "2026-12-19T10:08:36.786651+09:00",
+            "sha256": "98278ef270b7f7b66c92ae02e5b7332a20e5e25930ab239e5d5ea18d10fb409c",
+            "response_date": "2026-12-19T01:08:36+00:00",
             "age_seconds": 0,
-            "last_modified": "2026-12-18T22:25:21+00:00",
-            "snapshot_path": "data/evidence/2026-12-19/RVMD/requests-e21137982e6097fe-targeted-medicine-for-metastatic-pancreatic-cancer_044f7c1c4b949cfeff.html.gz"
+            "last_modified": "2026-12-19T01:08:36+00:00",
+            "snapshot_path": "data/evidence/2026-12-19/RVMD/requests-98278ef270b7f7b6-targeted-medicine-for-metastatic-pancreatic-cancer_044f7c1c4b949cfeff.html.gz"
           }
         }
       ],
@@ -351,24 +316,24 @@
               "final_url": "https://www.revmed.com/media/",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-19T07:25:17.664863+09:00",
-              "sha256": "07f81e3c6370ef165622bb98d747f72bc0e989abb6c9c9acd300ad5a397e3a9f",
-              "response_date": "2026-12-18T22:25:17+00:00",
-              "age_seconds": 81,
-              "last_modified": "2026-12-18T22:24:25+00:00",
-              "snapshot_path": "data/evidence/2026-12-19/RVMD/requests-07f81e3c6370ef16-_media__d1ca34cb9f3854a0e7.html.gz"
+              "fetched_jst": "2026-12-19T10:08:32.768830+09:00",
+              "sha256": "f3d0f945104a11a32d842af02e888cc334332ec2467acef2b32fce0f56cd01f4",
+              "response_date": "2026-12-19T01:08:32+00:00",
+              "age_seconds": 563,
+              "last_modified": "2026-12-19T01:04:25+00:00",
+              "snapshot_path": "data/evidence/2026-12-19/RVMD/requests-f3d0f945104a11a3-_media__d1ca34cb9f3854a0e7.html.gz"
             },
             {
               "requested_url": "https://www.revmed.com/media/",
               "final_url": "https://www.revmed.com/media/",
               "http_status": 200,
               "method": "playwright",
-              "fetched_jst": "2026-12-19T07:25:21.586232+09:00",
-              "sha256": "cfb2086387282f49f72898bf733e886c7d96506d4cba155e6f7fc09f258448dc",
+              "fetched_jst": "2026-12-19T10:08:36.430163+09:00",
+              "sha256": "cf9a720bd241156bc490321b926595f058134cdbeb4e8f2f09d16cb4993df813",
               "response_date": null,
               "age_seconds": 0,
               "last_modified": null,
-              "snapshot_path": "data/evidence/2026-12-19/RVMD/playwright-cfb2086387282f49-_media__d1ca34cb9f3854a0e7.html.gz"
+              "snapshot_path": "data/evidence/2026-12-19/RVMD/playwright-cf9a720bd241156b-_media__d1ca34cb9f3854a0e7.html.gz"
             }
           ],
           "listing_page_urls_checked": [
@@ -407,12 +372,12 @@
                 "final_url": "https://www.revmed.com/media/news/13776/revolution-medicines-announces-availability-of-rasonque-daraxonrasib-in-germany-and-austria-the-first-european-union-countries-to-commercialize-the-broad-ras-targeted-medicine-for-metastatic-pancreatic-cancer",
                 "http_status": 200,
                 "method": "requests",
-                "fetched_jst": "2026-12-19T07:25:21.929074+09:00",
-                "sha256": "e21137982e6097fe3aeb9ba16680c884a8930faa35a1c752dbbf7e75f8a9a3bc",
-                "response_date": "2026-12-18T22:25:21+00:00",
+                "fetched_jst": "2026-12-19T10:08:36.786651+09:00",
+                "sha256": "98278ef270b7f7b66c92ae02e5b7332a20e5e25930ab239e5d5ea18d10fb409c",
+                "response_date": "2026-12-19T01:08:36+00:00",
                 "age_seconds": 0,
-                "last_modified": "2026-12-18T22:25:21+00:00",
-                "snapshot_path": "data/evidence/2026-12-19/RVMD/requests-e21137982e6097fe-targeted-medicine-for-metastatic-pancreatic-cancer_044f7c1c4b949cfeff.html.gz"
+                "last_modified": "2026-12-19T01:08:36+00:00",
+                "snapshot_path": "data/evidence/2026-12-19/RVMD/requests-98278ef270b7f7b6-targeted-medicine-for-metastatic-pancreatic-cancer_044f7c1c4b949cfeff.html.gz"
               }
             }
           ],
@@ -422,12 +387,12 @@
               "final_url": "https://www.revmed.com/media/news/13776/revolution-medicines-announces-availability-of-rasonque-daraxonrasib-in-germany-and-austria-the-first-european-union-countries-to-commercialize-the-broad-ras-targeted-medicine-for-metastatic-pancreatic-cancer",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-19T07:25:21.929074+09:00",
-              "sha256": "e21137982e6097fe3aeb9ba16680c884a8930faa35a1c752dbbf7e75f8a9a3bc",
-              "response_date": "2026-12-18T22:25:21+00:00",
+              "fetched_jst": "2026-12-19T10:08:36.786651+09:00",
+              "sha256": "98278ef270b7f7b66c92ae02e5b7332a20e5e25930ab239e5d5ea18d10fb409c",
+              "response_date": "2026-12-19T01:08:36+00:00",
               "age_seconds": 0,
-              "last_modified": "2026-12-18T22:25:21+00:00",
-              "snapshot_path": "data/evidence/2026-12-19/RVMD/requests-e21137982e6097fe-targeted-medicine-for-metastatic-pancreatic-cancer_044f7c1c4b949cfeff.html.gz"
+              "last_modified": "2026-12-19T01:08:36+00:00",
+              "snapshot_path": "data/evidence/2026-12-19/RVMD/requests-98278ef270b7f7b6-targeted-medicine-for-metastatic-pancreatic-cancer_044f7c1c4b949cfeff.html.gz"
             }
           ],
           "newer_listing_count": 1,
@@ -472,13 +437,13 @@
         "https://investors.scholarrock.com/investors-media/press-releases"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-19T07:25:23.019747+09:00",
-      "attempt_end_jst": "2026-12-19T07:25:23.797674+09:00",
-      "tool_evidence_ref": "c68e7e881beec64b4dd84eaf441846d87de837e5d51d7ebddb50147cfcfb04e5",
-      "previous_success_jst": "2026-12-19T04:22:55.254877+09:00",
+      "attempt_start_jst": "2026-12-19T10:08:37.574771+09:00",
+      "attempt_end_jst": "2026-12-19T10:08:38.032906+09:00",
+      "tool_evidence_ref": "b18475e2001ec824a9185c6281a2986665f5e2fe6d6491a86e24da4854191f37",
+      "previous_success_jst": "2026-12-19T07:24:37.716567+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-19T04:22:55.254877+09:00",
-        "end_jst": "2026-12-19T07:24:37.716567+09:00",
+        "start_jst": "2026-12-19T07:24:37.716567+09:00",
+        "end_jst": "2026-12-19T10:07:56.663902+09:00",
         "type": "last_success"
       },
       "status": "なし",
@@ -491,7 +456,7 @@
       "pagination_complete": true,
       "alternative_attempts": [],
       "primary_releases": [],
-      "new_success_jst": "2026-12-19T07:24:37.716567+09:00",
+      "new_success_jst": "2026-12-19T10:07:56.663902+09:00",
       "stale_cache_status": null,
       "source_classification": "PERIOD_VERIFIED",
       "index_attempts": [
@@ -504,12 +469,12 @@
               "final_url": "https://scholarrock.com/investors-media/press-releases/",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-19T07:25:23.328702+09:00",
-              "sha256": "c68e7e881beec64b4dd84eaf441846d87de837e5d51d7ebddb50147cfcfb04e5",
-              "response_date": "2026-12-18T22:25:23+00:00",
+              "fetched_jst": "2026-12-19T10:08:37.819303+09:00",
+              "sha256": "b18475e2001ec824a9185c6281a2986665f5e2fe6d6491a86e24da4854191f37",
+              "response_date": "2026-12-19T01:08:37+00:00",
               "age_seconds": 0,
-              "last_modified": "2026-12-18T22:25:23+00:00",
-              "snapshot_path": "data/evidence/2026-12-19/SRRK/requests-c68e7e881beec64b-_investors-media_press-releases__8ae648c7a0c0fbe613.html.gz"
+              "last_modified": "2026-12-19T01:08:37+00:00",
+              "snapshot_path": "data/evidence/2026-12-19/SRRK/requests-b18475e2001ec824-_investors-media_press-releases__8ae648c7a0c0fbe613.html.gz"
             }
           ],
           "listing_page_urls_checked": [
@@ -550,13 +515,13 @@
         "https://ir.orukatx.com/news-releases"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-19T07:25:23.797719+09:00",
-      "attempt_end_jst": "2026-12-19T07:25:26.497006+09:00",
+      "attempt_start_jst": "2026-12-19T10:08:37.925529+09:00",
+      "attempt_end_jst": "2026-12-19T10:08:40.286554+09:00",
       "tool_evidence_ref": "afad96f5cf124236498e00d4f3644c9c83b9b4c8d54a6ff93c6be2486900cb3a",
       "previous_success_jst": "2026-12-03T00:18:35.268018+09:00",
       "comparison_period": {
         "start_jst": "2026-12-03T00:18:35.268018+09:00",
-        "end_jst": "2026-12-19T07:24:37.716567+09:00",
+        "end_jst": "2026-12-19T10:07:56.663902+09:00",
         "type": "last_success"
       },
       "status": "未確認",
@@ -606,11 +571,11 @@
               "final_url": "https://orukatx.com/",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-19T07:25:24.047702+09:00",
+              "fetched_jst": "2026-12-19T10:08:38.117416+09:00",
               "sha256": "afad96f5cf124236498e00d4f3644c9c83b9b4c8d54a6ff93c6be2486900cb3a",
-              "response_date": "2026-12-18T22:25:24+00:00",
-              "age_seconds": 179,
-              "last_modified": "2026-12-18T22:25:24+00:00",
+              "response_date": "2026-12-19T01:08:38+00:00",
+              "age_seconds": 266,
+              "last_modified": "2026-12-19T01:04:30+00:00",
               "snapshot_path": "data/evidence/2026-12-19/ORKA/requests-afad96f5cf124236-__add45a052d72db8ced.html.gz"
             }
           ],
@@ -687,13 +652,13 @@
         "https://ir.erasca.com/news-releases"
       ],
       "homepage_visit_status": "失敗",
-      "attempt_start_jst": "2026-12-19T07:25:25.211993+09:00",
-      "attempt_end_jst": "2026-12-19T07:25:27.353481+09:00",
+      "attempt_start_jst": "2026-12-19T10:08:38.032949+09:00",
+      "attempt_end_jst": "2026-12-19T10:08:40.613561+09:00",
       "tool_evidence_ref": null,
       "previous_success_jst": "2026-12-15T04:27:46.653238+09:00",
       "comparison_period": {
         "start_jst": "2026-12-15T04:27:46.653238+09:00",
-        "end_jst": "2026-12-19T07:24:37.716567+09:00",
+        "end_jst": "2026-12-19T10:07:56.663902+09:00",
         "type": "last_success"
       },
       "status": "未確認",
@@ -784,13 +749,13 @@
         "https://investors.cullinantherapeutics.com/news-releases/"
       ],
       "homepage_visit_status": "失敗",
-      "attempt_start_jst": "2026-12-19T07:25:26.497058+09:00",
-      "attempt_end_jst": "2026-12-19T07:25:27.671601+09:00",
+      "attempt_start_jst": "2026-12-19T10:08:40.286593+09:00",
+      "attempt_end_jst": "2026-12-19T10:08:41.706755+09:00",
       "tool_evidence_ref": null,
       "previous_success_jst": "2026-12-15T04:27:46.653238+09:00",
       "comparison_period": {
         "start_jst": "2026-12-15T04:27:46.653238+09:00",
-        "end_jst": "2026-12-19T07:24:37.716567+09:00",
+        "end_jst": "2026-12-19T10:07:56.663902+09:00",
         "type": "last_success"
       },
       "status": "未確認",
@@ -844,28 +809,54 @@
         "https://ir.immunome.com/news-releases"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-19T07:25:27.353535+09:00",
-      "attempt_end_jst": "2026-12-19T07:25:28.016041+09:00",
-      "tool_evidence_ref": "c2b2c7d6b4106557c757be4497042a6a98c4571d17855121233a66e2131cf98d",
-      "previous_success_jst": "2026-12-19T04:22:55.254877+09:00",
+      "attempt_start_jst": "2026-12-19T10:08:40.613602+09:00",
+      "attempt_end_jst": "2026-12-19T10:08:46.070796+09:00",
+      "tool_evidence_ref": "a6584a2ad4ed13a65b2fb535cb023dff3ffc3dee3cb4636b19e8dff9967f90b5",
+      "previous_success_jst": "2026-12-19T07:24:37.716567+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-19T04:22:55.254877+09:00",
-        "end_jst": "2026-12-19T07:24:37.716567+09:00",
+        "start_jst": "2026-12-19T07:24:37.716567+09:00",
+        "end_jst": "2026-12-19T10:07:56.663902+09:00",
         "type": "last_success"
       },
-      "status": "なし",
-      "reason": "COMPLETE_DATED_LISTING_NO_NEW_RELEASES",
-      "latest_publication_date": "2026-12-14",
-      "oldest_publication_date": "2026-10-26",
+      "status": "未確認",
+      "reason": "STALE_CACHE_OR_SOURCE_DIVERGENCE",
+      "latest_publication_date": null,
+      "oldest_publication_date": null,
       "listing_page_urls_checked": [
-        "https://investors.immunome.com/news-releases/"
+        "https://investors.immunome.com/.well-known/sgcaptcha/?r=%2Fnews-releases%2F&y=ipc:40.78.177.97:1797642521.778"
       ],
-      "pagination_complete": true,
-      "alternative_attempts": [],
+      "pagination_complete": false,
+      "alternative_attempts": [
+        {
+          "url": "https://investors.immunome.com/",
+          "method": "direct_http_or_playwright",
+          "fetched_any": true,
+          "pagination_complete": false,
+          "errors": [
+            {
+              "url": "https://investors.immunome.com/",
+              "failure": "NO_DATED_ARTICLE_LISTING"
+            }
+          ]
+        },
+        {
+          "url": "https://ir.immunome.com/news-releases",
+          "method": "direct_http_or_playwright",
+          "fetched_any": false,
+          "pagination_complete": false,
+          "errors": [
+            {
+              "url": "https://ir.immunome.com/news-releases",
+              "failure": "REQUEST_ConnectionError | BROWSER_Error:Page.goto: net::ERR_NAME_NOT_RESOLVED at https://ir.immunome.com/news-releases\nCall log:\n  - navigating to \"https://ir.i",
+              "error_class": "FETCH_ERROR"
+            }
+          ]
+        }
+      ],
       "primary_releases": [],
-      "new_success_jst": "2026-12-19T07:24:37.716567+09:00",
-      "stale_cache_status": null,
-      "source_classification": "PERIOD_VERIFIED",
+      "new_success_jst": null,
+      "stale_cache_status": "STALE_CACHE",
+      "source_classification": "UNVERIFIED",
       "index_attempts": [
         {
           "official_listing_url": "https://investors.immunome.com/news-releases/",
@@ -873,36 +864,111 @@
           "page_receipts": [
             {
               "requested_url": "https://investors.immunome.com/news-releases/",
-              "final_url": "https://investors.immunome.com/news-releases/",
-              "http_status": 200,
-              "method": "requests",
-              "fetched_jst": "2026-12-19T07:25:27.801422+09:00",
-              "sha256": "c2b2c7d6b4106557c757be4497042a6a98c4571d17855121233a66e2131cf98d",
-              "response_date": "2026-12-18T22:25:27+00:00",
+              "final_url": "https://investors.immunome.com/.well-known/sgcaptcha/?r=%2Fnews-releases%2F&y=ipc:40.78.177.97:1797642521.778",
+              "http_status": 202,
+              "method": "playwright",
+              "fetched_jst": "2026-12-19T10:08:42.973019+09:00",
+              "sha256": "a6584a2ad4ed13a65b2fb535cb023dff3ffc3dee3cb4636b19e8dff9967f90b5",
+              "response_date": null,
               "age_seconds": 0,
               "last_modified": null,
-              "snapshot_path": "data/evidence/2026-12-19/IMNM/requests-c2b2c7d6b4106557-_news-releases__b1eb4547ab8a5725c9.html.gz"
+              "snapshot_path": "data/evidence/2026-12-19/IMNM/playwright-a6584a2ad4ed13a6-_well-known_sgcaptcha__9f4d7e89ccfd9947ec.html.gz"
             }
           ],
           "listing_page_urls_checked": [
-            "https://investors.immunome.com/news-releases/"
+            "https://investors.immunome.com/.well-known/sgcaptcha/?r=%2Fnews-releases%2F&y=ipc:40.78.177.97:1797642521.778"
           ],
-          "latest_publication_date": "2026-12-14",
-          "oldest_publication_date": "2026-10-26",
-          "dated_entries_count": 10,
-          "pagination_complete": true,
-          "found_baseline_boundary": true,
-          "stale_cache": [],
-          "errors": [],
-          "page_date_bounds": [
+          "latest_publication_date": null,
+          "oldest_publication_date": null,
+          "dated_entries_count": 0,
+          "pagination_complete": false,
+          "found_baseline_boundary": false,
+          "stale_cache": [
             {
               "url": "https://investors.immunome.com/news-releases/",
-              "latest": "2026-12-14",
-              "oldest": "2026-10-26",
-              "count": 10,
-              "descending_order": true
+              "reason": "KNOWN_VERIFIED_ORIGINAL_NOT_IN_LISTING",
+              "floor_date": "2026-12-14",
+              "floor_url": "https://investors.immunome.com/immunome-presents-initial-first-in-human-clinical-data-for-im-1021-in-advanced-b-cell-lymphomas-at-ash-2026/"
             }
           ],
+          "errors": [
+            {
+              "url": "https://investors.immunome.com/news-releases/",
+              "failure": "NO_DATED_ARTICLE_LISTING"
+            }
+          ],
+          "page_date_bounds": [],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        },
+        {
+          "official_listing_url": "https://investors.immunome.com/",
+          "fetched_any": true,
+          "page_receipts": [
+            {
+              "requested_url": "https://investors.immunome.com/",
+              "final_url": "https://investors.immunome.com/.well-known/sgcaptcha/?r=%2F&y=ipc:40.78.177.97:1797642523.809",
+              "http_status": 202,
+              "method": "playwright",
+              "fetched_jst": "2026-12-19T10:08:45.021135+09:00",
+              "sha256": "b650324c77425ceb93726ece006057e206bfb2ef554e5592f6dc1cefd3eb8980",
+              "response_date": null,
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-19/IMNM/playwright-b650324c77425ceb-_well-known_sgcaptcha__12659b04441552b25a.html.gz"
+            }
+          ],
+          "listing_page_urls_checked": [
+            "https://investors.immunome.com/.well-known/sgcaptcha/?r=%2F&y=ipc:40.78.177.97:1797642523.809"
+          ],
+          "latest_publication_date": null,
+          "oldest_publication_date": null,
+          "dated_entries_count": 0,
+          "pagination_complete": false,
+          "found_baseline_boundary": false,
+          "stale_cache": [
+            {
+              "url": "https://investors.immunome.com/",
+              "reason": "KNOWN_VERIFIED_ORIGINAL_NOT_IN_LISTING",
+              "floor_date": "2026-12-14",
+              "floor_url": "https://investors.immunome.com/immunome-presents-initial-first-in-human-clinical-data-for-im-1021-in-advanced-b-cell-lymphomas-at-ash-2026/"
+            }
+          ],
+          "errors": [
+            {
+              "url": "https://investors.immunome.com/",
+              "failure": "NO_DATED_ARTICLE_LISTING"
+            }
+          ],
+          "page_date_bounds": [],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        },
+        {
+          "official_listing_url": "https://ir.immunome.com/news-releases",
+          "fetched_any": false,
+          "page_receipts": [],
+          "listing_page_urls_checked": [],
+          "latest_publication_date": null,
+          "oldest_publication_date": null,
+          "dated_entries_count": 0,
+          "pagination_complete": false,
+          "found_baseline_boundary": false,
+          "stale_cache": [],
+          "errors": [
+            {
+              "url": "https://ir.immunome.com/news-releases",
+              "failure": "REQUEST_ConnectionError | BROWSER_Error:Page.goto: net::ERR_NAME_NOT_RESOLVED at https://ir.immunome.com/news-releases\nCall log:\n  - navigating to \"https://ir.i",
+              "error_class": "FETCH_ERROR"
+            }
+          ],
+          "page_date_bounds": [],
           "candidate_releases": [],
           "article_receipts": [],
           "newer_listing_count": 0,
@@ -921,13 +987,13 @@
         "https://ir.structuretx.com/press-releases"
       ],
       "homepage_visit_status": "失敗",
-      "attempt_start_jst": "2026-12-19T07:25:27.671660+09:00",
-      "attempt_end_jst": "2026-12-19T07:25:28.956668+09:00",
+      "attempt_start_jst": "2026-12-19T10:08:41.706809+09:00",
+      "attempt_end_jst": "2026-12-19T10:08:43.050086+09:00",
       "tool_evidence_ref": null,
       "previous_success_jst": "2026-12-15T04:27:46.653238+09:00",
       "comparison_period": {
         "start_jst": "2026-12-15T04:27:46.653238+09:00",
-        "end_jst": "2026-12-19T07:24:37.716567+09:00",
+        "end_jst": "2026-12-19T10:07:56.663902+09:00",
         "type": "last_success"
       },
       "status": "未確認",
@@ -980,13 +1046,13 @@
         "https://investors.alvotech.com/news-releases"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-19T07:25:28.016289+09:00",
-      "attempt_end_jst": "2026-12-19T07:25:28.407373+09:00",
+      "attempt_start_jst": "2026-12-19T10:08:43.050125+09:00",
+      "attempt_end_jst": "2026-12-19T10:08:43.457634+09:00",
       "tool_evidence_ref": "864d7bb250b050777452736c728d29d2d5872418440498a9e3bfed9343d59e98",
-      "previous_success_jst": "2026-12-19T04:22:55.254877+09:00",
+      "previous_success_jst": "2026-12-19T07:24:37.716567+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-19T04:22:55.254877+09:00",
-        "end_jst": "2026-12-19T07:24:37.716567+09:00",
+        "start_jst": "2026-12-19T07:24:37.716567+09:00",
+        "end_jst": "2026-12-19T10:07:56.663902+09:00",
         "type": "last_success"
       },
       "status": "なし",
@@ -999,7 +1065,7 @@
       "pagination_complete": true,
       "alternative_attempts": [],
       "primary_releases": [],
-      "new_success_jst": "2026-12-19T07:24:37.716567+09:00",
+      "new_success_jst": "2026-12-19T10:07:56.663902+09:00",
       "stale_cache_status": null,
       "source_classification": "PERIOD_VERIFIED",
       "index_attempts": [
@@ -1012,10 +1078,10 @@
               "final_url": "https://www.alvotech.com/newsroom",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-19T07:25:28.296487+09:00",
+              "fetched_jst": "2026-12-19T10:08:43.395684+09:00",
               "sha256": "864d7bb250b050777452736c728d29d2d5872418440498a9e3bfed9343d59e98",
-              "response_date": "2026-12-18T21:58:13+00:00",
-              "age_seconds": 1634,
+              "response_date": "2026-12-19T00:58:25+00:00",
+              "age_seconds": 617,
               "last_modified": null,
               "snapshot_path": "data/evidence/2026-12-19/ALVO/requests-864d7bb250b05077-_newsroom_2e023ed47c447a7eab.html.gz"
             }
@@ -1058,13 +1124,13 @@
         "https://investors.denalitherapeutics.com/press-releases"
       ],
       "homepage_visit_status": "失敗",
-      "attempt_start_jst": "2026-12-19T07:25:28.407430+09:00",
-      "attempt_end_jst": "2026-12-19T07:25:30.908426+09:00",
+      "attempt_start_jst": "2026-12-19T10:08:43.457683+09:00",
+      "attempt_end_jst": "2026-12-19T10:08:46.050867+09:00",
       "tool_evidence_ref": null,
       "previous_success_jst": "2026-12-15T04:27:46.653238+09:00",
       "comparison_period": {
         "start_jst": "2026-12-15T04:27:46.653238+09:00",
-        "end_jst": "2026-12-19T07:24:37.716567+09:00",
+        "end_jst": "2026-12-19T10:07:56.663902+09:00",
         "type": "last_success"
       },
       "status": "未確認",
@@ -1156,13 +1222,13 @@
         "https://www.kelun-biotech.com/"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-19T07:25:28.956743+09:00",
-      "attempt_end_jst": "2026-12-19T07:25:48.220650+09:00",
+      "attempt_start_jst": "2026-12-19T10:08:46.050909+09:00",
+      "attempt_end_jst": "2026-12-19T10:09:04.286988+09:00",
       "tool_evidence_ref": "fab0299568f89d522708e2458bc1bba7ecb462f617ab38aaee28e10804149d7a",
       "previous_success_jst": "2026-11-30T09:43:45.901269+09:00",
       "comparison_period": {
         "start_jst": "2026-11-30T09:43:45.901269+09:00",
-        "end_jst": "2026-12-19T07:24:37.716567+09:00",
+        "end_jst": "2026-12-19T10:07:56.663902+09:00",
         "type": "last_success"
       },
       "status": "未確認",
@@ -1201,15 +1267,15 @@
           "original_confirmed": false,
           "receipt": {
             "requested_url": "https://mp.weixin.qq.com/s/D81WU-KHJdhNwve3BRNyPw",
-            "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HNyyJWujcduNvI22gt_ukgKm9-iPeRsRQ25Kiti5&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FD81WU-KHJdhNwve3BRNyPw",
+            "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HCDZJWujk5AoVOMa6H5ctAPkOgt0tDUi3Qho7EO9&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FD81WU-KHJdhNwve3BRNyPw",
             "http_status": 200,
             "method": "requests",
-            "fetched_jst": "2026-12-19T07:25:32.560092+09:00",
-            "sha256": "7f7fb8e2222d59d0d276b9e790b67a17568f72826050003d930191c76bc90579",
+            "fetched_jst": "2026-12-19T10:08:49.327185+09:00",
+            "sha256": "e6bae8fcdb847608df7f98eb05a98cafc8fcc9bafa97bf4c9a5afefec1085aed",
             "response_date": null,
             "age_seconds": 0,
             "last_modified": null,
-            "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-7f7fb8e2222d59d0-_mp_wappoc_appmsgcaptcha_499269c74d7fd52e83.html.gz"
+            "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-e6bae8fcdb847608-_mp_wappoc_appmsgcaptcha_69accffd1b67dce35b.html.gz"
           }
         },
         {
@@ -1224,15 +1290,15 @@
           "original_confirmed": false,
           "receipt": {
             "requested_url": "https://mp.weixin.qq.com/s/N6b_I9D6wmNTIYsiEdmECg",
-            "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HN2yJWujXKjx0VRX0v2EHmZyb62EN7pbvs9txbxl&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FN6b_I9D6wmNTIYsiEdmECg",
+            "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HCHZJWujIBPDIJTRQPWHsdKjdjvGP8jVDnJymU7h&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FN6b_I9D6wmNTIYsiEdmECg",
             "http_status": 200,
             "method": "requests",
-            "fetched_jst": "2026-12-19T07:25:33.518848+09:00",
-            "sha256": "f45d8248085f80b524a0f62a866a0fe49f127bfb2332c206439de4abb55429c8",
+            "fetched_jst": "2026-12-19T10:08:50.311850+09:00",
+            "sha256": "e96a043fc90d5b0d8d5d9c71a9ec36f43a009f3f113df36a6ae2cee9678d6d79",
             "response_date": null,
             "age_seconds": 0,
             "last_modified": null,
-            "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-f45d8248085f80b5-_mp_wappoc_appmsgcaptcha_4b1db67fdb4e706d15.html.gz"
+            "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-e96a043fc90d5b0d-_mp_wappoc_appmsgcaptcha_f6fbdb347cf775360c.html.gz"
           }
         },
         {
@@ -1247,15 +1313,15 @@
           "original_confirmed": false,
           "receipt": {
             "requested_url": "https://mp.weixin.qq.com/s/uqfpGiTiTybmb6hDrmqrjw",
-            "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HN6yJWujioDfv1EXnatWvDmrXpkFR9eZrD3Ct99O&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FuqfpGiTiTybmb6hDrmqrjw",
+            "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HCLZJWujdCFYPjWoU63jeO7g944BEDtmJeoHGDKp&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FuqfpGiTiTybmb6hDrmqrjw",
             "http_status": 200,
             "method": "requests",
-            "fetched_jst": "2026-12-19T07:25:34.532447+09:00",
-            "sha256": "dc23b2ad081376da8f82b2606361fbda5006715116e24ac9ebaf027004a647ad",
+            "fetched_jst": "2026-12-19T10:08:51.327443+09:00",
+            "sha256": "ff153c1d3d1a7871bee72d45d7d28d6ec9c8383411d599f87b58cf8b2d9efd02",
             "response_date": null,
             "age_seconds": 0,
             "last_modified": null,
-            "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-dc23b2ad081376da-_mp_wappoc_appmsgcaptcha_c86e528618785d9d5b.html.gz"
+            "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-ff153c1d3d1a7871-_mp_wappoc_appmsgcaptcha_5b42b88a9ad5c1a7a9.html.gz"
           }
         },
         {
@@ -1270,15 +1336,15 @@
           "original_confirmed": false,
           "receipt": {
             "requested_url": "https://mp.weixin.qq.com/s/NzWM_V1w5yNkcpmwS2LO1A",
-            "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HN-yJWujcA33YFmH01r9imqBfiNnXAcN-_C9WX0J&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FNzWM_V1w5yNkcpmwS2LO1A",
+            "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HCPZJWujDmy6_BPPCoRsEnUlalmR0Rltg42NRVAS&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FNzWM_V1w5yNkcpmwS2LO1A",
             "http_status": 200,
             "method": "requests",
-            "fetched_jst": "2026-12-19T07:25:35.510436+09:00",
-            "sha256": "a5cf9eb6e2e04146bdf1d2e630d84b1e27a18d6c5dbaa91c50880ffdd8233f0b",
+            "fetched_jst": "2026-12-19T10:08:52.379447+09:00",
+            "sha256": "9e14d41290255510bd0b63356b73b7af6682adcca86c722ca57f5785897daed5",
             "response_date": null,
             "age_seconds": 0,
             "last_modified": null,
-            "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-a5cf9eb6e2e04146-_mp_wappoc_appmsgcaptcha_07a61940312103d5dd.html.gz"
+            "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-9e14d41290255510-_mp_wappoc_appmsgcaptcha_4f465e2f2d50a9311c.html.gz"
           }
         },
         {
@@ -1293,15 +1359,15 @@
           "original_confirmed": false,
           "receipt": {
             "requested_url": "https://mp.weixin.qq.com/s/tRUsSSIC8RZgRjSUd1PNZA",
-            "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HOCyJWujJVIgqBmW_OB1do3u6FbXVovM3QF5hxxD&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FtRUsSSIC8RZgRjSUd1PNZA",
+            "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HCTZJWujx0YqV7n0XL-rzgNYKD22gekLfZMO6Ln_&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FtRUsSSIC8RZgRjSUd1PNZA",
             "http_status": 200,
             "method": "requests",
-            "fetched_jst": "2026-12-19T07:25:36.453949+09:00",
-            "sha256": "fcdedcaf9d3f8c37e928fd65b84085798b651816e91238bd80b96105f5aa1d83",
+            "fetched_jst": "2026-12-19T10:08:53.378006+09:00",
+            "sha256": "25a197597c38f6accd9ba7df428395bdb098ff9cc0f8237f4747493012232ddd",
             "response_date": null,
             "age_seconds": 0,
             "last_modified": null,
-            "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-fcdedcaf9d3f8c37-_mp_wappoc_appmsgcaptcha_c22ec8e046e6051bef.html.gz"
+            "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-25a197597c38f6ac-_mp_wappoc_appmsgcaptcha_31824ef2ccf5b210fe.html.gz"
           }
         },
         {
@@ -1316,15 +1382,15 @@
           "original_confirmed": false,
           "receipt": {
             "requested_url": "https://mp.weixin.qq.com/s/o_qU_kDdbKJJeNP5nzWngw",
-            "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HOCyJWujG8wKflzT2ILX-R4zXbUdYIyB6KYeGsQo&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2Fo_qU_kDdbKJJeNP5nzWngw",
+            "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HCXZJWuj8IK3Nh5uEThn_kwJzcQuNxkgQ8B_l1H9&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2Fo_qU_kDdbKJJeNP5nzWngw",
             "http_status": 200,
             "method": "requests",
-            "fetched_jst": "2026-12-19T07:25:37.379035+09:00",
-            "sha256": "8f8b29f487db2e05d96bf6bbafab7434cb87770589084cc662660a078ff5f81a",
+            "fetched_jst": "2026-12-19T10:08:54.409825+09:00",
+            "sha256": "3671c3cc5f6855e9b1b30d9cb48a402f2561751fee03b31acc93042e0c7da82f",
             "response_date": null,
             "age_seconds": 0,
             "last_modified": null,
-            "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-8f8b29f487db2e05-_mp_wappoc_appmsgcaptcha_593af0b699742e3462.html.gz"
+            "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-3671c3cc5f6855e9-_mp_wappoc_appmsgcaptcha_244fa0d83174a9d1a4.html.gz"
           }
         },
         {
@@ -1339,15 +1405,15 @@
           "original_confirmed": false,
           "receipt": {
             "requested_url": "https://mp.weixin.qq.com/s/WoHe-yDgDTg16gvx1Lx3ZQ",
-            "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HOGyJWuj2YRkkkFd_IwqOJMBp3uNVR-hSeSHZzxA&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FWoHe-yDgDTg16gvx1Lx3ZQ",
+            "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HCbZJWuju4R2Jo_HrR8I2M5zNqps31KSOZh1msPO&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FWoHe-yDgDTg16gvx1Lx3ZQ",
             "http_status": 200,
             "method": "requests",
-            "fetched_jst": "2026-12-19T07:25:38.361573+09:00",
-            "sha256": "aff15270b287d4825407ff030254bb869aae21c9e56afeb685f8be3bb81a6d85",
+            "fetched_jst": "2026-12-19T10:08:55.415642+09:00",
+            "sha256": "efd48887bc5d561b5af1ba488618cd8a55e3010179d03c974343a9f499c59fb7",
             "response_date": null,
             "age_seconds": 0,
             "last_modified": null,
-            "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-aff15270b287d482-_mp_wappoc_appmsgcaptcha_19c5f9aec4be731548.html.gz"
+            "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-efd48887bc5d561b-_mp_wappoc_appmsgcaptcha_13b949151cd5337542.html.gz"
           }
         }
       ],
@@ -1364,9 +1430,9 @@
               "final_url": "https://www.kelun-biotech.com/newsCenter.aspx?mid=18",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-19T07:25:31.210571+09:00",
+              "fetched_jst": "2026-12-19T10:08:48.211660+09:00",
               "sha256": "6dc898ab57d348c48e8d08748b14c99b9fd55de2c14acb37955cc345461cdce5",
-              "response_date": "2026-12-18T22:25:31+00:00",
+              "response_date": "2026-12-19T01:08:48+00:00",
               "age_seconds": 0,
               "last_modified": null,
               "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-6dc898ab57d348c4-_newsCenter_aspx_13cd4a7d1905994a79.html.gz"
@@ -1404,15 +1470,15 @@
               "original_confirmed": false,
               "receipt": {
                 "requested_url": "https://mp.weixin.qq.com/s/D81WU-KHJdhNwve3BRNyPw",
-                "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HNyyJWujcduNvI22gt_ukgKm9-iPeRsRQ25Kiti5&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FD81WU-KHJdhNwve3BRNyPw",
+                "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HCDZJWujk5AoVOMa6H5ctAPkOgt0tDUi3Qho7EO9&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FD81WU-KHJdhNwve3BRNyPw",
                 "http_status": 200,
                 "method": "requests",
-                "fetched_jst": "2026-12-19T07:25:32.560092+09:00",
-                "sha256": "7f7fb8e2222d59d0d276b9e790b67a17568f72826050003d930191c76bc90579",
+                "fetched_jst": "2026-12-19T10:08:49.327185+09:00",
+                "sha256": "e6bae8fcdb847608df7f98eb05a98cafc8fcc9bafa97bf4c9a5afefec1085aed",
                 "response_date": null,
                 "age_seconds": 0,
                 "last_modified": null,
-                "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-7f7fb8e2222d59d0-_mp_wappoc_appmsgcaptcha_499269c74d7fd52e83.html.gz"
+                "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-e6bae8fcdb847608-_mp_wappoc_appmsgcaptcha_69accffd1b67dce35b.html.gz"
               }
             },
             {
@@ -1427,15 +1493,15 @@
               "original_confirmed": false,
               "receipt": {
                 "requested_url": "https://mp.weixin.qq.com/s/N6b_I9D6wmNTIYsiEdmECg",
-                "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HN2yJWujXKjx0VRX0v2EHmZyb62EN7pbvs9txbxl&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FN6b_I9D6wmNTIYsiEdmECg",
+                "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HCHZJWujIBPDIJTRQPWHsdKjdjvGP8jVDnJymU7h&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FN6b_I9D6wmNTIYsiEdmECg",
                 "http_status": 200,
                 "method": "requests",
-                "fetched_jst": "2026-12-19T07:25:33.518848+09:00",
-                "sha256": "f45d8248085f80b524a0f62a866a0fe49f127bfb2332c206439de4abb55429c8",
+                "fetched_jst": "2026-12-19T10:08:50.311850+09:00",
+                "sha256": "e96a043fc90d5b0d8d5d9c71a9ec36f43a009f3f113df36a6ae2cee9678d6d79",
                 "response_date": null,
                 "age_seconds": 0,
                 "last_modified": null,
-                "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-f45d8248085f80b5-_mp_wappoc_appmsgcaptcha_4b1db67fdb4e706d15.html.gz"
+                "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-e96a043fc90d5b0d-_mp_wappoc_appmsgcaptcha_f6fbdb347cf775360c.html.gz"
               }
             },
             {
@@ -1450,15 +1516,15 @@
               "original_confirmed": false,
               "receipt": {
                 "requested_url": "https://mp.weixin.qq.com/s/uqfpGiTiTybmb6hDrmqrjw",
-                "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HN6yJWujioDfv1EXnatWvDmrXpkFR9eZrD3Ct99O&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FuqfpGiTiTybmb6hDrmqrjw",
+                "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HCLZJWujdCFYPjWoU63jeO7g944BEDtmJeoHGDKp&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FuqfpGiTiTybmb6hDrmqrjw",
                 "http_status": 200,
                 "method": "requests",
-                "fetched_jst": "2026-12-19T07:25:34.532447+09:00",
-                "sha256": "dc23b2ad081376da8f82b2606361fbda5006715116e24ac9ebaf027004a647ad",
+                "fetched_jst": "2026-12-19T10:08:51.327443+09:00",
+                "sha256": "ff153c1d3d1a7871bee72d45d7d28d6ec9c8383411d599f87b58cf8b2d9efd02",
                 "response_date": null,
                 "age_seconds": 0,
                 "last_modified": null,
-                "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-dc23b2ad081376da-_mp_wappoc_appmsgcaptcha_c86e528618785d9d5b.html.gz"
+                "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-ff153c1d3d1a7871-_mp_wappoc_appmsgcaptcha_5b42b88a9ad5c1a7a9.html.gz"
               }
             },
             {
@@ -1473,15 +1539,15 @@
               "original_confirmed": false,
               "receipt": {
                 "requested_url": "https://mp.weixin.qq.com/s/NzWM_V1w5yNkcpmwS2LO1A",
-                "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HN-yJWujcA33YFmH01r9imqBfiNnXAcN-_C9WX0J&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FNzWM_V1w5yNkcpmwS2LO1A",
+                "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HCPZJWujDmy6_BPPCoRsEnUlalmR0Rltg42NRVAS&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FNzWM_V1w5yNkcpmwS2LO1A",
                 "http_status": 200,
                 "method": "requests",
-                "fetched_jst": "2026-12-19T07:25:35.510436+09:00",
-                "sha256": "a5cf9eb6e2e04146bdf1d2e630d84b1e27a18d6c5dbaa91c50880ffdd8233f0b",
+                "fetched_jst": "2026-12-19T10:08:52.379447+09:00",
+                "sha256": "9e14d41290255510bd0b63356b73b7af6682adcca86c722ca57f5785897daed5",
                 "response_date": null,
                 "age_seconds": 0,
                 "last_modified": null,
-                "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-a5cf9eb6e2e04146-_mp_wappoc_appmsgcaptcha_07a61940312103d5dd.html.gz"
+                "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-9e14d41290255510-_mp_wappoc_appmsgcaptcha_4f465e2f2d50a9311c.html.gz"
               }
             },
             {
@@ -1496,15 +1562,15 @@
               "original_confirmed": false,
               "receipt": {
                 "requested_url": "https://mp.weixin.qq.com/s/tRUsSSIC8RZgRjSUd1PNZA",
-                "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HOCyJWujJVIgqBmW_OB1do3u6FbXVovM3QF5hxxD&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FtRUsSSIC8RZgRjSUd1PNZA",
+                "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HCTZJWujx0YqV7n0XL-rzgNYKD22gekLfZMO6Ln_&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FtRUsSSIC8RZgRjSUd1PNZA",
                 "http_status": 200,
                 "method": "requests",
-                "fetched_jst": "2026-12-19T07:25:36.453949+09:00",
-                "sha256": "fcdedcaf9d3f8c37e928fd65b84085798b651816e91238bd80b96105f5aa1d83",
+                "fetched_jst": "2026-12-19T10:08:53.378006+09:00",
+                "sha256": "25a197597c38f6accd9ba7df428395bdb098ff9cc0f8237f4747493012232ddd",
                 "response_date": null,
                 "age_seconds": 0,
                 "last_modified": null,
-                "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-fcdedcaf9d3f8c37-_mp_wappoc_appmsgcaptcha_c22ec8e046e6051bef.html.gz"
+                "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-25a197597c38f6ac-_mp_wappoc_appmsgcaptcha_31824ef2ccf5b210fe.html.gz"
               }
             },
             {
@@ -1519,15 +1585,15 @@
               "original_confirmed": false,
               "receipt": {
                 "requested_url": "https://mp.weixin.qq.com/s/o_qU_kDdbKJJeNP5nzWngw",
-                "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HOCyJWujG8wKflzT2ILX-R4zXbUdYIyB6KYeGsQo&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2Fo_qU_kDdbKJJeNP5nzWngw",
+                "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HCXZJWuj8IK3Nh5uEThn_kwJzcQuNxkgQ8B_l1H9&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2Fo_qU_kDdbKJJeNP5nzWngw",
                 "http_status": 200,
                 "method": "requests",
-                "fetched_jst": "2026-12-19T07:25:37.379035+09:00",
-                "sha256": "8f8b29f487db2e05d96bf6bbafab7434cb87770589084cc662660a078ff5f81a",
+                "fetched_jst": "2026-12-19T10:08:54.409825+09:00",
+                "sha256": "3671c3cc5f6855e9b1b30d9cb48a402f2561751fee03b31acc93042e0c7da82f",
                 "response_date": null,
                 "age_seconds": 0,
                 "last_modified": null,
-                "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-8f8b29f487db2e05-_mp_wappoc_appmsgcaptcha_593af0b699742e3462.html.gz"
+                "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-3671c3cc5f6855e9-_mp_wappoc_appmsgcaptcha_244fa0d83174a9d1a4.html.gz"
               }
             },
             {
@@ -1542,102 +1608,102 @@
               "original_confirmed": false,
               "receipt": {
                 "requested_url": "https://mp.weixin.qq.com/s/WoHe-yDgDTg16gvx1Lx3ZQ",
-                "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HOGyJWuj2YRkkkFd_IwqOJMBp3uNVR-hSeSHZzxA&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FWoHe-yDgDTg16gvx1Lx3ZQ",
+                "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HCbZJWuju4R2Jo_HrR8I2M5zNqps31KSOZh1msPO&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FWoHe-yDgDTg16gvx1Lx3ZQ",
                 "http_status": 200,
                 "method": "requests",
-                "fetched_jst": "2026-12-19T07:25:38.361573+09:00",
-                "sha256": "aff15270b287d4825407ff030254bb869aae21c9e56afeb685f8be3bb81a6d85",
+                "fetched_jst": "2026-12-19T10:08:55.415642+09:00",
+                "sha256": "efd48887bc5d561b5af1ba488618cd8a55e3010179d03c974343a9f499c59fb7",
                 "response_date": null,
                 "age_seconds": 0,
                 "last_modified": null,
-                "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-aff15270b287d482-_mp_wappoc_appmsgcaptcha_19c5f9aec4be731548.html.gz"
+                "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-efd48887bc5d561b-_mp_wappoc_appmsgcaptcha_13b949151cd5337542.html.gz"
               }
             }
           ],
           "article_receipts": [
             {
               "requested_url": "https://mp.weixin.qq.com/s/D81WU-KHJdhNwve3BRNyPw",
-              "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HNyyJWujcduNvI22gt_ukgKm9-iPeRsRQ25Kiti5&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FD81WU-KHJdhNwve3BRNyPw",
+              "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HCDZJWujk5AoVOMa6H5ctAPkOgt0tDUi3Qho7EO9&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FD81WU-KHJdhNwve3BRNyPw",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-19T07:25:32.560092+09:00",
-              "sha256": "7f7fb8e2222d59d0d276b9e790b67a17568f72826050003d930191c76bc90579",
+              "fetched_jst": "2026-12-19T10:08:49.327185+09:00",
+              "sha256": "e6bae8fcdb847608df7f98eb05a98cafc8fcc9bafa97bf4c9a5afefec1085aed",
               "response_date": null,
               "age_seconds": 0,
               "last_modified": null,
-              "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-7f7fb8e2222d59d0-_mp_wappoc_appmsgcaptcha_499269c74d7fd52e83.html.gz"
+              "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-e6bae8fcdb847608-_mp_wappoc_appmsgcaptcha_69accffd1b67dce35b.html.gz"
             },
             {
               "requested_url": "https://mp.weixin.qq.com/s/N6b_I9D6wmNTIYsiEdmECg",
-              "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HN2yJWujXKjx0VRX0v2EHmZyb62EN7pbvs9txbxl&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FN6b_I9D6wmNTIYsiEdmECg",
+              "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HCHZJWujIBPDIJTRQPWHsdKjdjvGP8jVDnJymU7h&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FN6b_I9D6wmNTIYsiEdmECg",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-19T07:25:33.518848+09:00",
-              "sha256": "f45d8248085f80b524a0f62a866a0fe49f127bfb2332c206439de4abb55429c8",
+              "fetched_jst": "2026-12-19T10:08:50.311850+09:00",
+              "sha256": "e96a043fc90d5b0d8d5d9c71a9ec36f43a009f3f113df36a6ae2cee9678d6d79",
               "response_date": null,
               "age_seconds": 0,
               "last_modified": null,
-              "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-f45d8248085f80b5-_mp_wappoc_appmsgcaptcha_4b1db67fdb4e706d15.html.gz"
+              "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-e96a043fc90d5b0d-_mp_wappoc_appmsgcaptcha_f6fbdb347cf775360c.html.gz"
             },
             {
               "requested_url": "https://mp.weixin.qq.com/s/uqfpGiTiTybmb6hDrmqrjw",
-              "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HN6yJWujioDfv1EXnatWvDmrXpkFR9eZrD3Ct99O&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FuqfpGiTiTybmb6hDrmqrjw",
+              "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HCLZJWujdCFYPjWoU63jeO7g944BEDtmJeoHGDKp&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FuqfpGiTiTybmb6hDrmqrjw",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-19T07:25:34.532447+09:00",
-              "sha256": "dc23b2ad081376da8f82b2606361fbda5006715116e24ac9ebaf027004a647ad",
+              "fetched_jst": "2026-12-19T10:08:51.327443+09:00",
+              "sha256": "ff153c1d3d1a7871bee72d45d7d28d6ec9c8383411d599f87b58cf8b2d9efd02",
               "response_date": null,
               "age_seconds": 0,
               "last_modified": null,
-              "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-dc23b2ad081376da-_mp_wappoc_appmsgcaptcha_c86e528618785d9d5b.html.gz"
+              "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-ff153c1d3d1a7871-_mp_wappoc_appmsgcaptcha_5b42b88a9ad5c1a7a9.html.gz"
             },
             {
               "requested_url": "https://mp.weixin.qq.com/s/NzWM_V1w5yNkcpmwS2LO1A",
-              "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HN-yJWujcA33YFmH01r9imqBfiNnXAcN-_C9WX0J&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FNzWM_V1w5yNkcpmwS2LO1A",
+              "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HCPZJWujDmy6_BPPCoRsEnUlalmR0Rltg42NRVAS&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FNzWM_V1w5yNkcpmwS2LO1A",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-19T07:25:35.510436+09:00",
-              "sha256": "a5cf9eb6e2e04146bdf1d2e630d84b1e27a18d6c5dbaa91c50880ffdd8233f0b",
+              "fetched_jst": "2026-12-19T10:08:52.379447+09:00",
+              "sha256": "9e14d41290255510bd0b63356b73b7af6682adcca86c722ca57f5785897daed5",
               "response_date": null,
               "age_seconds": 0,
               "last_modified": null,
-              "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-a5cf9eb6e2e04146-_mp_wappoc_appmsgcaptcha_07a61940312103d5dd.html.gz"
+              "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-9e14d41290255510-_mp_wappoc_appmsgcaptcha_4f465e2f2d50a9311c.html.gz"
             },
             {
               "requested_url": "https://mp.weixin.qq.com/s/tRUsSSIC8RZgRjSUd1PNZA",
-              "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HOCyJWujJVIgqBmW_OB1do3u6FbXVovM3QF5hxxD&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FtRUsSSIC8RZgRjSUd1PNZA",
+              "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HCTZJWujx0YqV7n0XL-rzgNYKD22gekLfZMO6Ln_&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FtRUsSSIC8RZgRjSUd1PNZA",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-19T07:25:36.453949+09:00",
-              "sha256": "fcdedcaf9d3f8c37e928fd65b84085798b651816e91238bd80b96105f5aa1d83",
+              "fetched_jst": "2026-12-19T10:08:53.378006+09:00",
+              "sha256": "25a197597c38f6accd9ba7df428395bdb098ff9cc0f8237f4747493012232ddd",
               "response_date": null,
               "age_seconds": 0,
               "last_modified": null,
-              "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-fcdedcaf9d3f8c37-_mp_wappoc_appmsgcaptcha_c22ec8e046e6051bef.html.gz"
+              "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-25a197597c38f6ac-_mp_wappoc_appmsgcaptcha_31824ef2ccf5b210fe.html.gz"
             },
             {
               "requested_url": "https://mp.weixin.qq.com/s/o_qU_kDdbKJJeNP5nzWngw",
-              "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HOCyJWujG8wKflzT2ILX-R4zXbUdYIyB6KYeGsQo&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2Fo_qU_kDdbKJJeNP5nzWngw",
+              "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HCXZJWuj8IK3Nh5uEThn_kwJzcQuNxkgQ8B_l1H9&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2Fo_qU_kDdbKJJeNP5nzWngw",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-19T07:25:37.379035+09:00",
-              "sha256": "8f8b29f487db2e05d96bf6bbafab7434cb87770589084cc662660a078ff5f81a",
+              "fetched_jst": "2026-12-19T10:08:54.409825+09:00",
+              "sha256": "3671c3cc5f6855e9b1b30d9cb48a402f2561751fee03b31acc93042e0c7da82f",
               "response_date": null,
               "age_seconds": 0,
               "last_modified": null,
-              "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-8f8b29f487db2e05-_mp_wappoc_appmsgcaptcha_593af0b699742e3462.html.gz"
+              "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-3671c3cc5f6855e9-_mp_wappoc_appmsgcaptcha_244fa0d83174a9d1a4.html.gz"
             },
             {
               "requested_url": "https://mp.weixin.qq.com/s/WoHe-yDgDTg16gvx1Lx3ZQ",
-              "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HOGyJWuj2YRkkkFd_IwqOJMBp3uNVR-hSeSHZzxA&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FWoHe-yDgDTg16gvx1Lx3ZQ",
+              "final_url": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HCbZJWuju4R2Jo_HrR8I2M5zNqps31KSOZh1msPO&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FWoHe-yDgDTg16gvx1Lx3ZQ",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-19T07:25:38.361573+09:00",
-              "sha256": "aff15270b287d4825407ff030254bb869aae21c9e56afeb685f8be3bb81a6d85",
+              "fetched_jst": "2026-12-19T10:08:55.415642+09:00",
+              "sha256": "efd48887bc5d561b5af1ba488618cd8a55e3010179d03c974343a9f499c59fb7",
               "response_date": null,
               "age_seconds": 0,
               "last_modified": null,
-              "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-aff15270b287d482-_mp_wappoc_appmsgcaptcha_19c5f9aec4be731548.html.gz"
+              "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-efd48887bc5d561b-_mp_wappoc_appmsgcaptcha_13b949151cd5337542.html.gz"
             }
           ],
           "newer_listing_count": 7,
@@ -1653,9 +1719,9 @@
               "final_url": "https://www.kelun-biotech.com/",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-19T07:25:40.169296+09:00",
+              "fetched_jst": "2026-12-19T10:08:56.961160+09:00",
               "sha256": "fab0299568f89d522708e2458bc1bba7ecb462f617ab38aaee28e10804149d7a",
-              "response_date": "2026-12-18T22:25:39+00:00",
+              "response_date": "2026-12-19T01:08:56+00:00",
               "age_seconds": 0,
               "last_modified": null,
               "snapshot_path": "data/evidence/2026-12-19/6990_HK/requests-fab0299568f89d52-__555af2dc90f54db480.html.gz"
@@ -1665,12 +1731,12 @@
               "final_url": "https://www.kelun-biotech.com/",
               "http_status": 200,
               "method": "playwright",
-              "fetched_jst": "2026-12-19T07:25:48.153276+09:00",
-              "sha256": "28933246b39e3441a6736d73ac1ae2aad9a470ead8c69a01960170ce6308f149",
+              "fetched_jst": "2026-12-19T10:09:04.242111+09:00",
+              "sha256": "f592ea5db2a899b1617fab087360259fe60c6212a86b510407047f41438a2969",
               "response_date": null,
               "age_seconds": 0,
               "last_modified": null,
-              "snapshot_path": "data/evidence/2026-12-19/6990_HK/playwright-28933246b39e3441-__555af2dc90f54db480.html.gz"
+              "snapshot_path": "data/evidence/2026-12-19/6990_HK/playwright-f592ea5db2a899b1-__555af2dc90f54db480.html.gz"
             }
           ],
           "listing_page_urls_checked": [
@@ -1708,13 +1774,13 @@
         "https://akesobio.com/en/media/akeso-news/"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-19T07:25:30.908474+09:00",
-      "attempt_end_jst": "2026-12-19T07:25:32.022689+09:00",
-      "tool_evidence_ref": "3fca0715755cd382ad76dbb15380127f1892c2038c8907ac078d61ffde9817b0",
-      "previous_success_jst": "2026-12-19T04:22:55.254877+09:00",
+      "attempt_start_jst": "2026-12-19T10:08:46.070834+09:00",
+      "attempt_end_jst": "2026-12-19T10:08:47.222865+09:00",
+      "tool_evidence_ref": "c5603b23cdc17eb0f18f43be75b6107cabef3115e55ce86860b7e10baa87e816",
+      "previous_success_jst": "2026-12-19T07:24:37.716567+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-19T04:22:55.254877+09:00",
-        "end_jst": "2026-12-19T07:24:37.716567+09:00",
+        "start_jst": "2026-12-19T07:24:37.716567+09:00",
+        "end_jst": "2026-12-19T10:07:56.663902+09:00",
         "type": "last_success"
       },
       "status": "なし",
@@ -1727,7 +1793,7 @@
       "pagination_complete": true,
       "alternative_attempts": [],
       "primary_releases": [],
-      "new_success_jst": "2026-12-19T07:24:37.716567+09:00",
+      "new_success_jst": "2026-12-19T10:07:56.663902+09:00",
       "stale_cache_status": null,
       "source_classification": "PERIOD_VERIFIED",
       "index_attempts": [
@@ -1740,12 +1806,12 @@
               "final_url": "https://akesobio.com/en/media/akeso-news/",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-19T07:25:31.943818+09:00",
-              "sha256": "3fca0715755cd382ad76dbb15380127f1892c2038c8907ac078d61ffde9817b0",
-              "response_date": "2026-12-18T22:25:31+00:00",
+              "fetched_jst": "2026-12-19T10:08:47.133561+09:00",
+              "sha256": "c5603b23cdc17eb0f18f43be75b6107cabef3115e55ce86860b7e10baa87e816",
+              "response_date": "2026-12-19T01:08:47+00:00",
               "age_seconds": 0,
               "last_modified": null,
-              "snapshot_path": "data/evidence/2026-12-19/9926_HK/requests-3fca0715755cd382-_en_media_akeso-news__cf59b89efb564920e6.html.gz"
+              "snapshot_path": "data/evidence/2026-12-19/9926_HK/requests-c5603b23cdc17eb0-_en_media_akeso-news__cf59b89efb564920e6.html.gz"
             }
           ],
           "listing_page_urls_checked": [
@@ -1786,13 +1852,13 @@
         "https://www.innoventbio.com"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-19T07:25:32.022737+09:00",
-      "attempt_end_jst": "2026-12-19T07:25:45.803739+09:00",
-      "tool_evidence_ref": "457baf6c3ae7db4f810a0e40b41a15c80725283be976bd546089d419fcbb37bf",
+      "attempt_start_jst": "2026-12-19T10:08:47.222902+09:00",
+      "attempt_end_jst": "2026-12-19T10:09:00.163804+09:00",
+      "tool_evidence_ref": "7b8726e8338aefc2fb41d63117e7e44b09ffbb01fede3610737a8969daa1e949",
       "previous_success_jst": "2026-12-03T00:18:35.268018+09:00",
       "comparison_period": {
         "start_jst": "2026-12-03T00:18:35.268018+09:00",
-        "end_jst": "2026-12-19T07:24:37.716567+09:00",
+        "end_jst": "2026-12-19T10:07:56.663902+09:00",
         "type": "last_success"
       },
       "status": "未確認",
@@ -1834,12 +1900,12 @@
             "final_url": "https://en.innoventbio.com/InvestorsAndMedia/PressReleaseDetail?key=630",
             "http_status": 200,
             "method": "requests",
-            "fetched_jst": "2026-12-19T07:25:35.191654+09:00",
-            "sha256": "7b8726e8338aefc2fb41d63117e7e44b09ffbb01fede3610737a8969daa1e949",
-            "response_date": "2026-12-18T22:25:35+00:00",
+            "fetched_jst": "2026-12-19T10:08:50.869943+09:00",
+            "sha256": "457baf6c3ae7db4f810a0e40b41a15c80725283be976bd546089d419fcbb37bf",
+            "response_date": "2026-12-19T01:08:50+00:00",
             "age_seconds": 0,
             "last_modified": null,
-            "snapshot_path": "data/evidence/2026-12-19/1801_HK/requests-7b8726e8338aefc2-_InvestorsAndMedia_PressReleaseDetail_d0f904ed959d4aec30.html.gz"
+            "snapshot_path": "data/evidence/2026-12-19/1801_HK/requests-457baf6c3ae7db4f-_InvestorsAndMedia_PressReleaseDetail_d0f904ed959d4aec30.html.gz"
           }
         },
         {
@@ -1857,12 +1923,12 @@
             "final_url": "https://en.innoventbio.com/InvestorsAndMedia/PressReleaseDetail?key=629",
             "http_status": 200,
             "method": "requests",
-            "fetched_jst": "2026-12-19T07:25:35.391929+09:00",
-            "sha256": "457baf6c3ae7db4f810a0e40b41a15c80725283be976bd546089d419fcbb37bf",
-            "response_date": "2026-12-18T22:25:35+00:00",
+            "fetched_jst": "2026-12-19T10:08:51.119211+09:00",
+            "sha256": "7b8726e8338aefc2fb41d63117e7e44b09ffbb01fede3610737a8969daa1e949",
+            "response_date": "2026-12-19T01:08:51+00:00",
             "age_seconds": 0,
             "last_modified": null,
-            "snapshot_path": "data/evidence/2026-12-19/1801_HK/requests-457baf6c3ae7db4f-_InvestorsAndMedia_PressReleaseDetail_3b256652e7911ef581.html.gz"
+            "snapshot_path": "data/evidence/2026-12-19/1801_HK/requests-7b8726e8338aefc2-_InvestorsAndMedia_PressReleaseDetail_3b256652e7911ef581.html.gz"
           }
         }
       ],
@@ -1879,19 +1945,19 @@
               "final_url": "https://en.innoventbio.com/InvestorsAndMedia/PressRelease",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-19T07:25:32.274512+09:00",
-              "sha256": "457baf6c3ae7db4f810a0e40b41a15c80725283be976bd546089d419fcbb37bf",
-              "response_date": "2026-12-18T22:25:32+00:00",
+              "fetched_jst": "2026-12-19T10:08:47.660652+09:00",
+              "sha256": "7b8726e8338aefc2fb41d63117e7e44b09ffbb01fede3610737a8969daa1e949",
+              "response_date": "2026-12-19T01:08:47+00:00",
               "age_seconds": 0,
               "last_modified": null,
-              "snapshot_path": "data/evidence/2026-12-19/1801_HK/requests-457baf6c3ae7db4f-_InvestorsAndMedia_PressRelease_a1a4c93180ec09ff37.html.gz"
+              "snapshot_path": "data/evidence/2026-12-19/1801_HK/requests-7b8726e8338aefc2-_InvestorsAndMedia_PressRelease_a1a4c93180ec09ff37.html.gz"
             },
             {
               "requested_url": "https://en.innoventbio.com/InvestorsAndMedia/PressRelease",
               "final_url": "https://en.innoventbio.com/InvestorsAndMedia/PressRelease",
               "http_status": 200,
               "method": "playwright",
-              "fetched_jst": "2026-12-19T07:25:34.783452+09:00",
+              "fetched_jst": "2026-12-19T10:08:50.472748+09:00",
               "sha256": "196ef16881e3cc9e5c66be8fd4f086ce75d9c61eb4d506343b49aaff4bda81a5",
               "response_date": null,
               "age_seconds": 0,
@@ -1935,12 +2001,12 @@
                 "final_url": "https://en.innoventbio.com/InvestorsAndMedia/PressReleaseDetail?key=630",
                 "http_status": 200,
                 "method": "requests",
-                "fetched_jst": "2026-12-19T07:25:35.191654+09:00",
-                "sha256": "7b8726e8338aefc2fb41d63117e7e44b09ffbb01fede3610737a8969daa1e949",
-                "response_date": "2026-12-18T22:25:35+00:00",
+                "fetched_jst": "2026-12-19T10:08:50.869943+09:00",
+                "sha256": "457baf6c3ae7db4f810a0e40b41a15c80725283be976bd546089d419fcbb37bf",
+                "response_date": "2026-12-19T01:08:50+00:00",
                 "age_seconds": 0,
                 "last_modified": null,
-                "snapshot_path": "data/evidence/2026-12-19/1801_HK/requests-7b8726e8338aefc2-_InvestorsAndMedia_PressReleaseDetail_d0f904ed959d4aec30.html.gz"
+                "snapshot_path": "data/evidence/2026-12-19/1801_HK/requests-457baf6c3ae7db4f-_InvestorsAndMedia_PressReleaseDetail_d0f904ed959d4aec30.html.gz"
               }
             },
             {
@@ -1958,12 +2024,12 @@
                 "final_url": "https://en.innoventbio.com/InvestorsAndMedia/PressReleaseDetail?key=629",
                 "http_status": 200,
                 "method": "requests",
-                "fetched_jst": "2026-12-19T07:25:35.391929+09:00",
-                "sha256": "457baf6c3ae7db4f810a0e40b41a15c80725283be976bd546089d419fcbb37bf",
-                "response_date": "2026-12-18T22:25:35+00:00",
+                "fetched_jst": "2026-12-19T10:08:51.119211+09:00",
+                "sha256": "7b8726e8338aefc2fb41d63117e7e44b09ffbb01fede3610737a8969daa1e949",
+                "response_date": "2026-12-19T01:08:51+00:00",
                 "age_seconds": 0,
                 "last_modified": null,
-                "snapshot_path": "data/evidence/2026-12-19/1801_HK/requests-457baf6c3ae7db4f-_InvestorsAndMedia_PressReleaseDetail_3b256652e7911ef581.html.gz"
+                "snapshot_path": "data/evidence/2026-12-19/1801_HK/requests-7b8726e8338aefc2-_InvestorsAndMedia_PressReleaseDetail_3b256652e7911ef581.html.gz"
               }
             }
           ],
@@ -1973,24 +2039,24 @@
               "final_url": "https://en.innoventbio.com/InvestorsAndMedia/PressReleaseDetail?key=630",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-19T07:25:35.191654+09:00",
-              "sha256": "7b8726e8338aefc2fb41d63117e7e44b09ffbb01fede3610737a8969daa1e949",
-              "response_date": "2026-12-18T22:25:35+00:00",
+              "fetched_jst": "2026-12-19T10:08:50.869943+09:00",
+              "sha256": "457baf6c3ae7db4f810a0e40b41a15c80725283be976bd546089d419fcbb37bf",
+              "response_date": "2026-12-19T01:08:50+00:00",
               "age_seconds": 0,
               "last_modified": null,
-              "snapshot_path": "data/evidence/2026-12-19/1801_HK/requests-7b8726e8338aefc2-_InvestorsAndMedia_PressReleaseDetail_d0f904ed959d4aec30.html.gz"
+              "snapshot_path": "data/evidence/2026-12-19/1801_HK/requests-457baf6c3ae7db4f-_InvestorsAndMedia_PressReleaseDetail_d0f904ed959d4aec30.html.gz"
             },
             {
               "requested_url": "https://en.innoventbio.com/InvestorsAndMedia/PressReleaseDetail?key=629",
               "final_url": "https://en.innoventbio.com/InvestorsAndMedia/PressReleaseDetail?key=629",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-19T07:25:35.391929+09:00",
-              "sha256": "457baf6c3ae7db4f810a0e40b41a15c80725283be976bd546089d419fcbb37bf",
-              "response_date": "2026-12-18T22:25:35+00:00",
+              "fetched_jst": "2026-12-19T10:08:51.119211+09:00",
+              "sha256": "7b8726e8338aefc2fb41d63117e7e44b09ffbb01fede3610737a8969daa1e949",
+              "response_date": "2026-12-19T01:08:51+00:00",
               "age_seconds": 0,
               "last_modified": null,
-              "snapshot_path": "data/evidence/2026-12-19/1801_HK/requests-457baf6c3ae7db4f-_InvestorsAndMedia_PressReleaseDetail_3b256652e7911ef581.html.gz"
+              "snapshot_path": "data/evidence/2026-12-19/1801_HK/requests-7b8726e8338aefc2-_InvestorsAndMedia_PressReleaseDetail_3b256652e7911ef581.html.gz"
             }
           ],
           "newer_listing_count": 2,
@@ -2006,9 +2072,9 @@
               "final_url": "https://www.innoventbio.com/",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-19T07:25:36.738460+09:00",
+              "fetched_jst": "2026-12-19T10:08:52.442233+09:00",
               "sha256": "a3331ff06e0848f230b0caec2d2e1ce5ee674a3a72e04d43d94785d521bb7eb8",
-              "response_date": "2026-12-18T22:25:36+00:00",
+              "response_date": "2026-12-19T01:08:52+00:00",
               "age_seconds": 0,
               "last_modified": "2026-12-05T12:32:33+00:00",
               "snapshot_path": "data/evidence/2026-12-19/1801_HK/requests-a3331ff06e0848f2-__3ed0e77dcfa8b2b9ec.html.gz"
@@ -2018,7 +2084,7 @@
               "final_url": "https://www.innoventbio.com/#/",
               "http_status": 200,
               "method": "playwright",
-              "fetched_jst": "2026-12-19T07:25:45.756677+09:00",
+              "fetched_jst": "2026-12-19T10:09:00.133164+09:00",
               "sha256": "e6e2bec03328f90dd63d9fd36510e5641e023e806f0f0e64cfae46eb9a4bf371",
               "response_date": null,
               "age_seconds": 0,
@@ -2063,13 +2129,13 @@
         "https://www.wuxibiologics.com"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-19T07:25:45.803795+09:00",
-      "attempt_end_jst": "2026-12-19T07:25:49.086656+09:00",
-      "tool_evidence_ref": "f26c9f253d61971c61f49a029a49f61890c6a7ce819b8cd715092e629606a40a",
-      "previous_success_jst": "2026-12-19T04:22:55.254877+09:00",
+      "attempt_start_jst": "2026-12-19T10:09:00.163859+09:00",
+      "attempt_end_jst": "2026-12-19T10:09:02.750425+09:00",
+      "tool_evidence_ref": "3a1e283f104c6247e0fb329f765674eb9189fd0c4a2364136c52b9880e8a4a71",
+      "previous_success_jst": "2026-12-19T07:24:37.716567+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-19T04:22:55.254877+09:00",
-        "end_jst": "2026-12-19T07:24:37.716567+09:00",
+        "start_jst": "2026-12-19T07:24:37.716567+09:00",
+        "end_jst": "2026-12-19T10:07:56.663902+09:00",
         "type": "last_success"
       },
       "status": "なし",
@@ -2082,7 +2148,7 @@
       "pagination_complete": true,
       "alternative_attempts": [],
       "primary_releases": [],
-      "new_success_jst": "2026-12-19T07:24:37.716567+09:00",
+      "new_success_jst": "2026-12-19T10:07:56.663902+09:00",
       "stale_cache_status": null,
       "source_classification": "PERIOD_VERIFIED",
       "index_attempts": [
@@ -2095,12 +2161,12 @@
               "final_url": "https://www.wuxibiologics.com/press-release/",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-19T07:25:48.473004+09:00",
-              "sha256": "f26c9f253d61971c61f49a029a49f61890c6a7ce819b8cd715092e629606a40a",
-              "response_date": "2026-12-18T22:25:47+00:00",
+              "fetched_jst": "2026-12-19T10:09:02.402586+09:00",
+              "sha256": "3a1e283f104c6247e0fb329f765674eb9189fd0c4a2364136c52b9880e8a4a71",
+              "response_date": "2026-12-19T01:09:01+00:00",
               "age_seconds": 0,
-              "last_modified": "2026-12-18T22:25:47+00:00",
-              "snapshot_path": "data/evidence/2026-12-19/2269_HK/requests-f26c9f253d61971c-_press-release__a7019a6f1a44046a82.html.gz"
+              "last_modified": "2026-12-19T01:09:01+00:00",
+              "snapshot_path": "data/evidence/2026-12-19/2269_HK/requests-3a1e283f104c6247-_press-release__a7019a6f1a44046a82.html.gz"
             }
           ],
           "listing_page_urls_checked": [
@@ -2141,13 +2207,13 @@
         "https://samsungbiologics.com/media/company-news"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-19T07:25:48.220692+09:00",
-      "attempt_end_jst": "2026-12-19T07:26:02.268854+09:00",
+      "attempt_start_jst": "2026-12-19T10:09:01.871842+09:00",
+      "attempt_end_jst": "2026-12-19T10:09:15.169042+09:00",
       "tool_evidence_ref": "c48bad72d41cbeaa88b3268da9fcc1cc929d0c630a451e828c11b7ada374217f",
       "previous_success_jst": "2026-12-02T08:48:56.526052+09:00",
       "comparison_period": {
         "start_jst": "2026-12-02T08:48:56.526052+09:00",
-        "end_jst": "2026-12-19T07:24:37.716567+09:00",
+        "end_jst": "2026-12-19T10:07:56.663902+09:00",
         "type": "last_success"
       },
       "status": "未確認",
@@ -2179,8 +2245,8 @@
           "http_status": 200,
           "sha256": "b12ec1413c705c2524e9aacbc046eaac1a14def9440382b345b8cbce5f7e6a7b",
           "snapshot_path": "data/evidence/2026-12-19/207940_KS/official_api.json.raw",
-          "fetched_jst": "2026-12-19T07:26:47.031191+09:00",
-          "response_date": "Fri, 18 Dec 2026 22:26:46 GMT",
+          "fetched_jst": "2026-12-19T10:09:28.897748+09:00",
+          "response_date": "Sat, 19 Dec 2026 01:09:28 GMT",
           "age": null,
           "record_count": 30,
           "record_keys": [
@@ -2389,9 +2455,9 @@
               "final_url": "https://samsungbiologics.com/front/en/mediaCenter/pressReleasesList.do",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-19T07:25:49.219313+09:00",
+              "fetched_jst": "2026-12-19T10:09:02.754472+09:00",
               "sha256": "c48bad72d41cbeaa88b3268da9fcc1cc929d0c630a451e828c11b7ada374217f",
-              "response_date": "2026-12-18T22:25:48+00:00",
+              "response_date": "2026-12-19T01:09:02+00:00",
               "age_seconds": 0,
               "last_modified": null,
               "snapshot_path": "data/evidence/2026-12-19/207940_KS/requests-c48bad72d41cbeaa-_front_en_mediaCenter_pressReleasesList_do_faf1f175e31a1dff01.html.gz"
@@ -2401,12 +2467,12 @@
               "final_url": "https://samsungbiologics.com/front/en/mediaCenter/pressReleasesList.do",
               "http_status": 200,
               "method": "playwright",
-              "fetched_jst": "2026-12-19T07:25:55.480641+09:00",
-              "sha256": "e0afc2eadb948e065e51f012618e184a612e63c0d182877fcd8c4bcda3bab2f6",
+              "fetched_jst": "2026-12-19T10:09:08.837293+09:00",
+              "sha256": "27d9b7e20a6a1b00726e1123b2b9d3024ba180299030abb23e85e9213e144c01",
               "response_date": null,
               "age_seconds": 0,
               "last_modified": null,
-              "snapshot_path": "data/evidence/2026-12-19/207940_KS/playwright-e0afc2eadb948e06-_front_en_mediaCenter_pressReleasesList_do_faf1f175e31a1dff01.html.gz"
+              "snapshot_path": "data/evidence/2026-12-19/207940_KS/playwright-27d9b7e20a6a1b00-_front_en_mediaCenter_pressReleasesList_do_faf1f175e31a1dff01.html.gz"
             }
           ],
           "listing_page_urls_checked": [
@@ -2441,9 +2507,9 @@
               "final_url": "https://samsungbiologics.com/media/company-news",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-19T07:25:56.373872+09:00",
+              "fetched_jst": "2026-12-19T10:09:09.883488+09:00",
               "sha256": "5df68fe6d25df7e08ef9190504da4a14219f998922c8e21746abe50b5e07caa6",
-              "response_date": "2026-12-18T22:25:56+00:00",
+              "response_date": "2026-12-19T01:09:09+00:00",
               "age_seconds": 0,
               "last_modified": null,
               "snapshot_path": "data/evidence/2026-12-19/207940_KS/requests-5df68fe6d25df7e0-_media_company-news_7a58d10b9d5b7fd134.html.gz"
@@ -2453,7 +2519,7 @@
               "final_url": "https://samsungbiologics.com/media/company-news",
               "http_status": 200,
               "method": "playwright",
-              "fetched_jst": "2026-12-19T07:26:02.099665+09:00",
+              "fetched_jst": "2026-12-19T10:09:15.018250+09:00",
               "sha256": "f62663213d9885dfe95e3a80c9429429e4398e56193371168c869c709977c42d",
               "response_date": null,
               "age_seconds": 0,
