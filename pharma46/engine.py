@@ -168,6 +168,14 @@ def scan_index(fetcher,company,index_url,baseline,run_dt,evidence_dir,max_pages=
             'newer_listing_count':len(recent),'incomplete_load_more':unknown_pagination,'date_order_valid':not order_errors}
 
 
+def original_budget(ticker, index_url):
+    # Three ten-card pages covered the JNJ backlog on 2026-12-19.
+    # scan_index still fails closed on overflow or any unverified article.
+    if ticker == 'JNJ' and index_url.rstrip('/') == 'https://www.jnj.com/media-center/press-releases':
+        return 30
+    return 15
+
+
 def process_company(company,fetcher,now_dt,state,evidence_dir,max_pages=12):
     ticker=company['ticker'];start=datetime.now(JST)
     previous=(state.get('companies') or {}).get(ticker,{})
@@ -198,7 +206,7 @@ def process_company(company,fetcher,now_dt,state,evidence_dir,max_pages=12):
             old_floor=previous.get('latest_verified_original')
             if old_floor and (not current_floor or old_floor.get('date','')>current_floor.get('date','')):
                 company_with_floor['known_official_release_floor']=old_floor
-            scan=scan_index(fetcher,company_with_floor,url,baseline,now_dt,evidence_dir,max_pages=max_pages)
+            scan=scan_index(fetcher,company_with_floor,url,baseline,now_dt,evidence_dir,max_pages=max_pages, max_primary=original_budget(ticker, url))
             candidates.append(scan)
             result['index_attempts'].append(scan)
             if scan['fetched_any']:result['homepage_visit_status']='成功'
