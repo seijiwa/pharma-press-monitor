@@ -48,6 +48,8 @@ def fetch(url):
     return fetch_browser(url)
 
 def candidates(page_url, raw):
+    if urlparse(page_url).hostname == 'investors.immunome.com' and '/.well-known/sgcaptcha' in page_url:
+        raise RuntimeError('Immunome returned a verification challenge, not an archive')
     soup=BeautifulSoup(raw,'html.parser')
     host=urlparse(page_url).netloc.lower().removeprefix('www.')
     items={}
@@ -246,7 +248,6 @@ SUCCESSORS={
 }
 ALTERNATE_OFFICIAL_PAGES={
     'Denali Therapeutics':'https://investors.denalitherapeutics.com/investors',
-    'Lonza':'https://www.lonza.com/news-and-media',
     'Regeneron':'https://investor.regeneron.com/news/press-releases',
     'Scholar Rock':'https://scholarrock.com/investors-media/press-releases/',
     'Amgen':'https://investors.amgen.com/news-and-events/press-releases',
@@ -255,14 +256,93 @@ ALTERNATE_OFFICIAL_PAGES={
     'Harmony Biosciences':'https://www.harmonybiosciences.com/newsroom/',
 }
 
+# Constrain secondary indexes by both listing origin and article route.
+# The Zealand IR page itself links to the distributor, not to local articles.
+ISSUER_INDEXES = {
+    'Novartis': ('https://www.novartis.com/news/newsroom?type=media_release',
+                 r'https://www\.novartis\.com/news/media-releases/[\w-]+'),
+    'Bayer': ('https://www.bayer.com/media/en-us/',
+              r'https://www\.bayer\.com/media/en-us/[\w-]{24,}'),
+    'Ultragenyx': ('https://ir.ultragenyx.com/press-releases',
+                   r'https://ir\.ultragenyx\.com/news-releases/news-release-details/[\w-]+'),
+    'Zealand Pharma': ('https://www.zealandpharma.com/Investors/',
+                       r'https://www\.globenewswire\.com/news-release/\d{4}/\d{2}/\d{2}/\d+/\d+/en/[\w-]+\.html'),
+    'Lonza': ('https://www.lonza.com/news-and-media',
+              r'https://www\.lonza\.com/news/\d{4}-\d{2}-\d{2}-\d{2}-\d{2}'),
+}
+
+
+def issuer_cards(name, final, raw):
+    listing, pattern = ISSUER_INDEXES[name]
+    if norm(final) != norm(listing):
+        raise ValueError('unexpected official index redirect')
+    soup = BeautifulSoup(raw, 'html.parser')
+    found = {}
+    for a in soup.find_all('a', href=True):
+        link = norm(urljoin(final, a['href'].strip()))
+        if not re.fullmatch(pattern, link) or a.find_parent(['nav', 'footer', 'header']):
+            continue
+        title = ' '.join(a.get_text(' ', strip=True).split())
+        # A Read more control needs the one heading in its own card.
+        if len(title) < 16 or re.fullmatch(r'read more\W*', title, re.I):
+            title = ''
+            for parent in a.parents:
+                if parent.name in ('body', 'html', 'main', '[document]'):
+                    break
+                headings = parent.find_all(['h2', 'h3', 'h4'])
+                if headings:
+                    targets = {norm(urljoin(final, node['href'].strip())) for node in
+                               parent.find_all('a', href=True)}
+                    if len(headings) == 1 and sum(bool(re.fullmatch(pattern, t)) for t in targets) == 1:
+                        title = headings[0].get_text(' ', strip=True)
+                    break
+        if len(title) < 16:
+            continue
+        if name == 'Zealand Pharma' and not (
+                'zealand pharma' in title.lower() and 'zealand-pharma' in link.lower()):
+            continue
+        if name == 'Bayer' and 'bayer' not in title.lower():
+            continue
+        found[link] = {'url': link, 'title': title[:500], 'score': 5}
+    return list(found.values())
+
+
+def issuer_fallback(name):
+    listing = ISSUER_INDEXES[name][0]
+    raw, final, method = fetch(listing)
+    items = issuer_cards(name, final, raw)
+    if not items and method != 'playwright':
+        raw, final, method = fetch_browser(listing)
+        items = issuer_cards(name, final, raw)
+    if not items:
+        raise ValueError('no validated release cards on official index')
+    return final, method + ' (official secondary index)', items
+
+
+def route_history(record):
+    # Keep a separate baseline per index when primary and fallback alternate.
+    if record.get('parser_version') != 3:
+        return {}
+    routes = dict(record.get('routes', {}))
+    if record.get('final_url'):
+        routes[record['final_url']] = record.get('urls', [])
+    return routes
+
+
 def collect(company):
     url=company['Official/Source page'].strip()
     try:
         result=collect_official_data(company) or collect_page(url)
     except Exception as source_error:
         result=None
+        issuer = SUCCESSORS.get(company['Company'], (company['Company'],))[0]
+        if issuer in ISSUER_INDEXES:
+            try:
+                result = issuer_fallback(issuer)
+            except Exception as secondary:
+                source_error = RuntimeError(f'{source_error}; official index: {secondary}')
         alternate=ALTERNATE_OFFICIAL_PAGES.get(company['Company'])
-        if alternate:
+        if result is None and alternate:
             try:
                 final,method,items=collect_page(alternate)
                 result=final,method+' (official corporate latest-news index)',items
@@ -302,8 +382,9 @@ def main():
         try:
             final,method,cand=pending[name].result()
             current={x.get('key',x['url']):x for x in cand}
-            baseline=state.get(name,{}).get('final_url')==final and state.get(name,{}).get('parser_version')==3
-            previous=set(state.get(name,{}).get('urls',[])) if baseline else set()
+            routes = route_history(state.get(name, {}))
+            baseline = final in routes
+            previous = set(routes.get(final, []))
             new=set(current)-previous if baseline else set()
             # Safety: a drastic collapse is an error signal, not "no news".
             prevn=len(previous)
@@ -312,7 +393,8 @@ def main():
             for u in sorted(new):
                 x=current[u]; eid=hashlib.sha256((name+'|'+u).encode()).hexdigest()
                 if not any(e['id']==eid for e in events): events.append({'id':eid,'company':name,'ticker':c['Ticker'],'title':x['title'],'url':x['url'],'detected_at':t,'source_page':url})
-            state[name]={'parser_version':3,'urls':sorted(current),'checked_at':t,'final_url':final,'method':method,'count':len(current),'samples':list(current.values())[:5]}
+            routes.pop(final, None)
+            state[name]={'parser_version':3,'routes':dict(list(routes.items())[-3:]),'urls':sorted(current),'checked_at':t,'final_url':final,'method':method,'count':len(current),'samples':list(current.values())[:5]}
             status[name]={'status':('RSS_ONLY' if method.startswith('official-rss') else 'OK'),'checked_at':now(),'detail':f'{method}; {len(current)} release/article links; {len(new)} new','source_url':final,'samples':list(current.values())[:3]}
         except Exception as e:
             status[name]={'status':'FAIL','checked_at':t,'detail':str(e)[:300],'source_url':url}
@@ -320,7 +402,8 @@ def main():
     pool.shutdown()
     save(STATE,state); save(EVENTS,events); save(STATUS,status); make_feeds(events,companies); make_site(events,status,companies); save(DOCS/'status.json',status)
     ok=sum(v['status']=='OK' for v in status.values()); fail=len(companies)-ok
-    print(f'Configured {len(companies)} | OK {ok} | FAIL {fail} | events {len(events)}')
+    rss = sum(v['status']=='RSS_ONLY' for v in status.values())
+    print(f'Configured {len(companies)} | OK {ok} | RSS_ONLY {rss} | FAIL {fail-rss} | events {len(events)}')
     # Do not silently accept missing checks. GitHub Actions will show red if any source failed.
     if fail: raise SystemExit(2)
 if __name__=='__main__': main()

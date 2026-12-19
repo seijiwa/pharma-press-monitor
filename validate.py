@@ -46,6 +46,13 @@ with tempfile.TemporaryDirectory() as directory:
                       'detected_at':f'2026-11-0{i+1}T00:00:00+00:00'} for i in range(3)]
         monitor.make_feeds(feed_events,r[:1])
         assert [x.findtext('title') for x in ET.parse(root/'docs/feed.xml').findall('.//item')]==['AbbVie: 2','AbbVie: 1','AbbVie: 0']
+        with patch.object(monitor,'collect',return_value=('https://example.com/alternate','test',[one])):
+            monitor.main()
+        three=article('https://news.abbvie.com/2026-11-03-return','Detected on primary return')
+        with patch.object(monitor,'collect',return_value=(source,'test',[one,two,three])):
+            monitor.main()
+            monitor.main()
+        assert sorted(x['title'] for x in json.loads(monitor.EVENTS.read_text()))==sorted([two['title'],three['title']])
         before=monitor.STATE.read_text()
         with patch.object(monitor,'collect',side_effect=RuntimeError('test unavailable')):
             try:monitor.main()
@@ -53,5 +60,44 @@ with tempfile.TemporaryDirectory() as directory:
             else:raise AssertionError('Failed source must fail the run')
         assert monitor.STATE.read_text()==before
         assert json.loads(monitor.STATUS.read_text())[r[0]['Company']]['status']=='FAIL'
-        assert len(ET.parse(root/'docs/feed.xml').findall('.//item'))==1
+        assert len(ET.parse(root/'docs/feed.xml').findall('.//item'))==2
 print('PASS: article parsers, first-run baseline, new detection, deduplication, RSS XML, and failure preservation')
+
+# Legacy secondary listings must not import unrelated links or old press items.
+def card(issuer, href, heading):
+    listing = monitor.ISSUER_INDEXES[issuer][0]
+    raw = f'<article><h2>{heading}</h2><p><a href="{href}">Read more</a></p></article>'
+    return monitor.issuer_cards(issuer, listing, raw)
+
+rare = '/news-releases/news-release-details/ultragenyx-announces-retirement-president-and-ceo-dr-emil-kakkis'
+assert card('Ultragenyx', rare, 'Ultragenyx announces retirement')[0]['title'] == 'Ultragenyx announces retirement'
+assert not card('Ultragenyx', '/press-releases', 'Ultragenyx press releases')
+assert not card('Ultragenyx', 'https://other.invalid'+rare, 'Ultragenyx announces retirement')
+wire = 'https://www.globenewswire.com/news-release/2026/12/18/3424549/0/en/total-number-of-shares-and-voting-rights-in-zealand-pharma-as-of-december-18-2026.html'
+assert card('Zealand Pharma', wire, 'Total number of shares in Zealand Pharma')
+assert not card('Zealand Pharma', wire, 'An unrelated announcement')
+assert not card('Zealand Pharma', wire.replace('zealand-pharma','other'), 'Zealand Pharma investor news')
+assert card('Bayer', '/media/en-us/bayer-and-pairwise-advance-more-than-30-genome-edited-crop-traits/', 'Bayer and Pairwise advance research')
+assert card('Lonza', '/news/2026-12-02-07-00', 'Lonza official announcement')
+assert not card('Lonza', '/news/archives', 'Lonza news and media archive')
+try:
+    monitor.candidates('https://investors.immunome.com/.well-known/sgcaptcha/', '<html></html>')
+except RuntimeError as exc:
+    assert 'challenge' in str(exc)
+else:
+    raise AssertionError('challenge should fail')
+avidity = next(c for c in r if c['Company']=='Avidity Biosciences')
+listing = monitor.ISSUER_INDEXES['Novartis'][0]
+raw = ('<a href="/news/media-releases/avidity-update">Novartis announces Avidity update</a>'
+       '<a href="/news/media-releases/other-news">Novartis reports other results</a>')
+with patch.object(monitor,'collect_page',side_effect=RuntimeError('403')), \
+     patch.object(monitor,'fetch',return_value=(raw,listing,'requests')):
+    assert [x['title'] for x in monitor.collect(avidity)[2]] == ['Novartis announces Avidity update']
+with patch.object(monitor,'collect_page',side_effect=RuntimeError('403')), \
+     patch.object(monitor,'fetch',side_effect=RuntimeError('403')), \
+     patch.object(monitor,'fetch_requests',return_value=('<rss><item><title>Release</title><link>https://www.novartis.com/news/sample</link></item></rss>', 'feed', 'requests')):
+    assert monitor.collect(next(c for c in r if c['Company']=='Novartis'))[1].startswith('official-rss')
+    try: monitor.collect(avidity)
+    except RuntimeError as exc: assert '403' in str(exc)
+    else: raise AssertionError('blocked index must not pass')
+print('PASS: scoped alternate indexes, distributor constraints, successor, challenge and RSS fallback')
