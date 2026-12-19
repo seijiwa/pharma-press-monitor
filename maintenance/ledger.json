@@ -1958,6 +1958,23 @@
         "pharma46/extract.py",
         "tests_pharma46/test_detail_body.py"
       ]
+    },
+    {
+      "id": "R024",
+      "type": "result",
+      "plan_id": "M024",
+      "scope": "pharma46",
+      "families": [
+        "parser",
+        "coverage",
+        "testing"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50430880984"
+      ],
+      "measurements": "Inspected two Innovent rendered receipts and one Samsung receipt. Local lxml adapter replay of scoped parsing, including superscript day ordinals, matched three headings, publication dates and body lengths. PR collection remains a separate measurement.",
+      "remaining": "PR fixtures and fresh live original verification required. Access errors and date-window completeness remain open."
     }
   ]
 }

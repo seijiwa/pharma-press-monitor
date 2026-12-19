@@ -102,7 +102,9 @@ def _row_listing(page_url,soup):
     path=urlparse(page_url).path
     spec=None
     strict_ir = False
-    if host=='investor.regeneron.com' and path.rstrip('/')=='/news/press-releases':
+    if host=='www.gsk.com' and path.rstrip('/')=='/en-gb/media/press-releases':
+        spec=('#latest-releases li.simple-listing__item','a.simple-listing__link[href]','a.simple-listing__link time[datetime]','a.simple-listing__link h2','mdy')
+    elif host=='investor.regeneron.com' and path.rstrip('/')=='/news/press-releases':
         spec=('div.pressReleaseItem','a[href*="/news-releases/news-release-details/"]','p.small','h2','mdy')
     elif host=='ir.revmed.com' and path.rstrip('/')=='/press-releases':
         spec=('div.single-release','.right-area a[href*="/news-releases/news-release-details/"]','.left-area .date','.left-area .title','mdy')
@@ -205,6 +207,7 @@ def _row_listing(page_url,soup):
         if strict_ir:
             loc=urlparse(url)
             prefix='/media/company-news/' if host=='samsungbiologics.com' else '/news-releases/news-release-details/'
+            if host=='www.gsk.com':prefix='/en-gb/media/press-releases/'
             if (loc.scheme!='https' or loc.hostname!=host or not loc.path.startswith(prefix)
                     or not loc.path[len(prefix):].strip('/') or url in result):
                 return []
@@ -387,8 +390,40 @@ def _issuer_header(url, soup, title):
             return title, None
     return title, day
 
+def _release_body(url, soup):
+    if re.fullmatch(r'https://en\.innoventbio\.com/InvestorsAndMedia/PressReleaseDetail\?key=\d+', url):
+        selectors = ('div.stp-title-out', 'div.published_at_new', 'div.stp-subtitle-out-html')
+        innovent = True
+    elif re.fullmatch(r'https://samsungbiologics\.com/media/company-news/[^/?#]+/?', url):
+        selectors = ('.press_release_view .board_top h1', '.press_release_view .board_top .board_date',
+                     '.press_release_view .board_cont_text .pc.fr-view')
+        innovent = False
+    else:
+        return None
+    nodes = [soup.select(selector) for selector in selectors]
+    invalid = {'url':url, 'title':'', 'published_date':None, 'body':'', 'body_confirmed':False}
+    if any(len(group) != 1 for group in nodes):
+        return invalid
+    if innovent and not all(group[0].parent is nodes[0][0].parent for group in nodes):
+        return invalid
+    title, stamp, body = (' '.join(group[0].get_text(' ', strip=True).split()) for group in nodes)
+    if innovent:
+        match = re.fullmatch(r'Published on:\s*([A-Za-z]+ \d{1,2})\s*(?:st|nd|rd|th)?\s*, (20\d{2})(?: Back)?',stamp)
+        day = parse_date(match[1]+', '+match[2]) if match else None
+    else:
+        day = parse_date(stamp) if len(DATE_RE.findall(stamp)) == 1 else None
+        lead = re.search(r'Incheon,\s*S\. Korea,\s*([A-Za-z]+ \d{1,2}, 20\d{2})',body[:500])
+        if not lead or day != parse_date(lead[1]):
+            return invalid
+    return {'url':url,'title':title[:500],'published_date':day,'body':body[:15000],
+            'body_confirmed':bool(day and len(body)>180 and len(title)>12)}
+
+
 def article_details(url,html):
     soup=BeautifulSoup(html,'html.parser')
+    scoped = _release_body(url, soup)
+    if scoped is not None:
+        return scoped
     title=(soup.find('meta',attrs={'property':'og:title'}) or {}).get('content')
     if not title:
         h=soup.find('h1')
