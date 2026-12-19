@@ -101,3 +101,45 @@ with patch.object(monitor,'collect_page',side_effect=RuntimeError('403')), \
     except RuntimeError as exc: assert '403' in str(exc)
     else: raise AssertionError('blocked index must not pass')
 print('PASS: scoped alternate indexes, distributor constraints, successor, challenge and RSS fallback')
+
+# Run 125: BMS subscription is not news, and Bayer need not name itself.
+bms = next(c for c in r if c['Company'] == monitor.BMS)
+alert_url = 'https://www.bms.com/media/press-releases/press-release-alerts-subscribe.html'
+real_url = 'https://news.bms.com/news/details/2026/Update-on-Phase-3-LIBREXIA-Stroke-Trial/default.aspx'
+assert not monitor.bms_release(alert_url)
+assert not monitor.bms_release(real_url.replace('news.bms.com', 'news.bms.com.invalid'))
+assert monitor.bms_release(real_url)
+alert = f'<a href="{alert_url}">Sign up for email alerts</a>'
+news = f'<a href="{real_url}">Update on Phase 3 LIBREXIA Stroke Trial</a>'
+assert not monitor.candidates(bms['Official/Source page'], alert)
+assert [x['url'] for x in monitor.candidates(bms['Official/Source page'], alert+news)] == [real_url]
+rss = '<rss><channel>' + ''.join(f'<item><title>Example release</title><link>{u}</link></item>'
+                                  for u in [alert_url, real_url]) + '</channel></rss>'
+with patch.object(monitor, 'collect_page', return_value=('page','requests',[article(alert_url,'Sign up for email alerts')])), \
+     patch.object(monitor, 'fetch_requests', return_value=(rss,'feed','requests')):
+    _, method, links = monitor.collect(bms)
+    assert method.startswith('official-rss') and [item['url'] for item in links] == [real_url]
+for slug, headline in [
+    ('court-grants-final-approval-to-roundup-class-settlement',
+     'Court grants final approval to Roundup™ class settlement'),
+    ('sevabertinib-approved-in-china-as-first-line-treatment-for-patients-with-her2-mutant-non-small-cell-lung-cancer',
+     'Sevabertinib approved in China as first-line treatment for patients with HER2-mutant non-small cell lung cancer')]:
+    href = '/media/en-us/' + slug + '/'
+    assert card('Bayer', href, headline)
+    assert not card('Bayer', href, 'Unrelated press release about another product')
+    assert not card('Bayer', 'https://other.invalid' + href, headline)
+lilly = next(c for c in r if c['Company']=='Eli Lilly')
+detail = 'https://investor.lilly.com/news-releases/news-release-details/lilly-presents-new-results'
+from unittest.mock import Mock
+response = Mock(status_code=200, text='<html></html>')
+with patch.object(monitor, 'collect', side_effect=RuntimeError('HTTP 403')), \
+     patch.object(monitor.requests, 'get', return_value=response), \
+     patch.object(monitor, 'candidates', return_value=[
+         article(detail, 'Lilly presents new results'), article(detail+'.pdf?x', 'Another non-article link'),
+         article(detail.replace('investor.lilly.com','other.invalid'), 'Wrong domain for the article')]):
+    result, failure = monitor.collect_with_preview(lilly)
+    assert result is None and failure['status']=='FAIL'
+    assert [item['url'] for item in failure['ir_preview']] == [detail]
+    response.status_code = 403
+    assert 'ir_preview' not in monitor.collect_with_preview(lilly)[1]
+print('PASS: BMS alert rejection and feed, two Bayer releases, IR isolation and denied preview')
