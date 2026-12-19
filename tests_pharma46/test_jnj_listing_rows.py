@@ -34,3 +34,15 @@ def test_jnj_category_in_title_is_not_release():
 def test_jnj_generic_category_adjacent_to_date_does_not_fallback():
     html='<main><article><time datetime="2026-12-01"></time><a href="'+URL+'/corporate">Corporate company press releases</a></article></main>'
     assert listing_entries(URL,html)==[]
+
+
+def test_financial_category_is_not_a_headline():
+    assert listing_entries(URL, card('financial', 'Financial press releases', 'December 8, 2026')) == []
+
+
+def test_budget_only_for_jnj_archive():
+    from pharma46.engine import original_budget
+    assert original_budget('JNJ', URL) == 30
+    assert original_budget('JNJ', URL + '/financial') == 15
+    assert original_budget('BMY', URL) == 15
+    assert original_budget('JNJ', 'https://example.org/media-center/press-releases') == 15

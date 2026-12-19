@@ -67,6 +67,36 @@ def _closest_date(anchor):
 
 # Site-scoped row selectors derived from captured official HTML in run 45913588099.
 # Never use dates mentioned in headlines or unrelated tabs as publication dates.
+def _sanofi_archive(page_url, soup):
+    releases = {}
+    for link in soup.select('a[href]'):
+        url = canonical(urljoin(page_url, link['href']))
+        loc = urlparse(url)
+        if loc.path.rstrip('/') == '/en/media-room/press-releases/library':
+            continue  # The archive index links to a separate document library.
+        if not loc.path.startswith('/en/media-room/press-releases/'):
+            continue
+        match = re.fullmatch(r'/en/media-room/press-releases/(20\d{2})/(20\d{2}-\d{2}-\d{2})-\d{2}-\d{2}-\d{2}-\d+/?', loc.path)
+        if not match or loc.hostname != 'www.sanofi.com' or loc.scheme != 'https':
+            return []
+        card = link
+        for _ in range(3):
+            card = card.parent
+            if card is None:
+                return []
+        titles = card.select('div.MuiTypography-h3')
+        dates = card.select('div.MuiTypography-body2')
+        if len(titles) != 1 or len(dates) != 1 or len(card.select('a[href]')) != 1:
+            return []
+        title = ' '.join(titles[0].get_text(' ', strip=True).split())
+        day = parse_date(dates[0].get_text(' ', strip=True))
+        if (day != match[2] or day[:4] != match[1] or len(title) < 16
+                or title.lower() == 'read the press release' or url in releases):
+            return []
+        releases[url] = {'url': url, 'title': title[:500], 'listing_date': day}
+    return list(releases.values())
+
+
 def _row_listing(page_url,soup):
     host=(urlparse(page_url).hostname or '').lower()
     path=urlparse(page_url).path
@@ -165,7 +195,7 @@ def _row_listing(page_url,soup):
             slug=release_path.removeprefix('/media-center/press-releases/')
             if (not release_path.startswith('/media-center/press-releases/')
                     or not slug or '/' in slug
-                    or slug in {'corporate','innovative-medicine','medical-technologies'}):
+                    or slug in {'corporate','financial','innovative-medicine','medical-technologies'}):
                 return []
         # Zealand's own archive directly links its published releases on
         # GlobeNewswire. Allow those links as listing evidence only; the
@@ -199,7 +229,11 @@ def listing_entries(page_url, html, preserve_order=False):
     soup=BeautifulSoup(html,'html.parser')
     for el in soup.select('header,footer,nav,[role="navigation"]'):
         el.decompose()
-    scoped=_row_listing(page_url,soup)
+    loc = urlparse(page_url)
+    if loc.hostname == 'www.sanofi.com' and loc.path.rstrip('/') == '/en/media-room/press-releases':
+        scoped = _sanofi_archive(page_url, soup)
+    else:
+        scoped = _row_listing(page_url,soup)
     if scoped is not None:
         return scoped if preserve_order else sorted(scoped,key=lambda x:(x['listing_date'],x['url']),reverse=True)
     entries={}
@@ -297,6 +331,44 @@ def page_has_unresolved_load_more(html,page_url=None,found_boundary=False):
             except (ValueError,TypeError):pass
     return present
 
+
+_USE_GENERIC_DATE = object()
+
+
+def _issuer_header(url, soup, title):
+    """Use only unique release fields on the observed original-page templates."""
+    loc = urlparse(url)
+    host, path = loc.hostname, loc.path
+    if host == 'www.pfizer.com' and path.startswith('/news/press-release/press-release-detail/'):
+        headings = soup.select('h1.article-title')
+        if len(headings) != 1:
+            return '', _USE_GENERIC_DATE
+        return headings[0].get_text(' ', strip=True), _USE_GENERIC_DATE
+    if host == 'news.bms.com' and path.startswith('/news/corporate-financial/'):
+        selector = 'span.module_date-text'
+    elif host == 'investors.hims.com' and path.startswith('/news/news-details/'):
+        selector = 'span.evergreen-news-date-text'
+    elif host == 'www.gsk.com' and path.startswith('/en-gb/media/press-releases/'):
+        selector = 'time.bts__date'
+    else:
+        return title, _USE_GENERIC_DATE
+    dates = soup.select(selector)
+    if len(dates) != 1:
+        return title, None
+    node = dates[0]
+    visible = node.get_text(' ', strip=True)
+    if not DATE_RE.fullmatch(visible):
+        return title, None
+    day = parse_date(visible)
+    if selector == 'time.bts__date':
+        try:
+            machine = datetime.strptime(node.get('datetime') or '', '%d/%m/%Y %H:%M:%S')
+        except ValueError:
+            return title, None
+        if machine.date().isoformat() != day:
+            return title, None
+    return title, day
+
 def article_details(url,html):
     soup=BeautifulSoup(html,'html.parser')
     title=(soup.find('meta',attrs={'property':'og:title'}) or {}).get('content')
@@ -325,11 +397,15 @@ def article_details(url,html):
                         if datev:break
                 if datev:break
             except (ValueError,TypeError):pass
+    title, header_date = _issuer_header(url, soup, title)
     for el in soup.select('nav,header,footer,script,style,aside'):
         el.decompose()
     main=soup.select_one('article') or soup.select_one('main') or soup.select_one('[class*=body]') or soup.body
     body=' '.join(main.get_text(' ',strip=True).split()) if main else ''
-    # This date fallback is deliberately article-only, not listing; require close to heading
-    if not datev:datev=parse_date(body[:750])
+    # A missing or ambiguous issuer date cannot be rescued by a date in the body.
+    if header_date is not _USE_GENERIC_DATE:
+        datev = header_date
+    elif not datev:
+        datev = parse_date(body[:750])
     return {'url':url,'title':str(title)[:500],'published_date':datev,'body':body[:15000],
             'body_confirmed':bool(datev and len(body)>180 and len(title)>12)}
