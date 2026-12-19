@@ -56,3 +56,20 @@ class WakeupTests(unittest.TestCase):
         def fake(path,**kw):
             return {"audit_date_jst":"2026-12-01","source_scope":"71"} if path.startswith("contents/") else {"total_count":0,"workflow_runs":[]}
         self.assertEqual(evaluate(NOW,fake),"dispatch-needed")
+
+    def test_opening_boundary(self):
+        e=copy.deepcopy(EVENT);now=NOW.replace(minute=10)
+        e["comment"]["created_at"]=now.isoformat()
+        self.assertEqual(authorization(e,now),"collect")
+        self.assertIsNone(authorization(e,now-timedelta(seconds=1)))
+
+    def test_exclusive_close(self):
+        e=copy.deepcopy(EVENT);now=NOW.replace(minute=29,second=59)
+        e["comment"]["created_at"]=now.isoformat()
+        self.assertEqual(authorization(e,now),"collect")
+        self.assertIsNone(authorization(e,now+timedelta(seconds=1)))
+
+    def test_comment_at_close(self):
+        e=copy.deepcopy(EVENT);now=NOW.replace(minute=30)
+        e["comment"]["created_at"]=now.isoformat()
+        self.assertIsNone(authorization(e,now))
