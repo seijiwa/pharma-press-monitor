@@ -2266,6 +2266,25 @@
         "run.py",
         "validate.py"
       ]
+    },
+    {
+      "id": "R027",
+      "type": "result",
+      "scope": "legacy71",
+      "families": [
+        "source_routes",
+        "parser",
+        "testing",
+        "persistence"
+      ],
+      "plan_id": "M027",
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50461252981",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/9a419b54c65a33941f449100865dcb8713965efd"
+      ],
+      "measurements": "Source incident: 60 OK / 4 RSS_ONLY / 7 FAIL, publication successful. Compiled both files. Offline test using lxml adapter and mocked transport passed issuer URL and heading selection, unsupported host, mismatched distributor, challenge rejection, RSS fallback, successor filtering, blocked pages. Temporary state test with feed/site writers disabled detected the item on return once and retained state across failure. No live collection credited.",
+      "remaining": "Production dependency validation and direct access from hosted runners pending. A challenge remains a failure. The gate still requires 71 direct OK statuses. No mail or coverage credit."
     }
   ]
 }
