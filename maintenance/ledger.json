@@ -1559,6 +1559,126 @@
       ],
       "measurements": "Retained HTML via lxml: 20 unique Sanofi rows with one visible title, date and link each. All 20 dates matched permalink. All 4 in-scope original titles matched via unmodified title_matches.",
       "remaining": "PR and production collection results independent. No credit before direct validation."
+    },
+    {
+      "id": "M015",
+      "type": "plan",
+      "scope": "pharma46",
+      "families": [
+        "delivery",
+        "schedule",
+        "testing"
+      ],
+      "base_ledger": "94e33239a0211c9519fafc1bc96f3a6ebfcceda7",
+      "reviewed": [
+        "H001",
+        "H002",
+        "H003",
+        "H004",
+        "H005",
+        "H006",
+        "H007",
+        "I001",
+        "I002",
+        "I003",
+        "M001",
+        "R001",
+        "M002",
+        "R002",
+        "M003",
+        "M004",
+        "R003",
+        "R004",
+        "M005",
+        "R005",
+        "M007",
+        "R007",
+        "M008",
+        "R008",
+        "M009",
+        "R009",
+        "M010",
+        "R010",
+        "M011",
+        "R011",
+        "M012",
+        "R012",
+        "M013",
+        "M019",
+        "R019",
+        "M020",
+        "R020",
+        "M021",
+        "R021"
+      ],
+      "fingerprints": [
+        {
+          "company": "repository",
+          "route": "daily-report-handoff",
+          "failure": "chatgpt-ended-before-send",
+          "environment": "github-and-chatgpt",
+          "mechanism": "owner-comment-deterministic-smtp-fallback"
+        }
+      ],
+      "comparisons": {
+        "M013": "M013 pre-renders evidence and changes the model instructions. This adds a separate narrowly authorized owner comment event that executes deterministic existing SMTP code without the model assembling or sending email. Issue 32 remains strictly collection-only; issue 48 is delivery-only. Both senders retain the shared atomic date reservation."
+      },
+      "new_evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46773423817",
+        "https://github.com/seijiwa/pharma-press-monitor/blob/f7644c555d94e5d9297f859711b7023f2766c113/.github/workflows/pharma46-deadline.yml"
+      ],
+      "prior_failure": "Dec 1/2: no Gmail receipt, no reservation or acceptance despite timely independently persisted audit; the fallback task ended without invoking Gmail send. Existing GitHub sender is schedule-only and its 05:10–05:19 window cannot serve the 05:21 fallback. M010 proved independent collection event routing but explicitly forbids mail. M013 report improvement alone cannot guarantee action completion.",
+      "new_mechanism": "Separate issue 48 exact owner-only date command, time validation 05:20–05:45 JST (exclusive upper bound), fresh comment, current main checkout, guarded opt-in variables, same existing deadline report and SMTP code with explicit fallback window. Probe is read-only and can run outside the send window. Before real send check Sent and both reservation/acceptance existence, atomically create existing shared reservation, then recheck Sent and time; never overwrite or retry ambiguous outcomes. No production reservation or SMTP in tests or probe. No changes to issue 32, 71 sender, ordinary schedule window or existing fallback until protected deployment is verified.",
+      "target": "One deterministic delivery request instead of model-generated email body; report fixed 46 rows and explicit continuity gaps, preserve originals and all existing dedupe controls.",
+      "acceptance": "Authorization and time boundary tests, mocked SMTP/no-send tests including collisions and ambiguity, read-only probe, existing fixture tests, protected PR review. Actual one-per-day Gmail receipt before 05:30, no duplicates; three complete separate mornings before closure.",
+      "cost": "No paid service or new recurring paid infrastructure. No 71 changes or out-of-window sends.",
+      "files": [
+        ".github/workflows/pharma46-delivery-request.yml",
+        "pharma46/delivery_request.py",
+        "pharma46/delivery.py",
+        "tests_pharma46/test_delivery_request.py"
+      ]
+    },
+    {
+      "id": "R013",
+      "type": "result",
+      "plan_id": "M013",
+      "scope": "pharma46",
+      "families": [
+        "delivery",
+        "schedule",
+        "coverage",
+        "testing"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/pull/45",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46772949037",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46772948914",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/f7644c555d94e5d9297f859711b7023f2766c113",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46772948914/artifacts/15551869438"
+      ],
+      "measurements": "43 maintenance and 40 collector tests passed. PR collection verified 31/46, 15 unconfirmed, four retained originals; no mail requested. Downloaded artifact confirmed 46 distinct rows in exact order, 13 columns per row and report length 20,538 characters, with comparison dates and evidence. Protected merge succeeded. Existing 46 task update readback confirmed action-first rule and unchanged 04:21/05:21 schedule. Gmail search showed no Dec 1/2 daily email; both dates lack reservation and acceptance. Dec 2 task completed at 05:20:21 without sending. Gmail search identified 9 distinct historical days with 46-unconfirmed provisional mail (Nov 17–21, 23, 24, 29, 30); with Dec 1/2 at least 11 observed failed days, not exhaustive.",
+      "remaining": "No morning receipt after this change yet. Source access failure and missing prior continuity remain open. I002/I003 not closed. No 71 or sender-window change, no additional paid service."
+    },
+    {
+      "id": "R015",
+      "type": "result",
+      "scope": "pharma46",
+      "plan_id": "M015",
+      "families": [
+        "delivery",
+        "schedule",
+        "testing"
+      ],
+      "status": "partial",
+      "measurements": "Dec 19 early independent collection: 18/46, 15 unique originals. Replayed PR delivery_request and delivery with a mocked sender on nine clock values, 05:19 and 05:45 rejected, seven allowed within 05:20–05:44 JST. All 10 delivery tests passed in an isolated harness with collection imports omitted. Existing PR CI passed 54 fixture tests. Both scheduled jobs deferred after 08:39 JST using the later audit. No email or reservation in replay.",
+      "remaining": "Exact revision approval, actual morning transport and recipient receipt unverified. Keep I002 open.",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50370602241",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50412587652",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/46775445593"
+      ]
     }
   ]
 }

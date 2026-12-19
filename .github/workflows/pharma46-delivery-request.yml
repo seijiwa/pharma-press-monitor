@@ -1,0 +1,42 @@
+name: Pharma46 independent delivery request
+on:
+  issue_comment:
+    types: [created]
+permissions:
+  contents: read
+concurrency:
+  group: pharma46-deadline-send
+  cancel-in-progress: false
+jobs:
+  delivery:
+    if: >-
+      github.repository == 'seijiwa/pharma-press-monitor' &&
+      github.event.issue.number == 48 &&
+      !github.event.issue.pull_request &&
+      github.event.comment.user.login == 'seijiwa' &&
+      github.event.comment.author_association == 'OWNER' &&
+      vars.PHARMA46_DEADLINE_DELIVERY != 'false' &&
+      vars.PHARMA_ENABLE_DELIVERY != 'false' &&
+      (startsWith(github.event.comment.body, '/pharma46-deliver ') ||
+       startsWith(github.event.comment.body, '/pharma46-delivery-probe '))
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-pharma46.txt
+      - name: Validate request and run deterministic delivery
+        env:
+          PHARMA46_REQUEST_ENABLED: 'true'
+          GH_TOKEN: ${{ github.token }}
+          MAIL_USER: ${{ secrets.PHARMA_MAIL_USER || secrets.PHARMA71_GMAIL_USER }}
+          MAIL_APP_PASSWORD: ${{ secrets.PHARMA_MAIL_APP_PASSWORD || secrets.PHARMA71_GMAIL_APP_PASSWORD }}
+          MAIL_TO: ${{ vars.PHARMA_REPORT_TO || secrets.PHARMA_MAIL_USER || secrets.PHARMA71_GMAIL_USER }}
+        run: python -m pharma46.delivery_request
