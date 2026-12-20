@@ -2783,6 +2783,26 @@
       ],
       "measurements": "83 tests passed before scope repair, 42/46 reported including an editorial false positive. 87 referenced snapshots checked. Replay of 50572937606 shows 11 distinct unresolved URLs once each. Nine focused offline tests passed including rejection of mixed homepage items and one-time editorial baseline recovery.",
       "remaining": "Verify new scope against PR evidence. No retrospective credit for recovered access. Blocked and capped archives remain unresolved."
+    },
+    {
+      "id": "R031-live",
+      "type": "result",
+      "plan_id": "M031",
+      "scope": "pharma46",
+      "families": [
+        "coverage",
+        "source_routes",
+        "testing"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50577700920",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50577840509",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50577840527",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50577993946"
+      ],
+      "measurements": "Initial test failure (retired Lilly route and generic adapter scope) corrected. Final PR passed 85 tests, 46 attempts, 32 periods, QA 0. Verified archive 17346426389 with 57 snapshots. 16 distinct unresolved links surfaced once (LLY 5, ZEAL 4, Kelun 7). SEC supplemental stopped at first refusal. Main 50577993946 passed 85 tests. Archive 17346770940 verified including all 57 referenced snapshots. 46 attempts, 32 verified, 0 originals in the comparison windows, 0 QA errors. Same 16 unresolved URLs each once. No email requested.",
+      "remaining": "Incomplete gate correctly failed. Original 13 unresolved plus Lilly after excluding the editorial source. Ten US issuers and Lonza have requests denied, Lilly and Zealand originals blocked, Kelun redirected to CAPTCHA. Variable reachability is not a durable fix. No scheduled delivery credit."
     }
   ]
 }
