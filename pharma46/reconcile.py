@@ -7,8 +7,8 @@ from urllib.parse import urlsplit, unquote_plus
 import requests
 from .fetch import UA
 
-US = frozenset('BIIB REGN VRTX KURA SUPN HRMY ERAS CGEM GPCR DNLI'.split())
-INDEX = 'https://www.sec.gov/files/company_tickers.json'
+# SEC registrant IDs. Verify both CIK and current ticker in every response.
+US = {"BIIB":875045,"REGN":872589,"VRTX":875320,"KURA":1422143,"SUPN":1625297,"HRMY":1802665,"ERAS":1761918,"CGEM":1789972,"GPCR":1888886,"DNLI":1714899}
 
 
 def identity(url):
@@ -76,23 +76,16 @@ def observe_sec(entries, now, get=requests.get, budget=25):
             raise ValueError('HTTP_'+str(r.status_code))
         return r.json(), hashlib.sha256(r.content).hexdigest()
     halt = None
-    try:
-        directory, digest = read(INDEX)
-        if not isinstance(directory, dict):
-            raise ValueError
-    except Exception as exc:
-        halt = 'directory:' + type(exc).__name__ + (str(exc) if isinstance(exc, PermissionError) else '')
     for e in targets:
-        attempt = dict(method='SEC_SUPPLEMENT', coverage_credit=False, url=INDEX, filings=[])
+        ticker = e['ticker']
+        cik = US[ticker]
+        url = f'https://data.sec.gov/submissions/CIK{cik:010d}.json'
+        attempt = dict(method='SEC_SUPPLEMENT', coverage_credit=False, url=url, filings=[])
         e['alternative_attempts'].append(attempt)
         if halt:
             attempt['error'] = halt
             continue
         try:
-            ticker = e['ticker']
-            cik, = {int(row['cik_str']) for row in directory.values() if row['ticker'] == ticker}
-            url = f'https://data.sec.gov/submissions/CIK{cik:010d}.json'
-            attempt.update(url=url, directory_sha256=digest)
             payload, source_hash = read(url)
             start = datetime.fromisoformat(e['comparison_period']['start_jst'])
             attempt.update(source_sha256=source_hash, filings=filings(payload, ticker, cik, start, now))
