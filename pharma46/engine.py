@@ -107,6 +107,30 @@ def repair_press_history(state,now):
     st['pending_baseline_jst']=min(starts).isoformat()
 
 
+def corporate_check(page,html,host,rows,floor):
+    """Independent issuer cards. An undated link must never disappear into a no-news verdict."""
+    from bs4 import BeautifulSoup
+    from urllib.parse import urljoin
+    soup=BeautifulSoup(html,'html.parser')
+    for node in soup.select('header,footer,nav,[role="navigation"]'):
+        node.decompose()
+    links=set()
+    for anchor in soup.select('a[href]'):
+        target=urljoin(page,anchor['href'].strip()).split('#')[0]
+        loc=urlparse(target)
+        if '/news-release-details/' not in loc.path:
+            continue
+        if loc.scheme!='https' or loc.netloc!=host or not re.fullmatch(
+                '/news-releases/news-release-details/[^/]+/?',loc.path):
+            return 'UNEXPECTED_IR_LINK'
+        links.add(target)
+    if len(links)<2 or links!={r['url'] for r in rows}:
+        return 'INCOMPLETE_DATED_IR_CARDS'
+    if not floor or not any(r['url']==floor.get('url') and r['listing_date']==floor.get('date') for r in rows):
+        return 'MISSING_EXACT_IR_ANCHOR'
+    return None
+
+
 def scan_index(fetcher,company,index_url,baseline,run_dt,evidence_dir,max_pages=12,max_primary=15):
     """Try one official listing. Complete only on a chain of dated pages reaching baseline."""
     queue=[index_url];seen=set();receipts=[];all_entries={};earliest=None
@@ -147,6 +171,16 @@ def scan_index(fetcher,company,index_url,baseline,run_dt,evidence_dir,max_pages=
                         ordered_items=listing_entries(br.final_url,br.html,preserve_order=True)
                 except Exception as e:
                     failures.append({'url':url,'failure':'CHROMIUM_RETRY_FAILED','detail':str(e)[:120]})
+            if index_url==company.get('corporate_press_index'):
+                issue=corporate_check(res.final_url,res.html,company['corporate_press_host'],ordered_items,floor)
+                if issue:
+                    failures.append({'url':url,'failure':issue})
+                if issue=='UNEXPECTED_IR_LINK':
+                    break
+                # Preserve only issuer detail links for original checking even if coverage failed.
+                items=[i for i in items if urlparse(i['url']).netloc==company['corporate_press_host']
+                       and '/news-release-details/' in urlparse(i['url']).path]
+                ordered_items=[i for i in ordered_items if i in items]
             if not press_scope(company['ticker'],res.final_url,items):
                 failures.append({'url':url,'failure':'NON_RELEASE_LISTING'})
                 break

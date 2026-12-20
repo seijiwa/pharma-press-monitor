@@ -115,3 +115,28 @@ def test_editorial_recovery_once():
     st['last_verified_success_jst']=NOW.isoformat()
     repair_press_history(state,NOW)
     assert st['last_verified_success_jst']==NOW.isoformat()
+
+
+def test_corporate_issuer_cards():
+    import json
+    from pathlib import Path
+    from pharma46.engine import corporate_check
+    from pharma46.extract import listing_entries
+    companies=json.loads(Path('pharma46/sources.json').read_text())['companies']
+    routes={c['ticker']:c for c in companies if c.get('corporate_press_index')}
+    assert set(routes)=={'BIIB','KURA','HRMY','CGEM','ERAS'}
+    for c in routes.values():
+        page=c['corporate_press_index']
+        assert page==c['official_indexes'][-1] and len(c['official_indexes'])<=3
+        host=c['corporate_press_host']
+        root='https://'+host+'/news-releases/news-release-details/'
+        html=''.join(f'<article><time datetime="2026-12-{d}">December {d}, 2026</time>'
+                     f'<a href="{root}{d}">Company announces clinical trial results {d}</a></article>'
+                     for d in [18,16])
+        rows=listing_entries(page,html,preserve_order=True)
+        floor=dict(url=root+'16',date='2026-12-16')
+        assert corporate_check(page,html,host,rows,floor) is None
+        assert corporate_check(page,html,host,rows,dict(floor,date='2026-12-15'))
+        assert corporate_check(page,html,host,rows,None)
+        assert corporate_check(page,html+f'<a href="{root}19">New</a>',host,rows,floor)
+        assert corporate_check(page,html.replace(host,'unrelated.example'),host,rows,floor)
