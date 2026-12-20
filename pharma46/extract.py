@@ -97,6 +97,37 @@ def _sanofi_archive(page_url, soup):
     return list(releases.values())
 
 
+def zealand_wire(url, published, title):
+    """Only dated issuer links on the dedicated archive, never generic wire results."""
+    match = re.fullmatch(
+        r'https://www\.globenewswire\.com/news-release/(20\d\d/\d\d/\d\d)/\d+/0/en/'
+        r'([a-z0-9-]+)\.html', url)
+    return bool(match and match[1].replace('/', '-') == published
+                and re.search(r'(?:^|-)zealand-pharma(?:-|$)', match[2])
+                and re.search(r'\bZealand\s+Pharma\b', title, re.I))
+
+
+def _novo_detail(url, soup):
+    root = soup.select('.investornews-wrapper')
+    empty = dict(url=url, title='', published_date=None, body='', body_confirmed=False)
+    if len(root) != 1:
+        return empty
+    def field(selector):
+        nodes = root[0].select(selector)
+        return ' '.join(nodes[0].get_text(' ', strip=True).split()) if len(nodes) == 1 else ''
+    title = field('h2#sectionHeading')
+    stamp = field('p#news_date')
+    if not stamp or stamp != field('p#news_time'):
+        return empty
+    try:
+        published = datetime.strptime(stamp, '%Y-%m-%dT%H:%M:%SZ').date().isoformat()
+    except ValueError:
+        return empty
+    body = field('.news-content section')
+    return dict(url=url, title=title[:500], published_date=published, body=body[:15000],
+                body_confirmed=len(title) > 12 and len(body) > 180)
+
+
 def _row_listing(page_url,soup):
     host=(urlparse(page_url).hostname or '').lower()
     path=urlparse(page_url).path
@@ -194,7 +225,7 @@ def _row_listing(page_url,soup):
         return None if soup.select('main article time[datetime]') else []
     result={}
     for row in nodes:
-        if strict_ir and any(len(row.select(sel)) != 1 for sel in (anchor_sel,date_sel,title_sel)):
+        if (strict_ir or host == "www.zealandpharma.com") and any(len(row.select(sel)) != 1 for sel in (anchor_sel,date_sel,title_sel)):
             return []
         a=row.select_one(anchor_sel) if anchor_sel else row
         dn=row.select_one(date_sel)
@@ -220,12 +251,7 @@ def _row_listing(page_url,soup):
                     or not slug or '/' in slug
                     or slug in {'corporate','financial','innovative-medicine','medical-technologies'}):
                 return []
-        # Zealand's own archive directly links its published releases on
-        # GlobeNewswire. Allow those links as listing evidence only; the
-        # independent original-body verifier still enforces its host check.
-        external_zealand=(host=='www.zealandpharma.com' and
-            urlparse(url).hostname=='www.globenewswire.com' and
-            re.match(r'^/news-release/20\d{2}/\d{2}/\d{2}/\d+/0/en/zealand-pharma[-.].+',urlparse(url).path,re.I))
+        external_zealand = host == 'www.zealandpharma.com' and path.rstrip('/') == '/news-media' and not host_matches(page_url, url)
         if (not host_matches(page_url,url) and not external_zealand) or url==canonical(page_url):return []
         date_text=dn.get('datetime') or dn.get_text(' ',strip=True)
         # Only this dedicated date field can supply the two-digit or spaced year.
@@ -243,6 +269,7 @@ def _row_listing(page_url,soup):
         if host=='www.alkermes.com':
             title=title.removeprefix(' '.join(dn.get_text(' ',strip=True).split())).strip()
         if not published or not title:return []
+        if external_zealand and not zealand_wire(url, published, title):return []
         if url in result and result[url]['listing_date']!=published:
             return []  # inconsistent duplicated row is not coverage evidence
         result.setdefault(url,{'url':url,'title':title[:500],'listing_date':published})
@@ -455,6 +482,8 @@ def _release_body(url, soup):
 
 def article_details(url,html):
     soup=BeautifulSoup(html,'html.parser')
+    if re.fullmatch(r'https://www\.novonordisk\.com/news-and-media/news-and-ir-materials/news-details\.html\?id=\d+', url):
+        return _novo_detail(url, soup)
     scoped = _release_body(url, soup)
     if scoped is not None:
         return scoped
@@ -492,7 +521,8 @@ def article_details(url,html):
     # A missing or ambiguous issuer date cannot be rescued by a date in the body.
     if header_date is not _USE_GENERIC_DATE:
         datev = header_date
-    elif not datev:
+    elif not datev and not (urlparse(url).hostname == 'www.globenewswire.com'
+                            and 'zealand-pharma' in urlparse(url).path.lower()):
         datev = parse_date(body[:750])
     return {'url':url,'title':str(title)[:500],'published_date':datev,'body':body[:15000],
             'body_confirmed':bool(datev and len(body)>180 and len(title)>12)}

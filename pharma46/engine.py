@@ -10,7 +10,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 from concurrent.futures import ThreadPoolExecutor,as_completed
 from .fetch import LiveFetcher,FetchError,store_snapshot,JST
-from .extract import listing_entries,next_page_urls,page_has_unresolved_load_more,article_details,host_matches
+from .extract import listing_entries,next_page_urls,page_has_unresolved_load_more,article_details,host_matches,zealand_wire
 LOG=logging.getLogger(__name__)
 BATCHES={'A':['LLY','ABBV','AMGN','BIIB','BMY','GILD','JNJ','MRK','PFE','REGN','AZN','GSK','NOVN','NOVOB','ROP','SAN'],
          'B':['GALD','LONN','VRTX','JAZZ','ALKS','SRPT','VKTX','VERA','CAPR','KURA','SMMT','ZEAL','SUPN','ALMS','HRMY'],
@@ -51,6 +51,20 @@ def title_matches(listing_title,article_title):
 
 def innovent_detail(url):
     return bool(re.fullmatch(r'https://en\.innoventbio\.com/InvestorsAndMedia/PressReleaseDetail\?key=[0-9]+',url))
+
+
+def zealand_original(index_url, item, article, details, run_dt):
+    # The archive itself must name this specific release. No redirects,
+    # approximate titles, inferred dates from body copy or stale responses.
+    def normalize(value):
+        return re.sub(r'[^a-z0-9]', '', value.lower())
+    return (index_url == 'https://www.zealandpharma.com/news-media/'
+            and zealand_wire(item['url'], item['listing_date'], item['title'])
+            and article.final_url == item['url'] and article.http_status == 200
+            and not suspect_cache(article, run_dt)
+            and details['published_date'] == item['listing_date']
+            and normalize(details['title']) == normalize(item['title'])
+            and re.search(r'\bZealand\s+Pharma\b', details['body'], re.I) is not None)
 
 
 def scan_index(fetcher,company,index_url,baseline,run_dt,evidence_dir,max_pages=12,max_primary=15):
@@ -164,7 +178,10 @@ def scan_index(fetcher,company,index_url,baseline,run_dt,evidence_dir,max_pages=
                 primary_receipts.append(pr)
                 details=article_details(article.final_url,article.html)
             # Exact official URL origin is part of evidence. Date must be present in original.
-            verified=bool(details['body_confirmed'] and host_matches(index_url,article.final_url) and
+            origin_ok = host_matches(index_url, article.final_url)
+            if company['ticker'] == 'ZEAL' and not host_matches(index_url, item['url']):
+                origin_ok = zealand_original(index_url, item, article, details, run_dt)
+            verified=bool(details['body_confirmed'] and origin_ok and
                           title_matches(item['title'],details['title']) and
                           abs((date.fromisoformat(item['listing_date'])-date.fromisoformat(details['published_date'])).days)<=2)
             new_originals.append({'ticker':company['ticker'],'name':company['name'],

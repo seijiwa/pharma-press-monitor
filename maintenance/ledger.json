@@ -2413,6 +2413,143 @@
       ],
       "measurements": "Main 75e1753. All production fixtures including BMS and both Bayer patterns passed. 53 OK + 2 RSS_ONLY + 16 FAIL. BMS RSS 2057 links incl. LIBREXIA, no subscription sample. All six IR preview reads returned HTTP 403. 71 rows and 72 XML files validated. Save and Pages succeeded.",
       "remaining": "Bayer live access denied. No live secondary IR recovery. No improvement in total yield versus 58 non-fail in run 125 (including one false positive). Do not repeat same-host fallback expansion without new evidence. I001 remains open."
+    },
+    {
+      "id": "M029",
+      "type": "plan",
+      "scope": "pharma46",
+      "families": [
+        "parser",
+        "coverage",
+        "testing"
+      ],
+      "base_ledger": "bcfca3dbed29bf91909a797208889c0424ce18d4",
+      "reviewed": [
+        "H001",
+        "H002",
+        "H003",
+        "H004",
+        "H005",
+        "H006",
+        "H007",
+        "I001",
+        "I002",
+        "I003",
+        "M001",
+        "R001",
+        "M002",
+        "R002",
+        "M003",
+        "M004",
+        "R003",
+        "R004",
+        "M005",
+        "R005",
+        "M007",
+        "R007",
+        "M008",
+        "R008",
+        "M009",
+        "R009",
+        "M010",
+        "R010",
+        "M011",
+        "R011",
+        "M012",
+        "R012",
+        "M013",
+        "M019",
+        "R019",
+        "M020",
+        "R020",
+        "M021",
+        "R021",
+        "M015",
+        "R013",
+        "R015",
+        "M022",
+        "R022",
+        "M023",
+        "R023",
+        "M024",
+        "R024",
+        "M025",
+        "M026",
+        "R025",
+        "R026",
+        "M027",
+        "R027",
+        "M028",
+        "R028",
+        "R028-live"
+      ],
+      "fingerprints": [
+        {
+          "company": "novob",
+          "route": "issuer-api-detail",
+          "failure": "generic-news-details-title",
+          "environment": "github-hosted",
+          "mechanism": "section-heading-and-paired-utc-metadata"
+        },
+        {
+          "company": "zeal",
+          "route": "issuer-news-media",
+          "failure": "issuer-token-not-first",
+          "environment": "github-hosted",
+          "mechanism": "date-and-issuer-bound-card-and-exact-wire-original"
+        }
+      ],
+      "comparisons": {},
+      "new_evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50543014363"
+      ],
+      "prior_failure": "API returned 50 dated Novo rows but detail checks failed. First two Zealand cards invalidated all 12 rows. Unrelated 403 failures remain unverified.",
+      "new_mechanism": "Read scoped original headings, date fields and release body. Validate issuer-linked wire URLs against dated card identity and require exact final URL, fresh evidence, publication date and matching original. Do not relax generic domain checks. M019: Different DOM: Novo h1 is a category. Require sectionHeading and matching UTC fields. M022: Zealand issuer appears inside two corporate action slugs. Constrain wire path, date and title, never grant archive-only credit. M028: No same-host retries or changes to 71 sources.",
+      "target": "Recover 9 Novo detail matches and 12 Zealand first-page rows on archived data; do not count them as new coverage.",
+      "acceptance": "Replay archive 17331519734, negative tests on issuer/date/URL mismatches, CI and independent daily validation before operational credit.",
+      "cost": "No new infrastructure, schedules, mail or paid services.",
+      "files": [
+        "pharma46/extract.py",
+        "pharma46/engine.py",
+        "tests_pharma46/test_issuer_evidence.py"
+      ]
+    },
+    {
+      "id": "R029",
+      "type": "result",
+      "plan_id": "M029",
+      "scope": "pharma46",
+      "families": [
+        "parser",
+        "coverage",
+        "testing"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50543014363",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/1534f8917bfe45493c74bf80aef4c5f7f9465eb6"
+      ],
+      "measurements": "Verified archive 17331519734 SHA256 and replayed selected retained HTML using an lxml adapter. All 9 Novo detail titles and dates matched distinct API entries and 12 Zealand rows extracted on first page. Three scoped test functions passed via adapter, including wrong date, domain, redirect and stale response. Python syntax checks passed. No additional collection, reservation or email.",
+      "remaining": "Full BeautifulSoup CI and direct live validation pending. No retrospective coverage credit. Wire access and original identity unproven. Separate group of HTTP 403s unresolved."
+    },
+    {
+      "id": "R029-live",
+      "type": "result",
+      "plan_id": "M029",
+      "scope": "pharma46",
+      "families": [
+        "parser",
+        "coverage",
+        "testing"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50572513007",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50572512938",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50572598330"
+      ],
+      "measurements": "PR 142 initial live run, 76 tests passed. Verified artifact 17344540041 digest and 64 distinct referenced snapshots. Direct 46, period 32, original URLs 9, QA 0. NOVOB API coverage confirmed with 9/9 original matches. ZEAL 12 dated rows, all 4 current wire originals returned HTTP 403 and were excluded. No email requested. Initial ledger validation rejected uppercase issuer slugs. Corrected plan metadata passed the gate at 212c5a6.",
+      "remaining": "Overall period gate failed, 14 unconfirmed including ZEAL and IMNM. Do not count the PR as a scheduled audit or mail. Main collection and morning receipt remain separate checks."
     }
   ]
 }
