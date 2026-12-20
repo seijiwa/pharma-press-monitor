@@ -93,6 +93,23 @@ def coverage_check(ticker,data,rows,start,end,now,response_date,age,known_floor=
     except (KeyError,ValueError,TypeError,OverflowError,AttributeError):
         return 'API_INVALID_SCHEMA_OR_METADATA'
 
+def shell_resolved(entry, rows):
+    """An undated HTML shell is not a contradictory dated list. Demand exact API proof."""
+    scans = entry.get('index_attempts', [])
+    if entry.get('ticker') != 'NOVOB' or entry.get('stale_cache_status') != 'STALE_CACHE' or len(scans) != 1:
+        return False
+    scan = scans[0]
+    gaps = scan.get('stale_cache', [])
+    if scan.get('dated_entries_count') != 0 or not gaps or not scan.get('page_receipts'):
+        return False
+    if any(err.get('failure') != 'NO_DATED_ARTICLE_LISTING' for err in scan.get('errors', [])):
+        return False
+    return all(g.get('reason') == 'KNOWN_VERIFIED_ORIGINAL_NOT_IN_LISTING'
+               and g.get('floor_url') and g.get('floor_date')
+               and any(r['url'] == g['floor_url'] and r['listing_date'] == g['floor_date'] for r in rows)
+               for g in gaps)
+
+
 def supplement(entry,now,evidence_dir,state=None):
     if entry['ticker'] not in ('NOVOB','207940 KS') or entry['status']!='未確認':return
     ticker=entry['ticker']
@@ -143,7 +160,11 @@ def supplement(entry,now,evidence_dir,state=None):
         if entry.get('latest_publication_date'):
             floor=max(floor or '',entry['latest_publication_date'])
         problem=coverage_check(ticker,data,rows,start,end,now,r.headers.get('Date'),r.headers.get('Age'),floor)
-        if entry.get('stale_cache_status'):problem='CONFLICTING_LISTING_STALE_EVIDENCE'
+        if entry.get('stale_cache_status'):
+            if not problem and shell_resolved(entry, rows):
+                attempt['shell_floor_matched'] = True
+            else:
+                problem='CONFLICTING_LISTING_STALE_EVIDENCE'
         if len(recent)>15 or any(x['url'] not in existing for x in recent):problem='API_PRIMARY_ORIGINALS_INCOMPLETE'
         attempt['coverage_reason']=problem or 'API_ORDERED_PAGE_REACHES_BASELINE'
         if problem is None:
