@@ -115,17 +115,18 @@ def supplement(entry,now,evidence_dir,state=None):
         attempt.update(record_count=count,record_keys=keys,dated_candidate_count=sum(bool(x['listing_date']) for x in rows))
         attempt['candidate_releases']=rows[:50]
         start=entry['comparison_period']['start_jst'][:10]
-        end=(now+timedelta(days=1)).date().isoformat()
+        end=now.date().isoformat()
         fetcher=LiveFetcher()
         existing={x['url'] for x in entry['primary_releases'] if x.get('original_confirmed')}
         recent=[x for x in rows if x['listing_date'] and start<=x['listing_date']<=end]
+        attempt['in_window_candidates'] = recent
         for item in recent[:15]:
             if item['url'] in existing:continue
             try:
                 article=fetcher.get(item['url'])
                 receipt=fetch_receipt(article,store_snapshot(evidence_dir,ticker,article))
                 details=article_details(article.final_url,article.html)
-                ok=(details['body_confirmed'] and host_matches(item['url'],article.final_url) and
+                ok=(article.http_status == 200 and details['body_confirmed'] and host_matches(item['url'],article.final_url) and
                     title_matches(item['title'],details['title']) and details['published_date']==item['listing_date']
                     and not suspect_cache(article,now))
                 if ok:
