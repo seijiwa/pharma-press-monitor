@@ -2765,6 +2765,24 @@
         "pharma46/engine.py",
         "tests_pharma46/test_reconcile.py"
       ]
+    },
+    {
+      "id": "R031",
+      "type": "result",
+      "plan_id": "M031",
+      "scope": "pharma46",
+      "families": [
+        "coverage",
+        "source_routes",
+        "testing"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50577188671",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50572937606"
+      ],
+      "measurements": "83 tests passed before scope repair, 42/46 reported including an editorial false positive. 87 referenced snapshots checked. Replay of 50572937606 shows 11 distinct unresolved URLs once each. Nine focused offline tests passed including rejection of mixed homepage items and one-time editorial baseline recovery.",
+      "remaining": "Verify new scope against PR evidence. No retrospective credit for recovered access. Blocked and capped archives remain unresolved."
     }
   ]
 }
