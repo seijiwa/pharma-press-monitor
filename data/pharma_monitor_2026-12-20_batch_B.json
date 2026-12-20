@@ -30,13 +30,13 @@
         "https://www.galderma.com/newsroom"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-20T11:57:23.169638+09:00",
-      "attempt_end_jst": "2026-12-20T11:57:23.649550+09:00",
-      "tool_evidence_ref": "aeb05201bc0907d6dddf9e27a0cda7232cb4c677706a41abb2513f83c3f377b1",
-      "previous_success_jst": "2026-12-20T06:39:37.067888+09:00",
+      "attempt_start_jst": "2026-12-20T12:55:22.802481+09:00",
+      "attempt_end_jst": "2026-12-20T12:55:23.366222+09:00",
+      "tool_evidence_ref": "fa90366301b94690058a1d18d01f715e80b6c374819782d9db3447b80e58ea88",
+      "previous_success_jst": "2026-12-20T11:57:09.361682+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-20T06:39:37.067888+09:00",
-        "end_jst": "2026-12-20T11:57:09.361682+09:00",
+        "start_jst": "2026-12-20T11:57:09.361682+09:00",
+        "end_jst": "2026-12-20T12:55:06.695843+09:00",
         "type": "last_success"
       },
       "status": "なし",
@@ -49,7 +49,7 @@
       "pagination_complete": true,
       "alternative_attempts": [],
       "primary_releases": [],
-      "new_success_jst": "2026-12-20T11:57:09.361682+09:00",
+      "new_success_jst": "2026-12-20T12:55:06.695843+09:00",
       "stale_cache_status": null,
       "source_classification": "PERIOD_VERIFIED",
       "index_attempts": [
@@ -62,12 +62,12 @@
               "final_url": "https://www.galderma.com/newsroom",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-20T11:57:23.591451+09:00",
-              "sha256": "aeb05201bc0907d6dddf9e27a0cda7232cb4c677706a41abb2513f83c3f377b1",
-              "response_date": "2026-12-20T02:57:23+00:00",
+              "fetched_jst": "2026-12-20T12:55:23.268522+09:00",
+              "sha256": "fa90366301b94690058a1d18d01f715e80b6c374819782d9db3447b80e58ea88",
+              "response_date": "2026-12-20T03:55:23+00:00",
               "age_seconds": 0,
               "last_modified": null,
-              "snapshot_path": "data/evidence/2026-12-20/GALD/requests-aeb05201bc0907d6-_newsroom_216e2d2e1a007b3871.html.gz"
+              "snapshot_path": "data/evidence/2026-12-20/GALD/requests-fa90366301b94690-_newsroom_216e2d2e1a007b3871.html.gz"
             }
           ],
           "listing_page_urls_checked": [
@@ -95,7 +95,8 @@
           "incomplete_load_more": false,
           "date_order_valid": true
         }
-      ]
+      ],
+      "unresolved_candidates": []
     },
     {
       "ticker": "LONN",
@@ -108,13 +109,13 @@
         "https://www.lonza.com/news"
       ],
       "homepage_visit_status": "失敗",
-      "attempt_start_jst": "2026-12-20T11:57:23.649593+09:00",
-      "attempt_end_jst": "2026-12-20T11:57:25.850623+09:00",
+      "attempt_start_jst": "2026-12-20T12:55:22.979980+09:00",
+      "attempt_end_jst": "2026-12-20T12:55:24.948943+09:00",
       "tool_evidence_ref": null,
       "previous_success_jst": null,
       "comparison_period": {
         "start_jst": "2026-11-26T08:47:16.626229+09:00",
-        "end_jst": "2026-12-20T11:57:09.361682+09:00",
+        "end_jst": "2026-12-20T12:55:06.695843+09:00",
         "type": "unresolved_baseline"
       },
       "status": "未確認",
@@ -193,7 +194,8 @@
           "incomplete_load_more": false,
           "date_order_valid": true
         }
-      ]
+      ],
+      "unresolved_candidates": []
     },
     {
       "ticker": "VRTX",
@@ -206,13 +208,13 @@
         "https://investors.vrtx.com/news-releases"
       ],
       "homepage_visit_status": "失敗",
-      "attempt_start_jst": "2026-12-20T11:57:24.670795+09:00",
-      "attempt_end_jst": "2026-12-20T11:57:26.745105+09:00",
+      "attempt_start_jst": "2026-12-20T12:55:23.366296+09:00",
+      "attempt_end_jst": "2026-12-20T12:55:25.839830+09:00",
       "tool_evidence_ref": null,
       "previous_success_jst": "2026-12-19T11:32:07.257331+09:00",
       "comparison_period": {
         "start_jst": "2026-12-19T11:32:07.257331+09:00",
-        "end_jst": "2026-12-20T11:57:09.361682+09:00",
+        "end_jst": "2026-12-20T12:55:06.695843+09:00",
         "type": "last_success"
       },
       "status": "未確認",
@@ -234,6 +236,13 @@
               "error_class": "FETCH_ERROR"
             }
           ]
+        },
+        {
+          "method": "SEC_SUPPLEMENT",
+          "coverage_credit": false,
+          "url": "https://data.sec.gov/submissions/CIK0000875320.json",
+          "filings": [],
+          "error": "PermissionError403"
         }
       ],
       "primary_releases": [],
@@ -291,7 +300,8 @@
           "incomplete_load_more": false,
           "date_order_valid": true
         }
-      ]
+      ],
+      "unresolved_candidates": []
     },
     {
       "ticker": "JAZZ",
@@ -301,17 +311,17 @@
       "official_listing_url": "https://www.jazzpharma.com/",
       "official_urls_configured": [
         "https://investor.jazzpharma.com/news/press-release-archive",
-        "https://www.jazzpharma.com/",
-        "https://investor.jazzpharma.com/news"
+        "https://investor.jazzpharma.com/news",
+        "https://www.jazzpharma.com/"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-20T11:57:25.850676+09:00",
-      "attempt_end_jst": "2026-12-20T11:57:27.513109+09:00",
+      "attempt_start_jst": "2026-12-20T12:55:23.795801+09:00",
+      "attempt_end_jst": "2026-12-20T12:55:26.868131+09:00",
       "tool_evidence_ref": "23326b585dd420edf0f46fe72a2d35a08f3bd3905c778ec59649697d822f51cf",
-      "previous_success_jst": "2026-12-20T06:39:37.067888+09:00",
+      "previous_success_jst": "2026-12-20T11:57:09.361682+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-20T06:39:37.067888+09:00",
-        "end_jst": "2026-12-20T11:57:09.361682+09:00",
+        "start_jst": "2026-12-20T11:57:09.361682+09:00",
+        "end_jst": "2026-12-20T12:55:06.695843+09:00",
         "type": "last_success"
       },
       "status": "なし",
@@ -324,6 +334,19 @@
       "pagination_complete": true,
       "alternative_attempts": [
         {
+          "url": "https://investor.jazzpharma.com/news",
+          "method": "direct_http_or_playwright",
+          "fetched_any": false,
+          "pagination_complete": false,
+          "errors": [
+            {
+              "url": "https://investor.jazzpharma.com/news",
+              "failure": "HTTP_403 | BROWSER_RuntimeError:HTTP_403",
+              "error_class": "FETCH_ERROR"
+            }
+          ]
+        },
+        {
           "url": "https://www.jazzpharma.com/",
           "method": "direct_http_or_playwright",
           "fetched_any": true,
@@ -332,7 +355,7 @@
         }
       ],
       "primary_releases": [],
-      "new_success_jst": "2026-12-20T11:57:09.361682+09:00",
+      "new_success_jst": "2026-12-20T12:55:06.695843+09:00",
       "stale_cache_status": null,
       "source_classification": "PERIOD_VERIFIED",
       "index_attempts": [
@@ -362,6 +385,31 @@
           "date_order_valid": true
         },
         {
+          "official_listing_url": "https://investor.jazzpharma.com/news",
+          "fetched_any": false,
+          "page_receipts": [],
+          "listing_page_urls_checked": [],
+          "latest_publication_date": null,
+          "oldest_publication_date": null,
+          "dated_entries_count": 0,
+          "pagination_complete": false,
+          "found_baseline_boundary": false,
+          "stale_cache": [],
+          "errors": [
+            {
+              "url": "https://investor.jazzpharma.com/news",
+              "failure": "HTTP_403 | BROWSER_RuntimeError:HTTP_403",
+              "error_class": "FETCH_ERROR"
+            }
+          ],
+          "page_date_bounds": [],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        },
+        {
           "official_listing_url": "https://www.jazzpharma.com/",
           "fetched_any": true,
           "page_receipts": [
@@ -370,9 +418,9 @@
               "final_url": "https://www.jazzpharma.com/",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-20T11:57:27.379478+09:00",
+              "fetched_jst": "2026-12-20T12:55:26.632611+09:00",
               "sha256": "23326b585dd420edf0f46fe72a2d35a08f3bd3905c778ec59649697d822f51cf",
-              "response_date": "2026-12-20T02:57:27+00:00",
+              "response_date": "2026-12-20T03:55:26+00:00",
               "age_seconds": 0,
               "last_modified": null,
               "snapshot_path": "data/evidence/2026-12-20/JAZZ/requests-23326b585dd420ed-__0c98944af05d289b70.html.gz"
@@ -403,7 +451,8 @@
           "incomplete_load_more": false,
           "date_order_valid": true
         }
-      ]
+      ],
+      "unresolved_candidates": []
     },
     {
       "ticker": "ALKS",
@@ -417,13 +466,13 @@
         "https://alkermes.gcs-web.com/news-releases"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-20T11:57:25.885671+09:00",
-      "attempt_end_jst": "2026-12-20T11:57:26.144641+09:00",
+      "attempt_start_jst": "2026-12-20T12:55:24.948994+09:00",
+      "attempt_end_jst": "2026-12-20T12:55:25.277698+09:00",
       "tool_evidence_ref": "85cee192f027261a0eb7ea2d4b97e4dd7877996e6d616020ca6bd8041ef81fd3",
-      "previous_success_jst": "2026-12-20T06:39:37.067888+09:00",
+      "previous_success_jst": "2026-12-20T11:57:09.361682+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-20T06:39:37.067888+09:00",
-        "end_jst": "2026-12-20T11:57:09.361682+09:00",
+        "start_jst": "2026-12-20T11:57:09.361682+09:00",
+        "end_jst": "2026-12-20T12:55:06.695843+09:00",
         "type": "last_success"
       },
       "status": "なし",
@@ -436,7 +485,7 @@
       "pagination_complete": true,
       "alternative_attempts": [],
       "primary_releases": [],
-      "new_success_jst": "2026-12-20T11:57:09.361682+09:00",
+      "new_success_jst": "2026-12-20T12:55:06.695843+09:00",
       "stale_cache_status": null,
       "source_classification": "PERIOD_VERIFIED",
       "index_attempts": [
@@ -449,9 +498,9 @@
               "final_url": "https://www.alkermes.com/news",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-20T11:57:26.096502+09:00",
+              "fetched_jst": "2026-12-20T12:55:25.203561+09:00",
               "sha256": "85cee192f027261a0eb7ea2d4b97e4dd7877996e6d616020ca6bd8041ef81fd3",
-              "response_date": "2026-12-20T02:57:26+00:00",
+              "response_date": "2026-12-20T03:55:25+00:00",
               "age_seconds": 0,
               "last_modified": null,
               "snapshot_path": "data/evidence/2026-12-20/ALKS/requests-85cee192f027261a-_news_403a59395e3290f9d9.html.gz"
@@ -482,7 +531,8 @@
           "incomplete_load_more": false,
           "date_order_valid": true
         }
-      ]
+      ],
+      "unresolved_candidates": []
     },
     {
       "ticker": "SRPT",
@@ -495,13 +545,13 @@
         "https://sarepta.gcs-web.com/news-releases"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-20T11:57:26.144701+09:00",
-      "attempt_end_jst": "2026-12-20T11:57:29.877409+09:00",
-      "tool_evidence_ref": "4fe480da6ff078ec70193861f5ae3f129a464f5c567431dfe174322d154deaf5",
-      "previous_success_jst": "2026-12-20T06:39:37.067888+09:00",
+      "attempt_start_jst": "2026-12-20T12:55:25.078809+09:00",
+      "attempt_end_jst": "2026-12-20T12:55:29.881857+09:00",
+      "tool_evidence_ref": "d13323239b57196ed056224c76588c252bb978980d7aa8c3d8b16bd9cb771134",
+      "previous_success_jst": "2026-12-20T11:57:09.361682+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-20T06:39:37.067888+09:00",
-        "end_jst": "2026-12-20T11:57:09.361682+09:00",
+        "start_jst": "2026-12-20T11:57:09.361682+09:00",
+        "end_jst": "2026-12-20T12:55:06.695843+09:00",
         "type": "last_success"
       },
       "status": "なし",
@@ -515,7 +565,7 @@
       "pagination_complete": true,
       "alternative_attempts": [],
       "primary_releases": [],
-      "new_success_jst": "2026-12-20T11:57:09.361682+09:00",
+      "new_success_jst": "2026-12-20T12:55:06.695843+09:00",
       "stale_cache_status": null,
       "source_classification": "PERIOD_VERIFIED",
       "index_attempts": [
@@ -528,24 +578,24 @@
               "final_url": "https://www.sarepta.com/newsroom",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-20T11:57:26.330695+09:00",
-              "sha256": "4fe480da6ff078ec70193861f5ae3f129a464f5c567431dfe174322d154deaf5",
-              "response_date": "2026-12-20T02:57:26+00:00",
-              "age_seconds": 217615,
+              "fetched_jst": "2026-12-20T12:55:25.321472+09:00",
+              "sha256": "d13323239b57196ed056224c76588c252bb978980d7aa8c3d8b16bd9cb771134",
+              "response_date": "2026-12-20T03:55:25+00:00",
+              "age_seconds": 221094,
               "last_modified": "2026-12-17T14:30:29+00:00",
-              "snapshot_path": "data/evidence/2026-12-20/SRPT/requests-4fe480da6ff078ec-_newsroom_531a6e4b43aef47d63.html.gz"
+              "snapshot_path": "data/evidence/2026-12-20/SRPT/requests-d13323239b57196e-_newsroom_531a6e4b43aef47d63.html.gz"
             },
             {
               "requested_url": "https://www.sarepta.com/newsroom",
               "final_url": "https://www.sarepta.com/newsroom",
               "http_status": 200,
               "method": "playwright",
-              "fetched_jst": "2026-12-20T11:57:29.441779+09:00",
-              "sha256": "abc0364f45211b4d5fd318e6dcc52b41bf02b76994c32fa6d954669cd6521884",
+              "fetched_jst": "2026-12-20T12:55:29.242037+09:00",
+              "sha256": "d361e27057819b697365e5e35f010ed2529ffb55e81a07a7e56e95052f924c63",
               "response_date": null,
               "age_seconds": 0,
               "last_modified": null,
-              "snapshot_path": "data/evidence/2026-12-20/SRPT/playwright-abc0364f45211b4d-_newsroom_531a6e4b43aef47d63.html.gz"
+              "snapshot_path": "data/evidence/2026-12-20/SRPT/playwright-d361e27057819b69-_newsroom_531a6e4b43aef47d63.html.gz"
             }
           ],
           "listing_page_urls_checked": [
@@ -574,7 +624,8 @@
           "incomplete_load_more": false,
           "date_order_valid": true
         }
-      ]
+      ],
+      "unresolved_candidates": []
     },
     {
       "ticker": "VKTX",
@@ -586,13 +637,13 @@
         "https://ir.vikingtherapeutics.com/press-releases"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-20T11:57:26.745152+09:00",
-      "attempt_end_jst": "2026-12-20T11:57:27.088730+09:00",
-      "tool_evidence_ref": "e4d1e775e2404b8f945a95ee4b47023e48a97a691e78a025bd1d30eb0399fd36",
-      "previous_success_jst": "2026-12-20T06:39:37.067888+09:00",
+      "attempt_start_jst": "2026-12-20T12:55:25.277739+09:00",
+      "attempt_end_jst": "2026-12-20T12:55:25.958166+09:00",
+      "tool_evidence_ref": "000d6f00c1e133aa95ea1f22abeb56eb8e4721d6fdb34982f7884672fa458789",
+      "previous_success_jst": "2026-12-20T11:57:09.361682+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-20T06:39:37.067888+09:00",
-        "end_jst": "2026-12-20T11:57:09.361682+09:00",
+        "start_jst": "2026-12-20T11:57:09.361682+09:00",
+        "end_jst": "2026-12-20T12:55:06.695843+09:00",
         "type": "last_success"
       },
       "status": "なし",
@@ -605,7 +656,7 @@
       "pagination_complete": true,
       "alternative_attempts": [],
       "primary_releases": [],
-      "new_success_jst": "2026-12-20T11:57:09.361682+09:00",
+      "new_success_jst": "2026-12-20T12:55:06.695843+09:00",
       "stale_cache_status": null,
       "source_classification": "PERIOD_VERIFIED",
       "index_attempts": [
@@ -618,12 +669,12 @@
               "final_url": "https://ir.vikingtherapeutics.com/press-releases",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-20T11:57:26.880182+09:00",
-              "sha256": "e4d1e775e2404b8f945a95ee4b47023e48a97a691e78a025bd1d30eb0399fd36",
-              "response_date": "2026-12-20T02:57:26+00:00",
-              "age_seconds": 3498,
-              "last_modified": "2026-12-20T02:08:09+00:00",
-              "snapshot_path": "data/evidence/2026-12-20/VKTX/requests-e4d1e775e2404b8f-_press-releases_fe69ad67fc431e3506.html.gz"
+              "fetched_jst": "2026-12-20T12:55:25.568456+09:00",
+              "sha256": "000d6f00c1e133aa95ea1f22abeb56eb8e4721d6fdb34982f7884672fa458789",
+              "response_date": "2026-12-20T03:55:25+00:00",
+              "age_seconds": 3332,
+              "last_modified": "2026-12-20T03:15:23+00:00",
+              "snapshot_path": "data/evidence/2026-12-20/VKTX/requests-000d6f00c1e133aa-_press-releases_fe69ad67fc431e3506.html.gz"
             }
           ],
           "listing_page_urls_checked": [
@@ -651,7 +702,8 @@
           "incomplete_load_more": false,
           "date_order_valid": true
         }
-      ]
+      ],
+      "unresolved_candidates": []
     },
     {
       "ticker": "VERA",
@@ -664,13 +716,13 @@
         "https://ir.veratx.com/news-events/press-releases"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-20T11:57:27.088780+09:00",
-      "attempt_end_jst": "2026-12-20T11:57:27.624668+09:00",
+      "attempt_start_jst": "2026-12-20T12:55:25.839882+09:00",
+      "attempt_end_jst": "2026-12-20T12:55:32.927107+09:00",
       "tool_evidence_ref": "f3e1c3bee740b4022302b21b8f629bc62162667602e3cb31119cd8a5f5c6e423",
-      "previous_success_jst": "2026-12-20T06:39:37.067888+09:00",
+      "previous_success_jst": "2026-12-20T11:57:09.361682+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-20T06:39:37.067888+09:00",
-        "end_jst": "2026-12-20T11:57:09.361682+09:00",
+        "start_jst": "2026-12-20T11:57:09.361682+09:00",
+        "end_jst": "2026-12-20T12:55:06.695843+09:00",
         "type": "last_success"
       },
       "status": "なし",
@@ -683,7 +735,7 @@
       "pagination_complete": true,
       "alternative_attempts": [],
       "primary_releases": [],
-      "new_success_jst": "2026-12-20T11:57:09.361682+09:00",
+      "new_success_jst": "2026-12-20T12:55:06.695843+09:00",
       "stale_cache_status": null,
       "source_classification": "PERIOD_VERIFIED",
       "index_attempts": [
@@ -696,11 +748,11 @@
               "final_url": "https://ir.veratx.com/news-events/press-releases",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-20T11:57:27.515846+09:00",
+              "fetched_jst": "2026-12-20T12:55:32.595645+09:00",
               "sha256": "f3e1c3bee740b4022302b21b8f629bc62162667602e3cb31119cd8a5f5c6e423",
-              "response_date": "2026-12-20T02:57:27+00:00",
+              "response_date": "2026-12-20T03:55:32+00:00",
               "age_seconds": 0,
-              "last_modified": "2026-12-05T03:38:23+00:00",
+              "last_modified": "2026-12-05T03:38:04+00:00",
               "snapshot_path": "data/evidence/2026-12-20/VERA/requests-f3e1c3bee740b402-_news-events_press-releases_32c73aa0f43f905949.html.gz"
             }
           ],
@@ -729,7 +781,8 @@
           "incomplete_load_more": false,
           "date_order_valid": true
         }
-      ]
+      ],
+      "unresolved_candidates": []
     },
     {
       "ticker": "CAPR",
@@ -742,13 +795,13 @@
         "https://www.capricor.com/investors/news-events"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-20T11:57:27.513151+09:00",
-      "attempt_end_jst": "2026-12-20T11:57:27.842008+09:00",
+      "attempt_start_jst": "2026-12-20T12:55:25.958237+09:00",
+      "attempt_end_jst": "2026-12-20T12:55:26.295418+09:00",
       "tool_evidence_ref": "e507b0c7b0e1547453c9fd3a51d757bd36d1d708d2eac6fdfa03ffcf9facabdc",
-      "previous_success_jst": "2026-12-20T06:39:37.067888+09:00",
+      "previous_success_jst": "2026-12-20T11:57:09.361682+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-20T06:39:37.067888+09:00",
-        "end_jst": "2026-12-20T11:57:09.361682+09:00",
+        "start_jst": "2026-12-20T11:57:09.361682+09:00",
+        "end_jst": "2026-12-20T12:55:06.695843+09:00",
         "type": "last_success"
       },
       "status": "なし",
@@ -761,7 +814,7 @@
       "pagination_complete": true,
       "alternative_attempts": [],
       "primary_releases": [],
-      "new_success_jst": "2026-12-20T11:57:09.361682+09:00",
+      "new_success_jst": "2026-12-20T12:55:06.695843+09:00",
       "stale_cache_status": null,
       "source_classification": "PERIOD_VERIFIED",
       "index_attempts": [
@@ -774,9 +827,9 @@
               "final_url": "https://www.capricor.com/investors/news-events/press-releases",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-20T11:57:27.780141+09:00",
+              "fetched_jst": "2026-12-20T12:55:26.166097+09:00",
               "sha256": "e507b0c7b0e1547453c9fd3a51d757bd36d1d708d2eac6fdfa03ffcf9facabdc",
-              "response_date": "2026-12-20T02:57:27+00:00",
+              "response_date": "2026-12-20T03:55:26+00:00",
               "age_seconds": 0,
               "last_modified": null,
               "snapshot_path": "data/evidence/2026-12-20/CAPR/requests-e507b0c7b0e15474-_investors_news-events_press-releases_f362f48ad5e7320218.html.gz"
@@ -807,7 +860,8 @@
           "incomplete_load_more": false,
           "date_order_valid": true
         }
-      ]
+      ],
+      "unresolved_candidates": []
     },
     {
       "ticker": "KURA",
@@ -820,13 +874,13 @@
         "https://kuraoncology.gcs-web.com/news-releases"
       ],
       "homepage_visit_status": "失敗",
-      "attempt_start_jst": "2026-12-20T11:57:27.624722+09:00",
-      "attempt_end_jst": "2026-12-20T11:57:29.758989+09:00",
+      "attempt_start_jst": "2026-12-20T12:55:26.295479+09:00",
+      "attempt_end_jst": "2026-12-20T12:55:28.482149+09:00",
       "tool_evidence_ref": null,
       "previous_success_jst": "2026-12-19T11:32:07.257331+09:00",
       "comparison_period": {
         "start_jst": "2026-12-19T11:32:07.257331+09:00",
-        "end_jst": "2026-12-20T11:57:09.361682+09:00",
+        "end_jst": "2026-12-20T12:55:06.695843+09:00",
         "type": "last_success"
       },
       "status": "未確認",
@@ -848,6 +902,13 @@
               "error_class": "FETCH_ERROR"
             }
           ]
+        },
+        {
+          "method": "SEC_SUPPLEMENT",
+          "coverage_credit": false,
+          "url": "https://data.sec.gov/submissions/CIK0001422143.json",
+          "filings": [],
+          "error": "PermissionError403"
         }
       ],
       "primary_releases": [],
@@ -905,7 +966,8 @@
           "incomplete_load_more": false,
           "date_order_valid": true
         }
-      ]
+      ],
+      "unresolved_candidates": []
     },
     {
       "ticker": "SMMT",
@@ -918,13 +980,13 @@
         "https://www.smmttx.com/investors/news-events/press-releases"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-20T11:57:27.842054+09:00",
-      "attempt_end_jst": "2026-12-20T11:57:32.724148+09:00",
+      "attempt_start_jst": "2026-12-20T12:55:26.868183+09:00",
+      "attempt_end_jst": "2026-12-20T12:55:31.278543+09:00",
       "tool_evidence_ref": "0fa7f3b8427cdeebb54c9a1c7cbb98dec1aab0b3031b1ae8db26a35b491464cf",
-      "previous_success_jst": "2026-12-20T06:39:37.067888+09:00",
+      "previous_success_jst": "2026-12-20T11:57:09.361682+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-20T06:39:37.067888+09:00",
-        "end_jst": "2026-12-20T11:57:09.361682+09:00",
+        "start_jst": "2026-12-20T11:57:09.361682+09:00",
+        "end_jst": "2026-12-20T12:55:06.695843+09:00",
         "type": "last_success"
       },
       "status": "なし",
@@ -938,7 +1000,7 @@
       "pagination_complete": true,
       "alternative_attempts": [],
       "primary_releases": [],
-      "new_success_jst": "2026-12-20T11:57:09.361682+09:00",
+      "new_success_jst": "2026-12-20T12:55:06.695843+09:00",
       "stale_cache_status": null,
       "source_classification": "PERIOD_VERIFIED",
       "index_attempts": [
@@ -951,9 +1013,9 @@
               "final_url": "https://smmttx.com/news/press-releases/default.aspx",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-20T11:57:28.080323+09:00",
+              "fetched_jst": "2026-12-20T12:55:27.023513+09:00",
               "sha256": "0fa7f3b8427cdeebb54c9a1c7cbb98dec1aab0b3031b1ae8db26a35b491464cf",
-              "response_date": "2026-12-20T02:57:28+00:00",
+              "response_date": "2026-12-20T03:55:27+00:00",
               "age_seconds": 0,
               "last_modified": null,
               "snapshot_path": "data/evidence/2026-12-20/SMMT/requests-0fa7f3b8427cdeeb-_news_press-releases_default_aspx_d7aaf8677ede3b1691.html.gz"
@@ -963,7 +1025,7 @@
               "final_url": "https://smmttx.com/news/press-releases/default.aspx",
               "http_status": 200,
               "method": "playwright",
-              "fetched_jst": "2026-12-20T11:57:32.314933+09:00",
+              "fetched_jst": "2026-12-20T12:55:30.884365+09:00",
               "sha256": "1bffe8bf0ee4ccccfe73539389867ff324227bb98c2fb261da27472e01a8d343",
               "response_date": null,
               "age_seconds": 0,
@@ -997,7 +1059,8 @@
           "incomplete_load_more": false,
           "date_order_valid": true
         }
-      ]
+      ],
+      "unresolved_candidates": []
     },
     {
       "ticker": "ZEAL",
@@ -1009,13 +1072,13 @@
         "https://www.zealandpharma.com/news-media/"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-20T11:57:28.730062+09:00",
-      "attempt_end_jst": "2026-12-20T11:57:36.932292+09:00",
-      "tool_evidence_ref": "84a0888a6f3b8901107bc3bd181a1f9882214d7e39aa80041bbb46205cb1bf8f",
+      "attempt_start_jst": "2026-12-20T12:55:28.482197+09:00",
+      "attempt_end_jst": "2026-12-20T12:55:38.532146+09:00",
+      "tool_evidence_ref": "4f40ee4817921c2e70bbf3cf64870f45bcf698135b46c5e05334bf73df52a5c4",
       "previous_success_jst": "2026-12-03T00:18:35.268018+09:00",
       "comparison_period": {
         "start_jst": "2026-12-03T00:18:35.268018+09:00",
-        "end_jst": "2026-12-20T11:57:09.361682+09:00",
+        "end_jst": "2026-12-20T12:55:06.695843+09:00",
         "type": "last_success"
       },
       "status": "未確認",
@@ -1078,12 +1141,12 @@
               "final_url": "https://www.zealandpharma.com/news-media/",
               "http_status": 200,
               "method": "playwright",
-              "fetched_jst": "2026-12-20T11:57:31.921963+09:00",
-              "sha256": "84a0888a6f3b8901107bc3bd181a1f9882214d7e39aa80041bbb46205cb1bf8f",
+              "fetched_jst": "2026-12-20T12:55:31.280805+09:00",
+              "sha256": "4f40ee4817921c2e70bbf3cf64870f45bcf698135b46c5e05334bf73df52a5c4",
               "response_date": null,
               "age_seconds": 0,
               "last_modified": null,
-              "snapshot_path": "data/evidence/2026-12-20/ZEAL/playwright-84a0888a6f3b8901-_news-media__400b4201428abd03d0.html.gz"
+              "snapshot_path": "data/evidence/2026-12-20/ZEAL/playwright-4f40ee4817921c2e-_news-media__400b4201428abd03d0.html.gz"
             }
           ],
           "listing_page_urls_checked": [
@@ -1148,6 +1211,44 @@
           "incomplete_load_more": false,
           "date_order_valid": true
         }
+      ],
+      "unresolved_candidates": [
+        {
+          "ticker": "ZEAL",
+          "name": "ZEAL",
+          "url": "https://www.globenewswire.com/news-release/2026/12/18/3424549/0/en/total-number-of-shares-and-voting-rights-in-zealand-pharma-as-of-december-18-2026.html",
+          "listing_title": "Total number of shares and voting rights in Zealand Pharma as of December 18, 2026",
+          "listing_date": "2026-12-18",
+          "original_confirmed": false,
+          "error": "HTTP_403 | BROWSER_RuntimeError:HTTP_403"
+        },
+        {
+          "ticker": "ZEAL",
+          "name": "ZEAL",
+          "url": "https://www.globenewswire.com/news-release/2026/12/14/3421163/0/en/transactions-in-zealand-pharma-shares-and-or-related-securities-by-persons-discharging-managerial-responsibilities-and-or-their-closely-associated-persons.html",
+          "listing_title": "Transactions in Zealand Pharma shares and/or related securities by persons discharging managerial responsibilities and/or their closely associated persons",
+          "listing_date": "2026-12-14",
+          "original_confirmed": false,
+          "error": "HTTP_403 | BROWSER_RuntimeError:HTTP_403"
+        },
+        {
+          "ticker": "ZEAL",
+          "name": "ZEAL",
+          "url": "https://www.globenewswire.com/news-release/2026/12/10/3419612/0/en/zealand-pharma-increases-its-share-capital-as-a-result-of-the-exercise-of-employee-warrants.html",
+          "listing_title": "Zealand Pharma increases its share capital as a result of the exercise of employee warrants",
+          "listing_date": "2026-12-10",
+          "original_confirmed": false,
+          "error": "HTTP_403 | BROWSER_RuntimeError:HTTP_403"
+        },
+        {
+          "ticker": "ZEAL",
+          "name": "ZEAL",
+          "url": "https://www.globenewswire.com/news-release/2026/12/07/3416673/0/en/zealand-pharma-appoints-steven-smith-md-as-chief-medical-officer.html",
+          "listing_title": "Zealand Pharma appoints Steven Smith, MD, as Chief Medical Officer",
+          "listing_date": "2026-12-07",
+          "original_confirmed": false,
+          "error": "HTTP_403 | BROWSER_RuntimeError:HTTP_403"
+        }
       ]
     },
     {
@@ -1155,19 +1256,19 @@
       "company_name": "SUPN",
       "batch_id": "B",
       "audit_date_jst": "2026-12-20",
-      "official_listing_url": "https://ir.supernus.com/",
+      "official_listing_url": "https://ir.supernus.com/news-releases",
       "official_urls_configured": [
-        "https://ir.supernus.com/",
-        "https://ir.supernus.com/news-releases"
+        "https://ir.supernus.com/news-releases",
+        "https://ir.supernus.com/"
       ],
       "homepage_visit_status": "失敗",
-      "attempt_start_jst": "2026-12-20T11:57:29.759041+09:00",
-      "attempt_end_jst": "2026-12-20T11:57:31.751426+09:00",
+      "attempt_start_jst": "2026-12-20T12:55:29.881898+09:00",
+      "attempt_end_jst": "2026-12-20T12:55:31.777148+09:00",
       "tool_evidence_ref": null,
       "previous_success_jst": "2026-12-19T11:32:07.257331+09:00",
       "comparison_period": {
         "start_jst": "2026-12-19T11:32:07.257331+09:00",
-        "end_jst": "2026-12-20T11:57:09.361682+09:00",
+        "end_jst": "2026-12-20T12:55:06.695843+09:00",
         "type": "last_success"
       },
       "status": "未確認",
@@ -1178,17 +1279,24 @@
       "pagination_complete": false,
       "alternative_attempts": [
         {
-          "url": "https://ir.supernus.com/news-releases",
+          "url": "https://ir.supernus.com/",
           "method": "direct_http_or_playwright",
           "fetched_any": false,
           "pagination_complete": false,
           "errors": [
             {
-              "url": "https://ir.supernus.com/news-releases",
+              "url": "https://ir.supernus.com/",
               "failure": "HTTP_403 | BROWSER_RuntimeError:HTTP_403",
               "error_class": "FETCH_ERROR"
             }
           ]
+        },
+        {
+          "method": "SEC_SUPPLEMENT",
+          "coverage_credit": false,
+          "url": "https://data.sec.gov/submissions/CIK0001625297.json",
+          "filings": [],
+          "error": "PermissionError403"
         }
       ],
       "primary_releases": [],
@@ -1196,31 +1304,6 @@
       "stale_cache_status": null,
       "source_classification": "UNVERIFIED",
       "index_attempts": [
-        {
-          "official_listing_url": "https://ir.supernus.com/",
-          "fetched_any": false,
-          "page_receipts": [],
-          "listing_page_urls_checked": [],
-          "latest_publication_date": null,
-          "oldest_publication_date": null,
-          "dated_entries_count": 0,
-          "pagination_complete": false,
-          "found_baseline_boundary": false,
-          "stale_cache": [],
-          "errors": [
-            {
-              "url": "https://ir.supernus.com/",
-              "failure": "HTTP_403 | BROWSER_RuntimeError:HTTP_403",
-              "error_class": "FETCH_ERROR"
-            }
-          ],
-          "page_date_bounds": [],
-          "candidate_releases": [],
-          "article_receipts": [],
-          "newer_listing_count": 0,
-          "incomplete_load_more": false,
-          "date_order_valid": true
-        },
         {
           "official_listing_url": "https://ir.supernus.com/news-releases",
           "fetched_any": false,
@@ -1245,8 +1328,34 @@
           "newer_listing_count": 0,
           "incomplete_load_more": false,
           "date_order_valid": true
+        },
+        {
+          "official_listing_url": "https://ir.supernus.com/",
+          "fetched_any": false,
+          "page_receipts": [],
+          "listing_page_urls_checked": [],
+          "latest_publication_date": null,
+          "oldest_publication_date": null,
+          "dated_entries_count": 0,
+          "pagination_complete": false,
+          "found_baseline_boundary": false,
+          "stale_cache": [],
+          "errors": [
+            {
+              "url": "https://ir.supernus.com/",
+              "failure": "HTTP_403 | BROWSER_RuntimeError:HTTP_403",
+              "error_class": "FETCH_ERROR"
+            }
+          ],
+          "page_date_bounds": [],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
         }
-      ]
+      ],
+      "unresolved_candidates": []
     },
     {
       "ticker": "ALMS",
@@ -1255,18 +1364,18 @@
       "audit_date_jst": "2026-12-20",
       "official_listing_url": "https://www.alumis.com/",
       "official_urls_configured": [
-        "https://www.alumis.com/",
         "https://investors.alumis.com/news-events/news-releases",
-        "https://investors.alumis.com/news-releases"
+        "https://investors.alumis.com/news-releases",
+        "https://www.alumis.com/"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-20T11:57:29.877453+09:00",
-      "attempt_end_jst": "2026-12-20T11:57:30.363106+09:00",
+      "attempt_start_jst": "2026-12-20T12:55:31.278589+09:00",
+      "attempt_end_jst": "2026-12-20T12:55:35.574789+09:00",
       "tool_evidence_ref": "ce0031a31c45f3088a96c5d005f8fbf2cc394be7a7f8a257d01723ceee50cfef",
-      "previous_success_jst": "2026-12-20T06:39:37.067888+09:00",
+      "previous_success_jst": "2026-12-20T11:57:09.361682+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-20T06:39:37.067888+09:00",
-        "end_jst": "2026-12-20T11:57:09.361682+09:00",
+        "start_jst": "2026-12-20T11:57:09.361682+09:00",
+        "end_jst": "2026-12-20T12:55:06.695843+09:00",
         "type": "last_success"
       },
       "status": "なし",
@@ -1277,12 +1386,83 @@
         "https://www.alumis.com/"
       ],
       "pagination_complete": true,
-      "alternative_attempts": [],
+      "alternative_attempts": [
+        {
+          "url": "https://investors.alumis.com/news-releases",
+          "method": "direct_http_or_playwright",
+          "fetched_any": false,
+          "pagination_complete": false,
+          "errors": [
+            {
+              "url": "https://investors.alumis.com/news-releases",
+              "failure": "HTTP_403 | BROWSER_RuntimeError:HTTP_403",
+              "error_class": "FETCH_ERROR"
+            }
+          ]
+        },
+        {
+          "url": "https://www.alumis.com/",
+          "method": "direct_http_or_playwright",
+          "fetched_any": true,
+          "pagination_complete": true,
+          "errors": []
+        }
+      ],
       "primary_releases": [],
-      "new_success_jst": "2026-12-20T11:57:09.361682+09:00",
+      "new_success_jst": "2026-12-20T12:55:06.695843+09:00",
       "stale_cache_status": null,
       "source_classification": "PERIOD_VERIFIED",
       "index_attempts": [
+        {
+          "official_listing_url": "https://investors.alumis.com/news-events/news-releases",
+          "fetched_any": false,
+          "page_receipts": [],
+          "listing_page_urls_checked": [],
+          "latest_publication_date": null,
+          "oldest_publication_date": null,
+          "dated_entries_count": 0,
+          "pagination_complete": false,
+          "found_baseline_boundary": false,
+          "stale_cache": [],
+          "errors": [
+            {
+              "url": "https://investors.alumis.com/news-events/news-releases",
+              "failure": "HTTP_403 | BROWSER_RuntimeError:HTTP_403",
+              "error_class": "FETCH_ERROR"
+            }
+          ],
+          "page_date_bounds": [],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        },
+        {
+          "official_listing_url": "https://investors.alumis.com/news-releases",
+          "fetched_any": false,
+          "page_receipts": [],
+          "listing_page_urls_checked": [],
+          "latest_publication_date": null,
+          "oldest_publication_date": null,
+          "dated_entries_count": 0,
+          "pagination_complete": false,
+          "found_baseline_boundary": false,
+          "stale_cache": [],
+          "errors": [
+            {
+              "url": "https://investors.alumis.com/news-releases",
+              "failure": "HTTP_403 | BROWSER_RuntimeError:HTTP_403",
+              "error_class": "FETCH_ERROR"
+            }
+          ],
+          "page_date_bounds": [],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        },
         {
           "official_listing_url": "https://www.alumis.com/",
           "fetched_any": true,
@@ -1292,9 +1472,9 @@
               "final_url": "https://www.alumis.com/",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-20T11:57:30.205021+09:00",
+              "fetched_jst": "2026-12-20T12:55:35.454387+09:00",
               "sha256": "ce0031a31c45f3088a96c5d005f8fbf2cc394be7a7f8a257d01723ceee50cfef",
-              "response_date": "2026-12-20T02:57:30+00:00",
+              "response_date": "2026-12-20T03:55:35+00:00",
               "age_seconds": 0,
               "last_modified": "2026-12-19T22:26:03+00:00",
               "snapshot_path": "data/evidence/2026-12-20/ALMS/requests-ce0031a31c45f308-__07efc29415959931a2.html.gz"
@@ -1325,7 +1505,8 @@
           "incomplete_load_more": false,
           "date_order_valid": true
         }
-      ]
+      ],
+      "unresolved_candidates": []
     },
     {
       "ticker": "HRMY",
@@ -1338,13 +1519,13 @@
         "https://ir.harmonybiosciences.com/"
       ],
       "homepage_visit_status": "失敗",
-      "attempt_start_jst": "2026-12-20T11:57:30.363155+09:00",
-      "attempt_end_jst": "2026-12-20T11:57:32.643989+09:00",
+      "attempt_start_jst": "2026-12-20T12:55:31.777193+09:00",
+      "attempt_end_jst": "2026-12-20T12:55:36.197199+09:00",
       "tool_evidence_ref": null,
       "previous_success_jst": "2026-12-19T11:32:07.257331+09:00",
       "comparison_period": {
         "start_jst": "2026-12-19T11:32:07.257331+09:00",
-        "end_jst": "2026-12-20T11:57:09.361682+09:00",
+        "end_jst": "2026-12-20T12:55:06.695843+09:00",
         "type": "last_success"
       },
       "status": "未確認",
@@ -1366,6 +1547,13 @@
               "error_class": "FETCH_ERROR"
             }
           ]
+        },
+        {
+          "method": "SEC_SUPPLEMENT",
+          "coverage_credit": false,
+          "url": "https://data.sec.gov/submissions/CIK0001802665.json",
+          "filings": [],
+          "error": "PermissionError403"
         }
       ],
       "primary_releases": [],
@@ -1423,7 +1611,8 @@
           "incomplete_load_more": false,
           "date_order_valid": true
         }
-      ]
+      ],
+      "unresolved_candidates": []
     }
   ],
   "qa_errors": []

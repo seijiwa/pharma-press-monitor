@@ -25,30 +25,30 @@
       "company_name": "Eli Lilly",
       "batch_id": "A",
       "audit_date_jst": "2026-12-20",
-      "official_listing_url": "https://www.lilly.com/news/stories",
+      "official_listing_url": "https://www.lilly.com/news/press-releases",
       "official_urls_configured": [
         "https://investor.lilly.com/",
         "https://lilly.gcs-web.com/",
-        "https://www.lilly.com/news/stories"
+        "https://www.lilly.com/news/press-releases"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-20T11:57:09.388887+09:00",
-      "attempt_end_jst": "2026-12-20T11:57:16.013591+09:00",
-      "tool_evidence_ref": "5ceee4e47a17f20c9c9bee664fcf1952a52ee62111e37812ffc4f44e389b3a34",
-      "previous_success_jst": "2026-12-20T06:39:37.067888+09:00",
+      "attempt_start_jst": "2026-12-20T12:55:06.728977+09:00",
+      "attempt_end_jst": "2026-12-20T12:55:18.514430+09:00",
+      "tool_evidence_ref": "f05650a4c863af91b3fb32295d96ce3406d003993dfd350ca94612abcded4d37",
+      "previous_success_jst": null,
       "comparison_period": {
-        "start_jst": "2026-12-20T06:39:37.067888+09:00",
-        "end_jst": "2026-12-20T11:57:09.361682+09:00",
-        "type": "last_success"
+        "start_jst": "2026-12-07T00:00:00+09:00",
+        "end_jst": "2026-12-20T12:55:06.695843+09:00",
+        "type": "unresolved_baseline"
       },
-      "status": "なし",
-      "reason": "COMPLETE_DATED_LISTING_NO_NEW_RELEASES",
-      "latest_publication_date": "2026-12-18",
-      "oldest_publication_date": "2020-01-27",
+      "status": "未確認",
+      "reason": "INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL",
+      "latest_publication_date": "2026-12-16",
+      "oldest_publication_date": "2026-11-12",
       "listing_page_urls_checked": [
-        "https://www.lilly.com/news/stories"
+        "https://www.lilly.com/news/press-releases"
       ],
-      "pagination_complete": true,
+      "pagination_complete": false,
       "alternative_attempts": [
         {
           "url": "https://lilly.gcs-web.com/",
@@ -64,17 +64,63 @@
           ]
         },
         {
-          "url": "https://www.lilly.com/news/stories",
+          "url": "https://www.lilly.com/news/press-releases",
           "method": "direct_http_or_playwright",
           "fetched_any": true,
-          "pagination_complete": true,
+          "pagination_complete": false,
           "errors": []
         }
       ],
-      "primary_releases": [],
-      "new_success_jst": "2026-12-20T11:57:09.361682+09:00",
+      "primary_releases": [
+        {
+          "ticker": "LLY",
+          "name": "Eli Lilly",
+          "url": "https://investor.lilly.com/news-releases/news-release-details/european-commission-approves-lillys-foundayo-orforglipron-once",
+          "listing_title": "European Commission approves Lilly's Foundayo (orforglipron), a once-daily GLP-1 pill for weight management and type 2 diabetes in adults",
+          "listing_date": "2026-12-16",
+          "original_confirmed": false,
+          "error": "HTTP_403 | BROWSER_RuntimeError:HTTP_403"
+        },
+        {
+          "ticker": "LLY",
+          "name": "Eli Lilly",
+          "url": "https://investor.lilly.com/news-releases/news-release-details/lilly-present-phase-1-findings-its-investigational-first-class",
+          "listing_title": "Lilly to present Phase 1 findings for its investigational, first-in-class type II JAK2 inhibitor in patients with previously treated myelofibrosis at the 2026 ASH Annual Meeting",
+          "listing_date": "2026-12-12",
+          "original_confirmed": false,
+          "error": "HTTP_403 | BROWSER_RuntimeError:HTTP_403"
+        },
+        {
+          "ticker": "LLY",
+          "name": "Eli Lilly",
+          "url": "https://investor.lilly.com/news-releases/news-release-details/fda-approves-lillys-foundayo-orforglipron-once-daily-glp-1-pill",
+          "listing_title": "FDA approves Lilly's Foundayo (orforglipron), a once-daily GLP-1 pill, for adults with type 2 diabetes",
+          "listing_date": "2026-12-11",
+          "original_confirmed": false,
+          "error": "HTTP_403 | BROWSER_RuntimeError:HTTP_403"
+        },
+        {
+          "ticker": "LLY",
+          "name": "Eli Lilly",
+          "url": "https://investor.lilly.com/news-releases/news-release-details/lillys-retatrutide-first-therapy-deliver-superior-weight-loss-vs",
+          "listing_title": "Lilly's retatrutide is the first therapy to deliver superior weight loss vs. Zepbound (tirzepatide) in head-to-head Phase 3 trial",
+          "listing_date": "2026-12-07",
+          "original_confirmed": false,
+          "error": "HTTP_403 | BROWSER_RuntimeError:HTTP_403"
+        },
+        {
+          "ticker": "LLY",
+          "name": "Eli Lilly",
+          "url": "https://investor.lilly.com/news-releases/news-release-details/lilly-showcase-depth-and-breadth-clinical-stage-pipeline",
+          "listing_title": "Lilly to showcase depth and breadth of clinical stage pipeline at Innovation Day 2026",
+          "listing_date": "2026-12-07",
+          "original_confirmed": false,
+          "error": "HTTP_403 | BROWSER_RuntimeError:HTTP_403"
+        }
+      ],
+      "new_success_jst": null,
       "stale_cache_status": null,
-      "source_classification": "PERIOD_VERIFIED",
+      "source_classification": "UNVERIFIED",
       "index_attempts": [
         {
           "official_listing_url": "https://investor.lilly.com/",
@@ -127,46 +173,139 @@
           "date_order_valid": true
         },
         {
-          "official_listing_url": "https://www.lilly.com/news/stories",
+          "official_listing_url": "https://www.lilly.com/news/press-releases",
           "fetched_any": true,
           "page_receipts": [
             {
-              "requested_url": "https://www.lilly.com/news/stories",
-              "final_url": "https://www.lilly.com/news/stories",
+              "requested_url": "https://www.lilly.com/news/press-releases",
+              "final_url": "https://www.lilly.com/news/press-releases",
               "http_status": 200,
               "method": "playwright",
-              "fetched_jst": "2026-12-20T11:57:15.210582+09:00",
-              "sha256": "5ceee4e47a17f20c9c9bee664fcf1952a52ee62111e37812ffc4f44e389b3a34",
+              "fetched_jst": "2026-12-20T12:55:12.671444+09:00",
+              "sha256": "f05650a4c863af91b3fb32295d96ce3406d003993dfd350ca94612abcded4d37",
               "response_date": null,
               "age_seconds": 0,
               "last_modified": null,
-              "snapshot_path": "data/evidence/2026-12-20/LLY/playwright-5ceee4e47a17f20c-_news_stories_43dd564ae1460b6e2a.html.gz"
+              "snapshot_path": "data/evidence/2026-12-20/LLY/playwright-f05650a4c863af91-_news_press-releases_8798d03e4f6e4507e4.html.gz"
             }
           ],
           "listing_page_urls_checked": [
-            "https://www.lilly.com/news/stories"
+            "https://www.lilly.com/news/press-releases"
           ],
-          "latest_publication_date": "2026-12-18",
-          "oldest_publication_date": "2020-01-27",
-          "dated_entries_count": 107,
-          "pagination_complete": true,
+          "latest_publication_date": "2026-12-16",
+          "oldest_publication_date": "2026-11-12",
+          "dated_entries_count": 9,
+          "pagination_complete": false,
           "found_baseline_boundary": true,
           "stale_cache": [],
           "errors": [],
           "page_date_bounds": [
             {
-              "url": "https://www.lilly.com/news/stories",
-              "latest": "2026-12-18",
-              "oldest": "2020-01-27",
-              "count": 107,
+              "url": "https://www.lilly.com/news/press-releases",
+              "latest": "2026-12-16",
+              "oldest": "2026-11-12",
+              "count": 9,
               "descending_order": true
             }
           ],
-          "candidate_releases": [],
+          "candidate_releases": [
+            {
+              "ticker": "LLY",
+              "name": "Eli Lilly",
+              "url": "https://investor.lilly.com/news-releases/news-release-details/european-commission-approves-lillys-foundayo-orforglipron-once",
+              "listing_title": "European Commission approves Lilly's Foundayo (orforglipron), a once-daily GLP-1 pill for weight management and type 2 diabetes in adults",
+              "listing_date": "2026-12-16",
+              "original_confirmed": false,
+              "error": "HTTP_403 | BROWSER_RuntimeError:HTTP_403"
+            },
+            {
+              "ticker": "LLY",
+              "name": "Eli Lilly",
+              "url": "https://investor.lilly.com/news-releases/news-release-details/lilly-present-phase-1-findings-its-investigational-first-class",
+              "listing_title": "Lilly to present Phase 1 findings for its investigational, first-in-class type II JAK2 inhibitor in patients with previously treated myelofibrosis at the 2026 ASH Annual Meeting",
+              "listing_date": "2026-12-12",
+              "original_confirmed": false,
+              "error": "HTTP_403 | BROWSER_RuntimeError:HTTP_403"
+            },
+            {
+              "ticker": "LLY",
+              "name": "Eli Lilly",
+              "url": "https://investor.lilly.com/news-releases/news-release-details/fda-approves-lillys-foundayo-orforglipron-once-daily-glp-1-pill",
+              "listing_title": "FDA approves Lilly's Foundayo (orforglipron), a once-daily GLP-1 pill, for adults with type 2 diabetes",
+              "listing_date": "2026-12-11",
+              "original_confirmed": false,
+              "error": "HTTP_403 | BROWSER_RuntimeError:HTTP_403"
+            },
+            {
+              "ticker": "LLY",
+              "name": "Eli Lilly",
+              "url": "https://investor.lilly.com/news-releases/news-release-details/lillys-retatrutide-first-therapy-deliver-superior-weight-loss-vs",
+              "listing_title": "Lilly's retatrutide is the first therapy to deliver superior weight loss vs. Zepbound (tirzepatide) in head-to-head Phase 3 trial",
+              "listing_date": "2026-12-07",
+              "original_confirmed": false,
+              "error": "HTTP_403 | BROWSER_RuntimeError:HTTP_403"
+            },
+            {
+              "ticker": "LLY",
+              "name": "Eli Lilly",
+              "url": "https://investor.lilly.com/news-releases/news-release-details/lilly-showcase-depth-and-breadth-clinical-stage-pipeline",
+              "listing_title": "Lilly to showcase depth and breadth of clinical stage pipeline at Innovation Day 2026",
+              "listing_date": "2026-12-07",
+              "original_confirmed": false,
+              "error": "HTTP_403 | BROWSER_RuntimeError:HTTP_403"
+            }
+          ],
           "article_receipts": [],
-          "newer_listing_count": 0,
+          "newer_listing_count": 5,
           "incomplete_load_more": false,
           "date_order_valid": true
+        }
+      ],
+      "unresolved_candidates": [
+        {
+          "ticker": "LLY",
+          "name": "Eli Lilly",
+          "url": "https://investor.lilly.com/news-releases/news-release-details/european-commission-approves-lillys-foundayo-orforglipron-once",
+          "listing_title": "European Commission approves Lilly's Foundayo (orforglipron), a once-daily GLP-1 pill for weight management and type 2 diabetes in adults",
+          "listing_date": "2026-12-16",
+          "original_confirmed": false,
+          "error": "HTTP_403 | BROWSER_RuntimeError:HTTP_403"
+        },
+        {
+          "ticker": "LLY",
+          "name": "Eli Lilly",
+          "url": "https://investor.lilly.com/news-releases/news-release-details/lilly-present-phase-1-findings-its-investigational-first-class",
+          "listing_title": "Lilly to present Phase 1 findings for its investigational, first-in-class type II JAK2 inhibitor in patients with previously treated myelofibrosis at the 2026 ASH Annual Meeting",
+          "listing_date": "2026-12-12",
+          "original_confirmed": false,
+          "error": "HTTP_403 | BROWSER_RuntimeError:HTTP_403"
+        },
+        {
+          "ticker": "LLY",
+          "name": "Eli Lilly",
+          "url": "https://investor.lilly.com/news-releases/news-release-details/fda-approves-lillys-foundayo-orforglipron-once-daily-glp-1-pill",
+          "listing_title": "FDA approves Lilly's Foundayo (orforglipron), a once-daily GLP-1 pill, for adults with type 2 diabetes",
+          "listing_date": "2026-12-11",
+          "original_confirmed": false,
+          "error": "HTTP_403 | BROWSER_RuntimeError:HTTP_403"
+        },
+        {
+          "ticker": "LLY",
+          "name": "Eli Lilly",
+          "url": "https://investor.lilly.com/news-releases/news-release-details/lillys-retatrutide-first-therapy-deliver-superior-weight-loss-vs",
+          "listing_title": "Lilly's retatrutide is the first therapy to deliver superior weight loss vs. Zepbound (tirzepatide) in head-to-head Phase 3 trial",
+          "listing_date": "2026-12-07",
+          "original_confirmed": false,
+          "error": "HTTP_403 | BROWSER_RuntimeError:HTTP_403"
+        },
+        {
+          "ticker": "LLY",
+          "name": "Eli Lilly",
+          "url": "https://investor.lilly.com/news-releases/news-release-details/lilly-showcase-depth-and-breadth-clinical-stage-pipeline",
+          "listing_title": "Lilly to showcase depth and breadth of clinical stage pipeline at Innovation Day 2026",
+          "listing_date": "2026-12-07",
+          "original_confirmed": false,
+          "error": "HTTP_403 | BROWSER_RuntimeError:HTTP_403"
         }
       ]
     },
@@ -181,13 +320,13 @@
         "https://news.abbvie.com/"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-20T11:57:09.389290+09:00",
-      "attempt_end_jst": "2026-12-20T11:57:10.208087+09:00",
-      "tool_evidence_ref": "cc009f4484701e54795600fdd55f541fbe88ab365f8c53f277ce68afaf672949",
-      "previous_success_jst": "2026-12-20T06:39:37.067888+09:00",
+      "attempt_start_jst": "2026-12-20T12:55:06.729615+09:00",
+      "attempt_end_jst": "2026-12-20T12:55:07.392213+09:00",
+      "tool_evidence_ref": "84a168fd23c5e33ca86a394e3b8f01e38b13b281215ba0850a615aa1634d5b1a",
+      "previous_success_jst": "2026-12-20T11:57:09.361682+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-20T06:39:37.067888+09:00",
-        "end_jst": "2026-12-20T11:57:09.361682+09:00",
+        "start_jst": "2026-12-20T11:57:09.361682+09:00",
+        "end_jst": "2026-12-20T12:55:06.695843+09:00",
         "type": "last_success"
       },
       "status": "なし",
@@ -200,7 +339,7 @@
       "pagination_complete": true,
       "alternative_attempts": [],
       "primary_releases": [],
-      "new_success_jst": "2026-12-20T11:57:09.361682+09:00",
+      "new_success_jst": "2026-12-20T12:55:06.695843+09:00",
       "stale_cache_status": null,
       "source_classification": "PERIOD_VERIFIED",
       "index_attempts": [
@@ -213,12 +352,12 @@
               "final_url": "https://news.abbvie.com/news-archive",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-20T11:57:09.612859+09:00",
-              "sha256": "cc009f4484701e54795600fdd55f541fbe88ab365f8c53f277ce68afaf672949",
-              "response_date": "2026-12-20T02:57:09+00:00",
-              "age_seconds": 0,
-              "last_modified": "2026-12-20T02:57:09+00:00",
-              "snapshot_path": "data/evidence/2026-12-20/ABBV/requests-cc009f4484701e54-_news-archive_38c85029d4da40dfcd.html.gz"
+              "fetched_jst": "2026-12-20T12:55:06.915415+09:00",
+              "sha256": "84a168fd23c5e33ca86a394e3b8f01e38b13b281215ba0850a615aa1634d5b1a",
+              "response_date": "2026-12-20T03:55:06+00:00",
+              "age_seconds": 11551,
+              "last_modified": "2026-12-20T00:42:35+00:00",
+              "snapshot_path": "data/evidence/2026-12-20/ABBV/requests-84a168fd23c5e33c-_news-archive_38c85029d4da40dfcd.html.gz"
             }
           ],
           "listing_page_urls_checked": [
@@ -246,7 +385,8 @@
           "incomplete_load_more": false,
           "date_order_valid": true
         }
-      ]
+      ],
+      "unresolved_candidates": []
     },
     {
       "ticker": "AMGN",
@@ -260,13 +400,13 @@
         "https://investors.amgen.com/news-and-events/press-releases"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-20T11:57:09.389598+09:00",
-      "attempt_end_jst": "2026-12-20T11:57:24.670751+09:00",
+      "attempt_start_jst": "2026-12-20T12:55:06.730742+09:00",
+      "attempt_end_jst": "2026-12-20T12:55:18.010130+09:00",
       "tool_evidence_ref": "7f219e737feeef025400a050c4dc4a1b37357918ddab12f4e46781a908e6ddff",
-      "previous_success_jst": "2026-12-20T06:39:37.067888+09:00",
+      "previous_success_jst": "2026-12-20T11:57:09.361682+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-20T06:39:37.067888+09:00",
-        "end_jst": "2026-12-20T11:57:09.361682+09:00",
+        "start_jst": "2026-12-20T11:57:09.361682+09:00",
+        "end_jst": "2026-12-20T12:55:06.695843+09:00",
         "type": "last_success"
       },
       "status": "なし",
@@ -280,7 +420,7 @@
       "pagination_complete": true,
       "alternative_attempts": [],
       "primary_releases": [],
-      "new_success_jst": "2026-12-20T11:57:09.361682+09:00",
+      "new_success_jst": "2026-12-20T12:55:06.695843+09:00",
       "stale_cache_status": null,
       "source_classification": "PERIOD_VERIFIED",
       "index_attempts": [
@@ -293,9 +433,9 @@
               "final_url": "https://www.amgen.com/newsroom/press-releases",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-20T11:57:14.402218+09:00",
+              "fetched_jst": "2026-12-20T12:55:10.857060+09:00",
               "sha256": "7f219e737feeef025400a050c4dc4a1b37357918ddab12f4e46781a908e6ddff",
-              "response_date": "2026-12-20T02:57:13+00:00",
+              "response_date": "2026-12-20T03:55:10+00:00",
               "age_seconds": 0,
               "last_modified": null,
               "snapshot_path": "data/evidence/2026-12-20/AMGN/requests-7f219e737feeef02-_newsroom_press-releases_60633d89afac5377c4.html.gz"
@@ -305,12 +445,12 @@
               "final_url": "https://www.amgen.com/newsroom/press-releases",
               "http_status": 200,
               "method": "playwright",
-              "fetched_jst": "2026-12-20T11:57:24.431425+09:00",
-              "sha256": "03d93b855b0689ebabd7f9964250cd416e17a77a61dc58313cb48df0aa8d9cb4",
+              "fetched_jst": "2026-12-20T12:55:17.653947+09:00",
+              "sha256": "0ed69db0bc72a53e106d122f0ff11312f426cc55e0ea2759df1ee1aff6671add",
               "response_date": null,
               "age_seconds": 0,
               "last_modified": null,
-              "snapshot_path": "data/evidence/2026-12-20/AMGN/playwright-03d93b855b0689eb-_newsroom_press-releases_60633d89afac5377c4.html.gz"
+              "snapshot_path": "data/evidence/2026-12-20/AMGN/playwright-0ed69db0bc72a53e-_newsroom_press-releases_60633d89afac5377c4.html.gz"
             }
           ],
           "listing_page_urls_checked": [
@@ -339,7 +479,8 @@
           "incomplete_load_more": false,
           "date_order_valid": true
         }
-      ]
+      ],
+      "unresolved_candidates": []
     },
     {
       "ticker": "BIIB",
@@ -352,13 +493,13 @@
         "https://investors.biogen.com/news-releases"
       ],
       "homepage_visit_status": "失敗",
-      "attempt_start_jst": "2026-12-20T11:57:09.391616+09:00",
-      "attempt_end_jst": "2026-12-20T11:57:11.613562+09:00",
+      "attempt_start_jst": "2026-12-20T12:55:06.732566+09:00",
+      "attempt_end_jst": "2026-12-20T12:55:09.318869+09:00",
       "tool_evidence_ref": null,
       "previous_success_jst": "2026-12-19T11:32:07.257331+09:00",
       "comparison_period": {
         "start_jst": "2026-12-19T11:32:07.257331+09:00",
-        "end_jst": "2026-12-20T11:57:09.361682+09:00",
+        "end_jst": "2026-12-20T12:55:06.695843+09:00",
         "type": "last_success"
       },
       "status": "未確認",
@@ -380,6 +521,13 @@
               "error_class": "FETCH_ERROR"
             }
           ]
+        },
+        {
+          "method": "SEC_SUPPLEMENT",
+          "coverage_credit": false,
+          "url": "https://data.sec.gov/submissions/CIK0000875045.json",
+          "filings": [],
+          "error": "PermissionError403"
         }
       ],
       "primary_releases": [],
@@ -437,7 +585,8 @@
           "incomplete_load_more": false,
           "date_order_valid": true
         }
-      ]
+      ],
+      "unresolved_candidates": []
     },
     {
       "ticker": "BMY",
@@ -450,13 +599,13 @@
         "https://www.bms.com/news-and-media/press-releases.html"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-20T11:57:10.208137+09:00",
-      "attempt_end_jst": "2026-12-20T11:57:14.871689+09:00",
+      "attempt_start_jst": "2026-12-20T12:55:07.392287+09:00",
+      "attempt_end_jst": "2026-12-20T12:55:11.367325+09:00",
       "tool_evidence_ref": "695b65f6c0a52adf30769d463331906e6f78fd03e6dd927e8d5fcdd99641dbbc",
-      "previous_success_jst": "2026-12-20T06:39:37.067888+09:00",
+      "previous_success_jst": "2026-12-20T11:57:09.361682+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-20T06:39:37.067888+09:00",
-        "end_jst": "2026-12-20T11:57:09.361682+09:00",
+        "start_jst": "2026-12-20T11:57:09.361682+09:00",
+        "end_jst": "2026-12-20T12:55:06.695843+09:00",
         "type": "last_success"
       },
       "status": "なし",
@@ -470,7 +619,7 @@
       "pagination_complete": true,
       "alternative_attempts": [],
       "primary_releases": [],
-      "new_success_jst": "2026-12-20T11:57:09.361682+09:00",
+      "new_success_jst": "2026-12-20T12:55:06.695843+09:00",
       "stale_cache_status": null,
       "source_classification": "PERIOD_VERIFIED",
       "index_attempts": [
@@ -483,9 +632,9 @@
               "final_url": "https://news.bms.com/news/default.aspx",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-20T11:57:10.616769+09:00",
+              "fetched_jst": "2026-12-20T12:55:07.616615+09:00",
               "sha256": "695b65f6c0a52adf30769d463331906e6f78fd03e6dd927e8d5fcdd99641dbbc",
-              "response_date": "2026-12-20T02:57:10+00:00",
+              "response_date": "2026-12-20T03:55:07+00:00",
               "age_seconds": 0,
               "last_modified": null,
               "snapshot_path": "data/evidence/2026-12-20/BMY/requests-695b65f6c0a52adf-_news_default_aspx_91641d35e6c538b457.html.gz"
@@ -495,7 +644,7 @@
               "final_url": "https://news.bms.com/news/default.aspx",
               "http_status": 200,
               "method": "playwright",
-              "fetched_jst": "2026-12-20T11:57:14.543088+09:00",
+              "fetched_jst": "2026-12-20T12:55:11.110105+09:00",
               "sha256": "2c8ba92c2364b329951c85fc29041cd02cdb392dce32082fa6f45b4f46de3889",
               "response_date": null,
               "age_seconds": 0,
@@ -529,7 +678,8 @@
           "incomplete_load_more": false,
           "date_order_valid": true
         }
-      ]
+      ],
+      "unresolved_candidates": []
     },
     {
       "ticker": "GILD",
@@ -543,13 +693,13 @@
         "https://investors.gilead.com/overview/default.aspx"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-20T11:57:11.613617+09:00",
-      "attempt_end_jst": "2026-12-20T11:57:14.903402+09:00",
+      "attempt_start_jst": "2026-12-20T12:55:09.318927+09:00",
+      "attempt_end_jst": "2026-12-20T12:55:12.594845+09:00",
       "tool_evidence_ref": "ee4a365f19e91578433a17a664594ab83dfbf596d35b4182e0f37da1e58c00f7",
-      "previous_success_jst": "2026-12-20T06:39:37.067888+09:00",
+      "previous_success_jst": "2026-12-20T11:57:09.361682+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-20T06:39:37.067888+09:00",
-        "end_jst": "2026-12-20T11:57:09.361682+09:00",
+        "start_jst": "2026-12-20T11:57:09.361682+09:00",
+        "end_jst": "2026-12-20T12:55:06.695843+09:00",
         "type": "last_success"
       },
       "status": "なし",
@@ -563,7 +713,7 @@
       "pagination_complete": true,
       "alternative_attempts": [],
       "primary_releases": [],
-      "new_success_jst": "2026-12-20T11:57:09.361682+09:00",
+      "new_success_jst": "2026-12-20T12:55:06.695843+09:00",
       "stale_cache_status": null,
       "source_classification": "PERIOD_VERIFIED",
       "index_attempts": [
@@ -576,11 +726,11 @@
               "final_url": "https://www.gilead.com/news",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-20T11:57:11.793401+09:00",
+              "fetched_jst": "2026-12-20T12:55:09.453447+09:00",
               "sha256": "ee4a365f19e91578433a17a664594ab83dfbf596d35b4182e0f37da1e58c00f7",
-              "response_date": "2026-12-20T02:57:11+00:00",
-              "age_seconds": 51493,
-              "last_modified": "2026-12-19T13:54:06+00:00",
+              "response_date": "2026-12-20T03:55:09+00:00",
+              "age_seconds": 54971,
+              "last_modified": "2026-12-19T12:38:57+00:00",
               "snapshot_path": "data/evidence/2026-12-20/GILD/requests-ee4a365f19e91578-_news_190aa08935081cf962.html.gz"
             },
             {
@@ -588,12 +738,12 @@
               "final_url": "https://www.gilead.com/news",
               "http_status": 200,
               "method": "playwright",
-              "fetched_jst": "2026-12-20T11:57:14.630124+09:00",
-              "sha256": "7c7f007d6b8c40caade62d1bfed8fbfbcc1093d285f91db47ba02ebc5b48650e",
+              "fetched_jst": "2026-12-20T12:55:12.336330+09:00",
+              "sha256": "6c738eac332201316c1dcb98bbfbe6efb234a0c4d77cab93298b40b137a92638",
               "response_date": null,
               "age_seconds": 0,
               "last_modified": null,
-              "snapshot_path": "data/evidence/2026-12-20/GILD/playwright-7c7f007d6b8c40ca-_news_190aa08935081cf962.html.gz"
+              "snapshot_path": "data/evidence/2026-12-20/GILD/playwright-6c738eac33220131-_news_190aa08935081cf962.html.gz"
             }
           ],
           "listing_page_urls_checked": [
@@ -622,7 +772,8 @@
           "incomplete_load_more": false,
           "date_order_valid": true
         }
-      ]
+      ],
+      "unresolved_candidates": []
     },
     {
       "ticker": "JNJ",
@@ -634,13 +785,13 @@
         "https://www.jnj.com/media-center/press-releases"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-20T11:57:14.871730+09:00",
-      "attempt_end_jst": "2026-12-20T11:57:16.218278+09:00",
-      "tool_evidence_ref": "417f2adbdff766c033ae57a5180c7320f5344acc0f5a18bd44a237aeaf335815",
-      "previous_success_jst": "2026-12-20T06:39:37.067888+09:00",
+      "attempt_start_jst": "2026-12-20T12:55:11.367379+09:00",
+      "attempt_end_jst": "2026-12-20T12:55:12.258121+09:00",
+      "tool_evidence_ref": "e434f41e7bd82dce20e3740e5ce92b4d16bbc3a15352b13993f21db759ede219",
+      "previous_success_jst": "2026-12-20T11:57:09.361682+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-20T06:39:37.067888+09:00",
-        "end_jst": "2026-12-20T11:57:09.361682+09:00",
+        "start_jst": "2026-12-20T11:57:09.361682+09:00",
+        "end_jst": "2026-12-20T12:55:06.695843+09:00",
         "type": "last_success"
       },
       "status": "なし",
@@ -653,7 +804,7 @@
       "pagination_complete": true,
       "alternative_attempts": [],
       "primary_releases": [],
-      "new_success_jst": "2026-12-20T11:57:09.361682+09:00",
+      "new_success_jst": "2026-12-20T12:55:06.695843+09:00",
       "stale_cache_status": null,
       "source_classification": "PERIOD_VERIFIED",
       "index_attempts": [
@@ -666,12 +817,12 @@
               "final_url": "https://www.jnj.com/media-center/press-releases",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-20T11:57:15.553239+09:00",
-              "sha256": "417f2adbdff766c033ae57a5180c7320f5344acc0f5a18bd44a237aeaf335815",
-              "response_date": "2026-12-20T02:57:15+00:00",
+              "fetched_jst": "2026-12-20T12:55:11.743062+09:00",
+              "sha256": "e434f41e7bd82dce20e3740e5ce92b4d16bbc3a15352b13993f21db759ede219",
+              "response_date": "2026-12-20T03:55:11+00:00",
               "age_seconds": 0,
               "last_modified": null,
-              "snapshot_path": "data/evidence/2026-12-20/JNJ/requests-417f2adbdff766c0-_media-center_press-releases_8903cdfc553407823d.html.gz"
+              "snapshot_path": "data/evidence/2026-12-20/JNJ/requests-e434f41e7bd82dce-_media-center_press-releases_8903cdfc553407823d.html.gz"
             }
           ],
           "listing_page_urls_checked": [
@@ -699,7 +850,8 @@
           "incomplete_load_more": false,
           "date_order_valid": true
         }
-      ]
+      ],
+      "unresolved_candidates": []
     },
     {
       "ticker": "MRK",
@@ -712,13 +864,13 @@
         "https://www.merck.com/news"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-20T11:57:14.903431+09:00",
-      "attempt_end_jst": "2026-12-20T11:57:15.114492+09:00",
+      "attempt_start_jst": "2026-12-20T12:55:12.258167+09:00",
+      "attempt_end_jst": "2026-12-20T12:55:12.625565+09:00",
       "tool_evidence_ref": "d63b50ca91ce16b3dd9e9e6fb567b995d2616e423e41793eaaeada7f428ba448",
-      "previous_success_jst": "2026-12-20T06:39:37.067888+09:00",
+      "previous_success_jst": "2026-12-20T11:57:09.361682+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-20T06:39:37.067888+09:00",
-        "end_jst": "2026-12-20T11:57:09.361682+09:00",
+        "start_jst": "2026-12-20T11:57:09.361682+09:00",
+        "end_jst": "2026-12-20T12:55:06.695843+09:00",
         "type": "last_success"
       },
       "status": "なし",
@@ -731,7 +883,7 @@
       "pagination_complete": true,
       "alternative_attempts": [],
       "primary_releases": [],
-      "new_success_jst": "2026-12-20T11:57:09.361682+09:00",
+      "new_success_jst": "2026-12-20T12:55:06.695843+09:00",
       "stale_cache_status": null,
       "source_classification": "PERIOD_VERIFIED",
       "index_attempts": [
@@ -744,9 +896,9 @@
               "final_url": "https://www.merck.com/media/news/",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-20T11:57:15.013405+09:00",
+              "fetched_jst": "2026-12-20T12:55:12.384056+09:00",
               "sha256": "d63b50ca91ce16b3dd9e9e6fb567b995d2616e423e41793eaaeada7f428ba448",
-              "response_date": "2026-12-20T02:57:14+00:00",
+              "response_date": "2026-12-20T03:55:12+00:00",
               "age_seconds": 0,
               "last_modified": null,
               "snapshot_path": "data/evidence/2026-12-20/MRK/requests-d63b50ca91ce16b3-_media_news__f29800e469e20b62b5.html.gz"
@@ -777,7 +929,8 @@
           "incomplete_load_more": false,
           "date_order_valid": true
         }
-      ]
+      ],
+      "unresolved_candidates": []
     },
     {
       "ticker": "PFE",
@@ -790,13 +943,13 @@
         "https://www.pfizer.com/newsroom/press-releases"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-20T11:57:15.114535+09:00",
-      "attempt_end_jst": "2026-12-20T11:57:20.886628+09:00",
-      "tool_evidence_ref": "49b6a0ce96839c20ffa324c70bd60efdf3d3b3781d4136cea3a18d4e9ef4a743",
-      "previous_success_jst": "2026-12-20T06:39:37.067888+09:00",
+      "attempt_start_jst": "2026-12-20T12:55:12.594890+09:00",
+      "attempt_end_jst": "2026-12-20T12:55:18.628162+09:00",
+      "tool_evidence_ref": "29b07e3b07287533b0c5f774ac59493b15b4fcdeabd5ad4c3d7a13c1c44b283c",
+      "previous_success_jst": "2026-12-20T11:57:09.361682+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-20T06:39:37.067888+09:00",
-        "end_jst": "2026-12-20T11:57:09.361682+09:00",
+        "start_jst": "2026-12-20T11:57:09.361682+09:00",
+        "end_jst": "2026-12-20T12:55:06.695843+09:00",
         "type": "last_success"
       },
       "status": "なし",
@@ -809,7 +962,7 @@
       "pagination_complete": true,
       "alternative_attempts": [],
       "primary_releases": [],
-      "new_success_jst": "2026-12-20T11:57:09.361682+09:00",
+      "new_success_jst": "2026-12-20T12:55:06.695843+09:00",
       "stale_cache_status": null,
       "source_classification": "PERIOD_VERIFIED",
       "index_attempts": [
@@ -822,12 +975,12 @@
               "final_url": "https://www.pfizer.com/newsroom",
               "http_status": 200,
               "method": "playwright",
-              "fetched_jst": "2026-12-20T11:57:20.701525+09:00",
-              "sha256": "49b6a0ce96839c20ffa324c70bd60efdf3d3b3781d4136cea3a18d4e9ef4a743",
+              "fetched_jst": "2026-12-20T12:55:18.387860+09:00",
+              "sha256": "29b07e3b07287533b0c5f774ac59493b15b4fcdeabd5ad4c3d7a13c1c44b283c",
               "response_date": null,
               "age_seconds": 0,
               "last_modified": null,
-              "snapshot_path": "data/evidence/2026-12-20/PFE/playwright-49b6a0ce96839c20-_newsroom_84457c11e92d33b8a8.html.gz"
+              "snapshot_path": "data/evidence/2026-12-20/PFE/playwright-29b07e3b07287533-_newsroom_84457c11e92d33b8a8.html.gz"
             }
           ],
           "listing_page_urls_checked": [
@@ -855,7 +1008,8 @@
           "incomplete_load_more": false,
           "date_order_valid": true
         }
-      ]
+      ],
+      "unresolved_candidates": []
     },
     {
       "ticker": "REGN",
@@ -868,13 +1022,13 @@
         "https://www.regeneron.com/newsroom"
       ],
       "homepage_visit_status": "失敗",
-      "attempt_start_jst": "2026-12-20T11:57:16.013642+09:00",
-      "attempt_end_jst": "2026-12-20T11:57:18.164618+09:00",
+      "attempt_start_jst": "2026-12-20T12:55:12.625605+09:00",
+      "attempt_end_jst": "2026-12-20T12:55:16.204930+09:00",
       "tool_evidence_ref": null,
       "previous_success_jst": "2026-12-19T11:32:07.257331+09:00",
       "comparison_period": {
         "start_jst": "2026-12-19T11:32:07.257331+09:00",
-        "end_jst": "2026-12-20T11:57:09.361682+09:00",
+        "end_jst": "2026-12-20T12:55:06.695843+09:00",
         "type": "last_success"
       },
       "status": "未確認",
@@ -896,6 +1050,13 @@
               "error_class": "FETCH_ERROR"
             }
           ]
+        },
+        {
+          "method": "SEC_SUPPLEMENT",
+          "coverage_credit": false,
+          "url": "https://data.sec.gov/submissions/CIK0000872589.json",
+          "filings": [],
+          "error": "PermissionError403"
         }
       ],
       "primary_releases": [],
@@ -953,7 +1114,8 @@
           "incomplete_load_more": false,
           "date_order_valid": true
         }
-      ]
+      ],
+      "unresolved_candidates": []
     },
     {
       "ticker": "AZN",
@@ -966,13 +1128,13 @@
         "https://www.astrazeneca.com/media-centre/press-releases.html"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-20T11:57:16.218316+09:00",
-      "attempt_end_jst": "2026-12-20T11:57:19.402626+09:00",
-      "tool_evidence_ref": "45a128a02facc8dfb66524388ea861dac91b5e37fc22f280aef8617917959781",
-      "previous_success_jst": "2026-12-20T06:39:37.067888+09:00",
+      "attempt_start_jst": "2026-12-20T12:55:16.204982+09:00",
+      "attempt_end_jst": "2026-12-20T12:55:20.015107+09:00",
+      "tool_evidence_ref": "54e91e35a0d70c411e3936843b928658637e4b509a9ff402135118cba7be3e7f",
+      "previous_success_jst": "2026-12-20T11:57:09.361682+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-20T06:39:37.067888+09:00",
-        "end_jst": "2026-12-20T11:57:09.361682+09:00",
+        "start_jst": "2026-12-20T11:57:09.361682+09:00",
+        "end_jst": "2026-12-20T12:55:06.695843+09:00",
         "type": "last_success"
       },
       "status": "なし",
@@ -985,7 +1147,7 @@
       "pagination_complete": true,
       "alternative_attempts": [],
       "primary_releases": [],
-      "new_success_jst": "2026-12-20T11:57:09.361682+09:00",
+      "new_success_jst": "2026-12-20T12:55:06.695843+09:00",
       "stale_cache_status": null,
       "source_classification": "PERIOD_VERIFIED",
       "index_attempts": [
@@ -998,12 +1160,12 @@
               "final_url": "https://www.astrazeneca.com/media-centre.html?type=pressrelease",
               "http_status": 200,
               "method": "playwright",
-              "fetched_jst": "2026-12-20T11:57:19.045194+09:00",
-              "sha256": "45a128a02facc8dfb66524388ea861dac91b5e37fc22f280aef8617917959781",
+              "fetched_jst": "2026-12-20T12:55:18.978315+09:00",
+              "sha256": "54e91e35a0d70c411e3936843b928658637e4b509a9ff402135118cba7be3e7f",
               "response_date": null,
               "age_seconds": 0,
               "last_modified": null,
-              "snapshot_path": "data/evidence/2026-12-20/AZN/playwright-45a128a02facc8df-_media-centre_html_7a28c8c5f19598bbda.html.gz"
+              "snapshot_path": "data/evidence/2026-12-20/AZN/playwright-54e91e35a0d70c41-_media-centre_html_7a28c8c5f19598bbda.html.gz"
             }
           ],
           "listing_page_urls_checked": [
@@ -1031,7 +1193,8 @@
           "incomplete_load_more": false,
           "date_order_valid": true
         }
-      ]
+      ],
+      "unresolved_candidates": []
     },
     {
       "ticker": "GSK",
@@ -1044,13 +1207,13 @@
         "https://www.gsk.com/en-gb/media/press-releases"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-20T11:57:18.164676+09:00",
-      "attempt_end_jst": "2026-12-20T11:57:22.875828+09:00",
+      "attempt_start_jst": "2026-12-20T12:55:18.010181+09:00",
+      "attempt_end_jst": "2026-12-20T12:55:22.802437+09:00",
       "tool_evidence_ref": "4e53ee3959f4f1f2b1999a4e72ca917ed2115862fde4993a9ccafacb6a0219dc",
-      "previous_success_jst": "2026-12-20T06:39:37.067888+09:00",
+      "previous_success_jst": "2026-12-20T11:57:09.361682+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-20T06:39:37.067888+09:00",
-        "end_jst": "2026-12-20T11:57:09.361682+09:00",
+        "start_jst": "2026-12-20T11:57:09.361682+09:00",
+        "end_jst": "2026-12-20T12:55:06.695843+09:00",
         "type": "last_success"
       },
       "status": "なし",
@@ -1064,7 +1227,7 @@
       "pagination_complete": true,
       "alternative_attempts": [],
       "primary_releases": [],
-      "new_success_jst": "2026-12-20T11:57:09.361682+09:00",
+      "new_success_jst": "2026-12-20T12:55:06.695843+09:00",
       "stale_cache_status": null,
       "source_classification": "PERIOD_VERIFIED",
       "index_attempts": [
@@ -1077,9 +1240,9 @@
               "final_url": "https://www.gsk.com/en-gb/media/press-releases/",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-20T11:57:19.071307+09:00",
+              "fetched_jst": "2026-12-20T12:55:18.634088+09:00",
               "sha256": "4e53ee3959f4f1f2b1999a4e72ca917ed2115862fde4993a9ccafacb6a0219dc",
-              "response_date": "2026-12-20T02:57:19+00:00",
+              "response_date": "2026-12-20T03:55:18+00:00",
               "age_seconds": 0,
               "last_modified": null,
               "snapshot_path": "data/evidence/2026-12-20/GSK/requests-4e53ee3959f4f1f2-_en-gb_media_press-releases__ce5a3984ef6543a795.html.gz"
@@ -1089,12 +1252,12 @@
               "final_url": "https://www.gsk.com/en-gb/media/press-releases/?ps=20&latestArticles=true",
               "http_status": 200,
               "method": "playwright",
-              "fetched_jst": "2026-12-20T11:57:22.307181+09:00",
-              "sha256": "25f9127cf8a0763f77224788159b031ede06a225e617e792705b0fae59731ba0",
+              "fetched_jst": "2026-12-20T12:55:22.562766+09:00",
+              "sha256": "30be9a82d2ace38ee717197791413f1bd2b8f327dea8da43285700357a836358",
               "response_date": null,
               "age_seconds": 0,
               "last_modified": null,
-              "snapshot_path": "data/evidence/2026-12-20/GSK/playwright-25f9127cf8a0763f-_en-gb_media_press-releases__ee5da7b10a134bbc4a.html.gz"
+              "snapshot_path": "data/evidence/2026-12-20/GSK/playwright-30be9a82d2ace38e-_en-gb_media_press-releases__ee5da7b10a134bbc4a.html.gz"
             }
           ],
           "listing_page_urls_checked": [
@@ -1123,7 +1286,8 @@
           "incomplete_load_more": false,
           "date_order_valid": true
         }
-      ]
+      ],
+      "unresolved_candidates": []
     },
     {
       "ticker": "NOVN",
@@ -1136,13 +1300,13 @@
         "https://www.novartis.com/news/media-releases"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-20T11:57:19.402684+09:00",
-      "attempt_end_jst": "2026-12-20T11:57:22.812635+09:00",
-      "tool_evidence_ref": "c1ef0248ff1b4f470d7eb4f6cb30a3dbd64fe780102f54fd1d0cc3f0d06d6752",
-      "previous_success_jst": "2026-12-20T06:39:37.067888+09:00",
+      "attempt_start_jst": "2026-12-20T12:55:18.514474+09:00",
+      "attempt_end_jst": "2026-12-20T12:55:22.434051+09:00",
+      "tool_evidence_ref": "9f92f11920d9f681403b5715436a4a58ae6da9737b967d06be80ea8607d2ad87",
+      "previous_success_jst": "2026-12-20T11:57:09.361682+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-20T06:39:37.067888+09:00",
-        "end_jst": "2026-12-20T11:57:09.361682+09:00",
+        "start_jst": "2026-12-20T11:57:09.361682+09:00",
+        "end_jst": "2026-12-20T12:55:06.695843+09:00",
         "type": "last_success"
       },
       "status": "なし",
@@ -1155,7 +1319,7 @@
       "pagination_complete": true,
       "alternative_attempts": [],
       "primary_releases": [],
-      "new_success_jst": "2026-12-20T11:57:09.361682+09:00",
+      "new_success_jst": "2026-12-20T12:55:06.695843+09:00",
       "stale_cache_status": null,
       "source_classification": "PERIOD_VERIFIED",
       "index_attempts": [
@@ -1168,12 +1332,12 @@
               "final_url": "https://www.novartis.com/news",
               "http_status": 200,
               "method": "playwright",
-              "fetched_jst": "2026-12-20T11:57:21.830038+09:00",
-              "sha256": "c1ef0248ff1b4f470d7eb4f6cb30a3dbd64fe780102f54fd1d0cc3f0d06d6752",
+              "fetched_jst": "2026-12-20T12:55:21.579130+09:00",
+              "sha256": "9f92f11920d9f681403b5715436a4a58ae6da9737b967d06be80ea8607d2ad87",
               "response_date": null,
               "age_seconds": 0,
               "last_modified": null,
-              "snapshot_path": "data/evidence/2026-12-20/NOVN/playwright-c1ef0248ff1b4f47-_news_803a717424016bf0ec.html.gz"
+              "snapshot_path": "data/evidence/2026-12-20/NOVN/playwright-9f92f11920d9f681-_news_803a717424016bf0ec.html.gz"
             }
           ],
           "listing_page_urls_checked": [
@@ -1201,7 +1365,8 @@
           "incomplete_load_more": false,
           "date_order_valid": true
         }
-      ]
+      ],
+      "unresolved_candidates": []
     },
     {
       "ticker": "NOVOB",
@@ -1213,16 +1378,16 @@
         "https://www.novonordisk.com/news-and-media/news-and-ir-materials.html"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-20T11:57:20.886686+09:00",
-      "attempt_end_jst": "2026-12-20T11:57:25.885611+09:00",
+      "attempt_start_jst": "2026-12-20T12:55:18.628205+09:00",
+      "attempt_end_jst": "2026-12-20T12:55:23.795750+09:00",
       "tool_evidence_ref": "c6daf4af39c994f71456e53b54531e4eae0f078ebb0a46ad58938f673e762251",
-      "previous_success_jst": "2026-11-30T09:43:45.901269+09:00",
+      "previous_success_jst": "2026-12-20T11:57:09.361682+09:00",
       "comparison_period": {
-        "start_jst": "2026-11-30T09:43:45.901269+09:00",
-        "end_jst": "2026-12-20T11:57:09.361682+09:00",
+        "start_jst": "2026-12-20T11:57:09.361682+09:00",
+        "end_jst": "2026-12-20T12:55:06.695843+09:00",
         "type": "last_success"
       },
-      "status": "あり",
+      "status": "なし",
       "reason": "OFFICIAL_API_PERIOD_VERIFIED",
       "latest_publication_date": "2026-12-17",
       "oldest_publication_date": "2026-09-14",
@@ -1238,8 +1403,8 @@
           "http_status": 200,
           "sha256": "c6daf4af39c994f71456e53b54531e4eae0f078ebb0a46ad58938f673e762251",
           "snapshot_path": "data/evidence/2026-12-20/NOVOB/official_api.json.raw",
-          "fetched_jst": "2026-12-20T11:57:59.540123+09:00",
-          "response_date": "Sun, 20 Dec 2026 02:57:59 GMT",
+          "fetched_jst": "2026-12-20T12:56:04.711113+09:00",
+          "response_date": "Sun, 20 Dec 2026 03:56:04 GMT",
           "age": null,
           "record_count": 50,
           "record_keys": [
@@ -1506,228 +1671,13 @@
               "listing_date": "2026-09-14"
             }
           ],
+          "in_window_candidates": [],
+          "shell_floor_matched": true,
           "coverage_reason": "API_ORDERED_PAGE_REACHES_BASELINE"
         }
       ],
-      "primary_releases": [
-        {
-          "ticker": "NOVOB",
-          "name": "NOVOB",
-          "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=922643",
-          "listing_title": "FDA approves Novo's Glemway® (CagriSema), the first dual GLP-1 and amylin peptide combination treatment for weight loss",
-          "listing_date": "2026-12-17",
-          "original_title": "FDA approves Novo's Glemway® (CagriSema), the first dual GLP-1 and amylin peptide combination treatment for weight loss",
-          "published_date": "2026-12-17",
-          "body_excerpt": "FDA approves Novo's Glemway® (CagriSema), the first dual GLP-1 and amylin peptide combination treatment for weight loss Glemway® demonstrated 22.7% mean weight loss in REDEFINE 1, with around one in four (23.1%) losing ≥30% of their weight 1 Glemway® is the first approved weight-loss therapy to include improvement in physical function in the label. In REDEFINE 1, CagriSema showed around twice the improvement in physical function vs placebo 1 The SELECT trial results and semaglutide's cardiovascular risk reduction indication are included in the Glemway® label Novo expects to launch Glemway® in ",
-          "original_confirmed": true,
-          "receipt": {
-            "requested_url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=922643",
-            "final_url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=922643",
-            "http_status": 200,
-            "method": "requests",
-            "fetched_jst": "2026-12-20T11:58:00.772994+09:00",
-            "sha256": "d052f47b74a66541e173a111f5cc9982dc4199c2b9ab31bf5025b4045913577f",
-            "response_date": "2026-12-20T02:58:00+00:00",
-            "age_seconds": 0,
-            "last_modified": null,
-            "snapshot_path": "data/evidence/2026-12-20/NOVOB/requests-d052f47b74a66541--and-media_news-and-ir-materials_news-details_html_c3ea6261d30ea9d3b3.html.gz"
-          },
-          "new_status": "UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN"
-        },
-        {
-          "ticker": "NOVOB",
-          "name": "NOVOB",
-          "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=922486",
-          "listing_title": "Novo’s investigational etavopivat demonstrated significant improvements in both vaso-occlusive crises (VOCs) and haemoglobin (Hb) response in adolescents and adults living with sickle cell disease as presented at ASH",
-          "listing_date": "2026-12-15",
-          "original_title": "Novo’s investigational etavopivat demonstrated significant improvements in both vaso-occlusive crises (VOCs) and haemoglobin (Hb) response in adolescents and adults living with sickle cell disease as presented at ASH",
-          "published_date": "2026-12-15",
-          "body_excerpt": "Novo’s investigational etavopivat demonstrated significant improvements in both vaso-occlusive crises (VOCs) and haemoglobin (Hb) response in adolescents and adults living with sickle cell disease as presented at ASH Etavopivat may be the first therapy since hydroxyurea (HU) to show significant improvements in both vaso-occlusive crises (VOCs) and haemoglobin response (Hb) 1 In HIBISCUS, etavopivat showed a 27% relative reduction in annualized VOC rate versus placebo at week 52 and 49% of people taking etavopivat achieved Hb response (>1 g/dL increase from baseline) at week 24 compared to 7% o",
-          "original_confirmed": true,
-          "receipt": {
-            "requested_url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=922486",
-            "final_url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=922486",
-            "http_status": 200,
-            "method": "requests",
-            "fetched_jst": "2026-12-20T11:58:01.972117+09:00",
-            "sha256": "f7e728f9bce72f0abb1ad2cf3f7e8f6a0f4036d32b003dd2e8af3291b85fe80c",
-            "response_date": "2026-12-20T02:58:01+00:00",
-            "age_seconds": 0,
-            "last_modified": null,
-            "snapshot_path": "data/evidence/2026-12-20/NOVOB/requests-f7e728f9bce72f0a--and-media_news-and-ir-materials_news-details_html_d0c5cdd8c5994d1027.html.gz"
-          },
-          "new_status": "UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN"
-        },
-        {
-          "ticker": "NOVOB",
-          "name": "NOVOB",
-          "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=922405",
-          "listing_title": "Novo’s investigational denecimig for haemophilia A demonstrates positive long-term phase 3 results at ASH 2026",
-          "listing_date": "2026-12-14",
-          "original_title": "Novo’s investigational denecimig for haemophilia A demonstrates positive long-term phase 3 results at ASH 2026",
-          "published_date": "2026-12-14",
-          "body_excerpt": "Novo’s investigational denecimig for haemophilia A demonstrates positive long-term phase 3 results at ASH 2026 Post hoc analysis provides first bleed protection data following a switch from emicizumab to denecimig prophylaxis in people aged 12 and older with haemophilia A, with or without inhibitors 1 Two-year data from FRONTIER3 and FRONTIER4 reinforce denecimig’s long-term safety and efficacy across multiple dosing frequencies in children 1-11 with haemophilia A, with or without inhibitors 2 Separate survey finds over 80 percent of patients and caregivers, when presented with two different h",
-          "original_confirmed": true,
-          "receipt": {
-            "requested_url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=922405",
-            "final_url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=922405",
-            "http_status": 200,
-            "method": "requests",
-            "fetched_jst": "2026-12-20T11:58:03.239894+09:00",
-            "sha256": "d29ec301d21f8140269e5cd1b6a009396b28c57ab71e2a57459b6797a586798d",
-            "response_date": "2026-12-20T02:58:03+00:00",
-            "age_seconds": 0,
-            "last_modified": null,
-            "snapshot_path": "data/evidence/2026-12-20/NOVOB/requests-d29ec301d21f8140--and-media_news-and-ir-materials_news-details_html_97ac7129008f781f36.html.gz"
-          },
-          "new_status": "UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN"
-        },
-        {
-          "ticker": "NOVOB",
-          "name": "NOVOB",
-          "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=922404",
-          "listing_title": "Novo Nordisk A/S - share repurchase programme",
-          "listing_date": "2026-12-14",
-          "original_title": "Novo Nordisk A/S - share repurchase programme",
-          "published_date": "2026-12-14",
-          "body_excerpt": "Novo Nordisk A/S – Share repurchase programme Bagsværd, Denmark, 14 December 2026 – On 6 May 2026, Novo Nordisk initiated a share repurchase programme in accordance with Article 5 of Regulation No 596/2014 of the European Parliament and Council of 16 April 2014 (MAR) and the Commission Delegated Regulation (EU) 2016/1052 of 8 March 2016 (the \"Safe Harbour Rules\"). This programme is part of the overall share repurchase programme of up to DKK 15 billion to be executed during a 12-month period beginning 4 February 2026. Under the programme initiated 6 May 2026, Novo Nordisk will repurchase B shar",
-          "original_confirmed": true,
-          "receipt": {
-            "requested_url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=922404",
-            "final_url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=922404",
-            "http_status": 200,
-            "method": "requests",
-            "fetched_jst": "2026-12-20T11:58:04.600809+09:00",
-            "sha256": "7a22dbaa6c9de388daeb12c06c54e09c085eabddf8ce340084bc55c4de8371f6",
-            "response_date": "2026-12-20T02:58:04+00:00",
-            "age_seconds": 0,
-            "last_modified": null,
-            "snapshot_path": "data/evidence/2026-12-20/NOVOB/requests-7a22dbaa6c9de388--and-media_news-and-ir-materials_news-details_html_d4b58d709edbad88f3.html.gz"
-          },
-          "new_status": "UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN"
-        },
-        {
-          "ticker": "NOVOB",
-          "name": "NOVOB",
-          "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=921922",
-          "listing_title": "Novo’s Wegovy® shows substantial weight loss before, during and after menopause, according to new analyses published in The Lancet",
-          "listing_date": "2026-12-08",
-          "original_title": "Novo’s Wegovy® shows substantial weight loss before, during and after menopause, according to new analyses published in The Lancet",
-          "published_date": "2026-12-08",
-          "body_excerpt": "Novo’s Wegovy® shows substantial weight loss before, during and after menopause, according to new analyses published in The Lancet Data highlights Exploratory post-hoc analyses on women taking Wegovy® (semaglutide 2.4 mg or 7.2 mg) published in The Lancet Obstetrics, Gynaecology, & Women’s Health , showed substantial weight loss in all three (pre-, peri- and post-) menopause groups. Wegovy® 2.4 mg (pooled STEP trials): average weight loss ranged from 16.5% to 17.8% after 68 weeks.¹ Wegovy® 7.2 mg (STEP UP): average weight loss ranged from 19.7% to 22.6% after 72 weeks.¹ Selected STEP analyses ",
-          "original_confirmed": true,
-          "receipt": {
-            "requested_url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=921922",
-            "final_url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=921922",
-            "http_status": 200,
-            "method": "requests",
-            "fetched_jst": "2026-12-20T11:58:05.899911+09:00",
-            "sha256": "241a95c45921afd341245bedf4659f512ab2b8847f75cc48e4a2c55d686ed438",
-            "response_date": "2026-12-20T02:58:05+00:00",
-            "age_seconds": 0,
-            "last_modified": null,
-            "snapshot_path": "data/evidence/2026-12-20/NOVOB/requests-241a95c45921afd3--and-media_news-and-ir-materials_news-details_html_0eacd8354d5b46519a.html.gz"
-          },
-          "new_status": "UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN"
-        },
-        {
-          "ticker": "NOVOB",
-          "name": "NOVOB",
-          "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=921844",
-          "listing_title": "Novo to present new data on etavopivat in sickle cell disease and denecimig in haemophilia A at the American Society of Hematology 2026 meeting",
-          "listing_date": "2026-12-07",
-          "original_title": "Novo to present new data on etavopivat in sickle cell disease and denecimig in haemophilia A at the American Society of Hematology 2026 meeting",
-          "published_date": "2026-12-07",
-          "body_excerpt": "Novo to present new data on etavopivat in sickle cell disease and denecimig in haemophilia A at the American Society of Hematology 2026 meeting First-time full phase 3 HIBISCUS trial results to be shared, evaluating the safety and efficacy of investigational etavopivat in adolescents and adults living with sickle cell disease, currently under regulatory review by the FDA and EMA Data from the FRONTIER clinical trial program including post hoc evaluation of a switch to investigational denecimig from emicizumab in adolescents and adults living with haemophilia A to be presented Additional rare b",
-          "original_confirmed": true,
-          "receipt": {
-            "requested_url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=921844",
-            "final_url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=921844",
-            "http_status": 200,
-            "method": "requests",
-            "fetched_jst": "2026-12-20T11:58:07.122347+09:00",
-            "sha256": "416ddcb32aa2d057a8bc38547d31d24c2f5757f8cc8c8a8271f337124f6c36a2",
-            "response_date": "2026-12-20T02:58:07+00:00",
-            "age_seconds": 0,
-            "last_modified": null,
-            "snapshot_path": "data/evidence/2026-12-20/NOVOB/requests-416ddcb32aa2d057--and-media_news-and-ir-materials_news-details_html_d5b0b54d03179d9d5b.html.gz"
-          },
-          "new_status": "UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN"
-        },
-        {
-          "ticker": "NOVOB",
-          "name": "NOVOB",
-          "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=921843",
-          "listing_title": "Novo Nordisk A/S - share repurchase programme",
-          "listing_date": "2026-12-07",
-          "original_title": "Novo Nordisk A/S - share repurchase programme",
-          "published_date": "2026-12-07",
-          "body_excerpt": "Novo Nordisk A/S – Share repurchase programme Bagsværd, Denmark, 7 December 2026 – On 6 May 2026, Novo Nordisk initiated a share repurchase programme in accordance with Article 5 of Regulation No 596/2014 of the European Parliament and Council of 16 April 2014 (MAR) and the Commission Delegated Regulation (EU) 2016/1052 of 8 March 2016 (the \"Safe Harbour Rules\"). This programme is part of the overall share repurchase programme of up to DKK 15 billion to be executed during a 12-month period beginning 4 February 2026. Under the programme initiated 6 May 2026, Novo Nordisk will repurchase B share",
-          "original_confirmed": true,
-          "receipt": {
-            "requested_url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=921843",
-            "final_url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=921843",
-            "http_status": 200,
-            "method": "requests",
-            "fetched_jst": "2026-12-20T11:58:08.400706+09:00",
-            "sha256": "128f11c302c54d25921d7061eb820a18b698ecb76501c8ec8bf479ccfc4e2231",
-            "response_date": "2026-12-20T02:58:08+00:00",
-            "age_seconds": 0,
-            "last_modified": null,
-            "snapshot_path": "data/evidence/2026-12-20/NOVOB/requests-128f11c302c54d25--and-media_news-and-ir-materials_news-details_html_27d4f504a43617e867.html.gz"
-          },
-          "new_status": "UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN"
-        },
-        {
-          "ticker": "NOVOB",
-          "name": "NOVOB",
-          "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=921440",
-          "listing_title": "Novo’s Ozempic® pill, the only oral GLP-1 peptide for adults with type 2 diabetes, now FDA-approved in a higher 25 mg dose",
-          "listing_date": "2026-12-02",
-          "original_title": "Novo’s Ozempic® pill, the only oral GLP-1 peptide for adults with type 2 diabetes, now FDA-approved in a higher 25 mg dose",
-          "published_date": "2026-12-02",
-          "body_excerpt": "Novo’s Ozempic® pill, the only oral GLP-1 peptide for adults with type 2 diabetes, now FDA-approved in a higher 25 mg dose Ozempic® pill 25 mg reduced HbA 1c by 1.9 percentage points and body weight by 7.0 kg 1 (~15.4 lbs) Ozempic® pill remains the only oral GLP-1 peptide approved in the US for type 2 diabetes Ozempic® pill is also approved to reduce the risk of major adverse cardiovascular events in adults with type 2 diabetes who are at high risk for these events Novo expects to launch Ozempic® pill 25 mg in January 2027 Bagsværd, Denmark, 3 December 2026 – Novo Nordisk, the maker of Ozempic",
-          "original_confirmed": true,
-          "receipt": {
-            "requested_url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=921440",
-            "final_url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=921440",
-            "http_status": 200,
-            "method": "requests",
-            "fetched_jst": "2026-12-20T11:58:09.646441+09:00",
-            "sha256": "43939c72a2b532c77ce7becbd4aab8435d11f745e2f465693030a84ee4965a20",
-            "response_date": "2026-12-20T02:58:09+00:00",
-            "age_seconds": 0,
-            "last_modified": null,
-            "snapshot_path": "data/evidence/2026-12-20/NOVOB/requests-43939c72a2b532c7--and-media_news-and-ir-materials_news-details_html_244fa473f4b50fccb4.html.gz"
-          },
-          "new_status": "UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN"
-        },
-        {
-          "ticker": "NOVOB",
-          "name": "NOVOB",
-          "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=921438",
-          "listing_title": "Novo Nordisk A/S - share repurchase programme",
-          "listing_date": "2026-11-30",
-          "original_title": "Novo Nordisk A/S - share repurchase programme",
-          "published_date": "2026-11-30",
-          "body_excerpt": "Novo Nordisk A/S – Share repurchase programme Bagsværd, Denmark, 30 November 2026 – On 6 May 2026, Novo Nordisk initiated a share repurchase programme in accordance with Article 5 of Regulation No 596/2014 of the European Parliament and Council of 16 April 2014 (MAR) and the Commission Delegated Regulation (EU) 2016/1052 of 8 March 2016 (the \"Safe Harbour Rules\"). This programme is part of the overall share repurchase programme of up to DKK 15 billion to be executed during a 12-month period beginning 4 February 2026. Under the programme initiated 6 May 2026, Novo Nordisk will repurchase B shar",
-          "original_confirmed": true,
-          "receipt": {
-            "requested_url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=921438",
-            "final_url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=921438",
-            "http_status": 200,
-            "method": "requests",
-            "fetched_jst": "2026-12-20T11:58:10.824070+09:00",
-            "sha256": "1d390bcdb7510436915e31f2a4ee8f09370e53bdfb3f66223792911751f65f24",
-            "response_date": "2026-12-20T02:58:10+00:00",
-            "age_seconds": 0,
-            "last_modified": null,
-            "snapshot_path": "data/evidence/2026-12-20/NOVOB/requests-1d390bcdb7510436--and-media_news-and-ir-materials_news-details_html_66c020ab9cf4a43318.html.gz"
-          },
-          "new_status": "UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN"
-        }
-      ],
-      "new_success_jst": "2026-12-20T11:57:09.361682+09:00",
+      "primary_releases": [],
+      "new_success_jst": "2026-12-20T12:55:06.695843+09:00",
       "stale_cache_status": null,
       "source_classification": "PERIOD_VERIFIED_OFFICIAL_API",
       "index_attempts": [
@@ -1740,9 +1690,9 @@
               "final_url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials.html",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-20T11:57:21.262827+09:00",
+              "fetched_jst": "2026-12-20T12:55:19.002907+09:00",
               "sha256": "d8887acc0ff16d7dbec57a50d28bc714c910bd21cb62a5e69c5e899f237e23cd",
-              "response_date": "2026-12-20T02:57:21+00:00",
+              "response_date": "2026-12-20T03:55:18+00:00",
               "age_seconds": 0,
               "last_modified": null,
               "snapshot_path": "data/evidence/2026-12-20/NOVOB/requests-d8887acc0ff16d7d-_news-and-media_news-and-ir-materials_html_58bc9f9d2d421843e3.html.gz"
@@ -1752,12 +1702,12 @@
               "final_url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials.html",
               "http_status": 200,
               "method": "playwright",
-              "fetched_jst": "2026-12-20T11:57:25.776674+09:00",
-              "sha256": "57a4e383f4b99270b84cc596bad958388911d9c0e0ed6237351676af0ac3b5f0",
+              "fetched_jst": "2026-12-20T12:55:23.649103+09:00",
+              "sha256": "f22470a149c36f64f2ea0d392ee6c02ff79385046b04e542cfd14cc623a6212e",
               "response_date": null,
               "age_seconds": 0,
               "last_modified": null,
-              "snapshot_path": "data/evidence/2026-12-20/NOVOB/playwright-57a4e383f4b99270-_news-and-media_news-and-ir-materials_html_58bc9f9d2d421843e3.html.gz"
+              "snapshot_path": "data/evidence/2026-12-20/NOVOB/playwright-f22470a149c36f64-_news-and-media_news-and-ir-materials_html_58bc9f9d2d421843e3.html.gz"
             }
           ],
           "listing_page_urls_checked": [
@@ -1769,7 +1719,14 @@
           "dated_entries_count": 0,
           "pagination_complete": false,
           "found_baseline_boundary": false,
-          "stale_cache": [],
+          "stale_cache": [
+            {
+              "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials.html",
+              "reason": "KNOWN_VERIFIED_ORIGINAL_NOT_IN_LISTING",
+              "floor_date": "2026-12-17",
+              "floor_url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=922643"
+            }
+          ],
           "errors": [
             {
               "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials.html",
@@ -1783,7 +1740,8 @@
           "incomplete_load_more": false,
           "date_order_valid": true
         }
-      ]
+      ],
+      "unresolved_candidates": []
     },
     {
       "ticker": "ROP",
@@ -1795,13 +1753,13 @@
         "https://www.roche.com/media/releases"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-20T11:57:22.812701+09:00",
-      "attempt_end_jst": "2026-12-20T11:57:28.730026+09:00",
+      "attempt_start_jst": "2026-12-20T12:55:20.015166+09:00",
+      "attempt_end_jst": "2026-12-20T12:55:25.078762+09:00",
       "tool_evidence_ref": "af97d6a0672058d1902848d42bf15d67d5e7db3bf5aa455967ac6628f891cce9",
-      "previous_success_jst": "2026-12-20T06:39:37.067888+09:00",
+      "previous_success_jst": "2026-12-20T11:57:09.361682+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-20T06:39:37.067888+09:00",
-        "end_jst": "2026-12-20T11:57:09.361682+09:00",
+        "start_jst": "2026-12-20T11:57:09.361682+09:00",
+        "end_jst": "2026-12-20T12:55:06.695843+09:00",
         "type": "last_success"
       },
       "status": "なし",
@@ -1815,7 +1773,7 @@
       "pagination_complete": true,
       "alternative_attempts": [],
       "primary_releases": [],
-      "new_success_jst": "2026-12-20T11:57:09.361682+09:00",
+      "new_success_jst": "2026-12-20T12:55:06.695843+09:00",
       "stale_cache_status": null,
       "source_classification": "PERIOD_VERIFIED",
       "index_attempts": [
@@ -1828,10 +1786,10 @@
               "final_url": "https://www.roche.com/media/releases",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-20T11:57:24.252905+09:00",
+              "fetched_jst": "2026-12-20T12:55:20.210964+09:00",
               "sha256": "af97d6a0672058d1902848d42bf15d67d5e7db3bf5aa455967ac6628f891cce9",
-              "response_date": "2026-12-20T02:57:24+00:00",
-              "age_seconds": 0,
+              "response_date": "2026-12-20T03:55:20+00:00",
+              "age_seconds": 2574,
               "last_modified": "2026-12-18T18:53:08+00:00",
               "snapshot_path": "data/evidence/2026-12-20/ROP/requests-af97d6a0672058d1-_media_releases_bf7cb84cba3cdedc5f.html.gz"
             },
@@ -1840,7 +1798,7 @@
               "final_url": "https://www.roche.com/media/releases",
               "http_status": 200,
               "method": "playwright",
-              "fetched_jst": "2026-12-20T11:57:28.592422+09:00",
+              "fetched_jst": "2026-12-20T12:55:24.817821+09:00",
               "sha256": "0f046a00c259cb1d802b3a288194d34344134b8ede0681ffaf1b86f6967972e6",
               "response_date": null,
               "age_seconds": 0,
@@ -1874,7 +1832,8 @@
           "incomplete_load_more": false,
           "date_order_valid": true
         }
-      ]
+      ],
+      "unresolved_candidates": []
     },
     {
       "ticker": "SAN",
@@ -1886,13 +1845,13 @@
         "https://www.sanofi.com/en/media-room/press-releases"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-20T11:57:22.875871+09:00",
-      "attempt_end_jst": "2026-12-20T11:57:23.169590+09:00",
+      "attempt_start_jst": "2026-12-20T12:55:22.434104+09:00",
+      "attempt_end_jst": "2026-12-20T12:55:22.979932+09:00",
       "tool_evidence_ref": "e20ce82c336938f1abeccbedb0bf43636add93e456444e586e1e7cb4ba656136",
-      "previous_success_jst": "2026-12-20T06:39:37.067888+09:00",
+      "previous_success_jst": "2026-12-20T11:57:09.361682+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-20T06:39:37.067888+09:00",
-        "end_jst": "2026-12-20T11:57:09.361682+09:00",
+        "start_jst": "2026-12-20T11:57:09.361682+09:00",
+        "end_jst": "2026-12-20T12:55:06.695843+09:00",
         "type": "last_success"
       },
       "status": "なし",
@@ -1905,7 +1864,7 @@
       "pagination_complete": true,
       "alternative_attempts": [],
       "primary_releases": [],
-      "new_success_jst": "2026-12-20T11:57:09.361682+09:00",
+      "new_success_jst": "2026-12-20T12:55:06.695843+09:00",
       "stale_cache_status": null,
       "source_classification": "PERIOD_VERIFIED",
       "index_attempts": [
@@ -1918,10 +1877,10 @@
               "final_url": "https://www.sanofi.com/en/media-room/press-releases",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-20T11:57:23.071094+09:00",
+              "fetched_jst": "2026-12-20T12:55:22.807015+09:00",
               "sha256": "e20ce82c336938f1abeccbedb0bf43636add93e456444e586e1e7cb4ba656136",
-              "response_date": "2026-12-20T02:54:43+00:00",
-              "age_seconds": 160,
+              "response_date": "2026-12-20T03:55:12+00:00",
+              "age_seconds": 10,
               "last_modified": null,
               "snapshot_path": "data/evidence/2026-12-20/SAN/requests-e20ce82c336938f1-_en_media-room_press-releases_25e9c5013fb1ccfcd7.html.gz"
             }
@@ -1951,7 +1910,8 @@
           "incomplete_load_more": false,
           "date_order_valid": true
         }
-      ]
+      ],
+      "unresolved_candidates": []
     }
   ],
   "qa_errors": []
