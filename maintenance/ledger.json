@@ -2517,6 +2517,24 @@
         "pharma46/engine.py",
         "tests_pharma46/test_issuer_evidence.py"
       ]
+    },
+    {
+      "id": "R029",
+      "type": "result",
+      "plan_id": "M029",
+      "scope": "pharma46",
+      "families": [
+        "parser",
+        "coverage",
+        "testing"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50543014363",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/1534f8917bfe45493c74bf80aef4c5f7f9465eb6"
+      ],
+      "measurements": "Verified archive 17331519734 SHA256 and replayed selected retained HTML using an lxml adapter. All 9 Novo detail titles and dates matched distinct API entries and 12 Zealand rows extracted on first page. Three scoped test functions passed via adapter, including wrong date, domain, redirect and stale response. Python syntax checks passed. No additional collection, reservation or email.",
+      "remaining": "Full BeautifulSoup CI and direct live validation pending. No retrospective coverage credit. Wire access and original identity unproven. Separate group of HTTP 403s unresolved."
     }
   ]
 }
