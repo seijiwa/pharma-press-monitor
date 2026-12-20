@@ -2531,6 +2531,25 @@
       ],
       "measurements": "Verified archive 17331519734 SHA256 and replayed selected retained HTML using an lxml adapter. All 9 Novo detail titles and dates matched distinct API entries and 12 Zealand rows extracted on first page. Three scoped test functions passed via adapter, including wrong date, domain, redirect and stale response. Python syntax checks passed. No additional collection, reservation or email.",
       "remaining": "Full BeautifulSoup CI and direct live validation pending. No retrospective coverage credit. Wire access and original identity unproven. Separate group of HTTP 403s unresolved."
+    },
+    {
+      "id": "R029-live",
+      "type": "result",
+      "plan_id": "M029",
+      "scope": "pharma46",
+      "families": [
+        "parser",
+        "coverage",
+        "testing"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50572513007",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50572512938",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50572598330"
+      ],
+      "measurements": "PR 142 initial live run, 76 tests passed. Verified artifact 17344540041 digest and 64 distinct referenced snapshots. Direct 46, period 32, original URLs 9, QA 0. NOVOB API coverage confirmed with 9/9 original matches. ZEAL 12 dated rows, all 4 current wire originals returned HTTP 403 and were excluded. No email requested. Initial ledger validation rejected uppercase issuer slugs. Corrected plan metadata passed the gate at 212c5a6.",
+      "remaining": "Overall period gate failed, 14 unconfirmed including ZEAL and IMNM. Do not count the PR as a scheduled audit or mail. Main collection and morning receipt remain separate checks."
     }
   ]
 }
