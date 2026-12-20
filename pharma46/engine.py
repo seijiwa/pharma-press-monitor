@@ -9,6 +9,7 @@ from datetime import datetime,timedelta,timezone,date
 from pathlib import Path
 from urllib.parse import urlparse
 from concurrent.futures import ThreadPoolExecutor,as_completed
+from .reconcile import append_evidence, observe_sec, reconcile
 from .fetch import LiveFetcher,FetchError,store_snapshot,JST
 from .extract import listing_entries,next_page_urls,page_has_unresolved_load_more,article_details,host_matches,zealand_wire
 LOG=logging.getLogger(__name__)
@@ -95,6 +96,8 @@ def scan_index(fetcher,company,index_url,baseline,run_dt,evidence_dir,max_pages=
             if (not items or stale_reason or known_floor_missing) and res.method=='requests' and hasattr(fetcher,'browser_get'):
                 try:
                     br=fetcher.browser_get(url)
+                    if not host_matches(url,br.final_url):
+                        raise ValueError('RENDERED_INDEX_DOMAIN_MISMATCH')
                     br_items=listing_entries(br.final_url,br.html)
                     br_stale=suspect_cache(br,run_dt)
                     receipts.append(fetch_receipt(br,store_snapshot(evidence_dir,company['ticker'],br)))
@@ -123,7 +126,12 @@ def scan_index(fetcher,company,index_url,baseline,run_dt,evidence_dir,max_pages=
                 page_date_bounds.append({'url':res.final_url,'latest':max(dates),'oldest':min(dates),
                                          'count':len(dates),'descending_order':is_sorted})
                 last_page_oldest=min(dates)
-            for item in items:all_entries[item['url']]=item
+            for item in items:
+                prior = all_entries.get(item['url'])
+                if prior and prior['listing_date'] != item['listing_date']:
+                    failures.append({'url':item['url'],'failure':'CONFLICTING_LISTING_DATES'})
+                    continue
+                all_entries[item['url']]=item
             if items:
                 latest_on_page=max(x['listing_date'] for x in items)
                 oldest_on_page=min(x['listing_date'] for x in items)
@@ -144,15 +152,19 @@ def scan_index(fetcher,company,index_url,baseline,run_dt,evidence_dir,max_pages=
     # Full candidate original checking is deliberately independent of coverage QA.
     since=baseline.date().isoformat()
     # Never treat future-dated content as already-published news.
-    tomorrow=(run_dt+timedelta(days=1)).date().isoformat()
-    if any(v['listing_date']>tomorrow for v in all_entries.values()):
+    today=run_dt.date().isoformat()
+    if any(v['listing_date']>today for v in all_entries.values()):
         failures.append({'failure':'FUTURE_DATED_LISTING_ENTRY'})
         coverage=False
-    recent=[v for v in all_entries.values() if since<=v['listing_date']<=tomorrow]
+    recent=[v for v in all_entries.values() if since<=v['listing_date']<=today]
     recent=sorted(recent,key=lambda x:(x['listing_date'],x['url']),reverse=True)
     if len(recent)>max_primary:
         failures.append({'failure':'RECENT_ARTICLE_CAP_EXCEEDED','count':len(recent)})
         coverage=False
+    for item in recent[max_primary:]:
+        new_originals.append(dict(ticker=company['ticker'],name=company['name'],url=item['url'],
+                                  listing_date=item['listing_date'],listing_title=item['title'],
+                                  original_confirmed=False,error='RECENT_ARTICLE_CAP_EXCEEDED'))
     for item in recent[:max_primary]:
         try:
             article=fetcher.get(item['url'])
@@ -181,7 +193,8 @@ def scan_index(fetcher,company,index_url,baseline,run_dt,evidence_dir,max_pages=
             origin_ok = host_matches(index_url, article.final_url)
             if company['ticker'] == 'ZEAL' and not host_matches(index_url, item['url']):
                 origin_ok = zealand_original(index_url, item, article, details, run_dt)
-            verified=bool(details['body_confirmed'] and origin_ok and
+            verified=bool(article.http_status==200 and not suspect_cache(article,run_dt)
+                          and (details.get('published_date') or '') <= today and details['body_confirmed'] and origin_ok and
                           title_matches(item['title'],details['title']) and
                           abs((date.fromisoformat(item['listing_date'])-date.fromisoformat(details['published_date'])).days)<=2)
             new_originals.append({'ticker':company['ticker'],'name':company['name'],
@@ -375,6 +388,7 @@ def render_report(now_dt,results,errors,engine):
              e['pagination_complete'],e['reason'],listing,period.get('start_jst'),period.get('end_jst'),
              e.get('oldest_publication_date'),e.get('tool_evidence_ref'),e.get('attempt_end_jst'),joined(attempted)]
         lines.append('|'+'|'.join(cell(v) for v in row)+'|')
+    append_evidence(lines,results)
     lines+=['','## QAエラー']
     lines+=['- '+s for s in errors] if errors else ['- 構造上のエラーなし。期間網羅の達成とは別。']
     return subject,'\n'.join(lines)+'\n', {'total':total,'direct_attempts':direct,'period_verified':passed,'unconfirmed':unconfirmed,
@@ -445,7 +459,7 @@ def collect(registry,state,asof=None,fetcher=None,evidence_dir='data/evidence',w
                 tmp.replace(path)
             except OSError:
                 LOG.exception('Checkpoint write failed for %s; retaining in memory',ticker)
-            LOG.info('%s: %s / %s',ticker,completed[ticker]['status'],completed[ticker]['reason'])
+            LOG.info('Preliminary %s: %s / %s',ticker,completed[ticker]['status'],completed[ticker]['reason'])
     if retry_transient:
         # Bound retries to 4 companies; never change the comparison interval.
         targets=[c for c in companies if transient_failure(completed[c['ticker']])][:4]
@@ -463,22 +477,28 @@ def collect(registry,state,asof=None,fetcher=None,evidence_dir='data/evidence',w
         from .api_observations import supplement
         for entry in results:
             supplement(entry,now_dt,evidence_dir,state)
+    for entry in results:
+        reconcile(entry)
+        LOG.info('Final %s: %s / %s', entry['ticker'], entry['status'], entry['reason'])
+    if fetcher is None:
+        observe_sec(results,now_dt)
     # Persist verified original URLs even when a company's index-coverage QA fails.
     # On the first-ever baseline, 'first observed' is not equivalent to newly published.
     for e in results:
         st=state.setdefault('companies',{}).setdefault(e['ticker'],{})
-        seen=set(st.get('seen_verified_urls',[]))
+        seen=dict.fromkeys(st.get('seen_verified_urls',[]))
         for item in e['primary_releases']:
             if not item.get('original_confirmed'):continue
             if item['url'] in seen:item['new_status']='KNOWN_PREVIOUSLY_CONFIRMED'
             elif e['previous_success_jst']:item['new_status']='UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN'
             else:item['new_status']='FIRST_OBSERVED_NOT_PROVEN_NEW'
-            seen.add(item['url'])
+            seen.pop(item['url'],None)
+            seen[item['url']]=None
             prev_floor=st.get('latest_verified_original')
             if not prev_floor or (item.get('published_date') or '')>(prev_floor.get('date') or ''):
                 st['latest_verified_original']={'date':item['published_date'],'url':item['url'],
                                                'purpose':'verified original retained for stale-index detection'}
-        st['seen_verified_urls']=sorted(seen)[-500:]
+        st['seen_verified_urls']=list(seen)[-500:]
         if e['new_success_jst'] and e['status'] in ('あり','なし'):
             st['last_verified_success_jst']=e['new_success_jst']
             st.pop('pending_baseline_jst',None)
