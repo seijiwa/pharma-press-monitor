@@ -60,7 +60,7 @@ def test_filing_limits():
 
 def test_sec_never_grants_coverage():
     def get(url,**kwargs):
-        payload={'0':dict(ticker='BIIB',cik_str=1)} if 'tickers' in url else DATA
+        payload=dict(DATA,cik=875045)
         return SimpleNamespace(status_code=200,json=lambda:payload,content=b'fixture')
     e=entry()
     observe_sec([e],NOW,get)
@@ -76,3 +76,18 @@ def test_stop_after_denial():
     rows=[entry(),dict(entry(),ticker='REGN')]
     observe_sec(rows,NOW,get)
     assert len(calls)==1 and all(e['alternative_attempts'][0]['error'] for e in rows)
+
+
+def test_undated_shell_requires_exact_api_floor():
+    from pharma46.api_observations import shell_resolved
+    gap = dict(reason='KNOWN_VERIFIED_ORIGINAL_NOT_IN_LISTING',floor_url=ROW['url'],floor_date=ROW['listing_date'])
+    scan = dict(dated_entries_count=0, stale_cache=[gap], page_receipts=[{}])
+    e = dict(ticker='NOVOB',stale_cache_status='STALE_CACHE',index_attempts=[scan])
+    assert shell_resolved(e,[ROW])
+    assert not shell_resolved(e,[dict(ROW,url='https://example.com/other')])
+    assert not shell_resolved(e,[dict(ROW,listing_date='2026-12-18')])
+    scan['dated_entries_count']=1
+    assert not shell_resolved(e,[ROW])
+    scan['dated_entries_count']=0
+    scan['stale_cache'].append(dict(reason='AGE_GT_48H'))
+    assert not shell_resolved(e,[ROW])
