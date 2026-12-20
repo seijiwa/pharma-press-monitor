@@ -91,3 +91,27 @@ def test_undated_shell_requires_exact_api_floor():
     scan['dated_entries_count']=0
     scan['stale_cache'].append(dict(reason='AGE_GT_48H'))
     assert not shell_resolved(e,[ROW])
+
+
+def test_press_scope():
+    from pharma46.engine import press_scope
+    root='https://www.alumis.com/'
+    item={'url':'https://investors.alumis.com/news-releases/news-release-details/one'}
+    assert press_scope('ALMS',root,[item])
+    assert not press_scope('ALMS',root,[item,{'url':root+'events/one'}])
+    assert not press_scope('ALMS',root,[{'url':'https://example.org/press-releases/test'}])
+    assert not press_scope('LLY','https://www.lilly.com/news/stories/',[])
+
+
+def test_editorial_recovery_once():
+    from pharma46.engine import repair_press_history
+    url='https://www.lilly.com/news/stories/story'
+    floor=dict(url=url,date='2026-12-18')
+    st=dict(last_verified_success_jst=NOW.isoformat(),latest_verified_original=floor)
+    state=dict(companies=dict(LLY=st),verified_originals={url:dict(date='2026-12-08')})
+    repair_press_history(state,NOW)
+    assert st['pending_baseline_jst'].startswith('2026-12-07')
+    assert 'last_verified_success_jst' not in st and st['excluded_editorial_floor']==floor
+    st['last_verified_success_jst']=NOW.isoformat()
+    repair_press_history(state,NOW)
+    assert st['last_verified_success_jst']==NOW.isoformat()
