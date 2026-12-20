@@ -79,7 +79,7 @@ def press_scope(ticker,url,items):
         return False
     if ticker not in ('LLY','SUPN','ORKA','JAZZ','ALMS'):
         return True
-    if urlparse(url).path.strip('/') and ticker!='LLY':
+    if urlparse(url).path.strip('/') and not (ticker=='LLY' and urlparse(url).hostname in ('lilly.com','www.lilly.com')):
         return True
     for item in items:
         target=item['url']
