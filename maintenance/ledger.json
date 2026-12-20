@@ -2905,6 +2905,128 @@
         "pharma46/sources.json",
         "tests_pharma46/test_reconcile.py"
       ]
+    },
+    {
+      "id": "R032",
+      "type": "result",
+      "plan_id": "M032",
+      "scope": "pharma46",
+      "families": [
+        "coverage",
+        "source_routes",
+        "testing"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50693169395",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50693169678"
+      ],
+      "measurements": "86 tests. PR archive 17392628631: 98 referenced snapshots verified, 42 windows, 12 originals, QA 0. Five primary IR routes reachable. Main archive 17393197301: 64 referenced snapshots verified, 31 windows, 0 originals, QA 0. Both direct 46.",
+      "remaining": "Main exposed empty card labels, spaced dates, headline dates, undated teasers and interactive pagination. No credit for mere access."
+    },
+    {
+      "id": "M033",
+      "type": "plan",
+      "scope": "pharma46",
+      "families": [
+        "coverage",
+        "source_routes",
+        "testing"
+      ],
+      "base_ledger": "ba30a47277e5044aa534e99eda37c718e07e3811",
+      "reviewed": [
+        "H001",
+        "H002",
+        "H003",
+        "H004",
+        "H005",
+        "H006",
+        "H007",
+        "I001",
+        "I002",
+        "I003",
+        "M001",
+        "R001",
+        "M002",
+        "R002",
+        "M003",
+        "M004",
+        "R003",
+        "R004",
+        "M005",
+        "R005",
+        "M007",
+        "R007",
+        "M008",
+        "R008",
+        "M009",
+        "R009",
+        "M010",
+        "R010",
+        "M011",
+        "R011",
+        "M012",
+        "R012",
+        "M013",
+        "M019",
+        "R019",
+        "M020",
+        "R020",
+        "M021",
+        "R021",
+        "M015",
+        "R013",
+        "R015",
+        "M022",
+        "R022",
+        "M023",
+        "R023",
+        "M024",
+        "R024",
+        "M025",
+        "M026",
+        "R025",
+        "R026",
+        "M027",
+        "R027",
+        "M028",
+        "R028",
+        "R028-live",
+        "M029",
+        "R029",
+        "R029-live",
+        "M030",
+        "R030",
+        "M031",
+        "R031",
+        "R031-live",
+        "M032",
+        "R032"
+      ],
+      "fingerprints": [
+        {
+          "company": "multiple",
+          "route": "issuer-card-dom",
+          "failure": "metadata-and-continuation",
+          "environment": "github-hosted",
+          "mechanism": "typed-date-elements-and-verified-browser-append"
+        }
+      ],
+      "comparisons": {},
+      "new_evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50693404357"
+      ],
+      "prior_failure": "Main exposed empty card labels, spaced dates, headline dates, undated teasers and interactive pagination. No credit for mere access.",
+      "new_mechanism": "Bind date and title elements per issuer. Observe load-more only through the published button and require strict older append across the boundary. Preserve prior date checks, undated and conflicting records remain unresolved.",
+      "target": "BIIB, KURA, CGEM, HRMY and ERAS. No inherited coverage.",
+      "acceptance": "Test date normalization, headline dates, blank links and append proof. Validate ZIP and all 46 outcomes.",
+      "cost": "No additional schedules, paid infrastructure or mail.",
+      "files": [
+        "pharma46/engine.py",
+        "pharma46/extract.py",
+        "pharma46/fetch.py",
+        "tests_pharma46/test_reconcile.py"
+      ]
     }
   ]
 }
