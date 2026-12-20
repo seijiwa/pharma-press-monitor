@@ -99,12 +99,34 @@ class LiveFetcher:
                     pass  # preserve the actual empty response for audit
             page.evaluate('window.scrollTo(0, document.body.scrollHeight)')
             page.wait_for_timeout(350)
+            prior=None
+            selector={
+                ('kuraoncology.com','/newsroom'):'#load-more a',
+                ('www.harmonybiosciences.com','/newsroom'):'.page[data-page="2"]'
+            }.get((current.hostname,current.path.rstrip('/')))
+            if selector:
+                from .extract import listing_entries
+                first=page.content()
+                initial=listing_entries(page.url,first,True)
+                button=page.locator(selector)
+                if len(initial)>=2 and button.count()==1 and button.inner_text().strip().lower()=='load more':
+                    before_url=page.url
+                    try:
+                        button.click(timeout=3500)
+                        page.wait_for_function("""n=>document.querySelectorAll('a[href*="/news-release-details/"]').length>n""",
+                                               arg=len(initial),timeout=5500)
+                        page.wait_for_timeout(400)
+                    except Exception:pass
+                    if page.url!=before_url:raise RuntimeError('LOAD_MORE_NAVIGATION')
+                    prior=first
             html=page.content();final=page.url
             headers=resp.headers if resp else {}
             code=resp.status if resp else 200
             context.close();browser.close()
         if len(html)<1200:raise RuntimeError('BROWSER_SHORT_RESPONSE')
-        return self._result(url,final,html,code,'playwright',headers)
+        result=self._result(url,final,html,code,'playwright',headers)
+        if prior:result.before_append=self._result(url,final,prior,code,'playwright_before_append',headers)
+        return result
 
     def _result(self,url,final,html,http_status,method,headers):
         return FetchResult(requested_url=url,final_url=final,html=html,http_status=http_status,

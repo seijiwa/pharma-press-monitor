@@ -275,6 +275,35 @@ def _row_listing(page_url,soup):
         result.setdefault(url,{'url':url,'title':title[:500],'listing_date':published})
     return list(result.values())
 
+def _corporate_cards(page_url,soup):
+    p=urlparse(page_url)
+    spec={
+        ('www.biogen.com','/home.html'):('.news-feed-item','.news-feed-date','.news-feed-title'),
+        ('www.biogen.com',''):('.news-feed-item','.news-feed-date','.news-feed-title'),
+        ('www.erasca.com',''):('.announce','p.date','a[href]'),
+        ('erasca.com',''):('.announce','p.date','a[href]'),
+        ('www.harmonybiosciences.com','/newsroom'):('article.post','.post__meta','.post__title'),
+        ('kuraoncology.com','/newsroom'):('.pr_post_listing','.pr_post_date','.pr_post_title')
+    }.get((p.hostname,p.path.rstrip('/')))
+    if not spec:return None
+    rows={}
+    for box in soup.select(spec[0]):
+        a=box.select_one('a[href*="/news-release-details/"]')
+        if not a:continue
+        dn=box.select_one(spec[1]);tn=box.select_one(spec[2])
+        if not dn or not tn:return []
+        raw=dn.get_text(' ',strip=True)
+        if spec[0]=='.announce':raw=re.sub(r'\.\s*','.',raw)
+        if len(DATE_RE.findall(raw))!=1:return []
+        day=parse_date(raw)
+        url=canonical(urljoin(page_url,a['href'].strip()))
+        title=' '.join(tn.get_text(' ',strip=True).split())
+        if not day or len(title)<16 or not host_matches(page_url,url):return []
+        if url in rows and rows[url]['listing_date']!=day:return []
+        rows[url]=dict(url=url,listing_date=day,title=title[:500])
+    return list(rows.values())
+
+
 def listing_entries(page_url, html, preserve_order=False):
     soup=BeautifulSoup(html,'html.parser')
     for el in soup.select('header,footer,nav,[role="navigation"]'):
@@ -283,7 +312,8 @@ def listing_entries(page_url, html, preserve_order=False):
     if loc.hostname == 'www.sanofi.com' and loc.path.rstrip('/') == '/en/media-room/press-releases':
         scoped = _sanofi_archive(page_url, soup)
     else:
-        scoped = _row_listing(page_url,soup)
+        scoped = _corporate_cards(page_url,soup)
+        if scoped is None:scoped = _row_listing(page_url,soup)
     if scoped is not None:
         return scoped if preserve_order else sorted(scoped,key=lambda x:(x['listing_date'],x['url']),reverse=True)
     entries={}

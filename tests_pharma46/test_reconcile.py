@@ -130,9 +130,19 @@ def test_corporate_issuer_cards():
         assert page==c['official_indexes'][-1] and len(c['official_indexes'])<=3
         host=c['corporate_press_host']
         root='https://'+host+'/news-releases/news-release-details/'
-        html=''.join(f'<article><time datetime="2026-12-{d}">December {d}, 2026</time>'
-                     f'<a href="{root}{d}">Company announces clinical trial results {d}</a></article>'
-                     for d in [18,16])
+        def card(d):
+            title=f'Company announces clinical trial results {d} on November 4, 2026'
+            link=f'<a href="{root}{d}">{title}</a>'
+            if c['ticker']=='BIIB':
+                return f'<div class="news-feed-item"><div class="news-feed-date">December {d}, 2026</div><div class="news-feed-title">{title}</div><a href=" {root}{d}"></a></div>'
+            if c['ticker']=='ERAS':
+                return f'<div class="announce"><p class="date">12. {d}. 2026</p>{link}</div>'
+            if c['ticker']=='HRMY':
+                return f'<article class="post"><div class="post__meta">Dec {d}, 2026</div><h3 class="post__title">{link}</h3></article>'
+            if c['ticker']=='KURA':
+                return f'<div class="pr_post_listing"><span class="pr_post_date">12-{d}-2026</span><h3 class="pr_post_title">{link}</h3></div>'
+            return f'<article><time datetime="2026-12-{d}">December {d}, 2026</time><a href="{root}{d}">Company announces clinical trial results {d}</a></article>'
+        html=''.join(card(d) for d in [18,16])
         rows=listing_entries(page,html,preserve_order=True)
         floor=dict(url=root+'16',date='2026-12-16')
         assert corporate_check(page,html,host,rows,floor) is None
@@ -140,3 +150,14 @@ def test_corporate_issuer_cards():
         assert corporate_check(page,html,host,rows,None)
         assert corporate_check(page,html+f'<a href="{root}19">New</a>',host,rows,floor)
         assert corporate_check(page,html.replace(host,'unrelated.example'),host,rows,floor)
+
+
+def test_older_append_requires_strict_continuation():
+    from pharma46.engine import older_append
+    rows=[dict(url=str(d),listing_date=f'2026-12-{d}') for d in (18,16,15,14)]
+    boundary='2026-12-17'
+    assert older_append(rows[:2],rows,boundary)
+    assert not older_append(rows[:2],rows[:2],boundary)
+    assert not older_append(rows[:2],rows,'2026-12-15')
+    assert not older_append(rows[:2],rows+[rows[1]],boundary)
+    assert not older_append(rows[:2],rows[::-1],boundary)

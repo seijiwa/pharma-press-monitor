@@ -107,6 +107,13 @@ def repair_press_history(state,now):
     st['pending_baseline_jst']=min(starts).isoformat()
 
 
+def older_append(before,after,boundary):
+    if len(before)<2 or len(after)<=len(before) or after[:len(before)]!=before:return False
+    dates=[r['listing_date'] for r in after]
+    return (len({r['url'] for r in after})==len(after) and dates==sorted(dates,reverse=True)
+            and dates[len(before)]<boundary and dates[-1]<dates[len(before)-1])
+
+
 def corporate_check(page,html,host,rows,floor):
     """Independent issuer cards. An undated link must never disappear into a no-news verdict."""
     from bs4 import BeautifulSoup
@@ -156,7 +163,8 @@ def scan_index(fetcher,company,index_url,baseline,run_dt,evidence_dir,max_pages=
             known_floor_missing=bool(on_first_page and floor and (not items or max(i['listing_date'] for i in items)<floor['date']))
             # A readable shell is not proof that a JS-driven news list was loaded.
             # Force a fresh Chromium fetch if dates are absent or HTTP cache is stale.
-            if (not items or stale_reason or known_floor_missing) and res.method=='requests' and hasattr(fetcher,'browser_get'):
+            more_needed=(index_url==company.get('corporate_press_index') and page_has_unresolved_load_more(res.html,res.final_url))
+            if (not items or stale_reason or known_floor_missing or more_needed) and res.method=='requests' and hasattr(fetcher,'browser_get'):
                 try:
                     br=fetcher.browser_get(url)
                     if not host_matches(url,br.final_url):
@@ -171,8 +179,17 @@ def scan_index(fetcher,company,index_url,baseline,run_dt,evidence_dir,max_pages=
                         ordered_items=listing_entries(br.final_url,br.html,preserve_order=True)
                 except Exception as e:
                     failures.append({'url':url,'failure':'CHROMIUM_RETRY_FAILED','detail':str(e)[:120]})
+            appended=False
             if index_url==company.get('corporate_press_index'):
                 issue=corporate_check(res.final_url,res.html,company['corporate_press_host'],ordered_items,floor)
+                prior=getattr(res,'before_append',None)
+                if prior:
+                    receipts.append(fetch_receipt(prior,store_snapshot(evidence_dir,company['ticker'],prior)))
+                    before=listing_entries(prior.final_url,prior.html,True)
+                    appended=not issue and older_append(before,ordered_items,baseline.date().isoformat())
+                    if appended:page_date_bounds.append({'before_append_count':len(before),'after_append_count':len(ordered_items),
+                        'url':res.final_url,'latest':before[0]['listing_date'],'oldest':before[-1]['listing_date'],
+                        'count':len(before),'descending_order':True})
                 if issue:
                     failures.append({'url':url,'failure':issue})
                 if issue=='UNEXPECTED_IR_LINK':
@@ -217,7 +234,7 @@ def scan_index(fetcher,company,index_url,baseline,run_dt,evidence_dir,max_pages=
             nexts=next_page_urls(res.final_url,res.html)
             for nxt in nexts:
                 if nxt not in seen and nxt not in queue:queue.append(nxt)
-            if page_has_unresolved_load_more(res.html,res.final_url,found_older):unknown_pagination=True
+            if page_has_unresolved_load_more(res.html,res.final_url,found_older) and not appended:unknown_pagination=True
             if not items:failures.append({'url':url,'failure':'NO_DATED_ARTICLE_LISTING'})
         except FetchError as err:
             failures.append({'url':url,'failure':str(err),'error_class':'FETCH_ERROR'})
