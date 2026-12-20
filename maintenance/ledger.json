@@ -2648,6 +2648,25 @@
         "pharma46/reconcile.py",
         "tests_pharma46/test_reconcile.py"
       ]
+    },
+    {
+      "id": "R030",
+      "type": "result",
+      "plan_id": "M030",
+      "scope": "pharma46",
+      "families": [
+        "source_routes",
+        "coverage",
+        "dedupe",
+        "testing"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50575664811",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50575664808"
+      ],
+      "measurements": "82 fixture tests passed. 46 attempts, 32 verified, 14 unresolved, 0 QA errors. Verified artifact 17345815278 and 57 unique referenced snapshots. All 11 unresolved links present once. SEC directory denied. NOVOB empty shell conflicted with the previous floor despite an exact match in the API.",
+      "remaining": "Follow up with verified issuer CIKs and ticker binding; stop on refusal. Check exact paired URL/date only on an otherwise valid API response and an empty shell with no stale HTTP evidence. No mail, no retrospective upgrades."
     }
   ]
 }
