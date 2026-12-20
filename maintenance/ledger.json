@@ -2485,30 +2485,26 @@
       ],
       "fingerprints": [
         {
-          "company": "NOVOB",
+          "company": "novob",
           "route": "issuer-api-detail",
           "failure": "generic-news-details-title",
           "environment": "github-hosted",
           "mechanism": "section-heading-and-paired-utc-metadata"
         },
         {
-          "company": "ZEAL",
+          "company": "zeal",
           "route": "issuer-news-media",
           "failure": "issuer-token-not-first",
           "environment": "github-hosted",
           "mechanism": "date-and-issuer-bound-card-and-exact-wire-original"
         }
       ],
-      "comparisons": {
-        "M019": "Different DOM: Novo h1 is a category. Require sectionHeading and matching UTC fields.",
-        "M022": "Zealand issuer appears inside two corporate action slugs. Constrain wire path, date and title, never grant archive-only credit.",
-        "M028": "No same-host retries or changes to 71 sources."
-      },
+      "comparisons": {},
       "new_evidence": [
         "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50543014363"
       ],
       "prior_failure": "API returned 50 dated Novo rows but detail checks failed. First two Zealand cards invalidated all 12 rows. Unrelated 403 failures remain unverified.",
-      "new_mechanism": "Read scoped original headings, date fields and release body. Validate issuer-linked wire URLs against dated card identity and require exact final URL, fresh evidence, publication date and matching original. Do not relax generic domain checks.",
+      "new_mechanism": "Read scoped original headings, date fields and release body. Validate issuer-linked wire URLs against dated card identity and require exact final URL, fresh evidence, publication date and matching original. Do not relax generic domain checks. M019: Different DOM: Novo h1 is a category. Require sectionHeading and matching UTC fields. M022: Zealand issuer appears inside two corporate action slugs. Constrain wire path, date and title, never grant archive-only credit. M028: No same-host retries or changes to 71 sources.",
       "target": "Recover 9 Novo detail matches and 12 Zealand first-page rows on archived data; do not count them as new coverage.",
       "acceptance": "Replay archive 17331519734, negative tests on issuer/date/URL mismatches, CI and independent daily validation before operational credit.",
       "cost": "No new infrastructure, schedules, mail or paid services.",
