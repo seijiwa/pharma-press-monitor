@@ -3027,6 +3027,26 @@
         "pharma46/fetch.py",
         "tests_pharma46/test_reconcile.py"
       ]
+    },
+    {
+      "id": "R033",
+      "type": "result",
+      "plan_id": "M033",
+      "scope": "pharma46",
+      "families": [
+        "coverage",
+        "source_routes",
+        "testing"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50693404357",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50693824316",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50693824318",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50694045254"
+      ],
+      "measurements": "PR and main: 87 tests passed, direct 46, QA 0. Verified PR artifact 17393636402 (69 referenced snapshots, 33 periods) and main 17393696532 (68 snapshots, 34 periods, 0 confirmed originals in these windows). HRMY 9 to 18 dated cards and ERAS two cards through independent corporate paths on both runs despite unavailable IR. Main audit and report matched the artifact. All 16 unresolved candidate URLs appeared once.",
+      "remaining": "Incomplete gate correctly failed. BIIB inconsistent date, KURA no additional rows, CGEM undated, 9 other unresolved issuers. No email or production trial credit. Do not infer availability from a single run."
     }
   ]
 }
