@@ -68,6 +68,45 @@ def zealand_original(index_url, item, article, details, run_dt):
             and re.search(r'\bZealand\s+Pharma\b', details['body'], re.I) is not None)
 
 
+def editorial_lilly(url):
+    p=urlparse(url)
+    return p.hostname in ('lilly.com','www.lilly.com') and (
+        p.path.rstrip('/')=='/news/stories' or p.path.startswith('/news/stories/'))
+
+
+def press_scope(ticker,url,items):
+    if ticker=='LLY' and editorial_lilly(url):
+        return False
+    if ticker not in ('LLY','SUPN','ORKA','JAZZ','ALMS'):
+        return True
+    if urlparse(url).path.strip('/') and ticker!='LLY':
+        return True
+    for item in items:
+        target=item['url']
+        if not host_matches(url,target) or not re.search(
+                r'/(?:news-release-details|press-release-details|press-releases)/[^/]+',urlparse(target).path):
+            return False
+    return True  # empty pages still fail the dated coverage check
+
+
+def repair_press_history(state,now):
+    st=state.get('companies',{}).get('LLY',{})
+    floor=st.get('latest_verified_original') or {}
+    if not editorial_lilly(floor.get('url','')):
+        return
+    # Retain the old evidence, but reopen the affected window once.
+    starts=[now-timedelta(hours=24)]
+    for key in ('pending_baseline_jst','last_verified_success_jst'):
+        if st.get(key):starts.append(iso_dt(st[key]))
+    for url,item in state.get('verified_originals',{}).items():
+        if editorial_lilly(url) and item.get('date'):
+            starts.append(datetime.fromisoformat(item['date'][:10]).replace(tzinfo=JST)-timedelta(days=1))
+    starts.append(datetime.fromisoformat(floor['date'][:10]).replace(tzinfo=JST)-timedelta(days=1))
+    st['excluded_editorial_floor']=st.pop('latest_verified_original')
+    st['excluded_editorial_success_jst']=st.pop('last_verified_success_jst',None)
+    st['pending_baseline_jst']=min(starts).isoformat()
+
+
 def scan_index(fetcher,company,index_url,baseline,run_dt,evidence_dir,max_pages=12,max_primary=15):
     """Try one official listing. Complete only on a chain of dated pages reaching baseline."""
     queue=[index_url];seen=set();receipts=[];all_entries={};earliest=None
@@ -108,6 +147,9 @@ def scan_index(fetcher,company,index_url,baseline,run_dt,evidence_dir,max_pages=
                         ordered_items=listing_entries(br.final_url,br.html,preserve_order=True)
                 except Exception as e:
                     failures.append({'url':url,'failure':'CHROMIUM_RETRY_FAILED','detail':str(e)[:120]})
+            if not press_scope(company['ticker'],res.final_url,items):
+                failures.append({'url':url,'failure':'NON_RELEASE_LISTING'})
+                break
             if stale_reason:stale.append({'url':url,'reason':stale_reason})
             # A fresh HTTP Date does not prove fresh content. Missing a previously
             # verified, newer primary release is a hard stale-index warning.
@@ -424,6 +466,7 @@ def collect(registry,state,asof=None,fetcher=None,evidence_dir='data/evidence',w
     companies=registry['companies']
     order=ORDER if expected_order is None else list(expected_order)
     if len(set(order))!=len(order) or [x['ticker'] for x in companies]!=order:raise ValueError('Wrong company registry')
+    if 'LLY' in order:repair_press_history(state,now_dt)
     # Checkpoint each completed company before waiting for the rest. These files
     # are included in the evidence artifact even if the later audit step fails.
     checkpoint=Path(evidence_dir)/('checkpoints_'+now_dt.strftime('%Y%m%dT%H%M%S%f'))
