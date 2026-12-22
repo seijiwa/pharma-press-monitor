@@ -90,6 +90,13 @@ class LiveFetcher:
             try:page.wait_for_load_state('networkidle',timeout=3500)
             except Exception:pass
             current=urlparse(page.url)
+            if current.hostname=='www.amgen.com' and current.path.rstrip('/')=='/newsroom/press-releases':
+                from playwright.sync_api import TimeoutError as BrowserTimeout
+                try:
+                    page.wait_for_selector('#news-release-listings li:has(.article-date) a[href*="/newsroom/press-releases/"]',
+                                           state='attached',timeout=9000)
+                except BrowserTimeout:
+                    pass  # keep the shell for independent API resolution
             if current.hostname=='www.gsk.com' and current.path.rstrip('/')=='/en-gb/media/press-releases':
                 from playwright.sync_api import TimeoutError as BrowserTimeout
                 try:
