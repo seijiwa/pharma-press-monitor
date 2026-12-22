@@ -3154,6 +3154,26 @@
         "pharma46/engine.py",
         "tests_pharma46/test_issuer_metadata.py"
       ]
+    },
+    {
+      "id": "R034",
+      "type": "result",
+      "plan_id": "M034",
+      "scope": "pharma46",
+      "families": [
+        "coverage",
+        "source_routes",
+        "testing"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/51002175696",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/51002569518",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/51002569598",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/51002850609"
+      ],
+      "measurements": "First PR 90 tests, 34 periods. Final PR 91 tests, 33 periods (IMNM unresolved). Main 91 tests, 46 direct, 34 periods, 3 originals, 0 QA errors. Verified archives 17523870135, 17523206607, 17523142564 with 72/73/72 referenced snapshots, respectively. AMGN 50 dated rows via rendered page and BIIB 4 via corporate route in all three. Main JSON and Markdown matched the artifact; 18 distinct unresolved links each once.",
+      "remaining": "Incomplete coverage, 12 unresolved on main. SRPT original and issuer RSS HTTP 403. AMGN API fallback not exercised live because rendered list succeeded. No mail or timing credit."
     }
   ]
 }
