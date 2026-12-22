@@ -14,6 +14,60 @@ from pharma46.fetch import JST,LiveFetcher,store_snapshot,FetchError,UA
 from pharma46.extract import parse_date,article_details,host_matches
 from pharma46.engine import fetch_receipt,title_matches,suspect_cache
 
+def amgen_fetch(entry,folder):
+    import gzip,re
+    from bs4 import BeautifulSoup
+    for scan in entry['index_attempts']:
+        for r in scan['page_receipts']:
+            if r.get('final_url')!='https://www.amgen.com/newsroom/press-releases':continue
+            path=Path(r['snapshot_path'])
+            if path.resolve().parent!=folder.resolve():continue
+            with gzip.open(path,'rb') as src:raw=src.read(10000000)
+            if hashlib.sha256(raw).hexdigest()!=r['sha256']:continue
+            node=BeautifulSoup(raw,'html.parser').select_one('input#rootId')
+            root=node.get('value','') if node else ''
+            if not re.fullmatch(r'\{[A-Fa-f0-9-]{36}\}',root):continue
+            return requests.get('https://www.amgen.com/MyApi/Custom/NewsListing/GetRecentNewsReleasesV2',
+                params=dict(count=30,isNasdaq='false',rootId=root),headers={'User-Agent':UA},
+                timeout=15,allow_redirects=False)
+    raise ValueError('MISSING_VERIFIED_NEWSROOM_ROOT')
+
+
+def rss_matches(content,items):
+    import xml.etree.ElementTree as ET
+    from email.utils import parsedate_to_datetime
+    if len(content)>3000000 or b'<!DOCTYPE' in content.upper():raise ValueError('unsafe feed')
+    matches=set()
+    for row in ET.fromstring(content).findall('./channel/item'):
+        url=(row.findtext('link') or '').strip()
+        if not url.startswith('https://investorrelations.sarepta.com/news-releases/news-release-details/'):continue
+        for item in items:
+            if item['url']!=url:continue
+            day=parsedate_to_datetime(row.findtext('pubDate')).date().isoformat()
+            if day==item['listing_date'] and title_matches(item['listing_title'],row.findtext('title') or ''):
+                matches.add(url)
+    return sorted(matches)
+
+
+def sarepta_feed(entry,folder):
+    items=[p for p in entry['primary_releases'] if not p.get('original_confirmed')]
+    if not items:return
+    url='https://investorrelations.sarepta.com/rss/news-releases.xml'
+    audit=dict(method='issuer_rss_corroboration',url=url,coverage_credit=False)
+    entry['alternative_attempts'].append(audit)
+    try:
+        r=requests.get(url,headers={'User-Agent':UA},timeout=12,allow_redirects=False)
+        path=folder/'issuer_feed.xml.raw'
+        path.write_bytes(r.content)
+        audit.update(snapshot_path=str(path),sha256=hashlib.sha256(r.content).hexdigest(),
+                     http_status=r.status_code,fetched_jst=datetime.now(JST).isoformat())
+        if r.status_code!=200:raise ValueError('HTTP_'+str(r.status_code))
+        links=rss_matches(r.content,items)
+        audit.update(matches=len(links),matched_urls=links)
+    except Exception as exc:
+        audit['error']=str(exc)[:50] if isinstance(exc,ValueError) else type(exc).__name__
+
+
 def fetch_api(ticker,now):
     if ticker=='NOVOB':
         url='https://www.novonordisk.com/bin/nncorp/news-search'
@@ -37,6 +91,9 @@ def parse_api(ticker,data):
     elif ticker=='207940 KS':
         records=data['dataMainList']
         date_fields=('boarddtm','regDate','regDt','publishDate','publishedDate','boardRegDate')
+    elif ticker=='AMGN':
+        records=[r for month in data for r in month['NewsReleases']]
+        date_fields=('ReleaseDate','Date','PublishDate','NewsDate','FormattedDate','DisplayDate','PublishedDate','NewsReleaseDate')
     else:raise ValueError('unsupported API')
     if not isinstance(records,list):raise ValueError('unexpected records type')
     candidates=[]
@@ -47,6 +104,11 @@ def parse_api(ticker,data):
             url=('https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id='+str(x['id'])
                  if x.get('fromIntegration') and x.get('id') else x.get('newsArticleLink') or x.get('pdfLink'))
             origin='https://www.novonordisk.com/'
+        elif ticker=='AMGN':
+            origin='https://www.amgen.com/'
+            url=urljoin(origin,x.get('Url') or '')
+            title=x.get('Title')
+            if not url.startswith(origin+'newsroom/press-releases/'):continue
         else:
             title=x.get('engSbjt')
             slug=x.get('engSortcutLink')
@@ -80,6 +142,10 @@ def coverage_check(ticker,data,rows,start,end,now,response_date,age,known_floor=
         elif ticker=='207940 KS':
             raw=data['dataMainList'];total=int(data['totalCnt']['cnt']);limit=30
             if any(str(x.get('boardCtgryCcd'))!='1' for x in raw):return 'API_MIXED_SCOPE'
+        elif ticker=='AMGN':
+            raw=[r for month in data for r in month['NewsReleases']]
+            if len(raw)<8:return 'API_SHORT_PREVIEW'
+            total=limit=len(raw)
         else:return 'API_UNSUPPORTED'
         if not raw or total<len(raw) or len(raw)!=min(limit,total) or len(rows)!=len(raw):
             return 'API_TRUNCATED_OR_UNPARSED'
@@ -96,7 +162,10 @@ def coverage_check(ticker,data,rows,start,end,now,response_date,age,known_floor=
 def shell_resolved(entry, rows):
     """An undated HTML shell is not a contradictory dated list. Demand exact API proof."""
     scans = entry.get('index_attempts', [])
-    if entry.get('ticker') != 'NOVOB' or entry.get('stale_cache_status') != 'STALE_CACHE' or len(scans) != 1:
+    if entry.get('ticker')=='AMGN':
+        if any(s.get('dated_entries_count') or s.get('stale_cache') for s in scans[1:]):return False
+        scans=scans[:1]
+    if entry.get('ticker') not in ('NOVOB','AMGN') or entry.get('stale_cache_status') != 'STALE_CACHE' or len(scans) != 1:
         return False
     scan = scans[0]
     gaps = scan.get('stale_cache', [])
@@ -111,14 +180,15 @@ def shell_resolved(entry, rows):
 
 
 def supplement(entry,now,evidence_dir,state=None):
-    if entry['ticker'] not in ('NOVOB','207940 KS') or entry['status']!='未確認':return
+    if entry['ticker'] not in ('NOVOB','207940 KS','AMGN','SRPT') or entry['status']!='未確認':return
     ticker=entry['ticker']
     folder=Path(evidence_dir)/ticker.replace(' ','_')
     folder.mkdir(parents=True,exist_ok=True)
+    if ticker=='SRPT':return sarepta_feed(entry,folder)
     attempt={'method':'official_newsroom_api','coverage_credit':False}
     entry['alternative_attempts'].append(attempt)
     try:
-        r=fetch_api(ticker,now)
+        r=amgen_fetch(entry,folder) if ticker=='AMGN' else fetch_api(ticker,now)
         path=folder/'official_api.json.raw'
         path.write_bytes(r.content)
         attempt.update(url=r.url,http_status=r.status_code,sha256=hashlib.sha256(r.content).hexdigest(),
@@ -126,6 +196,9 @@ def supplement(entry,now,evidence_dir,state=None):
                        response_date=r.headers.get('Date'),age=r.headers.get('Age'))
         r.raise_for_status()
         expected_host='www.novonordisk.com' if ticker=='NOVOB' else 'samsungbiologics.com'
+        if ticker=='AMGN':
+            expected_host='www.amgen.com'
+            if r.status_code!=200:raise ValueError('AMGN_HTTP_STATUS')
         if urlparse(r.url).scheme!='https' or urlparse(r.url).hostname!=expected_host:raise ValueError('API_REDIRECT_OUTSIDE_ISSUER')
         data=r.json()
         rows,keys,count=parse_api(ticker,data)

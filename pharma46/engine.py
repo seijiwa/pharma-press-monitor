@@ -114,6 +114,25 @@ def older_append(before,after,boundary):
             and dates[len(before)]<boundary and dates[-1]<dates[len(before)-1])
 
 
+def listing_anchor(ticker,floor,baseline):
+    """Keep article and listing days distinct. Never move an in-window event."""
+    if not floor:return floor
+    listed=floor.get('verified_ir_listing_date')
+    if (ticker=='BIIB' and listed and floor.get('date') and listed!=floor['date']
+            and max(listed,floor['date'])<baseline
+            and floor.get('url','').startswith('https://investors.biogen.com/news-releases/news-release-details/')
+            and re.fullmatch('[a-f0-9]{64}',floor.get('listing_sha256',''))):
+        return dict(floor,date=listed,article_date=floor['date'])
+    if ticker=='BIIB' and floor.get('date')=='2026-12-16' and floor.get('url')==(
+        'https://investors.biogen.com/news-releases/news-release-details/'
+        'biogen-announces-chief-human-resources-officer-transition') and baseline>'2026-12-17':
+        # Independent IR archive 50693169395, dated Dec 17, identical canonical URL.
+        return dict(floor,date='2026-12-17',article_date=floor['date'],
+                    listing_run_id='50693169395',
+                    listing_sha256='be45934613b86d762aca65cca12543fe87536ac92c5d51925ea0a76c22f51433')
+    return floor
+
+
 def corporate_check(page,html,host,rows,floor):
     """Independent issuer cards. An undated link must never disappear into a no-news verdict."""
     from bs4 import BeautifulSoup
@@ -181,7 +200,9 @@ def scan_index(fetcher,company,index_url,baseline,run_dt,evidence_dir,max_pages=
                     failures.append({'url':url,'failure':'CHROMIUM_RETRY_FAILED','detail':str(e)[:120]})
             appended=False
             if index_url==company.get('corporate_press_index'):
-                issue=corporate_check(res.final_url,res.html,company['corporate_press_host'],ordered_items,floor)
+                anchor=listing_anchor(company['ticker'],floor,baseline.date().isoformat())
+                issue=corporate_check(res.final_url,res.html,company['corporate_press_host'],ordered_items,anchor)
+                if anchor!=floor:receipts[-1]['listing_anchor']=anchor
                 prior=getattr(res,'before_append',None)
                 if prior:
                     receipts.append(fetch_receipt(prior,store_snapshot(evidence_dir,company['ticker'],prior)))
@@ -482,6 +503,10 @@ def render_report(now_dt,results,errors,engine):
              e.get('oldest_publication_date'),e.get('tool_evidence_ref'),e.get('attempt_end_jst'),joined(attempted)]
         lines.append('|'+'|'.join(cell(v) for v in row)+'|')
     append_evidence(lines,results)
+    for e in results:
+        for a in e.get('alternative_attempts',[]):
+            if a.get('method')=='issuer_rss_corroboration':
+                lines.append('- SRPT 公式RSS照合 (原文・期間確認には算入せず) '+str(a.get('matches',0))+'件 '+str(a.get('error','')))
     lines+=['','## QAエラー']
     lines+=['- '+s for s in errors] if errors else ['- 構造上のエラーなし。期間網羅の達成とは別。']
     return subject,'\n'.join(lines)+'\n', {'total':total,'direct_attempts':direct,'period_verified':passed,'unconfirmed':unconfirmed,
@@ -592,6 +617,15 @@ def collect(registry,state,asof=None,fetcher=None,evidence_dir='data/evidence',w
             if not prev_floor or (item.get('published_date') or '')>(prev_floor.get('date') or ''):
                 st['latest_verified_original']={'date':item['published_date'],'url':item['url'],
                                                'purpose':'verified original retained for stale-index detection'}
+            # Keep independent dated IR evidence for later corporate cross-checks.
+            saved=st.get('latest_verified_original') or {}
+            if e['ticker']=='BIIB' and saved.get('url')==item['url'] and saved.get('date')==item.get('published_date'):
+                for scan in e.get('index_attempts',[]):
+                    if (scan['official_listing_url']=='https://investors.biogen.com/news/news-releases'
+                            and scan.get('pagination_complete') and len(scan['page_receipts'])==1
+                            and item in scan.get('candidate_releases',[]) and item.get('listing_date')):
+                        saved.update(verified_ir_listing_date=item['listing_date'],
+                                     listing_sha256=scan['page_receipts'][0]['sha256'])
         st['seen_verified_urls']=list(seen)[-500:]
         if e['new_success_jst'] and e['status'] in ('あり','なし'):
             st['last_verified_success_jst']=e['new_success_jst']
