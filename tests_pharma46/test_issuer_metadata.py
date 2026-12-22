@@ -27,3 +27,12 @@ def test_feed_requires_same_title_date_and_url():
     assert not rss_matches(data,[dict(item,listing_date='2026-12-20')])
     assert not rss_matches(data,[dict(item,listing_title='Completely unrelated release')])
     assert not rss_matches(data,[dict(item,url=url+'s')])
+
+def test_future_ir_anchor_requires_proof_and_both_dates_before_window():
+    prior=dict(url='https://investors.biogen.com/news-releases/news-release-details/another',
+               date='2026-12-20',verified_ir_listing_date='2026-12-21')
+    assert listing_anchor('BIIB',prior,'2026-12-22')==prior
+    prior['listing_sha256']='c'*64
+    assert listing_anchor('BIIB',prior,'2026-12-21')==prior
+    assert listing_anchor('BIIB',prior,'2026-12-22')['date']=='2026-12-21'
+    assert prior['date']=='2026-12-20'
