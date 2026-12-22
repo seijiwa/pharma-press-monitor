@@ -1,30 +1,16 @@
 # 製薬公式監視 2026-12-23【暫定・未確認41社】
 
-- レポート日付(JST): 2026-12-23T06:41:04.841394+09:00
+- レポート日付(JST): 2026-12-23T08:28:35.699670+09:00
 - 対象71社 / 直接取得試行記録 71社 / 期間網羅確認 30社 / 未確認 41社
-- 一次原文で確認した発表: 28件 / 新規、既報、初回観測を別々に表示
+- 一次原文で確認した発表: 21件 / 新規、既報、初回観測を別々に表示
 - 収集エンジン: GitHub Pharma71 unified staging / 構造QAコード: 実行済み（エラー0件） / 期間網羅QA: 未達
 - キャッシュ疑い: 6社
 - 注意: 未確認は「新規発表なし」を意味しない。GitHub上の直接HTTP収集はweb.openのクロールキャッシュとは別。
 
 ## 一次原文が確認できた発表（一覧QA不合格でも保持）
-- VERA | UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN | 2026-12-22 | Vera Therapeutics to Participate in the 45th Annual J.P. Morgan Healthcare Conference | Vera Therapeutics, Inc. | https://ir.veratx.com/news-releases/news-release-details/vera-therapeutics-participate-45th-annual-jp-morgan-healthcare
-  原文要旨: Vera Therapeutics to Participate in the 45th Annual J.P. Morgan Healthcare Conference Dec 22, 2026 PDF Version BRISBANE, Calif., Dec. 22, 2026 (GLOBE NEWSWIRE) -- Vera Therapeutics, Inc. (Nasdaq: VERA), a commercial-stage biotechnology company, today announced that Dr. Marshall F
-- MRK | UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN | 2026-12-22 | Merck and Moderna Receive U.S. FDA Priority Review for Intismeran Autogene Plus KEYTRUDA® (pembrolizumab) as Adjuvant Therapy for Completely Resected Stage IIB-IV Melanoma - Merck.com | https://www.merck.com/news/merck-and-moderna-receive-u-s-fda-priority-review-for-intismeran-autogene-plus-keytruda-pembrolizumab-as-adjuvant-therapy-for-completely-resected-stage-iib-iv-melanoma/
-  原文要旨: Merck and Moderna Receive U.S. FDA Priority Review for Intismeran Autogene Plus KEYTRUDA® (pembrolizumab) as Adjuvant Therapy for Completely Resected Stage IIB-IV Melanoma Save December 22, 2026 6:45 am EST Filing based on landmark Phase 3 INTerpath-001 data, which showed statist
-- GSK | UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN | 2026-12-22 | Bexsero (4CMenB) receives European Commission approval for single-dose meningitis B booster | GSK | https://www.gsk.com/en-gb/media/press-releases/bexsero-4cmenb-receives-european-commission-approval-for-single-dose-meningitis-b-booster/
+- GSK | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-22 | Bexsero (4CMenB) receives European Commission approval for single-dose meningitis B booster | GSK | https://www.gsk.com/en-gb/media/press-releases/bexsero-4cmenb-receives-european-commission-approval-for-single-dose-meningitis-b-booster/
   原文要旨: 22 December 2026 Issued: London, UK For investors and media only Bexsero (4CMenB) receives European Commission approval for single-dose meningitis B booster Download (PDF - 199.4KB) First and only meningococcal B vaccine approved in the EU as a booster dose in adolescents previou
-- GILD | UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN | 2026-12-22 | Gilead Sciences to Present at Upcoming J.P. Morgan 2027 Healthcare Conference | https://www.gilead.com/news/news-details/2026/gilead-sciences-to-present-at-upcoming-j-p--morgan-2027-healthcare-conference
-  原文要旨: News Releases Gilead-Sciences-to-Present-at-Upcoming-J-P--Morgan-2027-Healthcare-Conference December 22, 2026 Gilead Sciences to Present at Upcoming J.P. Morgan 2027 Healthcare Conference Back FOSTER CITY, Calif.--(BUSINESS WIRE)-- Gilead Sciences, Inc. (Nasdaq: GILD) announced t
-- GILD | UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN | 2026-12-22 | FDA Approves ZENDDMYA™ (anitocabtagene autoleucel), or anito cel, a Single Infusion CAR T Cell Therapy for Relapsed or Refractory Multiple Myeloma | https://www.gilead.com/news/news-details/2026/fda-approves-zenddmya-anitocabtagene-autoleucel-or-anito-cel-a-single-infusion-car-t-cell-therapy-for-relapsed-or-refractory-multiple-myeloma
-  原文要旨: News Releases FDA-Approves-ZENDDMYA-anitocabtagene-autoleucel-or-anito-cel-a-Single-Infusion-CAR-T-Cell-Therapy-for-Relapsed-or-Refractory-Multiple-Myeloma December 22, 2026 FDA Approves ZENDDMYA™ (anitocabtagene autoleucel), or anito-cel, a Single Infusion CAR T-Cell Therapy for
-- GALD | UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN | 2026-12-22 | Strengthening our global presence with a new London Global Capability Center and UK & Ireland offices | https://www.galderma.com/news/strengthening-our-global-presence-new-london-global-capability-center-and-uk-ireland-offices
-  原文要旨: Strengthening our global presence with a new London Global Capability Center and UK & Ireland offices December 22, 2026 News story In the last quarter of 2026, Galderma opened its third Global Capability Center (GCC), alongside its new UK & Ireland affiliate offices, in London, m
-- AZN | UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN | 2026-12-22 | Update on volrustomig clinical development programme | https://www.astrazeneca.com/media-centre/press-releases/2026/update-volrustomig-development-programme.html
-  原文要旨: Update on volrustomig clinical development programme PUBLISHED 22 December 2026 For investor audience and the media only AstraZeneca is discontinuing the clinical development programme for volrustomig, a PD-1 and CTLA-4 dual checkpoint inhibitor bispecific antibody. The volrustom
-- AZN | UNSEEN_IN_DATE_WINDOW_TIME_UNCERTAIN | 2026-12-22 | Saphnelo LAVENDER Phase III trial met primary endpoint and all key secondary endpoints with statistically significant and highly clinically meaningful results in cutaneous lupus erythematosus | https://www.astrazeneca.com/media-centre/press-releases/2026/saphnelo-met-primary-endpoint-lavender-phiii-cle-trial.html
-  原文要旨: Saphnelo LAVENDER Phase III trial met primary endpoint and all key secondary endpoints with statistically significant and highly clinically meaningful results in cutaneous lupus erythematosus PUBLISHED 22 December 2026 For investor audience and the media only Saphnelo is the only
-- ABBV | FALLBACK_ORIGINAL_VERIFIED_NEWNESS_UNDETERMINED | 2026-12-22 | AbbVie Announces Resubmission of TrenibotulinumtoxinE (trenibotE) Biologics License Application to U.S. Food and Drug Administration | https://news.abbvie.com/2026-12-22-AbbVie-Announces-Resubmission-of-TrenibotulinumtoxinE-trenibotE-Biologics-License-Application-to-U-S-Food-and-Drug-Administration
+- ABBV | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-22 | AbbVie Announces Resubmission of TrenibotulinumtoxinE (trenibotE) Biologics License Application to U.S. Food and Drug Administration | https://news.abbvie.com/2026-12-22-AbbVie-Announces-Resubmission-of-TrenibotulinumtoxinE-trenibotE-Biologics-License-Application-to-U-S-Food-and-Drug-Administration
   原文要旨: TrenibotE is an investigational, first-in-class botulinum neurotoxin serotype E with rapid response and short duration of effect 1 , 2 , 3 TrenibotE is approved in 33 countries outside the U.S. under the brand name Boey ® , with additional regulatory reviews ongoing globally NORT
 - ABBV | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-21 | AbbVie Enters into Exclusive Licensing Agreement with Raynovent, Expanding Obesity Pipeline | https://news.abbvie.com/2026-12-21-AbbVie-Enters-into-Exclusive-Licensing-Agreement-with-Raynovent,-Expanding-Obesity-Pipeline
   原文要旨: Agreement for GLP-1 /GIP dual receptor agonists includes RAY1225, an investigational, potential best-in-class asset with extended half-life supporting once-every-two-week (Q2W) dosing RAY1225 demonstrated up to a 22.24% reduction in body weight from baseline with Q2W dosing at 52
@@ -74,25 +60,25 @@
 |AMGN|なし|成功|2026-12-21|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |BIIB|未確認|成功|null|False|STALE_CACHE_OR_SOURCE_DIVERGENCE|
 |BMY|未確認|成功|2026-12-17|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
-|GILD|あり|成功|2026-12-22|True|COMPLETE_DATED_LISTING_AND_ORIGINALS|
+|GILD|なし|成功|2026-12-22|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |JNJ|未確認|成功|2026-12-16|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
-|MRK|あり|成功|2026-12-22|True|COMPLETE_DATED_LISTING_AND_ORIGINALS|
+|MRK|なし|成功|2026-12-22|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |PFE|未確認|成功|2026-12-17|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
 |REGN|未確認|失敗|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
-|AZN|あり|成功|2026-12-22|True|COMPLETE_DATED_LISTING_AND_ORIGINALS|
+|AZN|なし|成功|2026-12-22|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |GSK|未確認|成功|2026-12-22|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
 |NOVN|なし|成功|2026-12-21|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |NOVOB|未確認|成功|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
 |ROP|なし|成功|2026-12-21|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |SAN|未確認|成功|2026-12-18|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
-|GALD|あり|成功|2026-12-22|True|COMPLETE_DATED_LISTING_AND_ORIGINALS|
+|GALD|なし|成功|2026-12-22|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |LONN|未確認|失敗|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
 |VRTX|未確認|失敗|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
 |JAZZ|未確認|成功|null|False|STALE_CACHE_OR_SOURCE_DIVERGENCE|
 |ALKS|なし|成功|2026-12-21|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |SRPT|なし|成功|2026-12-21|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |VKTX|なし|成功|2026-11-15|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|VERA|あり|成功|2026-12-22|True|COMPLETE_DATED_LISTING_AND_ORIGINALS|
+|VERA|なし|成功|2026-12-22|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |CAPR|なし|成功|2026-12-14|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |KURA|未確認|成功|2026-12-17|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
 |SMMT|なし|成功|2026-11-30|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
@@ -324,50 +310,50 @@
 - JNANA: 親会社 Otsuka / PARENT_LISTING_VERIFIED_KEYWORD_SCOPE_LIMITED / 原文候補 0件 / SEC添付資料内の関連候補 0件
 
 ## 前回朝05:30から今回取得基準時刻までの公式一覧期間連結
-- 2026-12-22T05:30:00+09:00 ～ 2026-12-23T06:41:04.841394+09:00 / 連続確認 30 / 未確認区間あり 41
+- 2026-12-22T05:30:00+09:00 ～ 2026-12-23T08:28:35.699670+09:00 / 連続確認 30 / 未確認区間あり 41
 - 過去監査の復元記録に依存しない連続確認: 30社。復元した監査記録の原文は再照合していない。
 - SEC・親会社限定確認はこの網羅率に加算しない。取得基準時刻から実配信までの区間は未確認。
-- ABBV: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T06:41:04.841394+09:00
-- BIIB: 2026-12-22T09:58:46.774404+09:00 ～ 2026-12-23T06:41:04.841394+09:00
-- BMY: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T06:41:04.841394+09:00
-- JNJ: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T06:41:04.841394+09:00
-- PFE: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T06:41:04.841394+09:00
-- REGN: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T06:41:04.841394+09:00
-- GSK: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T06:41:04.841394+09:00
-- NOVOB: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T06:41:04.841394+09:00
-- SAN: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T06:41:04.841394+09:00
-- LONN: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T06:41:04.841394+09:00
-- VRTX: 2026-12-22T09:58:46.774404+09:00 ～ 2026-12-23T06:41:04.841394+09:00
-- JAZZ: 2026-12-22T10:53:06.930348+09:00 ～ 2026-12-23T06:41:04.841394+09:00
-- KURA: 2026-12-22T09:58:46.774404+09:00 ～ 2026-12-23T06:41:04.841394+09:00
-- ZEAL: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T06:41:04.841394+09:00
-- SUPN: 2026-12-22T09:58:46.774404+09:00 ～ 2026-12-23T06:41:04.841394+09:00
-- HRMY: 2026-12-22T09:58:46.774404+09:00 ～ 2026-12-23T06:41:04.841394+09:00
-- HIMS: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T06:41:04.841394+09:00
-- RVMD: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T06:41:04.841394+09:00
-- ORKA: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T06:41:04.841394+09:00
-- ERAS: 2026-12-22T09:58:46.774404+09:00 ～ 2026-12-23T06:41:04.841394+09:00
-- CGEM: 2026-12-22T09:58:46.774404+09:00 ～ 2026-12-23T06:41:04.841394+09:00
-- GPCR: 2026-12-22T09:58:46.774404+09:00 ～ 2026-12-23T06:41:04.841394+09:00
-- DNLI: 2026-12-22T09:58:46.774404+09:00 ～ 2026-12-23T06:41:04.841394+09:00
-- 6990 HK: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T06:41:04.841394+09:00
-- 1801 HK: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T06:41:04.841394+09:00
-- 207940 KS: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T06:41:04.841394+09:00
-- ARWR: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T06:41:04.841394+09:00
-- RNA: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T06:41:04.841394+09:00
-- BAYN: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T06:41:04.841394+09:00
-- CATALENT: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T06:41:04.841394+09:00
-- 4568 JP: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T06:41:04.841394+09:00
-- EXEL: 2026-12-22T09:58:46.774404+09:00 ～ 2026-12-23T06:41:04.841394+09:00
-- FRE: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T06:41:04.841394+09:00
-- GENENTECH: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T06:41:04.841394+09:00
-- GRF: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T06:41:04.841394+09:00
-- IONS: 2026-12-22T09:58:46.774404+09:00 ～ 2026-12-23T06:41:04.841394+09:00
-- JNANA: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T06:41:04.841394+09:00
-- HLUN: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T06:41:04.841394+09:00
-- NBIX: 2026-12-22T09:58:46.774404+09:00 ～ 2026-12-23T06:41:04.841394+09:00
-- REATA: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T06:41:04.841394+09:00
-- 4506 JP: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T06:41:04.841394+09:00
+- ABBV: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T08:28:35.699670+09:00
+- BIIB: 2026-12-22T09:58:46.774404+09:00 ～ 2026-12-23T08:28:35.699670+09:00
+- BMY: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T08:28:35.699670+09:00
+- JNJ: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T08:28:35.699670+09:00
+- PFE: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T08:28:35.699670+09:00
+- REGN: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T08:28:35.699670+09:00
+- GSK: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T08:28:35.699670+09:00
+- NOVOB: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T08:28:35.699670+09:00
+- SAN: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T08:28:35.699670+09:00
+- LONN: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T08:28:35.699670+09:00
+- VRTX: 2026-12-22T09:58:46.774404+09:00 ～ 2026-12-23T08:28:35.699670+09:00
+- JAZZ: 2026-12-22T10:53:06.930348+09:00 ～ 2026-12-23T08:28:35.699670+09:00
+- KURA: 2026-12-22T09:58:46.774404+09:00 ～ 2026-12-23T08:28:35.699670+09:00
+- ZEAL: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T08:28:35.699670+09:00
+- SUPN: 2026-12-22T09:58:46.774404+09:00 ～ 2026-12-23T08:28:35.699670+09:00
+- HRMY: 2026-12-22T09:58:46.774404+09:00 ～ 2026-12-23T08:28:35.699670+09:00
+- HIMS: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T08:28:35.699670+09:00
+- RVMD: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T08:28:35.699670+09:00
+- ORKA: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T08:28:35.699670+09:00
+- ERAS: 2026-12-22T09:58:46.774404+09:00 ～ 2026-12-23T08:28:35.699670+09:00
+- CGEM: 2026-12-22T09:58:46.774404+09:00 ～ 2026-12-23T08:28:35.699670+09:00
+- GPCR: 2026-12-22T09:58:46.774404+09:00 ～ 2026-12-23T08:28:35.699670+09:00
+- DNLI: 2026-12-22T09:58:46.774404+09:00 ～ 2026-12-23T08:28:35.699670+09:00
+- 6990 HK: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T08:28:35.699670+09:00
+- 1801 HK: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T08:28:35.699670+09:00
+- 207940 KS: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T08:28:35.699670+09:00
+- ARWR: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T08:28:35.699670+09:00
+- RNA: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T08:28:35.699670+09:00
+- BAYN: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T08:28:35.699670+09:00
+- CATALENT: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T08:28:35.699670+09:00
+- 4568 JP: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T08:28:35.699670+09:00
+- EXEL: 2026-12-22T09:58:46.774404+09:00 ～ 2026-12-23T08:28:35.699670+09:00
+- FRE: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T08:28:35.699670+09:00
+- GENENTECH: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T08:28:35.699670+09:00
+- GRF: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T08:28:35.699670+09:00
+- IONS: 2026-12-22T09:58:46.774404+09:00 ～ 2026-12-23T08:28:35.699670+09:00
+- JNANA: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T08:28:35.699670+09:00
+- HLUN: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T08:28:35.699670+09:00
+- NBIX: 2026-12-22T09:58:46.774404+09:00 ～ 2026-12-23T08:28:35.699670+09:00
+- REATA: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T08:28:35.699670+09:00
+- 4506 JP: 2026-12-22T05:30:00+09:00 ～ 2026-12-23T08:28:35.699670+09:00
 
 ## SEC添付資料の先行取得履歴（今回未再確認・補完のみ）
 - HRMY | 提出日 2026-12-16 | 確認時刻 2026-12-19T08:04:52.888886+09:00 | run 50406942119 | EX-99.2 | https://www.sec.gov/Archives/edgar/data/1802665/000110465926137591/hrmy-ex99d2.htm
