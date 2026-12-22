@@ -117,6 +117,12 @@ def older_append(before,after,boundary):
 def listing_anchor(ticker,floor,baseline):
     """Keep article and listing days distinct. Never move an in-window event."""
     if not floor:return floor
+    listed=floor.get('verified_ir_listing_date')
+    if (ticker=='BIIB' and listed and floor.get('date') and listed!=floor['date']
+            and max(listed,floor['date'])<baseline
+            and floor.get('url','').startswith('https://investors.biogen.com/news-releases/news-release-details/')
+            and re.fullmatch('[a-f0-9]{64}',floor.get('listing_sha256',''))):
+        return dict(floor,date=listed,article_date=floor['date'])
     if ticker=='BIIB' and floor.get('date')=='2026-12-16' and floor.get('url')==(
         'https://investors.biogen.com/news-releases/news-release-details/'
         'biogen-announces-chief-human-resources-officer-transition') and baseline>'2026-12-17':
@@ -611,6 +617,15 @@ def collect(registry,state,asof=None,fetcher=None,evidence_dir='data/evidence',w
             if not prev_floor or (item.get('published_date') or '')>(prev_floor.get('date') or ''):
                 st['latest_verified_original']={'date':item['published_date'],'url':item['url'],
                                                'purpose':'verified original retained for stale-index detection'}
+            # Keep independent dated IR evidence for later corporate cross-checks.
+            saved=st.get('latest_verified_original') or {}
+            if e['ticker']=='BIIB' and saved.get('url')==item['url'] and saved.get('date')==item.get('published_date'):
+                for scan in e.get('index_attempts',[]):
+                    if (scan['official_listing_url']=='https://investors.biogen.com/news/news-releases'
+                            and scan.get('pagination_complete') and len(scan['page_receipts'])==1
+                            and item in scan.get('candidate_releases',[]) and item.get('listing_date')):
+                        saved.update(verified_ir_listing_date=item['listing_date'],
+                                     listing_sha256=scan['page_receipts'][0]['sha256'])
         st['seen_verified_urls']=list(seen)[-500:]
         if e['new_success_jst'] and e['status'] in ('あり','なし'):
             st['last_verified_success_jst']=e['new_success_jst']
