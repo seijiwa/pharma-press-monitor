@@ -80,7 +80,10 @@ def main(argv=None):
                         'ticker':item['ticker'],'date':item['published_date'],
                         'title':item['original_title'],'observed_jst':audit['completed_jst'],
                     })
+    audit['run_attempt']=os.getenv('GITHUB_RUN_ATTEMPT')
     save_json(audit_path,audit)
+    from .morning import persist
+    persist(data_dir,registry,audit,audit_path,report_file,new_state)
     save_json(state_file,new_state)
     print(json.dumps({'summary':summary,'email':audit['delivery'],'output':str(audit_path)},ensure_ascii=False))
     if os.getenv('GITHUB_STEP_SUMMARY'):
