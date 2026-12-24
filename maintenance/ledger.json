@@ -3284,6 +3284,28 @@
         "pharma46/deadline.py",
         "tests_pharma46/test_morning.py"
       ]
+    },
+    {
+      "id": "R035B",
+      "type": "result",
+      "plan_id": "M035B",
+      "scope": "pharma46",
+      "families": [
+        "delivery",
+        "persistence",
+        "testing",
+        "publication"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/51476817560",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/51477161984",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/51477162009",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/51477225270",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/51477225264"
+      ],
+      "measurements": "100 tests passed on PR and main. PR 180 required an administrator for workflow and publisher changes and was superseded by 181 with existing publication paths unchanged. Main artifact 17722703881 verified including 68 distinct live references. All 10 historical morning JSON/MD pairs match the 20 original Git blobs. Read back main state after PR 183 and verified ten revision pointers plus both cached pairs. Cold replay with rolling afternoon data returned run 51418479092 at 05:15 and 09:26 in preview, 41 periods and 17 originals. Off-window send mocks never called. No delivery requested.",
+      "remaining": "Initial no-mail push preview preceded history publication. Current daytime 34/46 failed only incompleteness check. Next real scheduled collection and recipient delivery remain unproven. Do not rescore historical deliveries from replay."
     }
   ]
 }
