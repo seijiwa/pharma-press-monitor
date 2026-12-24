@@ -12,7 +12,8 @@ ALLOWED = {
         r"|feeds/[A-Za-z0-9_-]+\.xml))"
     ),
     "pharma46": re.compile(
-        r"data/(?:pharma46_state\.json|pharma_monitor_[0-9]{4}-[0-9]{2}-[0-9]{2}_"
+        r"data/(?:pharma46_morning/[0-9]{4}-[0-9]{2}-[0-9]{2}/[1-9][0-9]*-(?:legacy|[1-9][0-9]*)/"
+        r"(?:audit\.json|report\.md|manifest\.json)|pharma46_state\.json|pharma_monitor_[0-9]{4}-[0-9]{2}-[0-9]{2}_"
         r"(?:audit\.json|report\.md|batch_[ABC]\.json))"
     ),
 }
@@ -36,10 +37,20 @@ def validate_snapshot(kind, parent, candidate):
     entries = git("diff", "--raw", "--no-abbrev", "-z", "--no-renames", parent, candidate).split("\0")
     if entries == [""]:
         raise ValueError("No generated changes to publish")
+    pairs = {}
     for header, path in zip(entries[::2], entries[1::2]):
         old_mode, new_mode, *_ = header.removeprefix(":").split()
+        if path.startswith("data/pharma46_morning/"):
+            if (old_mode,new_mode) != ("000000","100644"):
+                raise ValueError("Morning archives are append-only")
+            parent_dir,name = path.rsplit("/",1)
+            pairs.setdefault(parent_dir,set()).add(name)
         if not ALLOWED[kind].fullmatch(path) or {old_mode, new_mode} - {"000000", "100644"}:
             raise ValueError(f"Outside the {kind} generated files: {path!r}")
+
+
+    if any(names != {"audit.json","report.md","manifest.json"} for names in pairs.values()):
+        raise ValueError("Incomplete morning snapshot")
 
 
 def main_tip():
