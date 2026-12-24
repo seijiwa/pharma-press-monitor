@@ -6,7 +6,8 @@ from datetime import datetime, time, timedelta
 from pathlib import Path
 
 from .engine import JST, ORDER, iso_dt, render_report, validate_report
-from .delivery import send_report
+from .delivery import send_report, scheduled_window
+from .morning import select, valid, INVALID
 
 
 def add_recent_originals(body, data_dir, cutoff):
@@ -30,23 +31,20 @@ def add_recent_originals(body, data_dir, cutoff):
 
 
 def load_independent_audit(data_dir, registry, day, latest):
+    # Today's frozen pair takes priority. Yesterday's later run can bridge 05:30.
+    morning = select(data_dir, registry, day, latest)
+    if morning and latest.astimezone(JST).date()==day:
+        print('MORNING_SELECTED', morning['run_id'], morning['completed_jst'])
+        return iso_dt(morning['start_jst']), morning['entries']
     path = data_dir / f'pharma_monitor_{day.isoformat()}_audit.json'
     try:
         audit = json.loads(path.read_text(encoding='utf-8'))
-        started = iso_dt(audit['start_jst'])
-        completed = iso_dt(audit['completed_jst'])
-        if (audit['audit_date_jst'] == day.isoformat()
-                and audit['expected_tickers'] == ORDER
-                and audit['source_scope'] == 'pharma46-independent'
-                and audit['is_live_direct_http'] is True
-                and started is not None and completed is not None
-                and started.astimezone(JST).date() == day
-                and started <= completed <= latest
-                and not audit['qa_errors']
-                and not validate_report(registry, audit['entries'])):
-            return started, audit['entries']
-    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        if valid(audit, registry, day, latest):
+            return iso_dt(audit['start_jst']), audit['entries']
+    except INVALID:
         pass
+    if morning:
+        return iso_dt(morning['start_jst']), morning['entries']
     return None, []
 
 
@@ -124,6 +122,14 @@ def main():
                       or os.getenv('PHARMA46_DEADLINE_DELIVERY') != 'true'):
         parser.error('real delivery requires the scheduled job and explicit opt-in')
     now = datetime.now(JST)
+    if args.send and not scheduled_window(now.date().isoformat(),now):
+        outcome = {'status':'NOT_SENT_OUTSIDE_WINDOW','checked_jst':now.isoformat(),
+                   'send_called':False,'evidence_checked':False}
+        print('::warning::Scheduled delivery skipped outside the permitted window')
+        print(json.dumps({'delivery':outcome}))
+        Path('pharma46-deadline-report.md').write_text(
+            '# 時間外のため配信処理をスキップ\n\n'+now.isoformat()+' JST (監査未評価・送信なし)\n',encoding='utf-8')
+        return 0
     registry = json.loads(Path('pharma46/sources.json').read_text(encoding='utf-8'))
     subject, body, summary = build_report(Path('data'), registry, now)
     Path('pharma46-deadline-report.md').write_text(body, encoding='utf-8')
