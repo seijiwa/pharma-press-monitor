@@ -82,6 +82,7 @@ jobs:
           git config user.name 'pharma46-monitor[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add data/pharma46_state.json data/pharma_monitor_*_batch_*.json data/pharma_monitor_*_audit.json data/pharma_monitor_*_report.md
+          if [ -d data/pharma46_morning ]; then git add -- data/pharma46_morning/; fi
           if ! git diff --cached --quiet; then
             git commit -m 'Record evidence-based pharma46 audit'
             if ! git pull --rebase origin main; then
@@ -99,6 +100,7 @@ jobs:
           git config user.name 'pharma46-monitor[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add data/pharma46_state.json data/pharma_monitor_*_batch_*.json data/pharma_monitor_*_audit.json data/pharma_monitor_*_report.md
+          if [ -d data/pharma46_morning ]; then git add -- data/pharma46_morning/; fi
           if ! git diff --cached --quiet; then
             git commit -m 'Record evidence-based pharma46 audit'
             git push origin "HEAD:refs/heads/maintenance/staged/pharma46/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
