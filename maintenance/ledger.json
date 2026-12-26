@@ -3414,6 +3414,26 @@
         "pharma46/extract.py",
         "tests_pharma46/test_vera_dates.py"
       ]
+    },
+    {
+      "id": "R036",
+      "type": "result",
+      "plan_id": "M036",
+      "scope": "pharma46",
+      "families": [
+        "parser",
+        "testing",
+        "coverage"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/51862285495",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/51477225270",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/39127b0b69b9e23e176db5cb24a4a7c53ad692f7",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/ab68af76e996e1a520d2e9a4ddf555a3fdffc334"
+      ],
+      "measurements": "The Dec 26 audit had 35/46 periods, QA 0, zero verified originals. Both VERA configured routes returned the exact same official press archive SHA256 fb62fc24dcc51f3fc4422b7c807e4701060f0315d57f059ee7d0f135b5904f8c, matching the saved Dec 24 artifact. Chronological archive replay with an offline lxml compatibility adapter and the actual extract.py code reproduced four generic-parser rows including May 3, 2027; after the fix ten distinct rows, Dec 23 to Oct 2, 2026, with correct publication dates. 15 targeted regression scenarios passed with the adapter; syntax compile succeeded. The maintenance ledger validate function passed for the planned paths. Standard BeautifulSoup/pytest dependencies were unavailable locally; the adapter is NOT full production dependency or full-suite testing. No new site requests or email. Both configured VERA routes resolve to the corrected exact archive path.",
+      "remaining": "Branch-only; PR and main push automatically collect live, so do not trigger them without permission for extra collections. Full dependency suite, VERA original verification and full interval coverage remain unproven. Remaining Dec 26 issues: REGN, LONN, VRTX, SUPN, GPCR, DNLI access failure; KURA unresolved continuation; ZEAL five linked issuer-wire originals returned 403; CGEM known verified original absent from corporate listing and primary 403; Kelun eight linked originals unconfirmed. No unsupported routes or relaxed gates introduced. No 71 changes or delivery actions."
     }
   ]
 }
