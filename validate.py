@@ -143,3 +143,81 @@ with patch.object(monitor, 'collect', side_effect=RuntimeError('HTTP 403')), \
     response.status_code = 403
     assert 'ir_preview' not in monitor.collect_with_preview(lilly)[1]
 print('PASS: BMS alert rejection and feed, two Bayer releases, IR isolation and denied preview')
+
+# M038: actual dated archive structures, strictly separated from home previews.
+def primary(name, raw, final=None, **kwargs):
+    return monitor.primary_release_cards(
+        name, final or monitor.PRIMARY_RELEASE_INDEXES[name][0], raw, **kwargs)
+
+def rejects(name, raw, final=None, **kwargs):
+    try:
+        primary(name, raw, final, **kwargs)
+    except ValueError:
+        return
+    raise AssertionError('invalid archive card accepted: ' + name)
+
+lily_card = (
+    '<li class="press-release-item press-release-feed-item">'
+    '<h2 class="press-release-feed-title">Lilly announces clinical trial results</h2>'
+    '<div class="press-release-feed-date">12/16/2026</div>'
+    '<a class="press-release-feed-readmore" href="'+detail+'">Read more</a></li>')
+assert primary('Eli Lilly', lily_card)[0]['published_date'] == '2026-12-16'
+assert primary('Eli Lilly', lily_card)[0]['url'] == detail
+assert not primary('Eli Lilly', '<a href="'+detail+'">Lilly clinical results in an editorial story</a>')
+rejects('Eli Lilly', lily_card, 'https://www.lilly.com/news')
+rejects('Eli Lilly', lily_card.replace('investor.lilly.com','investor.lilly.com.invalid'))
+rejects('Eli Lilly', lily_card.replace('12/16/2026','12/32/2026'))
+rejects('Eli Lilly', lily_card + lily_card)
+rejects('Eli Lilly', lily_card.replace('</li>', '<div class="press-release-feed-date">12/17/2026</div></li>'))
+
+zeal_card = ('<arcticle class="card card-list card-article">'
+    '<div class="card__meta"><time>18 Dec 2026</time></div>'
+    '<div class="card-list__main"><h2>Total number of shares and voting rights in Zealand Pharma</h2></div>'
+    '<div class="card-list__cta"><a href="'+wire+'">READ MORE</a></div></arcticle>')
+assert primary('Zealand Pharma', zeal_card)[0]['url'] == wire
+assert primary('Zealand Pharma', zeal_card)[0]['published_date'] == '2026-12-18'
+assert not primary('Zealand Pharma', '<a href="'+wire+'">Zealand Pharma unrelated link</a>')
+assert not monitor.candidates(monitor.PRIMARY_RELEASE_INDEXES['Zealand Pharma'][0], zeal_card)
+rejects('Zealand Pharma', zeal_card.replace('18 Dec 2026','17 Dec 2026'))
+rejects('Zealand Pharma', zeal_card.replace('in Zealand Pharma','in another company'))
+rejects('Zealand Pharma', zeal_card.replace('zealand-pharma','another-company'))
+rejects('Zealand Pharma', zeal_card.replace('www.globenewswire.com','www.globenewswire.com.invalid'))
+rejects('Zealand Pharma', zeal_card, 'https://www.zealandpharma.com/Investors/')
+rejects('Zealand Pharma', zeal_card + zeal_card)
+
+orka = next(c for c in r if c['Company']=='Oruka Therapeutics')
+orka_path = '/news-releases/news-release-details/oruka-therapeutics-host-conference-call'
+orka_url = 'https://ir.orukatx.com'+orka_path
+orka_card = ('<article class="nir-widget-article">'
+    '<div class="nir-widget--news--headline"><a href="'+orka_path+'">Oruka Therapeutics to host conference on December 14</a></div>'
+    '<div class="nir-widget--news--date-time">December 11, 2026</div>'
+    '<a href="'+orka_path+'">Read more</a><a href="/node/12345/pdf">PDF</a></article>')
+assert primary('Oruka Therapeutics', orka_card)[0]['published_date']=='2026-12-11'
+assert primary('Oruka Therapeutics', orka_card)[0]['url']==orka_url
+rejects('Oruka Therapeutics', orka_card, monitor.ORUKA_HOME)
+rejects('Oruka Therapeutics', orka_card.replace(orka_path,'https://evil.invalid'+orka_path))
+home = ('<section id="news-and-media"><article class="article-card">'
+    '<span class="article-card__date">12.17.2026</span>'
+    '<h4 class="article-card__title">Oruka Therapeutics announces new results</h4>'
+    '<div class="btn-wrap"><a href="'+orka_url+'">Read Press Release</a></div></article></section>')
+assert primary('Oruka Therapeutics', home, monitor.ORUKA_HOME, preview=True)[0]['url']==orka_url
+assert not primary('Oruka Therapeutics', home, preview=False)
+rejects('Oruka Therapeutics', home, 'https://orukatx.com/about', preview=True)
+rejects('Oruka Therapeutics', home.replace('12.17.2026','12.39.2026'), monitor.ORUKA_HOME, preview=True)
+assert lilly['Official/Source page']==monitor.PRIMARY_RELEASE_INDEXES['Eli Lilly'][0]
+assert orka['Official/Source page']==monitor.PRIMARY_RELEASE_INDEXES['Oruka Therapeutics'][0]
+with patch.object(monitor, 'fetch', return_value=(home, monitor.ORUKA_HOME, 'requests')), \
+     patch.object(monitor, 'fetch_browser', return_value=(orka_card, orka['Official/Source page'], 'playwright')), \
+     patch.object(monitor, 'collect_page', side_effect=AssertionError('generic fallthrough')):
+    result, failure = monitor.collect_with_preview(orka)
+    assert failure is None and result[2][0]['url']==orka_url
+with patch.object(monitor, 'fetch', side_effect=RuntimeError('HTTP 403')), \
+     patch.object(monitor, 'fetch_requests', return_value=(home,monitor.ORUKA_HOME,'requests')):
+    result, failure = monitor.collect_with_preview(orka)
+    assert result is None and failure['status']=='FAIL'
+    assert [x['url'] for x in failure['ir_preview']]==[orka_url]
+with patch.object(monitor, 'fetch', side_effect=RuntimeError('HTTP 403')), \
+     patch.object(monitor, 'fetch_requests', side_effect=RuntimeError('HTTP 403')):
+    result, failure = monitor.collect_with_preview(orka)
+    assert result is None and failure['status']=='FAIL' and 'ir_preview' not in failure
+print('PASS: dated issuer cards, redirects, foreign links, duplicate & date rejection, Oruka preview isolation')
