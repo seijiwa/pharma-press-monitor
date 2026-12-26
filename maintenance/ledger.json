@@ -3433,6 +3433,26 @@
         "companies.csv",
         "validate.py"
       ]
+    },
+    {
+      "id": "R038",
+      "type": "result",
+      "plan_id": "M038",
+      "scope": "legacy71",
+      "families": [
+        "source_routes",
+        "parser",
+        "testing"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/51869635974",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/51477225270",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/50577188671",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/ab882cceeab403182f16131da05c6baf83dfd476"
+      ],
+      "measurements": "Both Python files compiled. Verified fixed 46 order, run/date, all referenced snapshot SHA256s (68 in Dec 24 artifact, 87 in Dec 20 artifact) for offline input provenance only. lxml compatibility adapter (not production BeautifulSoup/feedgen) passed targeted fixture block and retained four HTML replays: Lilly 10, Zealand 12 (prior generic 0), Oruka IR archive 10, homepage preview 1 retained as FAIL when archive unavailable. Wrong route/host, duplicate, invalid/date-mismatched card, issuer mismatch, detached link, generic fallthrough, denied archive and preview cases tested. 71 unique CSV rows; only Lilly and Oruka primary URLs changed. No network collection or mail initiated.",
+      "remaining": "Production dependency/fixtures and next scheduled legacy71 run not yet verified. Access refusals including remaining 11 issuers, BMS and Pfizer RSS_ONLY, and actual Oruka archive availability remain unresolved. New route initialization is not proof of retroactive release detection; source OK is not period coverage. No incident closure."
     }
   ]
 }
