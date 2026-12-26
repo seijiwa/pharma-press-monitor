@@ -108,7 +108,8 @@ class LiveFetcher:
             page.wait_for_timeout(350)
             prior=None
             selector={
-                ('kuraoncology.com','/newsroom'):'#load-more a',
+                # Only a press-panel continuation may change press evidence (M037).
+                ('kuraoncology.com','/newsroom'):'#press-releases #load-more a',
                 ('www.harmonybiosciences.com','/newsroom'):'.page[data-page="2"]'
             }.get((current.hostname,current.path.rstrip('/')))
             if selector:
