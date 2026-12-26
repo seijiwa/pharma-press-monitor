@@ -135,7 +135,9 @@ def _row_listing(page_url,soup):
     strict_ir = False
     if host=='www.gsk.com' and path.rstrip('/')=='/en-gb/media/press-releases':
         spec=('#latest-releases li.simple-listing__item','a.simple-listing__link[href]','a.simple-listing__link time[datetime]','a.simple-listing__link h2','mdy')
-    elif host=='ir.orukatx.com' and path.rstrip('/')=='/news-events/press-releases':
+    elif host in ('ir.orukatx.com','ir.veratx.com') and path.rstrip('/')=='/news-events/press-releases':
+        # VERA's December 2026 cards include a future PDUFA date in the teaser.
+        # Only the adjacent dedicated NIR publication date is evidence (M036).
         spec=('article.nir-widget-article','.nir-widget--news--headline a[href*="/news-releases/news-release-details/"]','.nir-widget--news--date-time','.nir-widget--news--headline','mdy')
     elif host=='investor.regeneron.com' and path.rstrip('/')=='/news/press-releases':
         spec=('div.pressReleaseItem','a[href*="/news-releases/news-release-details/"]','p.small','h2','mdy')
@@ -254,6 +256,18 @@ def _row_listing(page_url,soup):
         external_zealand = host == 'www.zealandpharma.com' and path.rstrip('/') == '/news-media' and not host_matches(page_url, url)
         if (not host_matches(page_url,url) and not external_zealand) or url==canonical(page_url):return []
         date_text=dn.get('datetime') or dn.get_text(' ',strip=True)
+        if host=='ir.veratx.com' and strict_ir:
+            # Accept the observed detail slug only; do not count tracking aliases.
+            if loc.query or not re.fullmatch(r'/news-releases/news-release-details/[a-z0-9-]+',loc.path):return []
+            # Captured VERA archive uses one visible month/day/year field.
+            # Reject malformed or conflicting metadata rather than guessing a date.
+            visible=' '.join(dn.get_text(' ',strip=True).split())
+            if not re.fullmatch(r'[A-Za-z]{3} \d{1,2}, 20\d{2}',visible):return []
+            if dn.has_attr('datetime'):
+                machine=dn['datetime']
+                # This is a day-only list field; any metadata must be an exact ISO day.
+                if not MONTH_DATE_RE.fullmatch(machine) or parse_date(machine)!=parse_date(visible):return []
+            date_text=visible
         # Only this dedicated date field can supply the two-digit or spaced year.
         compact=re.sub(r'\s*([./-])\s*',r'\1',date_text)
         if date_kind=='short_mdy' and re.fullmatch(r'\d{1,2}/\d{1,2}/\d{2}',compact):
