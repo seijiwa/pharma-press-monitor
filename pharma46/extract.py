@@ -407,6 +407,34 @@ def page_has_unresolved_load_more(html,page_url=None,found_boundary=False):
                     controls[0].decompose()
                     remaining=soup.get_text(' ',strip=True).lower()
                     return any(x in remaining for x in ('load more','show more releases','load additional','view more news'))
+    # KURA has a separate interactive News & Perspectives section. In the
+    # captured official newsroom, the press panel is a chronological three-card
+    # summary with an explicit View All link. The unrelated control must not
+    # invalidate an already observed older boundary (M037). The engine still
+    # requires the exact previously verified IR anchor and original checks.
+    if (host=='kuraoncology.com' and urlparse(page_url).path.rstrip('/')=='/newsroom'
+            and found_boundary):
+        press=soup.select('#press-releases')
+        perspectives=soup.select('#news-perspectives')
+        controls=soup.select('#load-more')
+        if len(press)==len(perspectives)==len(controls)==1:
+            panel=press[0]; other=perspectives[0]; control=controls[0]
+            if (not panel.select('#news-perspectives') and not other.select('#press-releases')
+                    and not panel.select('#load-more') and len(other.select('#load-more'))==1):
+                view_all=[a for a in panel.select('a[href]')
+                          if a.get_text(' ',strip=True).lower()=='view all']
+                more=control.select('a[aria-label="Load More"]')
+                cards=panel.select('.pr_post_listing')
+                scoped=_corporate_cards(page_url,soup)
+                if (len(view_all)==1 and view_all[0]['href']=='https://ir.kuraoncology.com/press-releases'
+                        and len(more)==len(control.select('a[href]'))==1
+                        and control.get_text(' ',strip=True).lower()=='load more'
+                        and len(cards)==len(soup.select('.pr_post_listing'))==len(scoped or [])==3
+                        and all(re.fullmatch(r'https://ir\.kuraoncology\.com/news-releases/news-release-details/[^/?#]+/?',
+                                             row['url']) for row in scoped)):
+                    control.decompose()
+                    remaining=soup.get_text(' ',strip=True).lower()
+                    return any(x in remaining for x in ('load more','show more releases','load additional','view more news'))
     # Viking has a declared offset/count on the exact chronological list.
     # Only resolve the continuation after the audited date boundary is reached,
     # with a complete visible page and no other unresolved load-more control.
