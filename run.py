@@ -99,7 +99,14 @@ def collect_with_preview(company):
         name = company['Company']
         record = {'status': 'FAIL', 'checked_at': now(), 'detail': str(failure)[:300],
                   'source_url': company['Official/Source page'].strip()}
-        if name in IR_HOSTS:
+        if name == 'Oruka Therapeutics':
+            try:
+                raw, final, _ = fetch_requests(ORUKA_HOME)
+                record['ir_preview'] = primary_release_cards(name, final, raw, preview=True)[:5]
+                record['detail'] += f"; limited corporate homepage links: {len(record['ir_preview'])}"
+            except Exception as exc:
+                record['detail'] += f'; corporate preview unavailable: {str(exc)[:100]}'
+        elif name in IR_HOSTS:
             try:
                 record['ir_preview'] = ir_preview(name)
                 record['detail'] += f"; limited IR links: {len(record['ir_preview'])}"
@@ -225,6 +232,87 @@ def make_site(events,status,companies):
         cards+=f"<div class='card {'bad' if record.get('status')!='OK' else ''}'><b>{html.escape(c['Company'])}</b><br><span>{label}</span><br><small>{html.escape(record.get('checked_at',''))}</small><p><a href='{source}' target='_blank' rel='noopener'>公式の取得先</a> · <a href='feeds/{slug}.xml'>この会社のRSS</a></p><details><summary>取得した記事と確認情報</summary><ul>{samples}</ul><small>{html.escape(record.get('detail',''))}</small></details></div>"
     page=f'''<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>製薬会社 公式ニュース監視</title><style>body{{font:14px system-ui;margin:24px;max-width:1400px}}h1{{margin-bottom:4px}}.summary{{padding:12px;background:#f3f3f3;border-radius:8px}}.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin:16px 0}}.card{{border:1px solid #ddd;padding:9px;border-radius:7px}}.bad{{border:2px solid #b00020;background:#fff1f2}}table{{border-collapse:collapse;width:100%}}td,th{{padding:8px;border-bottom:1px solid #ddd;text-align:left}}a{{color:inherit}}</style></head><body><h1>製薬会社 公式ニュース監視</h1><div class="summary"><b>登録:</b> {len(companies)}社 &nbsp; <b>公式ページ取得:</b> {sum(v.get("status")=="OK" for v in status.values())}社 &nbsp; <b>公式RSSのみ:</b> {sum(v.get("status")=="RSS_ONLY" for v in status.values())}社 &nbsp; <b>取得失敗:</b> {sum(v.get("status")=="FAIL" for v in status.values())}社 &nbsp; <a href="feed.xml">全社統合RSS</a></div><p>20分ごとの起動を設定していますが、GitHub側の混雑等で実行が遅れることがあります。実際の最終確認時刻を確認してください。初回は基準値を保存し、その後の新規URLを配信します。「取得できています」は公式サイトの記事候補を取得できた状態です。全記事の網羅は未検証です。公式RSSによる補完と取得失敗は区別して表示します。Kelunは記事の固定URLがないため、見出しと日付で新着を判定し、ニュース一覧にリンクします。</p><p id="freshness" data-checked="{html.escape(max((v.get('checked_at','') for v in status.values()),default=''))}">最終確認: {html.escape(max((v.get('checked_at','') for v in status.values()),default='未実行'))}（UTC）</p><script>const el=document.getElementById('freshness');const stamp=new Date(el.dataset.checked);function showAge(){{const age=Math.floor((Date.now()-stamp.getTime())/60000);if(!Number.isFinite(age))return;el.textContent='最終確認: '+stamp.toLocaleString('ja-JP',{{timeZone:'Asia/Tokyo'}})+'（日本時間） / '+Math.max(0,age)+'分前';if(age>90){{el.textContent+=' — 更新が遅れています。新着なしを意味しません。';el.style.color='#b00020';el.style.fontWeight='bold';}}}}showAge();setInterval(showAge,60000);</script><h2>会社別の取得状況</h2><div class="grid">{cards}</div><h2>検出した新着記事</h2><table><tr><th>Detected</th><th>Company</th><th>Official release</th></tr>{rows}</table></body></html>'''
     (DOCS/'index.html').write_text(page,encoding='utf-8')
+
+
+# These observed official archives expose a date, headline and article link
+# in the same card. Never fall back to unrelated generic links on these pages.
+PRIMARY_RELEASE_INDEXES = {
+    'Eli Lilly': (
+        'https://www.lilly.com/news/press-releases',
+        'li.press-release-item.press-release-feed-item',
+        '.press-release-feed-title', '.press-release-feed-date',
+        'a.press-release-feed-readmore[href]', '%m/%d/%Y',
+        r'https://investor\.lilly\.com/news-releases/news-release-details/[a-zA-Z0-9-]+'),
+    'Zealand Pharma': (
+        'https://www.zealandpharma.com/news-media/',
+        '.card-list.card-article', '.card-list__main h2', '.card__meta time',
+        '.card-list__cta a[href]', '%d %b %Y',
+        r'https://www\.globenewswire\.com/news-release/(\d{4}/\d{2}/\d{2})/\d+/0/en/[a-zA-Z0-9-]+\.html'),
+    'Oruka Therapeutics': (
+        'https://ir.orukatx.com/news-events/press-releases',
+        'article.nir-widget-article', '.nir-widget--news--headline',
+        '.nir-widget--news--date-time', '.nir-widget--news--headline a[href]',
+        '%B %d, %Y',
+        r'https://ir\.orukatx\.com/news-releases/news-release-details/[a-zA-Z0-9-]+'),
+}
+ORUKA_HOME = 'https://orukatx.com/'
+
+
+def primary_release_cards(name, final, raw, *, preview=False):
+    listing, selector, title_sel, date_sel, link_sel, fmt, pattern = PRIMARY_RELEASE_INDEXES[name]
+    if preview:
+        if name != 'Oruka Therapeutics':
+            raise ValueError('unsupported preview')
+        listing, selector, title_sel, date_sel, link_sel, fmt = (
+            ORUKA_HOME, '#news-and-media article.article-card',
+            '.article-card__title', '.article-card__date', '.btn-wrap a[href]', '%m.%d.%Y')
+    if norm(final) != norm(listing):
+        raise ValueError('unexpected primary archive redirect')
+    items = {}
+    for row in BeautifulSoup(raw, 'html.parser').select(selector):
+        headings, dates, anchors = row.select(title_sel), row.select(date_sel), row.select(link_sel)
+        if len(headings) != 1 or len(dates) != 1 or len(anchors) != 1:
+            raise ValueError('ambiguous release card fields')
+        title = ' '.join(headings[0].get_text(' ', strip=True).split())
+        value = ' '.join(dates[0].get_text(' ', strip=True).split())
+        try:
+            published = datetime.strptime(value, fmt).date()
+        except ValueError:
+            raise ValueError('invalid release card date') from None
+        link = norm(urljoin(final, anchors[0]['href'].strip()))
+        match = re.fullmatch(pattern, link)
+        if not match or len(title) < 16:
+            raise ValueError('unvalidated release card target or title')
+        if name == 'Zealand Pharma':
+            slug = urlparse(link).path.rsplit('/', 1)[-1].lower().removesuffix('.html')
+            if not (re.search(r'\bzealand pharma\b', title, re.I)
+                    and re.search(r'(?:^|-)zealand-pharma(?:-|$)', slug)
+                    and match[1] == published.strftime('%Y/%m/%d')):
+                raise ValueError('Zealand wire date or issuer mismatch')
+        if link in items:
+            raise ValueError('duplicate release card target')
+        items[link] = {'url': link, 'title': title[:500], 'score': 5,
+                       'published_date': published.isoformat()}
+    return list(items.values())
+
+
+def collect_primary_release_index(name, url):
+    if norm(url) != norm(PRIMARY_RELEASE_INDEXES[name][0]):
+        raise ValueError('unexpected configured primary archive')
+    raw, final, method = fetch(url)
+    try:
+        items = primary_release_cards(name, final, raw)
+    except ValueError:
+        if method == 'playwright':
+            raise
+        items = []
+    if not items and method != 'playwright':
+        raw, final, method = fetch_browser(url)
+        items = primary_release_cards(name, final, raw)
+    if not items:
+        raise ValueError('no validated dated primary release cards')
+    return final, method + ' (dated official primary archive)', items
+
 
 def collect_page(url):
     raw,final,method=fetch(url); cand=candidates(final,raw)
@@ -399,7 +487,11 @@ def route_history(record):
 def collect(company):
     url=company['Official/Source page'].strip()
     try:
-        result=collect_official_data(company) or collect_page(url)
+        name = company['Company']
+        if name in PRIMARY_RELEASE_INDEXES:
+            result = collect_primary_release_index(name, url)
+        else:
+            result=collect_official_data(company) or collect_page(url)
         if company['Company'] == BMS:
             final, method, items = result
             items = [item for item in items if bms_release(item['url'])]
