@@ -3545,6 +3545,26 @@
         "pharma46/fetch.py",
         "tests_pharma46/test_kura_pagination.py"
       ]
+    },
+    {
+      "id": "R037",
+      "type": "result",
+      "plan_id": "M037",
+      "scope": "pharma46",
+      "families": [
+        "coverage",
+        "source_routes",
+        "testing"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/commit/3772ec407d0c0ee27e192e2739307fe7d56fa4b9",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/27fddb628e4b07d56fcfc1581d1917bc1c2fc73d",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/fcb7f8864662b2c86e8f50c66c66f9bb1c7d5529",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/51477225270"
+      ],
+      "measurements": "Offline verified Dec 24 artifact zip 3,868,778 bytes SHA256 854ffd80c119b3d0c561312c99d7c29aef77ff544e136d98ad4a8a2d8dd6ac54, distinct entries, safe paths, fixed 46 order, run/date/times and all 68 referenced snapshot hashes. KURA requests, Chromium and pre-append snapshots each showed three dates Dec 17, 14, 13 and the Load More control inside #news-perspectives. All three previous parser evaluations returned unresolved; all three corrected evaluations returned no unrelated continuation only with found_boundary=True. 12 KURA negative/positive regressions and the 15 VERA regressions passed using an offline lxml compatibility adapter. Compiled all edited Python. Ledger validate passed. Full dependency tests and live collector not run.",
+      "remaining": "No production coverage credit from replay. Exact IR anchor, date ordering, fresh direct receipts and actual originals still required. The new code is branch-only; opening a PR and merging triggers extra live collection, requiring permission. Nine other Dec 26 source failures remain. No delivery, 71, schedule or cost changes."
     }
   ]
 }
