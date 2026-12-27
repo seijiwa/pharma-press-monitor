@@ -3453,6 +3453,29 @@
       ],
       "measurements": "Both Python files compiled. Verified fixed 46 order, run/date, all referenced snapshot SHA256s (68 in Dec 24 artifact, 87 in Dec 20 artifact) for offline input provenance only. lxml compatibility adapter (not production BeautifulSoup/feedgen) passed targeted fixture block and retained four HTML replays: Lilly 10, Zealand 12 (prior generic 0), Oruka IR archive 10, homepage preview 1 retained as FAIL when archive unavailable. Wrong route/host, duplicate, invalid/date-mismatched card, issuer mismatch, detached link, generic fallthrough, denied archive and preview cases tested. 71 unique CSV rows; only Lilly and Oruka primary URLs changed. No network collection or mail initiated.",
       "remaining": "Production dependency/fixtures and next scheduled legacy71 run not yet verified. Access refusals including remaining 11 issuers, BMS and Pfizer RSS_ONLY, and actual Oruka archive availability remain unresolved. New route initialization is not proof of retroactive release detection; source OK is not period coverage. No incident closure."
+    },
+    {
+      "id": "R038-live",
+      "type": "result",
+      "plan_id": "M038",
+      "scope": "legacy71",
+      "families": [
+        "source_routes",
+        "parser",
+        "testing"
+      ],
+      "status": "partial",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/51908106851",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/51954425865",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/51989363390",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/52015960479",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/52039621641",
+        "https://github.com/seijiwa/pharma-press-monitor/blob/6e47d1065065f7957587ca8547a4c742fb11bee2/docs/status.json",
+        "https://github.com/seijiwa/pharma-press-monitor/blob/d6f3291b4c7cb31fd45d1dcd9a4b5387f82683e0/docs/status.json"
+      ],
+      "measurements": "Five consecutive published legacy71 runs after M038, OK/RSS_ONLY/FAIL: 54/2/15, 55/2/14, 54/2/15, 62/3/6, 54/2/15. At 2026-12-27 07:11 JST Oruka direct dated archive returned 10 links; at 10:43 its archive returned 403 and one homepage lead was correctly retained as FAIL. Lilly achieved RSS_ONLY once and no direct OK; Zealand no direct OK in all five. The latest run passed the actual production dependency/validate.py suite including M038, 71 statuses and 72 RSS files. All output staged, PR 204 merged and Pages deployed. Latest FAIL: 14 HTTP 403 (Avidity/Bayer/Denali/Lilly/Ionis/Lonza/Lundbeck/Novartis/Oruka/Regeneron/Structure/Supernus/Vertex/Zealand) and Grifols navigation timeout. Eight direct OK issuers from 07:11 became 403 failures, and Lilly RSS_ONLY became 403 failure. BMS/Pfizer remained RSS_ONLY in every run. The checked-out run.py SHA 79835bcc8e6487e28af6ca270225a46337905c42 matches M038; comparison between M038 merge and latest run checkout found no non-generated file change. Source health is not full interval coverage.",
+      "remaining": "No evidence of stable source availability, no verified cause of the 403s; do not attribute to one network factor without controlled evidence. Repeated same-host or generic parser edits cannot establish recovery. Next decision needs a separately authorized, read-only comparison on existing alternative collector environment(s) against the same issuer URLs/period, and evidence of alternate official archive scope. Do not bypass access restriction or alter schedule/coverage/mail gate. Grifols requires diagnosis of timeout. No extra live run or mail was initiated. Latest OK sample title defects (Fresenius PDF-only label and Scholar Rock generic 'this Press Release') remain unverified as full headline/period coverage."
     }
   ]
 }
