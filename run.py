@@ -579,9 +579,14 @@ def save_history(state, events, before):
     recover_history()
 
 
-def identity(url):
+def sarepta_path(url):
+    return re.sub(r'^https://www\.sarepta\.com/index%2[eE]php/(?=newsroom/[^/?#])',
+                  'https://www.sarepta.com/', url)
+
+
+def identity(url, *, raw_path=False):
     # Only strip known campaign parameters. IDs and Kelun modal keys are significant.
-    parts = urlsplit(url)
+    parts = urlsplit(url if raw_path else sarepta_path(url))
     query = '&'.join(q for q in parts.query.split('&') if q and not
                      re.fullmatch(r'utm_.*|gclid|fbclid', unquote_plus(q.split('=', 1)[0]).lower()))
     fragment = parts.fragment if parts.fragment.startswith('release-') else ''
@@ -621,11 +626,11 @@ def classify(name, record, routes, final, current, events, checked):
     previous = routes.get(final, [])
     if len(previous) >= 8 and len(current) < max(2, int(len(previous)*0.25)):
         raise RuntimeError('candidate count collapsed; possible page/parser failure')
-    known = set(record.get('retired', []))
+    known = {identity(u) for u in record.get('retired', [])}
     known.update(identity(u) for urls in routes.values() for u in urls)
     known.update(identity(e['key'] if 'key' in e else e['url'])
                  for e in events if e['company'] == name)
-    pending = dict(record.get('pending', {}))
+    pending = {identity(k):v for k,v in record.get('pending', {}).items()}
     instant = datetime.fromisoformat(checked)
     new = {}
     for key, item in current.items():
@@ -776,7 +781,7 @@ def is_pdf(url):
     return bool(re.search(r'(?:/|\.)pdf/?$', urlsplit(url).path, re.I))
 
 
-def public_events(events):
+def public_events(events, *, before_aliases=False):
     visible, index, simultaneous = [], {}, {}
     for raw in events:
         if raw['id'] == 'df632581cf8bf3d01f9be15e5ce13ed789c5cf70b7c2deecfcf3f5fedcc9d5ba':
@@ -786,6 +791,8 @@ def public_events(events):
             visible.append(e)
             continue
         keys = [(e['company'], k) for k in signatures(e)]
+        if before_aliases and sarepta_path(e['url']) != e['url']:
+            keys = [(e['company'], ('link',identity(e['url'],raw_path=True)))]
         keys.append((e['company'], ALIASES.get(e['id'], e['id'])))
         match = next((index[k] for k in keys if k in index), None)
         # Never merge two HTML articles on headline alone. A PDF sibling
@@ -802,7 +809,7 @@ def public_events(events):
             visible.append(match)
         else:
             links = list(dict.fromkeys([match['url'], *match.get('alternate_urls', []), e['url']]))
-            links.sort(key=is_pdf)
+            links.sort(key=lambda url:(is_pdf(url), sarepta_path(url)!=url))
             match['url'] = links[0]
             match['alternate_urls'] = links[1:]
             match['merge_reason'] = ('reviewed' if e['id'] in ALIASES or match['id'] in ALIASES
@@ -833,9 +840,14 @@ def alternate_html(event):
                    for u in event.get('alternate_urls', []))
 
 
-def make_feeds(events,companies):
+def make_feeds(events,companies,previous_view=None):
     DOCS.mkdir(exist_ok=True); base=os.getenv('PAGES_URL','').rstrip('/')
-    def build(path,title,evs):
+    def build(path,title,evs,issuer=None):
+        # Shrink the feed rather than reintroducing older GUIDs when merging.
+        if previous_view is not None:
+            prior = [e for e in previous_view if issuer is None or e['company']==issuer]
+            eligible = {e['id'] for e in prior[-300:]}
+            evs = [e for e in evs if e['id'] in eligible]
         fg=FeedGenerator(); fg.id(base or 'urn:pharma-press-monitor'); fg.title(title); fg.description('New releases detected directly from official company newsroom/press-release pages.' + (' Historical corrections: ' + base + '/#review' if base else '')); fg.link(href=(base+'/' if base else 'https://github.com/'),rel='alternate'); fg.language('en')
         for e in reversed(evs[-300:]):
             fe=fg.add_entry(order='append'); fe.id(e['id']); fe.title(f"{e['company']}: {e['title']}"); fe.link(href=e['url']); fe.description("Official company source.")
@@ -852,7 +864,7 @@ def make_feeds(events,companies):
     d=DOCS/'feeds'; d.mkdir(exist_ok=True)
     for c in companies:
         slug=re.sub(r'[^a-z0-9]+','-',c['Company'].lower()).strip('-')
-        build(d/f'{slug}.xml',f"{c['Company']} Official Press Releases",[e for e in events if e['company']==c['Company']])
+        build(d/f'{slug}.xml',f"{c['Company']} Official Press Releases",[e for e in events if e['company']==c['Company']],c['Company'])
 
 def audit_pointer(status):
     run = os.getenv('GITHUB_RUN_ID', '')
@@ -1411,7 +1423,7 @@ def main():
                 'id':event['id'], 'url':event['url'], 'alternates':event['alternate_urls'],
                 'reason':event.get('merge_reason','issuer-alternate')})
     save(STATUS, status)
-    make_feeds(visible, companies)
+    make_feeds(visible, companies, public_events(events, before_aliases=True))
     save(DOCS/'status.json', status)
     make_site(visible, status, companies)
     ok=sum(v['status']=='OK' for v in status.values()); fail=len(companies)-ok
