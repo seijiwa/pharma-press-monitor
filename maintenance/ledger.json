@@ -4232,6 +4232,25 @@
         "run.py",
         "validate.py"
       ]
+    },
+    {
+      "id": "R043",
+      "type": "result",
+      "scope": "legacy71",
+      "plan_id": "M043",
+      "families": [
+        "source_routes",
+        "parser",
+        "dedupe",
+        "testing"
+      ],
+      "status": "partial",
+      "measurements": "Ten offline validation groups passed. Two replays of saved histories with a hexML fixture built from four delivered Novartis headlines plus the omitted 2026-12-21 VAYHIT1 release: 432 to 433 events, only VAYHIT1 added, three repeats recognised, zero additions on the second replay. Malformed, duplicate, foreign-host, mismatched-id and invalid-date hexML entries rejected.",
+      "remaining": "Live feed not fetched by the new parser; structure taken from a stored public copy of 2026-12-15. Feed dates carry no zone. Links open GlobeNewswire hexML text. Bayer, Lonza, Zealand and other HTTP 403 issuers, the Fresenius unresolved button failure, Grifols timeouts and multi-hour gaps between saved runs are unchanged. No completeness claim.",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/commit/2db2eb639ac857ea9668c22390e6b8fc61d75ba1",
+        "https://github.com/seijiwa/pharma-press-monitor/blob/2db2eb639ac857ea9668c22390e6b8fc61d75ba1/data/events.json"
+      ]
     }
   ]
 }
