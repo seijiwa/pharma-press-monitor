@@ -2,6 +2,11 @@ name: Monitor and publish official press releases
 on:
   workflow_dispatch:
     inputs:
+      morning_date:
+        description: Optional external wake-up date in Japan (YYYY-MM-DD)
+        type: string
+        required: false
+        default: ''
       protected_save:
         description: Save the generated output through the protected PR route
         type: boolean
@@ -21,7 +26,32 @@ concurrency:
   group: pharma-press-monitor
   cancel-in-progress: false
 jobs:
+  morning-check:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    timeout-minutes: 3
+    outputs:
+      collect: ${{ steps.guard.outputs.collect }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: maintenance
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: main
+          path: latest
+          sparse-checkout: docs/status.json
+          sparse-checkout-cone-mode: false
+      - id: guard
+        env:
+          MORNING_DATE: ${{ inputs.morning_date }}
+        run: python3 -I maintenance/legacy71_wakeup.py --guard
   monitor:
+    needs: morning-check
+    if: needs.morning-check.outputs.collect == 'true'
     outputs:
       generated_commit: ${{ steps.stage.outputs.commit }}
       pages_ready: ${{ steps.pages_upload.outcome }}
