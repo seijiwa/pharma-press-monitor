@@ -4526,6 +4526,24 @@
         "maintenance/legacy71_wakeup.md",
         ".github/workflows/monitor.yml"
       ]
+    },
+    {
+      "id": "R046",
+      "type": "result",
+      "scope": "legacy71",
+      "plan_id": "M046",
+      "families": [
+        "schedule",
+        "runtime",
+        "testing"
+      ],
+      "status": "partial",
+      "measurements": "Baseline 52189468269: replay of retained keys, samples and failure records twice. 52 OK / 4 RSS_ONLY / 15 FAIL unchanged across 71 issuers, 72 RSS XML files checked per pass. 8 external launcher tests including races, clock expiry, lost replies and readback; YAML parsed. 12 baseline validation groups passed.",
+      "remaining": "Mac launchd registration, authenticated gh filters and dispatch, native schedule timing and protected-workflow approval. No live POST. One designated Mac required.",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/52189468269",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/64bc7d8c749d0dfaca6f118c83389d60f629b4d4"
+      ]
     }
   ]
 }
