@@ -4524,6 +4524,24 @@
         "run.py",
         "validate.py"
       ]
+    },
+    {
+      "id": "R048",
+      "type": "result",
+      "scope": "legacy71",
+      "plan_id": "M048",
+      "families": [
+        "dedupe",
+        "publication",
+        "testing"
+      ],
+      "status": "partial",
+      "measurements": "Baseline 52189468269: replay of retained keys, samples and failure records twice. 52 OK / 4 RSS_ONLY / 15 FAIL unchanged across 71 issuers, 72 RSS XML files checked per pass. 13 validation groups. Three observed Sarepta pairs collapsed. Comparing generated RSS to actual #165 yielded 300 to 297 GUIDs, zero introduced and three removed.",
+      "remaining": "Future issuer route variants and subscriber-side behavior. No changes outside exact Sarepta path for identity normalization.",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/52189468269",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/6ed9985479faf19abdadde0a484af945d9f04d31"
+      ]
     }
   ]
 }
