@@ -3,6 +3,9 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 from concurrent.futures import ThreadPoolExecutor
+import tempfile
+from email.utils import parsedate_to_datetime
+from urllib.parse import unquote_plus, urlsplit, urlunsplit
 import requests
 from bs4 import BeautifulSoup
 from feedgen.feed import FeedGenerator
@@ -198,18 +201,148 @@ def candidates(page_url, raw):
             items[n]={'url':n,'title':txt[:500],'score':3}
     return list(items.values())
 
-def load(p,default):
-    try:return json.load(open(p,encoding='utf-8'))
-    except:return default
+def read_history():
+    # A new local installation may bootstrap. Production must never reset.
+    if not STATE.exists() and not EVENTS.exists() and os.getenv('GITHUB_ACTIONS') != 'true':
+        return {}, []
+    state = json.loads(STATE.read_text(encoding='utf-8'))
+    events = json.loads(EVENTS.read_text(encoding='utf-8'))
+    if not isinstance(state, dict) or not state or not isinstance(events, list):
+        raise ValueError('invalid monitor history')
+    for record in state.values():
+        if (record.get('parser_version') != 3 or not record.get('final_url')
+                or record['count'] != len(record['urls'])
+                or datetime.fromisoformat(record['checked_at']).tzinfo is None):
+            raise ValueError('invalid company baseline')
+        for links in [record['urls'], record.get('retired', []), *record.get('routes', {}).values()]:
+            if not isinstance(links, list) or not all(isinstance(u, str) and u for u in links):
+                raise ValueError('invalid history keys')
+        if not isinstance(record.get('pending', {}), dict):
+            raise ValueError('invalid pending history')
+        for key, candidate in record.get('pending', {}).items():
+            if (not key or not candidate['title'] or not candidate['url']
+                    or datetime.fromisoformat(candidate['since']).tzinfo is None):
+                raise ValueError('invalid pending candidate')
+    if os.getenv('GITHUB_ACTIONS') == 'true' and not events:
+        raise ValueError('empty production event archive')
+    ids = set()
+    for event in events:
+        if (not all(isinstance(event.get(k), str) and event[k] for k in
+                    ('id','company','title','url','detected_at'))
+                or event['company'] not in state or event['id'] in ids or datetime.fromisoformat(event['detected_at']).tzinfo is None):
+            raise ValueError('invalid event record')
+        ids.add(event['id'])
+    return state, events
 
-def save(p,x): p.parent.mkdir(parents=True,exist_ok=True); json.dump(x,open(p,'w',encoding='utf-8'),ensure_ascii=False,indent=2)
+
+def save(p, x):
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile('w', encoding='utf-8', dir=p.parent, delete=False) as f:
+        tmp = Path(f.name)
+        try:
+            json.dump(x, f, ensure_ascii=False, indent=2)
+            f.flush()
+            os.fsync(f.fileno())
+            f.close()
+            os.replace(tmp, p)
+        finally:
+            tmp.unlink(missing_ok=True)
+
+
+def identity(url):
+    # Only strip known campaign parameters. IDs and Kelun modal keys are significant.
+    parts = urlsplit(url)
+    query = '&'.join(q for q in parts.query.split('&') if q and not
+                     re.fullmatch(r'utm_.*|gclid|fbclid', unquote_plus(q.split('=', 1)[0]).lower()))
+    fragment = parts.fragment if parts.fragment.startswith('release-') else ''
+    return urlunsplit((parts.scheme, parts.netloc.lower(), parts.path.rstrip('/'), query, fragment))
+
+
+def release_time(item):
+    value = item.get('published_date')
+    if value:
+        try:
+            return datetime.fromisoformat(value)
+        except (TypeError, ValueError):
+            try:
+                return parsedate_to_datetime(value)
+            except (TypeError, ValueError, OverflowError):
+                return None
+    return None
+
+
+def release_day(item):
+    stamp = release_time(item)
+    if stamp:
+        return stamp.date()
+    match = re.fullmatch(r'https://www\.kyowakirin\.com/media_center/news_releases/\d{4}/e(\d{8})_\d+\.html', item['url'])
+    if match:
+        return datetime.strptime(match[1], '%Y%m%d').date()
+    return None
+
+
+def classify(name, record, routes, final, current, events, checked):
+    previous = routes.get(final, [])
+    if len(previous) >= 8 and len(current) < max(2, int(len(previous)*0.25)):
+        raise RuntimeError('candidate count collapsed; possible page/parser failure')
+    known = set(record.get('retired', []))
+    known.update(identity(u) for urls in routes.values() for u in urls)
+    known.update(identity(e['key'] if 'key' in e else e['url'])
+                 for e in events if e['company'] == name)
+    pending = dict(record.get('pending', {}))
+    instant = datetime.fromisoformat(checked)
+    new = {}
+    for key, item in current.items():
+        if key in known and key not in pending:
+            continue
+        if not record:
+            continue
+        day = release_day(item)
+        stamp = release_time(item)
+        cutoff = datetime.fromisoformat(pending[key]['since'] if key in pending else record['checked_at'])
+        precise = stamp is not None and stamp.tzinfo is not None
+        # Allow for the issuer's local calendar when the archive supplies only a date.
+        stale = stamp < cutoff if precise else day and day < (cutoff - timedelta(hours=12)).date()
+        future = stamp > instant if precise else day and day > (instant + timedelta(hours=14)).date()
+        if stale:
+            pending.pop(key, None)
+            continue
+        if (future
+                or (not day and (name == 'Lundbeck' or 'published_date' in item
+                                 or final not in routes or key in pending))):
+            pending.setdefault(key, {'since': record['checked_at'], 'url': item['url'],
+                                     'title': item['title']})
+            continue
+        pending.pop(key, None)
+        new[key] = item
+    return known, new, pending
+
+
+def guard_publication():
+    if os.getenv('GITHUB_ACTIONS') == 'true' and os.getenv('GITHUB_REF') != 'refs/heads/main':
+        raise RuntimeError('legacy71 output generation requires main')
+
+
+def public_events(events):
+    # Preserve the original audit trail. Run 52015960479 rediscovered this
+    # 2025-07-18 statement in December 2026, so omit it from new publications.
+    return [e for e in events if e['id'] !=
+            'df632581cf8bf3d01f9be15e5ce13ed789c5cf70b7c2deecfcf3f5fedcc9d5ba']
+
 
 def make_feeds(events,companies):
     DOCS.mkdir(exist_ok=True); base=os.getenv('PAGES_URL','').rstrip('/')
     def build(path,title,evs):
         fg=FeedGenerator(); fg.id(base or 'urn:pharma-press-monitor'); fg.title(title); fg.description('New releases detected directly from official company newsroom/press-release pages.'); fg.link(href=(base+'/' if base else 'https://github.com/'),rel='alternate'); fg.language('en')
         for e in reversed(evs[-300:]):
-            fe=fg.add_entry(order='append'); fe.id(e['id']); fe.title(f"{e['company']}: {e['title']}"); fe.link(href=e['url']); fe.description(f"Official company source. Detected {e['detected_at']}"); fe.pubDate(datetime.fromisoformat(e['detected_at']))
+            fe=fg.add_entry(order='append'); fe.id(e['id']); fe.title(f"{e['company']}: {e['title']}"); fe.link(href=e['url']); fe.description(f"Official company source. Detected {e['detected_at']}")
+            if e.get('published_date'):
+                fe.description(f"Published {e['published_date']}. Detected {e['detected_at']}")
+            else:
+                fe.description(f"Publication date unverified. Detected {e['detected_at']}")
+            # The detection clock is not the publication time.
+            if e.get('published_at'):
+                fe.pubDate(datetime.fromisoformat(e['published_at']))
         fg.rss_file(str(path),pretty=True)
     build(DOCS/'feed.xml','Pharma Official Press Releases',events)
     d=DOCS/'feeds'; d.mkdir(exist_ok=True)
@@ -224,13 +357,15 @@ def make_site(events,status,companies):
     for c in companies:
         record=status.get(c['Company'],{})
         label={'OK':'取得できています','RSS_ONLY':'公式RSSで補完中','FAIL':'取得できません'}.get(record.get('status'),'未実行')
+        if record.get('pending_samples'):
+            label = '発表日未確認・判定保留'
         if record.get('ir_preview'):
             label = '一覧未確認・公式IRの一部記事のみ (新着判定なし)'
         source=html.escape(record.get('source_url') or c['Official/Source page'],quote=True)
         samples=''.join(f"<li><a href='{html.escape(x['url'],quote=True)}' target='_blank' rel='noopener'>{html.escape(x['title'])}</a></li>" for x in record.get('ir_preview') or record.get('samples',[]))
         slug=re.sub(r'[^a-z0-9]+','-',c['Company'].lower()).strip('-')
         cards+=f"<div class='card {'bad' if record.get('status')!='OK' else ''}'><b>{html.escape(c['Company'])}</b><br><span>{label}</span><br><small>{html.escape(record.get('checked_at',''))}</small><p><a href='{source}' target='_blank' rel='noopener'>公式の取得先</a> · <a href='feeds/{slug}.xml'>この会社のRSS</a></p><details><summary>取得した記事と確認情報</summary><ul>{samples}</ul><small>{html.escape(record.get('detail',''))}</small></details></div>"
-    page=f'''<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>製薬会社 公式ニュース監視</title><style>body{{font:14px system-ui;margin:24px;max-width:1400px}}h1{{margin-bottom:4px}}.summary{{padding:12px;background:#f3f3f3;border-radius:8px}}.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin:16px 0}}.card{{border:1px solid #ddd;padding:9px;border-radius:7px}}.bad{{border:2px solid #b00020;background:#fff1f2}}table{{border-collapse:collapse;width:100%}}td,th{{padding:8px;border-bottom:1px solid #ddd;text-align:left}}a{{color:inherit}}</style></head><body><h1>製薬会社 公式ニュース監視</h1><div class="summary"><b>登録:</b> {len(companies)}社 &nbsp; <b>公式ページ取得:</b> {sum(v.get("status")=="OK" for v in status.values())}社 &nbsp; <b>公式RSSのみ:</b> {sum(v.get("status")=="RSS_ONLY" for v in status.values())}社 &nbsp; <b>取得失敗:</b> {sum(v.get("status")=="FAIL" for v in status.values())}社 &nbsp; <a href="feed.xml">全社統合RSS</a></div><p>20分ごとの起動を設定していますが、GitHub側の混雑等で実行が遅れることがあります。実際の最終確認時刻を確認してください。初回は基準値を保存し、その後の新規URLを配信します。「取得できています」は公式サイトの記事候補を取得できた状態です。全記事の網羅は未検証です。公式RSSによる補完と取得失敗は区別して表示します。Kelunは記事の固定URLがないため、見出しと日付で新着を判定し、ニュース一覧にリンクします。</p><p id="freshness" data-checked="{html.escape(max((v.get('checked_at','') for v in status.values()),default=''))}">最終確認: {html.escape(max((v.get('checked_at','') for v in status.values()),default='未実行'))}（UTC）</p><script>const el=document.getElementById('freshness');const stamp=new Date(el.dataset.checked);function showAge(){{const age=Math.floor((Date.now()-stamp.getTime())/60000);if(!Number.isFinite(age))return;el.textContent='最終確認: '+stamp.toLocaleString('ja-JP',{{timeZone:'Asia/Tokyo'}})+'（日本時間） / '+Math.max(0,age)+'分前';if(age>90){{el.textContent+=' — 更新が遅れています。新着なしを意味しません。';el.style.color='#b00020';el.style.fontWeight='bold';}}}}showAge();setInterval(showAge,60000);</script><h2>会社別の取得状況</h2><div class="grid">{cards}</div><h2>検出した新着記事</h2><table><tr><th>Detected</th><th>Company</th><th>Official release</th></tr>{rows}</table></body></html>'''
+    page=f'''<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>製薬会社 公式ニュース監視</title><style>body{{font:14px system-ui;margin:24px;max-width:1400px}}h1{{margin-bottom:4px}}.summary{{padding:12px;background:#f3f3f3;border-radius:8px}}.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin:16px 0}}.card{{border:1px solid #ddd;padding:9px;border-radius:7px}}.bad{{border:2px solid #b00020;background:#fff1f2}}table{{border-collapse:collapse;width:100%}}td,th{{padding:8px;border-bottom:1px solid #ddd;text-align:left}}a{{color:inherit}}</style></head><body><h1>製薬会社 公式ニュース監視</h1><div class="summary"><b>登録:</b> {len(companies)}社 &nbsp; <b>公式ページ取得:</b> {sum(v.get("status")=="OK" for v in status.values())}社 &nbsp; <b>公式RSSのみ:</b> {sum(v.get("status")=="RSS_ONLY" for v in status.values())}社 &nbsp; <b>取得失敗:</b> {sum(v.get("status")=="FAIL" for v in status.values())}社 &nbsp; <a href="feed.xml">全社統合RSS</a></div><p>20分ごとの起動を設定していますが、GitHub側の混雑等で実行が遅れることがあります。実際の最終確認時刻を確認してください。初回は基準値を保存し、その後の新規URLを配信します。「取得できています」は公式サイトの記事候補を取得できた状態です。全記事の網羅は未検証です。公式RSSによる補完と取得失敗は区別して表示します。Kelunは記事の固定URLがないため、見出しと日付で新着を判定し、ニュース一覧にリンクします。</p><p id="freshness" data-checked="{html.escape(max((v.get('checked_at','') for v in status.values()),default=''))}">最終確認: {html.escape(max((v.get('checked_at','') for v in status.values()),default='未実行'))}（UTC）</p><script>const el=document.getElementById('freshness');const stamp=new Date(el.dataset.checked);function showAge(){{const age=Math.floor((Date.now()-stamp.getTime())/60000);if(!Number.isFinite(age))return;el.textContent='最終確認: '+stamp.toLocaleString('ja-JP',{{timeZone:'Asia/Tokyo'}})+'（日本時間） / '+Math.max(0,age)+'分前';if(age>90){{el.textContent+=' — 更新が遅れています。新着なしを意味しません。';el.style.color='#b00020';el.style.fontWeight='bold';}}}}showAge();setInterval(showAge,60000);</script><h2>会社別の取得状況</h2><div class="grid">{cards}</div><h2>検出記事 (検出時刻は発表時刻とは異なります)</h2><table><tr><th>Detected</th><th>Company</th><th>Official release</th></tr>{rows}</table></body></html>'''
     (DOCS/'index.html').write_text(page,encoding='utf-8')
 
 
@@ -344,7 +479,7 @@ def collect_official_data(company):
         data,_,_=fetch_requests(urljoin(page,listing['data-url']))
         records=sorted(json.loads(data)['items'],key=lambda x:x.get('publishDate',''),reverse=True)
         # Links are published by Lundbeck itself and may point to its Cision newsroom.
-        items=[{'url':x['url'],'title':html.unescape(x['title']),'score':5}
+        items=[{'url':x['url'],'title':html.unescape(x['title']),'score':5,'published_date':x.get('publishDate')}
             for x in records if x.get('language')=='en' and x.get('url','').startswith('https://')][:50]
     elif name == 'Amgen':
         raw,_,_=fetch_requests(page)
@@ -433,6 +568,7 @@ def issuer_cards(name, final, raw):
         raise ValueError('unexpected official index redirect')
     soup = BeautifulSoup(raw, 'html.parser')
     found = {}
+    excluded = 0
     for a in soup.find_all('a', href=True):
         link = norm(urljoin(final, a['href'].strip()))
         if not re.fullmatch(pattern, link) or a.find_parent(['nav', 'footer', 'header']):
@@ -451,14 +587,18 @@ def issuer_cards(name, final, raw):
                     if len(headings) == 1 and sum(bool(re.fullmatch(pattern, t)) for t in targets) == 1:
                         title = headings[0].get_text(' ', strip=True)
                     break
-        if len(title) < 16:
+        if name == 'Zealand Pharma' and (len(title) < 16 or not (
+                re.search(r'\bzealand pharma\b', title, re.I)
+                and re.search(r'(?:^|-)zealand-pharma(?:-|\.html$)', link.rsplit('/', 1)[-1], re.I))):
+            excluded += 1
             continue
-        if name == 'Zealand Pharma' and not (
-                'zealand pharma' in title.lower() and 'zealand-pharma' in link.lower()):
+        if len(title) < 16:
             continue
         if name == 'Bayer' and not bayer_release(link, title):
             continue
         found[link] = {'url': link, 'title': title[:500], 'score': 5}
+    if excluded and found:
+        raise ValueError(f'partial Zealand index: {excluded} unverified wire links')
     return list(found.values())
 
 
@@ -526,7 +666,10 @@ def collect(company):
                     if company['Company'] == BMS and not bms_release(link):
                         continue
                     if title and link.startswith('https://'):
-                        items.append({'url':norm(link),'title':title[:500],'score':3})
+                        entry = {'url':norm(link),'title':title[:500],'score':3}
+                        if item.findtext('pubDate'):
+                            entry['published_date'] = item.findtext('pubDate').strip()
+                        items.append(entry)
                 if not items: raise RuntimeError('Official RSS contains no items')
                 result=final,'official-rss-fallback (newsroom unavailable)',items
             except Exception as feed_error:
@@ -541,45 +684,80 @@ def collect(company):
 
 def main():
     companies=list(csv.DictReader(open(ROOT/'companies.csv',encoding='utf-8-sig')))
-    state=load(STATE,{}); events=load(EVENTS,[]); status={}; first_global=not bool(state)
+    state, events = read_history()
+    status = {}
     pool=ThreadPoolExecutor(max_workers=6)
-    pending={c['Company']:pool.submit(collect_with_preview,c) for c in companies}
+    futures={c['Company']:pool.submit(collect_with_preview,c) for c in companies}
     for i,c in enumerate(companies):
         name=c['Company']; url=c['Official/Source page'].strip(); t=now()
         try:
-            result, failure = pending[name].result()
+            result, failure = futures[name].result()
             if failure is not None:
                 status[name] = failure
                 print(f'{i+1}/71 {name}: {failure}', flush=True)
                 continue
             final,method,cand=result
-            current={x.get('key',x['url']):x for x in cand}
+            if not cand and name not in SUCCESSORS:
+                raise ValueError('no release candidates')
+            current={identity(x.get('key',x['url'])):x for x in cand}
             routes = route_history(state.get(name, {}))
             if name == BMS:
                 # A subscription-only snapshot is not a valid comparison set.
                 routes = {k: [u for u in links if bms_release(u)] for k, links in routes.items()}
                 routes = {k: links for k, links in routes.items() if links}
-            baseline = final in routes
-            previous = set(routes.get(final, []))
-            new=set(current)-previous if baseline else set()
-            # Safety: a drastic collapse is an error signal, not "no news".
-            prevn=len(previous)
-            if prevn>=8 and len(current)<max(2,int(prevn*0.25)):
-                raise RuntimeError(f'candidate count collapsed {prevn}->{len(current)}; possible page/parser failure')
-            for u in sorted(new):
-                x=current[u]; eid=hashlib.sha256((name+'|'+u).encode()).hexdigest()
-                if not any(e['id']==eid for e in events): events.append({'id':eid,'company':name,'ticker':c['Ticker'],'title':x['title'],'url':x['url'],'detected_at':t,'source_page':url})
+            record = state.get(name, {})
+            known, new, pending = classify(name, record, routes, final, current, events, t)
+            additions = []
+            for u, item in sorted(new.items()):
+                eid = hashlib.sha256((name+'|'+u).encode()).hexdigest()
+                if any(e['id'] == eid for e in events):
+                    continue
+                event = {'id':eid,'company':name,'ticker':c['Ticker'],'title':item['title'],
+                         'url':item['url'],'key':u,'detected_at':t,'source_page':final}
+                day = release_day(item)
+                if day:
+                    event['published_date'] = day.isoformat()
+                    stamp = release_time(item)
+                    if stamp and stamp.tzinfo is not None:
+                        event['published_at'] = stamp.isoformat()
+                else:
+                    event['publication_unknown'] = True
+                additions.append(event)
             routes.pop(final, None)
-            state[name]={'parser_version':3,'routes':dict(list(routes.items())[-3:]),'urls':sorted(current),'checked_at':t,'final_url':final,'method':method,'count':len(current),'samples':list(current.values())[:5]}
-            status[name]={'status':('RSS_ONLY' if method.startswith('official-rss') else 'OK'),'checked_at':now(),'detail':f'{method}; {len(current)} release/article links; {len(new)} new','source_url':final,'samples':list(current.values())[:3]}
+            routes = dict(list(routes.items())[-3:])
+            active = set(current) | {identity(v) for links in routes.values() for v in links}
+            retired = sorted(known - active)
+            state[name] = {'parser_version':3, 'routes':routes, 'urls':sorted(current),
+                           'checked_at':t, 'final_url':final, 'method':method, 'count':len(current),
+                           'samples':list(current.values())[:5], 'retired':retired, 'pending':pending}
+            events.extend(additions)
+            label = 'RSS_ONLY' if method.startswith('official-rss') else 'OK'
+            detail = f'{method}; {len(current)} release/article links; {len(additions)} new'
+            if not record:
+                detail += '; initial baseline'
+            if pending:
+                label = 'FAIL'
+                detail += f'; {len(pending)} pending publication checks'
+            status[name] = {'status':label,'checked_at':now(),'detail':detail,'source_url':final,
+                            'samples':list(current.values())[:3]}
+            if pending:
+                status[name]['pending_samples'] = list(pending.values())[:3]
         except Exception as e:
             status[name]={'status':'FAIL','checked_at':t,'detail':str(e)[:300],'source_url':url}
         print(f'{i+1}/71 {name}: {status[name]}', flush=True)
     pool.shutdown()
-    save(STATE,state); save(EVENTS,events); save(STATUS,status); make_feeds(events,companies); make_site(events,status,companies); save(DOCS/'status.json',status)
+    save(STATE, state)
+    save(EVENTS, events)
+    save(STATUS, status)
+    visible = public_events(events)
+    make_feeds(visible, companies)
+    make_site(visible, status, companies)
+    save(DOCS/'status.json', status)
     ok=sum(v['status']=='OK' for v in status.values()); fail=len(companies)-ok
     rss = sum(v['status']=='RSS_ONLY' for v in status.values())
     print(f'Configured {len(companies)} | OK {ok} | RSS_ONLY {rss} | FAIL {fail-rss} | events {len(events)}')
     # Do not silently accept missing checks. GitHub Actions will show red if any source failed.
     if fail: raise SystemExit(2)
-if __name__=='__main__': main()
+if __name__=='__main__':
+    guard_publication()
+    main()
