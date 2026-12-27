@@ -617,6 +617,19 @@ def release_day(item):
     return None
 
 
+# A rolling budget survives retries, midnight and repeated schedule ticks.
+DELAY_LIMIT = 5
+DELAY_ISSUER_LIMIT = 2
+JAPAN = timezone(timedelta(hours=9))
+
+
+def delayed_slots(events, name, instant):
+    recent = [e for e in events if e.get('delayed')
+              and datetime.fromisoformat(e['detected_at']) > instant - timedelta(days=1)]
+    return max(0, min(DELAY_LIMIT - len(recent),
+                      DELAY_ISSUER_LIMIT - sum(e['company'] == name for e in recent)))
+
+
 def classify(name, record, routes, final, current, events, checked):
     previous = routes.get(final, [])
     if len(previous) >= 8 and len(current) < max(2, int(len(previous)*0.25)):
@@ -627,12 +640,22 @@ def classify(name, record, routes, final, current, events, checked):
                  for e in events if e['company'] == name)
     pending = dict(record.get('pending', {}))
     instant = datetime.fromisoformat(checked)
-    new = {}
+    today = instant.astimezone(JAPAN).date()
+    new, delayed = {}, {}
+    reviewed = {article_key(x) for x in record.get('review_window', []) if x.get('kind') == 'review'}
+    reported = {k for e in events if e['company'] == name for k in signatures(e)}
+    reported.update(('link', identity(url)) for urls in record.get('alternate_links', {}).values() for url in urls)
     for key, item in current.items():
         if corrected(name, item):
             pending.pop(key, None)
             continue
-        if key in known and key not in pending:
+        # Only reconsider an observed review lead when the official source
+        # actually returns it again. Never promote failed-source previews.
+        retry = article_key(item) in reviewed
+        if article_key(item) in reported:
+            pending.pop(key, None)
+            continue
+        if key in known and key not in pending and not retry:
             continue
         day = release_day(item)
         # Initial undated archive links are a baseline, never inferred releases.
@@ -647,6 +670,16 @@ def classify(name, record, routes, final, current, events, checked):
         # Allow for the issuer's local calendar when the archive supplies only a date.
         stale = stamp < cutoff if precise else day and day < (cutoff - timedelta(hours=12)).date()
         future = stamp > instant if precise else day and day > (instant + timedelta(hours=14)).date()
+        calendar = stamp.astimezone(JAPAN).date() if precise else day
+        if calendar and calendar < today - timedelta(days=13):
+            pending.pop(key, None)
+            continue
+        # An unusually long gap must not bypass the delayed-release limit.
+        old = stamp < instant - timedelta(days=1) if precise else day and day < today - timedelta(days=1)
+        if day and not future and calendar <= today and (stale or old or retry):
+            pending.pop(key, None)
+            delayed[key] = dict(item, delayed=True)
+            continue
         if stale:
             pending.pop(key, None)
             continue
@@ -658,6 +691,10 @@ def classify(name, record, routes, final, current, events, checked):
             continue
         pending.pop(key, None)
         new[key] = item
+    # Unselected rows remain in reconcile() / review_window for later cycles.
+    ordered = sorted(delayed, key=lambda k: (release_day(delayed[k]), k), reverse=True)
+    for key in ordered[:delayed_slots(events, name, instant)]:
+        new[key] = delayed[key]
     return known, new, pending
 
 
@@ -838,7 +875,7 @@ def make_feeds(events,companies):
     def build(path,title,evs):
         fg=FeedGenerator(); fg.id(base or 'urn:pharma-press-monitor'); fg.title(title); fg.description('New releases detected directly from official company newsroom/press-release pages.' + (' Historical corrections: ' + base + '/#review' if base else '')); fg.link(href=(base+'/' if base else 'https://github.com/'),rel='alternate'); fg.language('en')
         for e in reversed(evs[-300:]):
-            fe=fg.add_entry(order='append'); fe.id(e['id']); fe.title(f"{e['company']}: {e['title']}"); fe.link(href=e['url']); fe.description("Official company source.")
+            fe=fg.add_entry(order='append'); fe.id(e['id']); fe.title(('【遅延検知】' if e.get('delayed') else '') + f"{e['company']}: {e['title']}"); fe.link(href=e['url']); fe.description("Official company source.")
             extra = ''.join(' | Alternate: ' + u for u in e.get('alternate_urls', []))
             if e.get('published_date'):
                 fe.description(f"Published {e['published_date']}. Detected {e['detected_at']}{extra}")
@@ -874,7 +911,7 @@ def audit_pointer(status):
 
 def make_site(events,status,companies):
     failures=[s for s in status.values() if s.get('status')!='OK']
-    rows=''.join(f"<tr><td>{html.escape(e['detected_at'][:16].replace('T',' '))} UTC</td><td>{html.escape(e['company'])}</td><td><a target='_blank' href='{html.escape(e['url'])}'>{html.escape(e['title'])}</a>{alternate_html(e)}</td></tr>" for e in reversed(events[-500:])) or '<tr><td colspan=3>基準値の保存後、新着記事はまだ検出されていません。</td></tr>'
+    rows=''.join(f"<tr><td>{html.escape(e['detected_at'][:16].replace('T',' '))} UTC</td><td>{html.escape(e['company'])}</td><td><a target='_blank' href='{html.escape(e['url'])}'>{'【遅延検知】' if e.get('delayed') else ''}{html.escape(e['title'])}</a>{alternate_html(e)}</td></tr>" for e in reversed(events[-500:])) or '<tr><td colspan=3>基準値の保存後、新着記事はまだ検出されていません。</td></tr>'
     cards=''
     for c in companies:
         record=status.get(c['Company'],{})
@@ -1341,6 +1378,8 @@ def main():
                     continue
                 event = {'id':eid,'company':name,'ticker':c['Ticker'],'title':item['title'],
                          'url':item['url'],'key':u,'detected_at':t,'source_page':final}
+                if item.get('delayed'):
+                    event['delayed'] = True
                 day = release_day(item)
                 if day:
                     event['published_date'] = day.isoformat()
@@ -1366,6 +1405,9 @@ def main():
                 own = [e for e in events if e['company'] == name]
                 new_count = len(public_events(own)) - len(public_events(own[:-len(additions)]))
             detail = f'{method}; {len(current)} release/article links; {new_count} new'
+            late = sum(bool(e.get('delayed')) for e in additions)
+            if late:
+                detail += f'; 遅延検知 {late}件'
             if repeats:
                 detail += f'; {repeats} already reported under another official URL'
             if not record:
