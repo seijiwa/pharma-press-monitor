@@ -4523,6 +4523,23 @@
         "run.py",
         "validate.py"
       ]
+    },
+    {
+      "id": "R049",
+      "type": "result",
+      "scope": "legacy71",
+      "plan_id": "M049",
+      "families": [
+        "coverage",
+        "testing"
+      ],
+      "status": "partial",
+      "measurements": "Baseline 52189468269: replay of retained keys, samples and failure records twice. 52 OK / 4 RSS_ONLY / 15 FAIL unchanged across 71 issuers, 72 RSS XML files checked per pass. 13 validation groups. Confirmed RFC 2822 BMS and ISO inputs render as YYYY-MM-DD (aware timestamps in JST); zero newly undated on both unchanged passes.",
+      "remaining": "Actual next-run counts; undated primary observations exclude previews and initial baselines.",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/52189468269",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/aff144e11e02a5426801318543d5c58df91538c3"
+      ]
     }
   ]
 }
