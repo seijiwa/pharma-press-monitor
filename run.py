@@ -337,6 +337,11 @@ def cross_host_repeat(name, item, events, checked):
                 or headline_key(event['title']) != key):
             continue
         first, second = release_day(event), release_day(item)
+        if first and second and first != second and not (
+                release_time(event) and release_time(event).tzinfo
+                and release_time(item) and release_time(item).tzinfo
+                and release_time(event) == release_time(item)):
+            continue
         if first and second:
             if abs((first - second).days) <= 1:
                 return event
@@ -733,14 +738,12 @@ def signatures(item):
     yield article_key(item)
     for url in item.get('alternate_urls', []):
         yield article_key({'url':url})
-    day = release_day(item)
-    if day and headline(item):
-        yield ('headline', day, headline(item))
+
 
 
 def reconcile(name, observations, events, checked):
     instant = datetime.fromisoformat(checked)
-    today = (instant + timedelta(hours=9)).date()
+    today = instant.astimezone(timezone(timedelta(hours=9))).date()
     seen = {key for e in events if e['company'] == name for key in signatures(e)}
     result = []
     if name in CORRECTIONS:
@@ -754,11 +757,16 @@ def reconcile(name, observations, events, checked):
             continue
         day = release_day(item)
         stamp = release_time(item)
+        if stamp and stamp.tzinfo:
+            day = stamp.astimezone(timezone(timedelta(hours=9))).date()
         if (not day or not today - timedelta(days=13) <= day <= today
                 or (stamp and stamp.tzinfo and stamp > instant)):
             continue
         keys = set(signatures(item))
-        if keys.isdisjoint(seen):
+        if keys.isdisjoint(seen) and not any(
+                headline(item) and headline(item) == headline(x)
+                and release_day(x) == release_day(item) and is_pdf(x['url']) != is_pdf(item['url'])
+                for x in result):
             result.append(dict(item, kind='review', published_date=item.get('published_date') or day.isoformat()))
             seen.update(keys)
     return result
@@ -780,9 +788,11 @@ def public_events(events):
         keys = [(e['company'], k) for k in signatures(e)]
         keys.append((e['company'], ALIASES.get(e['id'], e['id'])))
         match = next((index[k] for k in keys if k in index), None)
-        # Undated HTML/PDF siblings must come from the same collection.
-        if not release_day(e) and e.get('detected_at') and headline(e):
-            batch = (e['company'], e['detected_at'], headline(e))
+        # Never merge two HTML articles on headline alone. A PDF sibling
+        # needs a matching release day or a simultaneous undated capture.
+        stamp = release_day(e) or e.get('detected_at')
+        if stamp and headline(e):
+            batch = (e['company'], stamp, headline(e))
             pdf = is_pdf(e['url'])
             if match is None:
                 match = simultaneous.get((batch, not pdf))
@@ -795,13 +805,18 @@ def public_events(events):
             links.sort(key=is_pdf)
             match['url'] = links[0]
             match['alternate_urls'] = links[1:]
+            match['merge_reason'] = ('reviewed' if e['id'] in ALIASES or match['id'] in ALIASES
+                                     else 'format' if any(is_pdf(u) for u in links) else 'article-id')
         for key in keys:
             index.setdefault(key, match)
     return visible
 
 
 def review_html(status):
-    parts = []
+    missing = sum(row.get('undated_count', 0) for row in status.values())
+    failures = sum(row.get('status') == 'FAIL' for row in status.values())
+    parts = [f'<p id="review">照合範囲は本日を含む直近14日間 (日本時間)。日付不明で期間照合できない候補 {missing}件。'
+             f'取得失敗 {failures}社。未取得記事、長期停止中の期間は網羅未確認です。</p>']
     for kind, title in [('verified', '過去の取得漏れ (確認済み・新着対象外)'),
                         ('review', '直近14日間の未登録候補 (要確認・新着対象外)')]:
         rows = [f"<li>{html.escape(x['published_date'])} {html.escape(name)} "
@@ -821,7 +836,7 @@ def alternate_html(event):
 def make_feeds(events,companies):
     DOCS.mkdir(exist_ok=True); base=os.getenv('PAGES_URL','').rstrip('/')
     def build(path,title,evs):
-        fg=FeedGenerator(); fg.id(base or 'urn:pharma-press-monitor'); fg.title(title); fg.description('New releases detected directly from official company newsroom/press-release pages.'); fg.link(href=(base+'/' if base else 'https://github.com/'),rel='alternate'); fg.language('en')
+        fg=FeedGenerator(); fg.id(base or 'urn:pharma-press-monitor'); fg.title(title); fg.description('New releases detected directly from official company newsroom/press-release pages.' + (' Historical corrections: ' + base + '/#review' if base else '')); fg.link(href=(base+'/' if base else 'https://github.com/'),rel='alternate'); fg.language('en')
         for e in reversed(evs[-300:]):
             fe=fg.add_entry(order='append'); fe.id(e['id']); fe.title(f"{e['company']}: {e['title']}"); fe.link(href=e['url']); fe.description("Official company source.")
             extra = ''.join(' | Alternate: ' + u for u in e.get('alternate_urls', []))
@@ -1376,12 +1391,14 @@ def main():
     for name, rec in status.items():
         items = observations.get(name, []) + rec.get('ir_preview', []) + rec.get('publisher_preview', [])
         linked = state.get(name, {}).get('alternate_links', {})
-        items = [x for x in items if x['url'] not in {u for urls in linked.values() for u in urls}]
+        aliases = {u for urls in linked.values() for u in urls}
+        items = [x for x in items if x['url'] not in aliases]
+        dated = {article_key(x) for x in items if release_day(x)}
+        rec['undated_count'] = len({article_key(x) for x in items} - dated)
         rec['reconciliation'] = reconcile(name, items, events, rec['checked_at'])
         if name in state and rec['status'] != 'FAIL':
             state[name]['review_window'] = [x for x in rec['reconciliation'] if x['kind'] == 'review']
     save_history(state, events, before)
-    save(STATUS, status)
     visible = public_events(events)
     for event in visible:
         links = state[event['company']].get('alternate_links', {}).get(event['id'], [])
@@ -1389,6 +1406,11 @@ def main():
             ordered = list(dict.fromkeys([event['url'], *event.get('alternate_urls', []), *links]))
             ordered.sort(key=is_pdf)
             event['url'], event['alternate_urls'] = ordered[0], ordered[1:]
+        if event.get('alternate_urls'):
+            status[event['company']].setdefault('merged_links', []).append({
+                'id':event['id'], 'url':event['url'], 'alternates':event['alternate_urls'],
+                'reason':event.get('merge_reason','issuer-alternate')})
+    save(STATUS, status)
     make_feeds(visible, companies)
     save(DOCS/'status.json', status)
     make_site(visible, status, companies)
