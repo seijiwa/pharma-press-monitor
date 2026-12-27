@@ -376,6 +376,13 @@ def local_headline(anchor, page_url, target):
     return ''
 
 
+class ReleaseList(list):
+    """Quarantined buttons never enter the event or seen-URL lists."""
+    def __init__(self, items, holds):
+        super().__init__(items)
+        self.holds = sorted(holds)
+
+
 def candidates(page_url, raw):
     if urlparse(page_url).hostname == 'investors.immunome.com' and '/.well-known/sgcaptcha' in page_url:
         raise RuntimeError('Immunome returned a verification challenge, not an archive')
@@ -472,7 +479,8 @@ def candidates(page_url, raw):
         if re.fullmatch(r'(Read (the )?(Press Release|Release|Media Update|more)|Discover More|More|Download PDF)',txt,re.I): continue
         if n not in items or len(txt)>len(items[n]['title']):
             items[n]={'url':n,'title':txt[:500],'score':3}
-    if unresolved - items.keys():
+    holds = unresolved - items.keys()
+    if holds and host != 'fresenius.com':
         raise ValueError('unresolved release button without unique headline')
     # A node PDF is the same release only when its article is listed too.
     articles = {headline_key(x['title']): x for u, x in items.items() if not NODE_PDF.search(u)}
@@ -483,7 +491,7 @@ def candidates(page_url, raw):
             sibling.setdefault('alternate_urls', []).append(u)
         else:
             result.append(x)
-    return result
+    return ReleaseList(result, holds) if holds else result
 
 def read_history():
     recover_history()
@@ -887,6 +895,13 @@ def make_site(events,status,companies):
             label = '一覧未確認・公式IRの一部記事のみ (新着判定なし)'
         source=html.escape(record.get('source_url') or c['Official/Source page'],quote=True)
         samples=''.join(f"<li><a href='{html.escape(x['url'],quote=True)}' target='_blank' rel='noopener'>{html.escape(x['title'])}</a></li>" for x in record.get('ir_preview') or record.get('samples',[]))
+        if record.get('headline_hold_urls'):
+            label = ('一部取得' if record.get('samples') else '取得未完了')
+            label += f"・見出し保留 {record['headline_hold_count']}件"
+            if record.get('pending_samples'):
+                label += '・発表日判定保留あり'
+            samples += ''.join(f"<li>見出し保留 <a href='{html.escape(u, quote=True)}'>{html.escape(u)}</a></li>"
+                               for u in record['headline_hold_urls'])
         if record.get('publisher_preview'):
             label += ' (配信元の参考記事あり・網羅未確認)'
             samples += ''.join(
@@ -983,6 +998,8 @@ def collect_page(url):
     if norm(url) == GRIFOLS and norm(final) != GRIFOLS:
         raise ValueError('unexpected Grifols listing redirect')
     cand=candidates(final,raw)
+    if getattr(cand, 'holds', None):
+        return final, method, cand
     if not cand and method != 'playwright':
         raw,final,method=fetch_browser(url); cand=candidates(final,raw)
     if not cand: raise RuntimeError('No release links found; source/parser needs review')
@@ -1299,6 +1316,7 @@ def main():
     for i,c in enumerate(companies):
         name=c['Company']; url=c['Official/Source page'].strip(); t=now()
         transport = []
+        holds = []
         try:
             result, failure, transport = futures[name].result()
             if failure is not None:
@@ -1307,6 +1325,8 @@ def main():
                 print(f'{i+1}/71 {name}: {failure}', flush=True)
                 continue
             final,method,cand=result
+            if name == "Fresenius":
+                holds = getattr(cand, "holds", [])
             if not cand and name not in SUCCESSORS:
                 raise ValueError('no release candidates')
             current={identity(x.get('key',x['url'])):x for x in cand}
@@ -1386,6 +1406,10 @@ def main():
                 status[name]['review_samples'] = [pending[k] for k in missing[:3]]
         except Exception as e:
             status[name]={'transport':transport,'status':'FAIL','checked_at':t,'detail':str(e)[:300],'source_url':url}
+        if holds:
+            status[name].update(status='FAIL', headline_hold_count=len(holds),
+                                headline_hold_urls=holds)
+            status[name]['detail'] += f'; unresolved headlines: {len(holds)}'
         print(f'{i+1}/71 {name}: {status[name]}', flush=True)
     pool.shutdown()
     for name, rec in status.items():
