@@ -4089,6 +4089,25 @@
         "run.py",
         "validate.py"
       ]
+    },
+    {
+      "id": "R042",
+      "type": "result",
+      "scope": "legacy71",
+      "plan_id": "M042",
+      "families": [
+        "source_routes",
+        "parser",
+        "publication",
+        "testing"
+      ],
+      "status": "partial",
+      "measurements": "Nine offline validation groups passed. Issuer-specific fixtures for six GlobeNewswire directories and one Cision listing, redirect/foreign/ambiguous rejection, separate global feed and successor screen. 13 completed offline 71-company output checks including 72 RSS files each. Baseline 54/2/15 with 14 refusals and one timeout reproduced twice. All-denied fixture 71 FAIL across 203 transport observations, zero false OK. Synthetic run and attempt plus digest and count binding verified.",
+      "remaining": "Directory HTML and global feed format require actual scheduled runner confirmation. Distributor leads stay FAIL and never enter the event baseline. Live independent delivery and review not yet verified.",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/52039621641",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/e9126ba1c7d779fc2844e0afd78114754ea1845b"
+      ]
     }
   ]
 }
