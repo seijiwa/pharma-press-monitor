@@ -685,18 +685,7 @@ def display_event(event):
 
 # Source-verified omissions. Keep separate from the live event stream even
 # when an archive eventually becomes reachable after a prolonged outage.
-CORRECTIONS = {
-    'Novartis': ('2026-12-21', 'Ianalumab VAYHIT1 in first-line immune thrombocytopenia',
-                 'https://www.novartis.com/news/media-releases/novartis-provides-update-phase-iii-vayhit1-study-ianalumab-first-line-immune-thrombocytopenia'),
-    'Zealand Pharma': ('2026-12-21', 'FDA acceptance of dasiglucagon NDA resubmission',
-                       'https://www.globenewswire.com/news-release/2026/12/21/3425417/0/en/zealand-pharma-announces-us-fda-acceptance-of-new-drug-application-resubmission-for-dasiglucagon-in-congenital-hyperinsulinism.html'),
-    'Bayer': ('2026-12-16', 'Cardiovascular collaboration with Ribo',
-              'https://www.bayer.com/media/en-us/bayer-strengthens-cardiovascular-pipeline-through-collaboration-with-ribo/'),
-    'Lonza': ('2026-12-15', 'ADC technology acquisition of GeminiMab',
-              'https://www.lonza.com/news/2026-12-15-07-00'),
-    'Oruka Therapeutics': ('2026-12-14', 'EVERLAST-A Week 52 results and ORKA-001 Ph3 acceleration',
-                           'https://ir.orukatx.com/news-releases/news-release-details/oruka-therapeutics-announces-positive-week-52-results-everlast'),
-}
+
 
 # These two pairs were individually reviewed. Detection day alone is not
 # a substitute for publication date when comparing unknown releases.
@@ -716,16 +705,48 @@ def article_key(item):
     return ('wire', wire[1]) if wire else ('link', url)
 
 
-def corrected(name, item):
-    if name not in CORRECTIONS:
-        return False
-    date, _, url = CORRECTIONS[name]
-    if article_key(item) == article_key({'url': url}):
+def load_corrections(path):
+    with (ROOT/'companies.csv').open(encoding='utf-8-sig') as stream:
+        names = {r['Company'] for r in csv.DictReader(stream)}
+    rows = json.loads(path.read_text(encoding='utf-8'))
+    if not isinstance(rows, list) or not rows:
+        raise ValueError('missing correction records')
+    grouped, seen = {}, set()
+    required = {'company','published_date','title','url'}
+    for row in rows:
+        if (not isinstance(row, dict) or not required <= row.keys() <= required | {'hex_title'}
+                or not all(isinstance(v,str) and v.strip() == v and v for v in row.values())
+                or row['company'] not in names
+                or not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', row['published_date'])
+                or ('hex_title' in row and row['company'] != 'Novartis')):
+            raise ValueError('invalid correction fields')
+        datetime.strptime(row['published_date'], '%Y-%m-%d')
+        parts = urlsplit(row['url'])
+        if (parts.scheme != 'https' or not parts.hostname or parts.username is not None
+                or not parts.path.strip('/') or any(c.isspace() for c in row['url'])):
+            raise ValueError('invalid correction URL')
+        name = row['company']
+        key = (name, article_key(row))
+        if key in seen:
+            raise ValueError('duplicate correction')
+        seen.add(key)
+        grouped.setdefault(name, []).append(row)
+    return grouped
+
+
+CORRECTIONS = load_corrections(ROOT/'maintenance'/'legacy71_corrections.json')
+
+
+def matches_correction(row, item):
+    if article_key(item) == article_key(row):
         return True
-    # The verified Novartis newsroom item is also available as hexML.
-    return (name == 'Novartis' and HEXML_LINK.fullmatch(item['url']) is not None
-            and item.get('published_date') == date and headline_key(item['title']) ==
-            headline_key('Novartis provides update on Phase III VAYHIT1 study of ianalumab in first-line immune thrombocytopenia'))
+    return ('hex_title' in row and HEXML_LINK.fullmatch(item['url']) is not None
+            and item.get('published_date') == row['published_date']
+            and headline_key(item['title']) == headline_key(row['hex_title']))
+
+
+def corrected(name, item):
+    return any(matches_correction(row, item) for row in CORRECTIONS.get(name, ()))
 
 
 def headline(item):
@@ -746,10 +767,10 @@ def reconcile(name, observations, events, checked):
     today = instant.astimezone(timezone(timedelta(hours=9))).date()
     seen = {key for e in events if e['company'] == name for key in signatures(e)}
     result = []
-    if name in CORRECTIONS:
-        day, title, url = CORRECTIONS[name]
-        item = dict(url=url, title=title, published_date=day)
-        if day <= today.isoformat() and not any(e['company'] == name and corrected(name, e) for e in events):
+    for row in CORRECTIONS.get(name, ()):
+        item = {field:row[field] for field in ('url','title','published_date')}
+        if item['published_date'] <= today.isoformat() and not any(
+                e['company'] == name and matches_correction(row, e) for e in events):
             result.append(dict(item, kind='verified'))
             seen.update(signatures(item))
     for item in observations:
