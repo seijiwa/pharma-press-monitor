@@ -564,3 +564,16 @@ assert monitor.corrected('Zealand Pharma',wire44)
 assert len(monitor.reconcile('Zealand Pharma',[wire44],[],'2027-02-10T04:00:00Z')) == 1
 assert monitor.public_events([pdf43,html43])[0]['merge_reason']=='format'
 print('PASS: distinct article IDs, alternate wire, long outage, JST rolling boundaries')
+
+for input49, output49 in [('Thu, 17 Dec 2026 06:59:00 -0500','2026-12-17'),
+                          ('2026-12-18T17:00:00+00:00','2026-12-19'),
+                          ('2026-12-18','2026-12-18')]:
+    original49 = dict(html43,published_date=input49)
+    normalized49, = monitor.reconcile('Example',[original49],[],clock43)
+    assert normalized49['published_date']==output49 and original49['published_date']==input49
+items49 = {key:article('https://example.org/'+key,'Unknown date') for key in ['seen','pending','new']}
+items49['dated']=html43
+assert monitor.new_undated({},items49,set())==0
+assert monitor.new_undated({'pending':{'pending':{}}},items49,{'seen'})==1
+assert monitor.new_undated({'checked_at':clock43},items49,set(items49))==0
+print('PASS: normalized review days and first-observation-only unknown dates')
