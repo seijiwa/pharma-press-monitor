@@ -1,0 +1,151 @@
+"""One opt-in external wake-up on one designated Mac. No token storage."""
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+import argparse
+import json
+import plistlib
+import shutil
+import subprocess
+import sys
+import time
+
+JST = timezone(timedelta(hours=9))
+ROOT = Path.home() / 'Library' / 'Logs' / 'legacy71'
+ENDPOINT = 'repos/seijiwa/pharma-press-monitor/actions/workflows/monitor.yml/'
+LABEL = 'local.pharma.legacy71'
+
+
+def now():
+    return datetime.now(JST)
+
+
+def eligible(stamp, day):
+    return stamp.date() == day and stamp.hour == 4 and 45 <= stamp.minute < 50
+
+
+def github(path, post=False, day=None):
+    command = ['gh', 'api', '--hostname', 'github.com', ENDPOINT + path]
+    payload = None
+    if post:
+        command += ['--method', 'POST', '--input', '-']
+        payload = json.dumps({'ref':'main', 'inputs':{'protected_save':True, 'morning_date':day}})
+    raw = subprocess.run(command, input=payload, text=True, capture_output=True,
+                         check=True, timeout=20).stdout
+    if post:
+        return
+    rows = json.loads(raw)['workflow_runs']
+    if not isinstance(rows, list) or len(rows) >= 100:
+        raise ValueError('incomplete listing')
+    for row in rows:
+        if (type(row['id']) is not int or row['id'] <= 0
+                or row['workflow_id'] != 413939042 or not row['status']):
+            raise ValueError('unexpected run')
+    return rows
+
+
+def check(api, stamp):
+    # Include outstanding jobs from before midnight. The second query
+    # also covers finished, queued and recently failed scheduled runs.
+    path = 'runs?branch=main&per_page=100'
+    recent = (stamp - timedelta(minutes=20)).astimezone(timezone.utc)
+    cutoff = recent.strftime('%Y-%m-%dT%H:%M:%SZ')
+    rows = api(path.replace('per_page=100','per_page=50'))
+    if not rows or len(rows) >= 50:
+        # At the page limit check older active states separately.
+        if not rows:
+            raise ValueError('missing history')
+        for state in ('queued','in_progress','pending','waiting','requested'):
+            active = api(path + '&status=' + state)
+            if active:
+                return active[0]['id']
+    for item in rows:
+        if item['status'] != 'completed':
+            return item['id']
+    recent_rows = api(path + '&created=%3E%3D' + cutoff)
+    return recent_rows[0]['id'] if recent_rows else None
+
+
+def wake(root=ROOT, api=github, clock=now, pause=time.sleep):
+    start = clock()
+    day = start.date()
+    if not eligible(start, day):
+        raise RuntimeError('outside 04:45-04:49 JST')
+    root.mkdir(mode=0o700, parents=True, exist_ok=True)
+    reservation = root / (day.isoformat() + '.lock')
+    try:
+        with reservation.open('x') as output:
+            output.write(start.isoformat())
+    except FileExistsError:
+        return 'already reserved; consult first attempt'
+    existing = check(api, start)
+    if existing:
+        return f'skipped active/recent main run {existing}'
+    if not eligible(clock(), day):
+        raise RuntimeError('window expired')
+    # One POST only. Leave the reservation intact on every ambiguous result.
+    api('dispatches', post=True, day=day.isoformat())
+    for _ in range(12):
+        pause(5)
+        stamp = start.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+        rows = api('runs?branch=main&per_page=100&event=workflow_dispatch&created=%3E%3D' + stamp)
+        if len(rows) == 1:
+            return "observed main dispatch " + str(rows[0]['id'])
+        if rows:
+            raise RuntimeError('ambiguous dispatch IDs')
+    raise RuntimeError('run ID unconfirmed')
+
+
+def agent():
+    gh = shutil.which('gh')
+    if not gh or datetime.now().astimezone().utcoffset() != timedelta(hours=9):
+        raise RuntimeError('requires gh and a Mac set to Japan time')
+    ROOT.mkdir(mode=0o700, parents=True, exist_ok=True)
+    return dict(Label=LABEL, ProgramArguments=[sys.executable, '-I', str(Path(__file__).resolve()), '--run'],
+                EnvironmentVariables={'PATH':str(Path(gh).parent)+':/usr/bin:/bin'},
+                StartCalendarInterval={'Hour':4,'Minute':45},
+                StandardOutPath=str(ROOT/'wake.log'), StandardErrorPath=str(ROOT/'error.log'))
+
+
+def should_collect(event, requested, stamp, path):
+    # Evaluated after workflow-level concurrency is acquired. Read the latest
+    # main output, even if this run was enqueued on an earlier revision.
+    if requested:
+        if event != 'workflow_dispatch' or requested != stamp.date().isoformat() or not eligible(stamp,stamp.date()):
+            raise RuntimeError('expired or invalid morning request')
+    elif event != 'schedule' or not 285 <= stamp.hour*60 + stamp.minute < 305:
+        return True
+    rows = json.loads(path.read_text(encoding='utf-8'))
+    if len(rows) != 71:
+        raise ValueError('incomplete previous status')
+    times = [datetime.fromisoformat(row['checked_at']) for row in rows.values()]
+    if any(not t.tzinfo or t > stamp for t in times):
+        raise ValueError('invalid publication time')
+    return min(times) < stamp - timedelta(minutes=20)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--plist', action='store_true')
+    mode.add_argument('--run', action='store_true')
+    mode.add_argument('--probe', action='store_true')
+    mode.add_argument('--guard', action='store_true')
+    args = parser.parse_args()
+    if args.guard:
+        import os
+        run = should_collect(os.environ['GITHUB_EVENT_NAME'],os.environ['MORNING_DATE'],
+                             now(), Path('latest/docs/status.json'))
+        print('collect:', run)
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+            print('collect=' + str(run).lower(), file=out)
+    elif args.plist:
+        sys.stdout.buffer.write(plistlib.dumps(agent()))
+    elif args.probe:
+        print('read-only active/recent run:', check(github, now()))
+    else:
+        try:
+            print(now().isoformat(), wake())
+        except Exception as error:
+            print(now().isoformat(), 'FAILED or UNCONFIRMED; do not retry:',
+                  type(error).__name__, file=sys.stderr)
+            sys.exit(1)
