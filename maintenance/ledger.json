@@ -4524,6 +4524,23 @@
         "validate.py",
         "maintenance/legacy71_corrections.json"
       ]
+    },
+    {
+      "id": "R050",
+      "type": "result",
+      "scope": "legacy71",
+      "plan_id": "M050",
+      "families": [
+        "persistence",
+        "testing"
+      ],
+      "status": "partial",
+      "measurements": "Baseline 52189468269: replay of retained keys, samples and failure records twice. 52 OK / 4 RSS_ONLY / 15 FAIL unchanged across 71 issuers, 72 RSS XML files checked per pass. 13 validation groups including validation of HTTPS URLs, issuers, dates, duplicate rejection and multiple corrections per company. Existing five retained.",
+      "remaining": "Future catalog changes require human source review. No live publication or workflow dispatch.",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/52189468269",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/210226fc31a5af7496dc4de92cfbb0b14d3c36da"
+      ]
     }
   ]
 }
