@@ -3935,6 +3935,26 @@
         "run.py",
         "validate.py"
       ]
+    },
+    {
+      "id": "R041",
+      "type": "result",
+      "scope": "legacy71",
+      "plan_id": "M041",
+      "families": [
+        "dedupe",
+        "persistence",
+        "publication",
+        "coverage",
+        "testing"
+      ],
+      "status": "partial",
+      "measurements": "Eight validation groups passed. Offline 71-company replay: 13 completed output checks (71 status records and 72 RSS files each), 54/2/15 reproduced twice with zero additions to 432 events. One-hour-late and interrupted-write scenarios each preserved one new event, no repeats. First dated Bayer accepted. One absent unresolved item persisted for review after primary recovery. Both historical PDF labels corrected on display only. 71 simulated denials remained FAIL across 194 transport attempts. Four stored HTML samples replayed, not coverage evidence.",
+      "remaining": "Scheduled main verification, source access and independent daily response remain unverified. Recovery intent only on surviving worktree; fresh runners use the last committed pair. Initial undated archive items remain baseline; discovery beyond overlap not guaranteed.",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/52039621641",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/a8e6669cec111287245cb230aa5ee917e63fbf75"
+      ]
     }
   ]
 }
