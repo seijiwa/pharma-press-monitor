@@ -8,7 +8,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:15:17.156686+00:00",
+    "checked_at": "2026-12-27T19:54:04.168927+00:00",
     "detail": "requests; 3 release/article links; 0 new",
     "source_url": "https://news.abbvie.com/",
     "samples": [
@@ -40,7 +40,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:15:18.011385+00:00",
+    "checked_at": "2026-12-27T19:54:05.021101+00:00",
     "detail": "requests; 12 release/article links; 0 new",
     "source_url": "https://akesobio.com/en/media/akeso-news/",
     "samples": [
@@ -72,7 +72,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:15:18.012487+00:00",
+    "checked_at": "2026-12-27T19:54:05.021777+00:00",
     "detail": "requests; 3 release/article links; 0 new",
     "source_url": "https://www.alkermes.com/news",
     "samples": [
@@ -104,7 +104,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:15:18.012603+00:00",
+    "checked_at": "2026-12-27T19:54:05.021917+00:00",
     "detail": "requests; 3 release/article links; 0 new",
     "source_url": "https://www.alumis.com/",
     "samples": [
@@ -136,7 +136,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:15:18.012845+00:00",
+    "checked_at": "2026-12-27T19:54:05.022345+00:00",
     "detail": "requests; 11 release/article links; 0 new",
     "source_url": "https://www.alvotech.com/newsroom",
     "samples": [
@@ -160,10 +160,6 @@
     "reconciliation": []
   },
   "Amgen": {
-    "status": "FAIL",
-    "checked_at": "2026-12-27T15:15:22.059909+00:00",
-    "detail": "Amgen newsroom returned a short preview; alternate: Official page HTTP 403; official RSS also unavailable: 403 Client Error: Forbidden for url: https://investors.amgen.com/rss/news-releases.xml",
-    "source_url": "https://www.amgen.com/newsroom/press-releases",
     "transport": [
       {
         "host": "www.amgen.com",
@@ -174,24 +170,30 @@
         "host": "www.amgen.com",
         "method": "requests",
         "outcome": 200
-      },
-      {
-        "host": "investors.amgen.com",
-        "method": "requests",
-        "outcome": 403
-      },
-      {
-        "host": "investors.amgen.com",
-        "method": "playwright",
-        "outcome": 403
-      },
-      {
-        "host": "investors.amgen.com",
-        "method": "requests",
-        "outcome": 403
       }
     ],
-    "undated_count": 5,
+    "status": "OK",
+    "checked_at": "2026-12-27T19:54:05.868997+00:00",
+    "detail": "official-newsroom-data; 50 release/article links; 0 new",
+    "source_url": "https://www.amgen.com/newsroom/press-releases",
+    "samples": [
+      {
+        "url": "https://www.amgen.com/newsroom/press-releases/2026/12/amgen-and-souffl-therapeutics-announce-broad-strategic-collaboration-to-advance-sirna-medicines",
+        "title": "AMGEN AND SOUFFLÉ THERAPEUTICS ANNOUNCE BROAD STRATEGIC COLLABORATION TO ADVANCE siRNA MEDICINES",
+        "score": 5
+      },
+      {
+        "url": "https://www.amgen.com/newsroom/press-releases/2026/12/amgen-announces-2027-first-quarter-dividend",
+        "title": "AMGEN ANNOUNCES 2027 FIRST QUARTER DIVIDEND",
+        "score": 5
+      },
+      {
+        "url": "https://www.amgen.com/newsroom/press-releases/2026/11/amgen-secures-pathway-for-u-s--launch-of-biosimilar-to-opdivo-following-settlement-agreement",
+        "title": "AMGEN SECURES PATHWAY FOR U.S. LAUNCH OF BIOSIMILAR TO OPDIVO® FOLLOWING SETTLEMENT AGREEMENT",
+        "score": 5
+      }
+    ],
+    "undated_count": 50,
     "reconciliation": [],
     "merged_links": [
       {
@@ -213,7 +215,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:15:22.074403+00:00",
+    "checked_at": "2026-12-27T19:54:05.878914+00:00",
     "detail": "requests; 621 release/article links; 0 new",
     "source_url": "https://arrowheadpharma.com/en-us/newsroom",
     "samples": [
@@ -250,7 +252,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:15:24.238443+00:00",
+    "checked_at": "2026-12-27T19:54:12.060077+00:00",
     "detail": "playwright; 6 release/article links; 0 new",
     "source_url": "https://www.astrazeneca.com/media-centre.html?type=pressrelease",
     "samples": [
@@ -302,7 +304,7 @@
       }
     ],
     "status": "RSS_ONLY",
-    "checked_at": "2026-12-27T15:15:24.238827+00:00",
+    "checked_at": "2026-12-27T19:54:12.060282+00:00",
     "detail": "official-rss-global-media; successor Novartis: 76 parent releases checked, keyword matches only; 3 release/article links; 0 new",
     "source_url": "https://www.feeds.novartis.com/media-releases/production/rss_live_2021-06-18-utc.xml",
     "samples": [
@@ -330,7 +332,7 @@
   },
   "Bayer": {
     "status": "FAIL",
-    "checked_at": "2026-12-27T15:15:21.016329+00:00",
+    "checked_at": "2026-12-27T19:54:08.948768+00:00",
     "detail": "Official page HTTP 403; official index: Official page HTTP 403; official RSS also unavailable: 403 Client Error: Forbidden for url: https://www.bayer.com/node/2126",
     "source_url": "https://www.bayer.com/en/news-stories",
     "transport": [
@@ -379,7 +381,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:15:24.239201+00:00",
+    "checked_at": "2026-12-27T19:54:12.060676+00:00",
     "detail": "official-newsroom-data; 20 release/article links; 0 new",
     "source_url": "https://www.biomarin.com/news/press-releases/",
     "samples": [
@@ -426,7 +428,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:15:24.828789+00:00",
+    "checked_at": "2026-12-27T19:54:12.767292+00:00",
     "detail": "playwright (official corporate latest-news index); 4 release/article links; 0 new",
     "source_url": "https://www.biogen.com/home.html",
     "samples": [
@@ -468,7 +470,7 @@
       }
     ],
     "status": "RSS_ONLY",
-    "checked_at": "2026-12-27T15:15:24.883636+00:00",
+    "checked_at": "2026-12-27T19:54:12.830999+00:00",
     "detail": "official-rss-fallback (newsroom unavailable); 2057 release/article links; 0 new",
     "source_url": "https://news.bms.com/rss/pressrelease.aspx",
     "samples": [
@@ -511,7 +513,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:15:24.884578+00:00",
+    "checked_at": "2026-12-27T19:54:12.831676+00:00",
     "detail": "requests; 19 release/article links; 0 new",
     "source_url": "https://c2n.com/news-releases",
     "samples": [
@@ -543,7 +545,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:15:24.884836+00:00",
+    "checked_at": "2026-12-27T19:54:12.831886+00:00",
     "detail": "requests; 10 release/article links; 0 new",
     "source_url": "https://newsroom.csl.com/News-Releases",
     "samples": [
@@ -575,7 +577,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:15:24.885081+00:00",
+    "checked_at": "2026-12-27T19:54:12.832098+00:00",
     "detail": "requests; 10 release/article links; 0 new",
     "source_url": "https://www.capricor.com/investors/news-events/press-releases",
     "samples": [
@@ -607,7 +609,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:15:24.885278+00:00",
+    "checked_at": "2026-12-27T19:54:12.832270+00:00",
     "detail": "requests; 8 release/article links; 0 new",
     "source_url": "https://www.catalent.com/news",
     "samples": [
@@ -639,7 +641,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:15:24.885393+00:00",
+    "checked_at": "2026-12-27T19:54:12.832384+00:00",
     "detail": "requests; 3 release/article links; 0 new",
     "source_url": "https://cullinantherapeutics.com/",
     "samples": [
@@ -676,7 +678,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:15:29.062882+00:00",
+    "checked_at": "2026-12-27T19:54:14.906878+00:00",
     "detail": "playwright; 354 release/article links; 0 new",
     "source_url": "https://www.daiichisankyo.com/media/press_release/",
     "samples": [
@@ -701,7 +703,7 @@
   },
   "Denali Therapeutics": {
     "status": "FAIL",
-    "checked_at": "2026-12-27T15:15:24.223560+00:00",
+    "checked_at": "2026-12-27T19:54:10.178537+00:00",
     "detail": "Official page HTTP 403; alternate: Official page HTTP 403; IR preview unavailable: IR HTTP 403; distributor unavailable (HTTPError)",
     "source_url": "https://investors.denalitherapeutics.com/press-releases",
     "transport": [
@@ -741,7 +743,7 @@
   },
   "Eli Lilly": {
     "status": "FAIL",
-    "checked_at": "2026-12-27T15:15:22.962323+00:00",
+    "checked_at": "2026-12-27T19:54:10.582811+00:00",
     "detail": "Official page HTTP 403; official RSS also unavailable: 403 Client Error: Forbidden for url: https://investor.lilly.com/rss/news-releases.xml; IR preview unavailable: IR HTTP 403",
     "source_url": "https://www.lilly.com/news/press-releases",
     "transport": [
@@ -778,7 +780,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:15:29.063623+00:00",
+    "checked_at": "2026-12-27T19:54:14.908658+00:00",
     "detail": "requests; 3 release/article links; 0 new",
     "source_url": "https://www.enanta.com/",
     "samples": [
@@ -810,7 +812,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:15:29.063815+00:00",
+    "checked_at": "2026-12-27T19:54:14.908813+00:00",
     "detail": "requests; 2 release/article links; 0 new",
     "source_url": "https://www.erasca.com/",
     "samples": [
@@ -837,7 +839,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:15:29.064012+00:00",
+    "checked_at": "2026-12-27T19:54:14.909038+00:00",
     "detail": "requests; 1 release/article links; 0 new",
     "source_url": "https://www.exelixis.com/",
     "samples": [
@@ -864,7 +866,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:15:29.064260+00:00",
+    "checked_at": "2026-12-27T19:54:15.795263+00:00",
     "detail": "playwright; 9 release/article links; 0 new",
     "source_url": "https://fujifilmbiotechnologies.fujifilm.com/about/news/",
     "samples": [
@@ -889,7 +891,7 @@
   },
   "Fresenius": {
     "status": "FAIL",
-    "checked_at": "2026-12-27T15:15:38.175899+00:00",
+    "checked_at": "2026-12-27T19:54:25.016441+00:00",
     "detail": "unresolved release button without unique headline",
     "source_url": "https://www.fresenius.com/news",
     "transport": [
@@ -931,7 +933,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:15:38.199971+00:00",
+    "checked_at": "2026-12-27T19:54:25.041198+00:00",
     "detail": "playwright; 20 release/article links; 0 new",
     "source_url": "https://www.gsk.com/en-gb/media/press-releases/?ps=20&latestArticles=true",
     "samples": [
@@ -951,7 +953,7 @@
         "score": 3
       }
     ],
-    "undated_count": 15,
+    "undated_count": 20,
     "reconciliation": []
   },
   "Galderma": {
@@ -963,7 +965,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:15:38.200495+00:00",
+    "checked_at": "2026-12-27T19:54:25.041799+00:00",
     "detail": "requests; 12 release/article links; 0 new",
     "source_url": "https://www.galderma.com/newsroom",
     "samples": [
@@ -995,7 +997,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:15:38.200898+00:00",
+    "checked_at": "2026-12-27T19:54:25.042230+00:00",
     "detail": "requests; 25 release/article links; 0 new",
     "source_url": "https://www.gene.com/media",
     "samples": [
@@ -1032,7 +1034,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:15:38.201112+00:00",
+    "checked_at": "2026-12-27T19:54:25.042447+00:00",
     "detail": "playwright; 8 release/article links; 0 new",
     "source_url": "https://www.gilead.com/news",
     "samples": [
@@ -1057,7 +1059,7 @@
   },
   "Grifols": {
     "status": "FAIL",
-    "checked_at": "2026-12-27T15:16:46.373445+00:00",
+    "checked_at": "2026-12-27T19:55:33.820393+00:00",
     "detail": "Page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://www.grifols.com/en/newsroom\", waiting until \"commit\"\n",
     "source_url": "https://www.grifols.com/en/newsroom",
     "transport": [
@@ -1099,7 +1101,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:16:46.373826+00:00",
+    "checked_at": "2026-12-27T19:55:33.820815+00:00",
     "detail": "playwright (official corporate latest-news index); 9 release/article links; 0 new",
     "source_url": "https://www.harmonybiosciences.com/newsroom/",
     "samples": [
@@ -1131,7 +1133,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:16:46.374512+00:00",
+    "checked_at": "2026-12-27T19:55:33.821539+00:00",
     "detail": "official-newsroom-data; 50 release/article links; 0 new",
     "source_url": "https://investors.hims.com/news/default.aspx",
     "samples": [
@@ -1163,7 +1165,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:16:46.374742+00:00",
+    "checked_at": "2026-12-27T19:55:33.821756+00:00",
     "detail": "requests; 10 release/article links; 0 new",
     "source_url": "https://investors.immunome.com/news-releases/",
     "samples": [
@@ -1200,7 +1202,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:16:46.375031+00:00",
+    "checked_at": "2026-12-27T19:55:33.822104+00:00",
     "detail": "playwright; 3 release/article links; 0 new",
     "source_url": "https://en.innoventbio.com/InvestorsAndMedia/PressRelease",
     "samples": [
@@ -1225,7 +1227,7 @@
   },
   "Ionis Pharmaceuticals": {
     "status": "FAIL",
-    "checked_at": "2026-12-27T15:15:31.247415+00:00",
+    "checked_at": "2026-12-27T19:54:17.165186+00:00",
     "detail": "Official page HTTP 403",
     "source_url": "https://ir.ionis.com/news-releases",
     "transport": [
@@ -1252,7 +1254,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:16:46.375255+00:00",
+    "checked_at": "2026-12-27T19:55:33.822347+00:00",
     "detail": "requests; 4 release/article links; 0 new",
     "source_url": "https://www.jazzpharma.com/",
     "samples": [
@@ -1289,7 +1291,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:16:46.375322+00:00",
+    "checked_at": "2026-12-27T19:55:33.822424+00:00",
     "detail": "playwright; 1 release/article links; 0 new",
     "source_url": "https://www.jnanatx.com/news/?pag=1",
     "samples": [
@@ -1311,7 +1313,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:16:46.375588+00:00",
+    "checked_at": "2026-12-27T19:55:33.822782+00:00",
     "detail": "requests; 10 release/article links; 0 new",
     "source_url": "https://www.jnj.com/media-center/press-releases",
     "samples": [
@@ -1343,7 +1345,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:16:46.375705+00:00",
+    "checked_at": "2026-12-27T19:55:33.822940+00:00",
     "detail": "requests; 3 release/article links; 0 new",
     "source_url": "https://kuraoncology.com/newsroom/",
     "samples": [
@@ -1380,7 +1382,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:16:46.375856+00:00",
+    "checked_at": "2026-12-27T19:55:33.823142+00:00",
     "detail": "playwright; 8 release/article links; 0 new",
     "source_url": "https://www.kyowakirin.com/media_center/news_releases/index.html",
     "samples": [
@@ -1405,7 +1407,7 @@
   },
   "Lonza": {
     "status": "FAIL",
-    "checked_at": "2026-12-27T15:15:35.055703+00:00",
+    "checked_at": "2026-12-27T19:54:21.054661+00:00",
     "detail": "Official page HTTP 403; official index: Official page HTTP 403",
     "source_url": "https://www.lonza.com/news-and-media/news-archive",
     "transport": [
@@ -1442,7 +1444,7 @@
   },
   "Lundbeck": {
     "status": "FAIL",
-    "checked_at": "2026-12-27T15:15:35.193674+00:00",
+    "checked_at": "2026-12-27T19:54:21.040717+00:00",
     "detail": "403 Client Error: Forbidden for url: https://www.lundbeck.com/global/press/news-archive; distributor leads: 10",
     "source_url": "https://www.lundbeck.com/global/press/news-archive",
     "publisher_preview": [
@@ -1521,7 +1523,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:16:46.376203+00:00",
+    "checked_at": "2026-12-27T19:55:33.823409+00:00",
     "detail": "requests; 6 release/article links; 0 new",
     "source_url": "https://www.lupin.com/investors/press-releases",
     "samples": [
@@ -1553,7 +1555,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:16:46.376484+00:00",
+    "checked_at": "2026-12-27T19:55:33.823689+00:00",
     "detail": "requests; 10 release/article links; 0 new",
     "source_url": "https://www.merck.com/media/news/",
     "samples": [
@@ -1585,7 +1587,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:16:46.377320+00:00",
+    "checked_at": "2026-12-27T19:55:33.824868+00:00",
     "detail": "official-newsroom-data; 100 release/article links; 0 new",
     "source_url": "https://www.neurocrine.com/investors/",
     "samples": [
@@ -1642,7 +1644,7 @@
       }
     ],
     "status": "RSS_ONLY",
-    "checked_at": "2026-12-27T15:16:46.378991+00:00",
+    "checked_at": "2026-12-27T19:55:33.827680+00:00",
     "detail": "official-rss-global-media; 76 release/article links; 0 new",
     "source_url": "https://www.feeds.novartis.com/media-releases/production/rss_live_2021-06-18-utc.xml",
     "samples": [
@@ -1710,7 +1712,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:16:46.379660+00:00",
+    "checked_at": "2026-12-27T19:55:33.828600+00:00",
     "detail": "official-newsroom-data; 50 release/article links; 0 new",
     "source_url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials.html",
     "samples": [
@@ -1735,17 +1737,9 @@
   },
   "Oruka Therapeutics": {
     "status": "FAIL",
-    "checked_at": "2026-12-27T15:15:37.690874+00:00",
-    "detail": "Official page HTTP 403; limited corporate homepage links: 1; distributor unavailable (HTTPError)",
+    "checked_at": "2026-12-27T19:54:23.530022+00:00",
+    "detail": "Official page HTTP 403; corporate preview unavailable: invalid release card date; distributor unavailable (HTTPError)",
     "source_url": "https://ir.orukatx.com/news-events/press-releases",
-    "ir_preview": [
-      {
-        "url": "https://ir.orukatx.com/news-releases/news-release-details/oruka-therapeutics-announces-closing-upsized-920-million",
-        "title": "Oruka Therapeutics Announces Closing of Upsized $920 Million Underwritten Public Offering Including Full Exercise of Underwriters’ Option to Purchase Additional Shares",
-        "score": 5,
-        "published_date": "2026-12-17"
-      }
-    ],
     "transport": [
       {
         "host": "ir.orukatx.com",
@@ -1797,7 +1791,7 @@
       }
     ],
     "status": "RSS_ONLY",
-    "checked_at": "2026-12-27T15:16:46.379895+00:00",
+    "checked_at": "2026-12-27T19:55:33.828873+00:00",
     "detail": "official-rss-fallback (newsroom unavailable); 10 release/article links; 0 new",
     "source_url": "https://investors.pfizer.com/rss/pressrelease.aspx",
     "samples": [
@@ -1847,7 +1841,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:16:46.379945+00:00",
+    "checked_at": "2026-12-27T19:55:33.828964+00:00",
     "detail": "playwright (official corporate latest-news index); successor Biogen: 4 parent releases checked, keyword matches only; 0 release/article links; 0 new",
     "source_url": "https://www.biogen.com/home.html",
     "samples": [],
@@ -1856,7 +1850,7 @@
   },
   "Regeneron": {
     "status": "FAIL",
-    "checked_at": "2026-12-27T15:15:41.552101+00:00",
+    "checked_at": "2026-12-27T19:54:26.237956+00:00",
     "detail": "Official page HTTP 403; alternate: Official page HTTP 403; official RSS also unavailable: 403 Client Error: Forbidden for url: https://investor.regeneron.com/rss/news-releases.xml?items=15; IR preview unavailable: IR HTTP 403; distributor unavailable (HTTPError)",
     "source_url": "https://newsroom.regeneron.com/news/press-releases",
     "transport": [
@@ -1913,7 +1907,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:16:46.380112+00:00",
+    "checked_at": "2026-12-27T19:55:33.829142+00:00",
     "detail": "playwright; 7 release/article links; 0 new",
     "source_url": "https://www.revmed.com/media/",
     "samples": [
@@ -1950,7 +1944,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:16:46.380290+00:00",
+    "checked_at": "2026-12-27T19:55:33.829350+00:00",
     "detail": "playwright; 10 release/article links; 0 new",
     "source_url": "https://www.roche.com/media/releases",
     "samples": [
@@ -1982,7 +1976,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:16:46.380585+00:00",
+    "checked_at": "2026-12-27T19:55:33.829739+00:00",
     "detail": "official-newsroom-data; 30 release/article links; 0 new",
     "source_url": "https://samsungbiologics.com/media/company-news",
     "samples": [
@@ -2014,7 +2008,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:16:46.380816+00:00",
+    "checked_at": "2026-12-27T19:55:33.830053+00:00",
     "detail": "requests; 20 release/article links; 0 new",
     "source_url": "https://www.sanofi.com/en/media-room/press-releases",
     "samples": [
@@ -2046,7 +2040,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:16:46.381003+00:00",
+    "checked_at": "2026-12-27T19:55:33.830297+00:00",
     "detail": "requests; 11 release/article links; 0 new",
     "source_url": "https://www.santen.com/en/news",
     "samples": [
@@ -2078,7 +2072,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:16:46.381372+00:00",
+    "checked_at": "2026-12-27T19:55:33.830767+00:00",
     "detail": "requests; 34 release/article links; 0 new",
     "source_url": "https://www.sarepta.com/newsroom",
     "samples": [
@@ -2120,7 +2114,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:16:46.381505+00:00",
+    "checked_at": "2026-12-27T19:55:33.830936+00:00",
     "detail": "requests (official corporate latest-news index); 8 release/article links; 0 new",
     "source_url": "https://scholarrock.com/investors-media/press-releases/",
     "samples": [
@@ -2152,7 +2146,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:16:46.381676+00:00",
+    "checked_at": "2026-12-27T19:55:33.831152+00:00",
     "detail": "requests; 8 release/article links; 0 new",
     "source_url": "https://en.kelun-biotech.com/newsCenter.aspx?mid=18",
     "samples": [
@@ -2180,7 +2174,7 @@
   },
   "Structure Therapeutics": {
     "status": "FAIL",
-    "checked_at": "2026-12-27T15:15:44.033281+00:00",
+    "checked_at": "2026-12-27T19:54:32.210112+00:00",
     "detail": "Official page HTTP 403; official RSS also unavailable: 403 Client Error: Forbidden for url: https://ir.structuretx.com/rss/news-releases.xml; IR preview unavailable: IR HTTP 403; distributor unavailable (HTTPError)",
     "source_url": "https://ir.structuretx.com/press-releases",
     "transport": [
@@ -2227,7 +2221,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:16:46.381913+00:00",
+    "checked_at": "2026-12-27T19:55:33.831442+00:00",
     "detail": "playwright; 18 release/article links; 0 new",
     "source_url": "https://www.sumitomo-pharma.com/news/",
     "samples": [
@@ -2259,7 +2253,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:16:46.382369+00:00",
+    "checked_at": "2026-12-27T19:55:33.832101+00:00",
     "detail": "official-newsroom-data; 50 release/article links; 0 new",
     "source_url": "https://smmttx.com/news/press-releases/default.aspx",
     "samples": [
@@ -2284,7 +2278,7 @@
   },
   "Supernus Pharmaceuticals": {
     "status": "FAIL",
-    "checked_at": "2026-12-27T15:15:44.732651+00:00",
+    "checked_at": "2026-12-27T19:54:32.767798+00:00",
     "detail": "Official page HTTP 403; official RSS also unavailable: 403 Client Error: Forbidden for url: https://ir.supernus.com/rss/news-releases.xml; IR preview unavailable: IR HTTP 403; distributor unavailable (HTTPError)",
     "source_url": "https://ir.supernus.com/press-releases",
     "transport": [
@@ -2326,7 +2320,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:16:46.382832+00:00",
+    "checked_at": "2026-12-27T19:55:33.832773+00:00",
     "detail": "official-newsroom-data; 49 release/article links; 0 new",
     "source_url": "https://ir.tevapharm.com/news-and-events/press-releases/default.aspx",
     "samples": [
@@ -2358,7 +2352,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:16:46.382998+00:00",
+    "checked_at": "2026-12-27T19:55:33.833040+00:00",
     "detail": "requests; 10 release/article links; 0 new",
     "source_url": "https://www.ultragenyx.com/newsroom/news-and-press-releases/",
     "samples": [
@@ -2390,7 +2384,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:16:46.383137+00:00",
+    "checked_at": "2026-12-27T19:55:33.833219+00:00",
     "detail": "requests; 10 release/article links; 0 new",
     "source_url": "https://ir.veratx.com/news-events/press-releases",
     "samples": [
@@ -2415,7 +2409,7 @@
   },
   "Vertex Pharmaceuticals": {
     "status": "FAIL",
-    "checked_at": "2026-12-27T15:15:45.794339+00:00",
+    "checked_at": "2026-12-27T19:54:33.094647+00:00",
     "detail": "Official page HTTP 403; official RSS also unavailable: 403 Client Error: Forbidden for url: https://investors.vrtx.com/rss/news-releases.xml?items=15; IR preview unavailable: IR HTTP 403",
     "source_url": "https://investors.vrtx.com/news-events/press-releases",
     "transport": [
@@ -2470,7 +2464,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:16:46.383236+00:00",
+    "checked_at": "2026-12-27T19:55:33.833373+00:00",
     "detail": "requests; 5 release/article links; 0 new",
     "source_url": "https://ir.vikingtherapeutics.com/press-releases",
     "samples": [
@@ -2502,7 +2496,7 @@
       }
     ],
     "status": "OK",
-    "checked_at": "2026-12-27T15:16:46.383368+00:00",
+    "checked_at": "2026-12-27T19:55:33.833563+00:00",
     "detail": "requests; 9 release/article links; 0 new",
     "source_url": "https://www.wuxibiologics.com/press-release/",
     "samples": [
@@ -2527,7 +2521,7 @@
   },
   "Zealand Pharma": {
     "status": "FAIL",
-    "checked_at": "2026-12-27T15:15:46.723774+00:00",
+    "checked_at": "2026-12-27T19:54:34.820276+00:00",
     "detail": "Official page HTTP 403; official index: Official page HTTP 403; distributor unavailable (HTTPError)",
     "source_url": "https://www.zealandpharma.com/news-media/",
     "transport": [
