@@ -511,3 +511,42 @@ assert not monitor.cross_host_repeat('Bayer', found[0], [old], when)
 assert not monitor.cross_host_repeat('Novartis', dict(old, url=old['url'] + '-weekly'), [old], when)
 assert not monitor.cross_host_repeat('Novartis', found[0], [dict(old, published_date='2026-11-15')], when)
 print('PASS: live-shape Novartis feed, paired node PDFs and cross-host repeats')
+
+# M044: retrospective corrections must not become fresh notifications.
+clock43 = '2026-12-27T04:00:00+00:00'
+for issuer, (date43, title43, link43) in monitor.CORRECTIONS.items():
+    item43 = dict(url=link43, title=title43, published_date=date43)
+    rec43 = monitor.reconcile(issuer, [item43, item43], [], clock43)
+    assert len(rec43) == 1 and rec43[0]['kind'] == 'verified'
+    assert not monitor.reconcile(issuer, [item43], [dict(item43, company=issuer)], clock43)
+    assert not monitor.classify(issuer, {'checked_at':'2026-12-01T00:00:00Z'}, {},
+                                'archive', {link43:item43}, [], clock43)[1]
+assert len(monitor.CORRECTIONS) == 5
+pdf43 = dict(company='Example', id='a', title='Study ABC positive results for the treatment of condition X',
+             url='https://example.org/node/123/pdf', published_date='2026-12-14')
+html43 = dict(pdf43, id='b', url='https://example.org/detail')
+assert monitor.public_events([pdf43]) == [pdf43]
+one43, = monitor.public_events([pdf43, html43])
+assert one43['id']=='a' and one43['url']==html43['url'] and one43['alternate_urls']==[pdf43['url']]
+assert len(monitor.public_events([pdf43,dict(html43,published_date='2026-12-15')]))==2
+assert len(monitor.public_events([pdf43,dict(html43,company='Other')]))==2
+assert len(monitor.reconcile('Example',[pdf43,html43],[],clock43))==1
+assert not monitor.reconcile('Example',[dict(pdf43,published_date='2026-12-13')],[],clock43)
+modal43 = 'https://en.kelun-biotech.com/newsCenter.aspx?mid=18'
+assert len(monitor.public_events([dict(pdf43,url=modal43),dict(html43,url=modal43,title='Different')]))==2
+with patch.object(monitor,'collect_page',side_effect=RuntimeError('403')), patch.object(
+        monitor,'issuer_fallback',return_value=('index','secondary',[html43])), patch.object(
+        monitor,'fetch_requests',return_value=(bay_xml,monitor.BAYER_FEED,'requests')):
+    assert len(monitor.collect(bay)[2])==2
+for issuer in ['Lonza','Zealand Pharma']:
+    date43, _, link43 = monitor.CORRECTIONS[issuer]
+    cards43 = monitor.issuer_cards(issuer,monitor.ISSUER_INDEXES[issuer][0],
+                                  f'<a href="{link43}">{issuer} announces important company news</a>')
+    assert cards43[0]['published_date']==date43
+print('PASS: five historical corrections, 14-day review, modality, issuer and release separation')
+undated43 = [dict(x, published_date=None, detected_at=clock43) for x in (pdf43, html43)]
+assert len(monitor.public_events(undated43)) == 1
+undated43[1]['detected_at'] = '2026-12-27T04:30:00+00:00'
+assert len(monitor.public_events(undated43)) == 2
+
+assert monitor.candidates(vrtx, page + pdf)[0]['alternate_urls'] == ['https://investors.vrtx.com/node/35281/pdf']
