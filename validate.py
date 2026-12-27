@@ -32,6 +32,7 @@ with tempfile.TemporaryDirectory() as directory:
         writer=csv.DictWriter(f,fieldnames=r[0].keys());writer.writeheader();writer.writerow(r[0])
     replacement={'ROOT':root,'DATA':root/'data','DOCS':root/'docs','STATE':root/'data/state.json','EVENTS':root/'data/events.json','STATUS':root/'data/status.json'}
     with contextlib.ExitStack() as stack:
+        stack.enter_context(patch.dict(monitor.os.environ, GITHUB_ACTIONS="false"))
         for name,value in replacement.items():stack.enter_context(patch.object(monitor,name,value))
         stack.enter_context(contextlib.redirect_stdout(io.StringIO()))
         source=r[0]['Official/Source page']
@@ -221,3 +222,80 @@ with patch.object(monitor, 'fetch', side_effect=RuntimeError('HTTP 403')), \
     result, failure = monitor.collect_with_preview(orka)
     assert result is None and failure['status']=='FAIL' and 'ir_preview' not in failure
 print('PASS: dated issuer cards, redirects, foreign links, duplicate & date rejection, Oruka preview isolation')
+
+# M039: keep the complete multi-company loop offline, including generated feeds.
+from unittest import TestCase
+check = TestCase()
+with patch.dict(monitor.os.environ, GITHUB_ACTIONS='true', GITHUB_REF='refs/heads/topic'):
+    with check.assertRaisesRegex(RuntimeError, 'requires main'):
+        monitor.guard_publication()
+    with patch.dict(monitor.os.environ, GITHUB_REF='refs/heads/main'):
+        monitor.guard_publication()
+
+assert monitor.identity('https://x/a/?id=1&utm_source=test') == 'https://x/a?id=1'
+assert monitor.identity('https://x/a?id=1') != monitor.identity('https://x/a?id=2')
+assert monitor.identity('https://x/#release-1') != monitor.identity('https://x/#release-2')
+mixed = (f'<a href="{wire}">Zealand Pharma voting rights</a>'
+         f'<a href="{wire.replace("zealand-pharma","other")}">Another issuer announcement</a>')
+with check.assertRaisesRegex(ValueError, 'partial Zealand'):
+    monitor.issuer_cards('Zealand Pharma', monitor.ISSUER_INDEXES['Zealand Pharma'][0], mixed)
+
+lund = next(c for c in r if c['Company'] == 'Lundbeck')
+archive = {'items':[dict(url='https://example.org/c4208413', title='Old statement',
+                         language='en', publishDate='2025-07-18T10:00:00Z')]}
+with patch.object(monitor, 'fetch_requests', side_effect=[
+        ('<div data-template="newsarchive" data-url="/data"></div>', '', ''),
+        (json.dumps(archive), '', '')]):
+    prior = monitor.collect_official_data(lund)[2][0]
+assert monitor.release_day(prior).isoformat() == '2025-07-18'
+history = [{'id':'df632581cf8bf3d01f9be15e5ce13ed789c5cf70b7c2deecfcf3f5fedcc9d5ba'}, {'id':'other'}]
+assert monitor.public_events(history) == history[1:] and len(history) == 2
+
+with tempfile.TemporaryDirectory() as directory, contextlib.ExitStack() as stack:
+    root = Path(directory)
+    with (root/'companies.csv').open('w', newline='') as file:
+        writer = csv.DictWriter(file, fieldnames=r[0].keys())
+        writer.writeheader()
+        writer.writerows([r[0], lund])
+    for name, value in replacement.items():
+        stack.enter_context(patch.object(monitor, name, root/value.relative_to(replacement['ROOT'])))
+    stack.enter_context(patch.dict(monitor.os.environ, GITHUB_ACTIONS='false'))
+    stack.enter_context(contextlib.redirect_stdout(io.StringIO()))
+    stack.enter_context(patch.object(monitor, 'now', return_value='2026-12-27T12:00:00+00:00'))
+    batch = [article(f'https://example.org/{i}', f'Release number {i}') for i in range(20)]
+
+    def replay(items, route='primary', failed=False):
+        def collect_fake(company):
+            if company == lund:
+                return ('archive', 'test', [batch[0]] + ([prior] if monitor.STATE.exists() else []))
+            return (route, 'test', items)
+        with patch.object(monitor, 'collect', side_effect=collect_fake):
+            if failed:
+                with check.assertRaises(SystemExit) as caught:
+                    monitor.main()
+                assert caught.exception.code == 2
+            else:
+                monitor.main()
+        return monitor.read_history()[1]
+
+    assert not replay(batch) and not replay(batch[:5]) and not replay(batch)
+    fresh = dict(article('https://example.org/new', 'New result'),
+                 published_date='Sun, 27 Dec 2026 12:00:00 GMT')
+    unknown = article('https://example.org/check', 'Awaiting date')
+    assert len(replay([fresh, unknown], 'rss', True)) == 1
+    assert json.loads(monitor.STATUS.read_text())[r[0]['Company']]['pending_samples']
+    assert len(replay([fresh, dict(unknown, published_date='2026-12-27')], 'rss')) == 2
+    assert len(replay(batch + [dict(fresh, url=fresh['url']+'?utm_medium=email')])) == 2
+    entries = ET.parse(monitor.DOCS/'feed.xml').findall('.//item')
+    assert len(entries) == 2 and sum(e.find('pubDate') is not None for e in entries) == 1
+    with patch.object(monitor, 'collect') as untouched:
+        for path, bad in [(monitor.STATE, '{'), (monitor.EVENTS, '{}'), (monitor.EVENTS, '[')]:
+            original = path.read_bytes()
+            path.write_text(bad)
+            before = [f.read_bytes() for f in (monitor.STATE, monitor.EVENTS)]
+            with check.assertRaises(ValueError):
+                monitor.main()
+            assert before == [f.read_bytes() for f in (monitor.STATE, monitor.EVENTS)]
+            path.write_bytes(original)
+        untouched.assert_not_called()
+print('PASS: multi-company history, 20/5/20, stale and pending dates, RSS, corrupt files, mixed wire and main guard')
