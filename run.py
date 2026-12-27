@@ -470,9 +470,15 @@ def candidates(page_url, raw):
     if unresolved - items.keys():
         raise ValueError('unresolved release button without unique headline')
     # A node PDF is the same release only when its article is listed too.
-    articles = {headline_key(x['title']) for u, x in items.items() if not NODE_PDF.search(u)}
-    return [x for u, x in items.items()
-            if not (NODE_PDF.search(u) and headline_key(x['title']) in articles)]
+    articles = {headline_key(x['title']): x for u, x in items.items() if not NODE_PDF.search(u)}
+    result = []
+    for u, x in items.items():
+        sibling = articles.get(headline_key(x['title']))
+        if NODE_PDF.search(u) and sibling:
+            sibling.setdefault('alternate_urls', []).append(u)
+        else:
+            result.append(x)
+    return result
 
 def read_history():
     recover_history()
@@ -594,6 +600,12 @@ def release_day(item):
     stamp = release_time(item)
     if stamp:
         return stamp.date()
+    lonza = re.fullmatch(r'https://www\.lonza\.com/news/(\d{4}-\d{2}-\d{2}-\d{2}-\d{2})/?', item['url'])
+    if lonza:
+        try:
+            return datetime.strptime(lonza[1], '%Y-%m-%d-%H-%M').date()
+        except ValueError:
+            return None
     match = re.fullmatch(r'https://www\.kyowakirin\.com/media_center/news_releases/\d{4}/e(\d{8})_\d+\.html', item['url'])
     if match:
         return datetime.strptime(match[1], '%Y%m%d').date()
@@ -612,6 +624,9 @@ def classify(name, record, routes, final, current, events, checked):
     instant = datetime.fromisoformat(checked)
     new = {}
     for key, item in current.items():
+        if corrected(name, item):
+            pending.pop(key, None)
+            continue
         if key in known and key not in pending:
             continue
         day = release_day(item)
@@ -663,11 +678,144 @@ def display_event(event):
     return event
 
 
+# Source-verified omissions. Keep separate from the live event stream even
+# when an archive eventually becomes reachable after a prolonged outage.
+CORRECTIONS = {
+    'Novartis': ('2026-12-21', 'Ianalumab VAYHIT1 in first-line immune thrombocytopenia',
+                 'https://www.novartis.com/news/media-releases/novartis-provides-update-phase-iii-vayhit1-study-ianalumab-first-line-immune-thrombocytopenia'),
+    'Zealand Pharma': ('2026-12-21', 'FDA acceptance of dasiglucagon NDA resubmission',
+                       'https://www.globenewswire.com/news-release/2026/12/21/3425417/0/en/zealand-pharma-announces-us-fda-acceptance-of-new-drug-application-resubmission-for-dasiglucagon-in-congenital-hyperinsulinism.html'),
+    'Bayer': ('2026-12-16', 'Cardiovascular collaboration with Ribo',
+              'https://www.bayer.com/media/en-us/bayer-strengthens-cardiovascular-pipeline-through-collaboration-with-ribo/'),
+    'Lonza': ('2026-12-15', 'ADC technology acquisition of GeminiMab',
+              'https://www.lonza.com/news/2026-12-15-07-00'),
+    'Oruka Therapeutics': ('2026-12-14', 'EVERLAST-A Week 52 results and ORKA-001 Ph3 acceleration',
+                           'https://ir.orukatx.com/news-releases/news-release-details/oruka-therapeutics-announces-positive-week-52-results-everlast'),
+}
+
+# These two pairs were individually reviewed. Detection day alone is not
+# a substitute for publication date when comparing unknown releases.
+ALIASES = {
+    'dfaf42b0ae52c43b67f28d4d475cff3defc3bdd28e33947eebaa2a1ec25c1000':
+    '2020705cd9d31188a538775cb38639c4fe2d1b504285d93741c973bf2fdf681a',
+    '455555728bba2a6feeedd5340027dd98e7b609b2ff875335b4c007be2060ad53':
+    '9635ce30288b6eabd1a20887277c8739575da3ca22252c098a20e69c5c9b5b8c',
+}
+
+
+def article_key(item):
+    url = identity(item.get('key') or item['url'])
+    if urlsplit(url).hostname == 'en.kelun-biotech.com' and not item.get('key'):
+        return ('modal', item.get('id') or item['title'])
+    wire = re.fullmatch(r'https://www\.globenewswire\.com/news-release/(\d{4}/\d{2}/\d{2}/\d+)/\d+/en/[^/]+\.html', url)
+    return ('wire', wire[1]) if wire else ('link', url)
+
+
+def corrected(name, item):
+    if name not in CORRECTIONS:
+        return False
+    date, _, url = CORRECTIONS[name]
+    if article_key(item) == article_key({'url': url}):
+        return True
+    # The verified Novartis newsroom item is also available as hexML.
+    return (name == 'Novartis' and HEXML_LINK.fullmatch(item['url']) is not None
+            and item.get('published_date') == date and headline_key(item['title']) ==
+            headline_key('Novartis provides update on Phase III VAYHIT1 study of ianalumab in first-line immune thrombocytopenia'))
+
+
+def headline(item):
+    title = ' '.join(unicodedata.normalize('NFKC', item['title']).casefold().split())
+    if len(title) >= 40 and len(title.split()) >= 6 and len(item['title']) < 500:
+        return title
+
+
+def signatures(item):
+    yield article_key(item)
+    for url in item.get('alternate_urls', []):
+        yield article_key({'url':url})
+    day = release_day(item)
+    if day and headline(item):
+        yield ('headline', day, headline(item))
+
+
+def reconcile(name, observations, events, checked):
+    instant = datetime.fromisoformat(checked)
+    today = (instant + timedelta(hours=9)).date()
+    seen = {key for e in events if e['company'] == name for key in signatures(e)}
+    result = []
+    if name in CORRECTIONS:
+        day, title, url = CORRECTIONS[name]
+        item = dict(url=url, title=title, published_date=day)
+        if day <= today.isoformat() and not any(e['company'] == name and corrected(name, e) for e in events):
+            result.append(dict(item, kind='verified'))
+            seen.update(signatures(item))
+    for item in observations:
+        if not item.get('url','').startswith('https://') or not item.get('title') or corrected(name, item):
+            continue
+        day = release_day(item)
+        stamp = release_time(item)
+        if (not day or not today - timedelta(days=13) <= day <= today
+                or (stamp and stamp.tzinfo and stamp > instant)):
+            continue
+        keys = set(signatures(item))
+        if keys.isdisjoint(seen):
+            result.append(dict(item, kind='review', published_date=item.get('published_date') or day.isoformat()))
+            seen.update(keys)
+    return result
+
+
+def is_pdf(url):
+    return bool(re.search(r'(?:/|\.)pdf/?$', urlsplit(url).path, re.I))
+
+
 def public_events(events):
-    # Preserve the original audit trail. Run 52015960479 rediscovered this
-    # 2025-07-18 statement in December 2026, so omit it from new publications.
-    return [display_event(e) for e in events if e['id'] !=
-            'df632581cf8bf3d01f9be15e5ce13ed789c5cf70b7c2deecfcf3f5fedcc9d5ba']
+    visible, index, simultaneous = [], {}, {}
+    for raw in events:
+        if raw['id'] == 'df632581cf8bf3d01f9be15e5ce13ed789c5cf70b7c2deecfcf3f5fedcc9d5ba':
+            continue
+        e = dict(display_event(raw))
+        if not e.get('url'):
+            visible.append(e)
+            continue
+        keys = [(e['company'], k) for k in signatures(e)]
+        keys.append((e['company'], ALIASES.get(e['id'], e['id'])))
+        match = next((index[k] for k in keys if k in index), None)
+        # Undated HTML/PDF siblings must come from the same collection.
+        if not release_day(e) and e.get('detected_at') and headline(e):
+            batch = (e['company'], e['detected_at'], headline(e))
+            pdf = is_pdf(e['url'])
+            if match is None:
+                match = simultaneous.get((batch, not pdf))
+            simultaneous.setdefault((batch, pdf), match if match is not None else e)
+        if match is None:
+            match = e
+            visible.append(match)
+        else:
+            links = list(dict.fromkeys([match['url'], *match.get('alternate_urls', []), e['url']]))
+            links.sort(key=is_pdf)
+            match['url'] = links[0]
+            match['alternate_urls'] = links[1:]
+        for key in keys:
+            index.setdefault(key, match)
+    return visible
+
+
+def review_html(status):
+    parts = []
+    for kind, title in [('verified', '過去の取得漏れ (確認済み・新着対象外)'),
+                        ('review', '直近14日間の未登録候補 (要確認・新着対象外)')]:
+        rows = [f"<li>{html.escape(x['published_date'])} {html.escape(name)} "
+                f"<a href='{html.escape(x['url'])}'>{html.escape(x['title'])}</a></li>"
+                for name, record in status.items() for x in record.get('reconciliation', [])
+                if x['kind'] == kind]
+        if rows:
+            parts.append(f'<h2>{title} {len(rows)}件</h2><ul>{"".join(rows)}</ul>')
+    return ''.join(parts)
+
+
+def alternate_html(event):
+    return ''.join(f" · <a href='{html.escape(u)}'>{'PDF' if is_pdf(u) else '別掲載'}</a>"
+                   for u in event.get('alternate_urls', []))
 
 
 def make_feeds(events,companies):
@@ -675,11 +823,12 @@ def make_feeds(events,companies):
     def build(path,title,evs):
         fg=FeedGenerator(); fg.id(base or 'urn:pharma-press-monitor'); fg.title(title); fg.description('New releases detected directly from official company newsroom/press-release pages.'); fg.link(href=(base+'/' if base else 'https://github.com/'),rel='alternate'); fg.language('en')
         for e in reversed(evs[-300:]):
-            fe=fg.add_entry(order='append'); fe.id(e['id']); fe.title(f"{e['company']}: {e['title']}"); fe.link(href=e['url']); fe.description(f"Official company source. Detected {e['detected_at']}")
+            fe=fg.add_entry(order='append'); fe.id(e['id']); fe.title(f"{e['company']}: {e['title']}"); fe.link(href=e['url']); fe.description("Official company source.")
+            extra = ''.join(' | Alternate: ' + u for u in e.get('alternate_urls', []))
             if e.get('published_date'):
-                fe.description(f"Published {e['published_date']}. Detected {e['detected_at']}")
+                fe.description(f"Published {e['published_date']}. Detected {e['detected_at']}{extra}")
             else:
-                fe.description(f"Publication date unverified. Detected {e['detected_at']}")
+                fe.description(f"Publication date unverified. Detected {e['detected_at']}{extra}")
             # The detection clock is not the publication time.
             if e.get('published_at'):
                 fe.pubDate(datetime.fromisoformat(e['published_at']))
@@ -710,7 +859,7 @@ def audit_pointer(status):
 
 def make_site(events,status,companies):
     failures=[s for s in status.values() if s.get('status')!='OK']
-    rows=''.join(f"<tr><td>{html.escape(e['detected_at'][:16].replace('T',' '))} UTC</td><td>{html.escape(e['company'])}</td><td><a target='_blank' href='{html.escape(e['url'])}'>{html.escape(e['title'])}</a></td></tr>" for e in reversed(events[-500:])) or '<tr><td colspan=3>基準値の保存後、新着記事はまだ検出されていません。</td></tr>'
+    rows=''.join(f"<tr><td>{html.escape(e['detected_at'][:16].replace('T',' '))} UTC</td><td>{html.escape(e['company'])}</td><td><a target='_blank' href='{html.escape(e['url'])}'>{html.escape(e['title'])}</a>{alternate_html(e)}</td></tr>" for e in reversed(events[-500:])) or '<tr><td colspan=3>基準値の保存後、新着記事はまだ検出されていません。</td></tr>'
     cards=''
     for c in companies:
         record=status.get(c['Company'],{})
@@ -730,7 +879,7 @@ def make_site(events,status,companies):
                 for item in record['publisher_preview'])
         slug=re.sub(r'[^a-z0-9]+','-',c['Company'].lower()).strip('-')
         cards+=f"<div class='card {'bad' if record.get('status')!='OK' else ''}'><b>{html.escape(c['Company'])}</b><br><span>{label}</span><br><small>{html.escape(record.get('checked_at',''))}</small><p><a href='{source}' target='_blank' rel='noopener'>公式の取得先</a> · <a href='feeds/{slug}.xml'>この会社のRSS</a></p><details><summary>取得した記事と確認情報</summary><ul>{samples}</ul><small>{html.escape(record.get('detail',''))}</small></details></div>"
-    page=f'''<!doctype html><html><head><meta charset="utf-8">{audit_pointer(status)}<meta name="viewport" content="width=device-width"><title>製薬会社 公式ニュース監視</title><style>body{{font:14px system-ui;margin:24px;max-width:1400px}}h1{{margin-bottom:4px}}.summary{{padding:12px;background:#f3f3f3;border-radius:8px}}.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin:16px 0}}.card{{border:1px solid #ddd;padding:9px;border-radius:7px}}.bad{{border:2px solid #b00020;background:#fff1f2}}table{{border-collapse:collapse;width:100%}}td,th{{padding:8px;border-bottom:1px solid #ddd;text-align:left}}a{{color:inherit}}</style></head><body><h1>製薬会社 公式ニュース監視</h1><div class="summary"><b>登録:</b> {len(companies)}社 &nbsp; <b>公式ページ取得:</b> {sum(v.get("status")=="OK" for v in status.values())}社 &nbsp; <b>公式RSSのみ:</b> {sum(v.get("status")=="RSS_ONLY" for v in status.values())}社 &nbsp; <b>取得失敗:</b> {sum(v.get("status")=="FAIL" for v in status.values())}社 &nbsp; <a href="feed.xml">全社統合RSS</a></div><p>20分ごとの起動を設定していますが、GitHub側の混雑等で実行が遅れることがあります。実際の最終確認時刻を確認してください。初回は直近24時間の発表を日付の精度に応じて確認し、日付不明の既存記事は基準値として保存します。「取得できています」は公式サイトの記事候補を取得できた状態です。全記事の網羅は未検証です。公式RSSによる補完と取得失敗は区別して表示します。Kelunは記事の固定URLがないため、見出しと日付で新着を判定し、ニュース一覧にリンクします。</p><p id="freshness" data-checked="{html.escape(max((v.get('checked_at','') for v in status.values()),default=''))}">最終確認: {html.escape(max((v.get('checked_at','') for v in status.values()),default='未実行'))}（UTC）</p><script>const el=document.getElementById('freshness');const stamp=new Date(el.dataset.checked);function showAge(){{const age=Math.floor((Date.now()-stamp.getTime())/60000);if(!Number.isFinite(age))return;el.textContent='最終確認: '+stamp.toLocaleString('ja-JP',{{timeZone:'Asia/Tokyo'}})+'（日本時間） / '+Math.max(0,age)+'分前';if(age>90){{el.textContent+=' — 更新が遅れています。新着なしを意味しません。';el.style.color='#b00020';el.style.fontWeight='bold';}}}}showAge();setInterval(showAge,60000);</script><h2>会社別の取得状況</h2><div class="grid">{cards}</div><h2>検出記事 (検出時刻は発表時刻とは異なります)</h2><table><tr><th>Detected</th><th>Company</th><th>Official release</th></tr>{rows}</table></body></html>'''
+    page=f'''<!doctype html><html><head><meta charset="utf-8">{audit_pointer(status)}<meta name="viewport" content="width=device-width"><title>製薬会社 公式ニュース監視</title><style>body{{font:14px system-ui;margin:24px;max-width:1400px}}h1{{margin-bottom:4px}}.summary{{padding:12px;background:#f3f3f3;border-radius:8px}}.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin:16px 0}}.card{{border:1px solid #ddd;padding:9px;border-radius:7px}}.bad{{border:2px solid #b00020;background:#fff1f2}}table{{border-collapse:collapse;width:100%}}td,th{{padding:8px;border-bottom:1px solid #ddd;text-align:left}}a{{color:inherit}}</style></head><body><h1>製薬会社 公式ニュース監視</h1><div class="summary"><b>登録:</b> {len(companies)}社 &nbsp; <b>公式ページ取得:</b> {sum(v.get("status")=="OK" for v in status.values())}社 &nbsp; <b>公式RSSのみ:</b> {sum(v.get("status")=="RSS_ONLY" for v in status.values())}社 &nbsp; <b>取得失敗:</b> {sum(v.get("status")=="FAIL" for v in status.values())}社 &nbsp; <a href="feed.xml">全社統合RSS</a></div><p>20分ごとの起動を設定していますが、GitHub側の混雑等で実行が遅れることがあります。実際の最終確認時刻を確認してください。初回は直近24時間の発表を日付の精度に応じて確認し、日付不明の既存記事は基準値として保存します。「取得できています」は公式サイトの記事候補を取得できた状態です。全記事の網羅は未検証です。公式RSSによる補完と取得失敗は区別して表示します。Kelunは記事の固定URLがないため、見出しと日付で新着を判定し、ニュース一覧にリンクします。</p><p id="freshness" data-checked="{html.escape(max((v.get('checked_at','') for v in status.values()),default=''))}">最終確認: {html.escape(max((v.get('checked_at','') for v in status.values()),default='未実行'))}（UTC）</p><script>const el=document.getElementById('freshness');const stamp=new Date(el.dataset.checked);function showAge(){{const age=Math.floor((Date.now()-stamp.getTime())/60000);if(!Number.isFinite(age))return;el.textContent='最終確認: '+stamp.toLocaleString('ja-JP',{{timeZone:'Asia/Tokyo'}})+'（日本時間） / '+Math.max(0,age)+'分前';if(age>90){{el.textContent+=' — 更新が遅れています。新着なしを意味しません。';el.style.color='#b00020';el.style.fontWeight='bold';}}}}showAge();setInterval(showAge,60000);</script>{review_html(status)}<h2>会社別の取得状況</h2><div class="grid">{cards}</div><h2>検出記事 (検出時刻は発表時刻とは異なります)</h2><table><tr><th>Detected</th><th>Company</th><th>Official release</th></tr>{rows}</table></body></html>'''
     (DOCS/'index.html').write_text(page,encoding='utf-8')
 
 
@@ -965,6 +1114,10 @@ def issuer_cards(name, final, raw):
         if name == 'Bayer' and not bayer_release(link, title):
             continue
         found[link] = {'url': link, 'title': title[:500], 'score': 5}
+        if name == 'Lonza':
+            found[link]['published_date'] = datetime.strptime(link.rsplit('/',1)[1], '%Y-%m-%d-%H-%M').date().isoformat()
+        if name == 'Zealand Pharma':
+            found[link]['published_date'] = datetime.strptime(link.split('/news-release/')[1][:10], '%Y/%m/%d').date().isoformat()
     if excluded and found:
         raise ValueError(f'partial Zealand index: {excluded} unverified wire links')
     return list(found.values())
@@ -998,12 +1151,22 @@ BAYER_FEED = 'https://www.bayer.com/node/2126'
 
 def collect(company):
     url=company['Official/Source page'].strip()
+    index_result = None
     try:
         name = company['Company']
         if name in PRIMARY_RELEASE_INDEXES:
             result = collect_primary_release_index(name, url)
         else:
             result=collect_official_data(company) or collect_page(url)
+            if name == 'Lonza':
+                final, method, items = result
+                if norm(final) != norm(url) or not items:
+                    raise ValueError('unexpected Lonza archive')
+                for item in items:
+                    if not re.fullmatch(ISSUER_INDEXES[name][1], norm(item['url'])):
+                        raise ValueError('non-article on Lonza archive')
+                    item['published_date'] = datetime.strptime(
+                        norm(item['url']).rsplit('/',1)[1], '%Y-%m-%d-%H-%M').date().isoformat()
         if company['Company'] == BMS:
             final, method, items = result
             items = [item for item in items if bms_release(item['url'])]
@@ -1016,6 +1179,10 @@ def collect(company):
         if issuer in ISSUER_INDEXES:
             try:
                 result = issuer_fallback(issuer)
+                if issuer == 'Bayer':
+                    # Supplement the short secondary index with the strict feed.
+                    index_result = result
+                    result = None
             except Exception as secondary:
                 source_error = RuntimeError(f'{source_error}; official index: {secondary}')
         alternate=ALTERNATE_OFFICIAL_PAGES.get(company['Company'])
@@ -1056,8 +1223,16 @@ def collect(company):
                             entry['published_date'] = item.findtext('pubDate').strip()
                         items.append(entry)
                 if not items: raise RuntimeError('Official RSS contains no items')
-                result=final,'official-rss-fallback (newsroom unavailable)',items
+                if index_result:
+                    listing, method, cards = index_result
+                    merged = {identity(x['url']): x for x in cards + items}
+                    result = listing, method + ' + official RSS', list(merged.values())
+                else:
+                    result=final,'official-rss-fallback (newsroom unavailable)',items
             except Exception as feed_error:
+                if index_result:
+                    listing, method, cards = index_result
+                    return listing, method + ' (supplemental RSS unavailable)', cards
                 if issuer != 'Novartis':
                     raise RuntimeError(str(source_error)+'; official RSS also unavailable: '+str(feed_error)[:100])
                 try:
@@ -1100,6 +1275,9 @@ def main():
     state, events = read_history()
     before = [pair_digest(state) if STATE.exists() else None,
               pair_digest(events) if EVENTS.exists() else None]
+    observations = {n: list(rec.get('samples', [])) for n, rec in state.items()}
+    for n, rec in state.items():
+        observations[n].extend(rec.get('review_window', []))
     status = {}
     pool=ThreadPoolExecutor(max_workers=6)
     futures={c['Company']:pool.submit(observed_collection,c) for c in companies}
@@ -1117,6 +1295,7 @@ def main():
             if not cand and name not in SUCCESSORS:
                 raise ValueError('no release candidates')
             current={identity(x.get('key',x['url'])):x for x in cand}
+            observations.setdefault(name, []).extend(cand)
             routes = route_history(state.get(name, {}))
             if name == BMS:
                 # A subscription-only snapshot is not a valid comparison set.
@@ -1125,12 +1304,24 @@ def main():
             record = state.get(name, {})
             known, new, pending = classify(name, record, routes, final, current, events, t)
             additions = []
+            alternate = dict(record.get('alternate_links', {}))
+            for key, candidate in current.items():
+                if candidate.get('alternate_urls'):
+                    article_id = hashlib.sha256((name+'|'+key).encode()).hexdigest()
+                    if key in new or any(e['id'] == article_id for e in events):
+                        alternate[article_id] = sorted(set(alternate.get(article_id, [])) | set(candidate['alternate_urls']))
             repeats = 0
             for u, item in sorted(new.items()):
                 eid = hashlib.sha256((name+'|'+u).encode()).hexdigest()
                 if any(e['id'] == eid for e in events):
                     continue
-                if cross_host_repeat(name, item, events + additions, t):
+                original = cross_host_repeat(name, item, events + additions, t)
+                if original:
+                    links = alternate.setdefault(original['id'], [])
+                    for link in [item['url'], *item.get('alternate_urls', [])]:
+                        if link not in links:
+                            links.append(link)
+                    alternate.pop(eid, None)
                     repeats += 1
                     continue
                 event = {'id':eid,'company':name,'ticker':c['Ticker'],'title':item['title'],
@@ -1151,9 +1342,15 @@ def main():
             state[name] = {'parser_version':3, 'routes':routes, 'urls':sorted(current),
                            'checked_at':t, 'final_url':final, 'method':method, 'count':len(current),
                            'samples':list(current.values())[:5], 'retired':retired, 'pending':pending}
+            if alternate:
+                state[name]['alternate_links'] = alternate
             events.extend(additions)
             label = 'RSS_ONLY' if method.startswith('official-rss') else 'OK'
-            detail = f'{method}; {len(current)} release/article links; {len(additions)} new'
+            new_count = 0
+            if additions:
+                own = [e for e in events if e['company'] == name]
+                new_count = len(public_events(own)) - len(public_events(own[:-len(additions)]))
+            detail = f'{method}; {len(current)} release/article links; {new_count} new'
             if repeats:
                 detail += f'; {repeats} already reported under another official URL'
             if not record:
@@ -1176,9 +1373,22 @@ def main():
             status[name]={'transport':transport,'status':'FAIL','checked_at':t,'detail':str(e)[:300],'source_url':url}
         print(f'{i+1}/71 {name}: {status[name]}', flush=True)
     pool.shutdown()
+    for name, rec in status.items():
+        items = observations.get(name, []) + rec.get('ir_preview', []) + rec.get('publisher_preview', [])
+        linked = state.get(name, {}).get('alternate_links', {})
+        items = [x for x in items if x['url'] not in {u for urls in linked.values() for u in urls}]
+        rec['reconciliation'] = reconcile(name, items, events, rec['checked_at'])
+        if name in state and rec['status'] != 'FAIL':
+            state[name]['review_window'] = [x for x in rec['reconciliation'] if x['kind'] == 'review']
     save_history(state, events, before)
     save(STATUS, status)
     visible = public_events(events)
+    for event in visible:
+        links = state[event['company']].get('alternate_links', {}).get(event['id'], [])
+        if links:
+            ordered = list(dict.fromkeys([event['url'], *event.get('alternate_urls', []), *links]))
+            ordered.sort(key=is_pdf)
+            event['url'], event['alternate_urls'] = ordered[0], ordered[1:]
     make_feeds(visible, companies)
     save(DOCS/'status.json', status)
     make_site(visible, status, companies)
