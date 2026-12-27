@@ -550,3 +550,17 @@ undated43[1]['detected_at'] = '2026-12-27T04:30:00+00:00'
 assert len(monitor.public_events(undated43)) == 2
 
 assert monitor.candidates(vrtx, page + pdf)[0]['alternate_urls'] == ['https://investors.vrtx.com/node/35281/pdf']
+
+other43 = dict(html43, id='c', url='https://example.org/second')
+assert len(monitor.public_events([html43, other43])) == 2
+assert len(monitor.reconcile('Example',[html43, other43],[],clock43)) == 2
+for day44, expected in [('2026-12-12',0), ('2026-12-13',0), ('2026-12-14',1),
+                        ('2026-12-13T14:59:59Z',0), ('2026-12-13T15:00:00Z',1),
+                        ('2026-12-27T04:01:00Z',0), (None,0)]:
+    assert len(monitor.reconcile('Example',[dict(html43,published_date=day44)],[],clock43)) == expected
+wire44 = dict(url=monitor.CORRECTIONS['Zealand Pharma'][2].replace('/0/en/', '/1/en/'),
+              title='Another syndicated URL',published_date='2026-12-21')
+assert monitor.corrected('Zealand Pharma',wire44)
+assert len(monitor.reconcile('Zealand Pharma',[wire44],[],'2027-02-10T04:00:00Z')) == 1
+assert monitor.public_events([pdf43,html43])[0]['merge_reason']=='format'
+print('PASS: distinct article IDs, alternate wire, long outage, JST rolling boundaries')
