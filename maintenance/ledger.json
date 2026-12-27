@@ -4516,14 +4516,15 @@
         "https://github.com/seijiwa/pharma-press-monitor/blob/c55589a0b0c45b8ccfbebcf7d9cdd0c440a219f1/.github/workflows/monitor.yml"
       ],
       "prior_failure": "The native schedule can miss the pre-market window. M010 targets a separate collector.",
-      "new_mechanism": "Opt-in external macOS agent with JST guard, atomic daily reservation, active/recent run checks and run-ID readback.",
+      "new_mechanism": "Opt-in external macOS agent with JST guard, atomic daily reservation, active/recent run checks and run-ID readback. Recheck persisted morning output inside the existing workflow concurrency group for racing schedules.",
       "target": "External 04:45 JST legacy71 wake-up",
       "acceptance": "Targeted regression fixtures and replay of 71 issuers against 52/4/15. No new source failures; do not infer live recovery.",
       "cost": "No paid services. Offline tests only. External wake-up remains disabled until approval.",
       "files": [
         "maintenance/legacy71_wakeup.py",
         "maintenance/test_legacy71_wakeup.py",
-        "maintenance/legacy71_wakeup.md"
+        "maintenance/legacy71_wakeup.md",
+        ".github/workflows/monitor.yml"
       ]
     }
   ]
