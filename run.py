@@ -4,6 +4,7 @@ from pathlib import Path
 from urllib.parse import urljoin, urlparse
 from concurrent.futures import ThreadPoolExecutor
 import tempfile
+import threading
 from email.utils import parsedate_to_datetime
 from urllib.parse import unquote_plus, urlsplit, urlunsplit
 import requests
@@ -22,8 +23,67 @@ def norm(u):
     u=u.split('#')[0]
     return u[:-1] if u.endswith('/') else u
 
+# Each pool worker collects one issuer at a time. Never publish headers,
+# query strings, bodies, exception messages or runner identities in the trace.
+_observation = threading.local()
+
+
+def observe(url, method, outcome):
+    trace = getattr(_observation, 'trace', None)
+    if trace is not None:
+        trace.append({'host': urlparse(url).hostname, 'method': method, 'outcome': outcome})
+
+
+def observed_request(request, url, **kwargs):
+    try:
+        response = request(url, **kwargs)
+    except Exception as exc:
+        observe(url, 'requests', type(exc).__name__)
+        raise
+    observe(url, 'requests', response.status_code)
+    return response
+
+
+def observed_get(url, **kwargs):
+    return observed_request(requests.get, url, **kwargs)
+
+
+def observed_post(url, **kwargs):
+    return observed_request(requests.post, url, **kwargs)
+
+
+def observed_collection(company):
+    _observation.trace = []
+    try:
+        result, failure = collect_with_preview(company)
+        return result, failure, _observation.trace
+    finally:
+        del _observation.trace
+
+
+GRIFOLS = 'https://www.grifols.com/en/newsroom'
+
+
+def navigate(page, url):
+    grifols = norm(url) == GRIFOLS
+    try:
+        response = page.goto(url, wait_until='commit' if grifols else 'domcontentloaded',
+                             timeout=45000)
+    except Exception as exc:
+        observe(url, 'playwright', type(exc).__name__)
+        raise
+    observe(url, 'playwright', response.status if response else 'no-response')
+    if not response or response.status >= 400:
+        raise RuntimeError(f'Official page HTTP {response.status if response else "unknown"}')
+    if grifols:
+        if norm(page.url) != GRIFOLS:
+            raise ValueError('unexpected Grifols newsroom redirect')
+        page.locator('a[href*="/en/view-news/-/news/"]').first.wait_for(
+            state='attached', timeout=15000)
+
+
 def fetch_requests(url):
-    r=requests.get(url,headers={'User-Agent':UA},timeout=35,allow_redirects=True)
+    r=observed_get(url,headers={'User-Agent':UA},timeout=35,allow_redirects=True)
     r.raise_for_status()
     if 'charset=' not in r.headers.get('content-type','').lower(): r.encoding='utf-8'
     return r.text, r.url, 'requests'
@@ -33,9 +93,7 @@ def fetch_browser(url):
     with sync_playwright() as p:
         b=p.chromium.launch(headless=True)
         page=b.new_page(viewport={'width':1440,'height':1200})
-        response=page.goto(url,wait_until='domcontentloaded',timeout=45000)
-        if response and response.status >= 400:
-            b.close(); raise RuntimeError(f'Official page HTTP {response.status}')
+        navigate(page, url)
         try: page.wait_for_load_state('networkidle',timeout=15000)
         except Exception: pass
         page.evaluate('window.scrollTo(0, document.body.scrollHeight)'); page.wait_for_timeout(1200)
@@ -82,7 +140,7 @@ IR_HOSTS = {
 
 def ir_preview(name):
     origin = 'https://' + IR_HOSTS[name]
-    response = requests.get(origin + '/', headers={'User-Agent': UA},
+    response = observed_get(origin + '/', headers={'User-Agent': UA},
                             timeout=8, allow_redirects=False)
     if response.status_code != 200:
         raise ValueError(f'IR HTTP {response.status_code}')
@@ -118,11 +176,43 @@ def collect_with_preview(company):
         return None, record
 
 
+BUTTON = re.compile(r'(?:read more(?: about)? )?this press release|\(PDF,\s*[0-9.,]+\s*[km]b\)', re.I)
+
+
+def local_headline(anchor, page_url, target):
+    # Stop at the first card with a heading. Do not borrow a neighbouring title.
+    for parent in list(anchor.parents)[:5]:
+        if parent.name in ('body', 'html', 'main', '[document]'):
+            break
+        headings = parent.select('h2,h3,h4,h5,h6')
+        if not headings:
+            continue
+        targets = {norm(urljoin(page_url, a['href'])) for a in parent.select('a[href]')
+                   if not a['href'].startswith('#')}
+        if len(headings) == 1 and target.endswith('.pdf') and len(targets) == 2:
+            primary = headings[0].select_one('a[href]')
+            if primary:
+                node = norm(urljoin(page_url, primary['href']))
+                if re.fullmatch(r'https://www\.fresenius\.com/node/\d+', node) and targets == {node, target}:
+                    return node
+        if len(headings) != 1 or targets != {target}:
+            return ''
+        title = headings[0].get_text(' ', strip=True)
+        if len(title) >= 12 and not BUTTON.fullmatch(title) and title.lower() not in (
+                'press releases', 'news releases', 'latest news', 'featured news'):
+            return title
+        break
+    return ''
+
+
 def candidates(page_url, raw):
     if urlparse(page_url).hostname == 'investors.immunome.com' and '/.well-known/sgcaptcha' in page_url:
         raise RuntimeError('Immunome returned a verification challenge, not an archive')
     soup=BeautifulSoup(raw,'html.parser')
     host=urlparse(page_url).netloc.lower().removeprefix('www.')
+    if host == 'grifols.com' and norm(page_url) != GRIFOLS:
+        raise ValueError('unexpected Grifols listing')
+    unresolved = set()
     items={}
     # Kelun displays article cards in dialogs and supplies no permanent article URL.
     # The date/title key detects changes; RSS opens the official listing.
@@ -146,6 +236,10 @@ def candidates(page_url, raw):
         if re.search(r'/(privacy|cookie|terms|contact|careers?|jobs?|search|subscribe|governance|sustainability|capabilities|production-systems)(/|$)',path): continue
         # Match article routes, never the mere presence of "news" in a host/menu.
         article=bool(re.search(r'/20[0-9]{2}[-/]\d{2}[-/]\d{2}|news-release-details/|press-release-detail/|news-details/|press-releases/detail/|pressreleasedetail\?|newsdetail|newsdetails|/node/\d+|/media/releases/med-|/news_releases/\d{4}/|/news/\d{4}/|/release/\d+',n,re.I))
+        if host == 'grifols.com':
+            if not re.fullmatch(r'https://www\.grifols\.com/en/view-news/-/news/[a-z0-9-]+', n):
+                continue
+            article = True
         if host == 'news.bms.com':
             if not bms_release(n):
                 continue
@@ -165,6 +259,14 @@ def candidates(page_url, raw):
         if heading: texts.insert(0,heading.get_text(' ',strip=True))
         txt=' '.join((heading.get_text(' ',strip=True) if heading else max(texts,key=len)).split())
         txt=re.sub(r'^Read more(?: about|:| -)?\s*', '', txt, flags=re.I)
+        if host in ('fresenius.com', 'scholarrock.com', 'investors.scholarrock.com') and BUTTON.fullmatch(txt):
+            txt = local_headline(a, page_url, n)
+            if txt.startswith('https://www.fresenius.com/node/'):
+                unresolved.add(txt)
+                continue
+            if not txt:
+                unresolved.add(n)
+                continue
         if host == 'alkermes.com':
             if '/news-releases/news-release-details/' not in path: continue
             card=a.parent.parent
@@ -199,6 +301,8 @@ def candidates(page_url, raw):
         if re.fullmatch(r'(Read (the )?(Press Release|Release|Media Update|more)|Discover More|More|Download PDF)',txt,re.I): continue
         if n not in items or len(txt)>len(items[n]['title']):
             items[n]={'url':n,'title':txt[:500],'score':3}
+    if unresolved - items.keys():
+        raise ValueError('unresolved release button without unique headline')
     return list(items.values())
 
 def read_history():
@@ -450,7 +554,10 @@ def collect_primary_release_index(name, url):
 
 
 def collect_page(url):
-    raw,final,method=fetch(url); cand=candidates(final,raw)
+    raw,final,method=fetch(url)
+    if norm(url) == GRIFOLS and norm(final) != GRIFOLS:
+        raise ValueError('unexpected Grifols listing redirect')
+    cand=candidates(final,raw)
     if not cand and method != 'playwright':
         raw,final,method=fetch_browser(url); cand=candidates(final,raw)
     if not cand: raise RuntimeError('No release links found; source/parser needs review')
@@ -464,7 +571,7 @@ def collect_official_data(company):
         origin={'Hims & Hers Health':'https://investors.hims.com',
                 'Summit Therapeutics':'https://smmttx.com',
                 'Teva':'https://ir.tevapharm.com'}[name]
-        response=requests.get(origin+'/feed/PressRelease.svc/GetPressReleaseList',params={
+        response=observed_get(origin+'/feed/PressRelease.svc/GetPressReleaseList',params={
             'LanguageId':1,'bodyType':0,'pressReleaseDateFilter':3,'categoryId':'',
             'pageSize':50,'pageNumber':0,'tagList':'','includeTags':'true','year':-1
         },headers={'User-Agent':UA},timeout=40)
@@ -485,7 +592,7 @@ def collect_official_data(company):
         raw,_,_=fetch_requests(page)
         node=BeautifulSoup(raw,'html.parser').select_one('#rootId')
         if not node: raise RuntimeError('Amgen official news configuration missing')
-        response=requests.get('https://www.amgen.com/MyApi/Custom/NewsListing/GetRecentNewsReleasesV2',
+        response=observed_get('https://www.amgen.com/MyApi/Custom/NewsListing/GetRecentNewsReleasesV2',
             params={'count':30,'isNasdaq':'false','rootId':node['value']},headers={'User-Agent':UA},timeout=40)
         response.raise_for_status()
         items=[{'url':urljoin(page,x['Url']),'title':x['Title'],'score':5}
@@ -494,7 +601,7 @@ def collect_official_data(company):
         if len(items) < 8:
             raise RuntimeError('Amgen newsroom returned a short preview')
     elif name == 'BioMarin':
-        response=requests.post('https://www.biomarin.com/wp-admin/admin-ajax.php',
+        response=observed_post('https://www.biomarin.com/wp-admin/admin-ajax.php',
             data={'press-release-year':'','search':'','paged':1,'action':'filter_press_releases'},
             headers={'User-Agent':UA},timeout=40)
         response.raise_for_status(); response.encoding='utf-8'; items=candidates(page,response.text)
@@ -504,7 +611,7 @@ def collect_official_data(company):
             if x.get('type')=='news' and x.get('url','').startswith('https://neurocrine.gcs-web.com/news-releases/')]
     elif name == 'Novo Nordisk':
         today=datetime.now(timezone.utc).date()
-        response=requests.get('https://www.novonordisk.com/bin/nncorp/news-search',params={
+        response=observed_get('https://www.novonordisk.com/bin/nncorp/news-search',params={
             'searchtext':'null','start':str(today-timedelta(days=366)),'end':str(today),
             'newspath':'/content/dam/nncorp/global/en/investors/content-fragments/ir-materials',
             'limit':50,'currentresults':0,'function':'search','language':'all','type':'all','disablesearchfromdb':'false'
@@ -519,7 +626,7 @@ def collect_official_data(company):
             else: link=x.get('newsArticleLink') or x.get('pdfLink')
             if link and link.startswith('https://'): items.append({'url':link,'title':x['title'],'score':5})
     elif name == 'Samsung Biologics':
-        response=requests.post('https://samsungbiologics.com/front/en/mediaCenter/listDataAjax.do',data={
+        response=observed_post('https://samsungbiologics.com/front/en/mediaCenter/listDataAjax.do',data={
             'boardTyp':'PRESS','ccdGrp':'BOARD_CTGRY_CCD_PRESS','lang':'en','schBoardCtgryCcd':'1',
             'schBoardYear':'','schString':'','maxnum':30,'page':1,'pagination':'pagination'
         },headers={'User-Agent':UA},timeout=40)
@@ -624,6 +731,10 @@ def route_history(record):
     return routes
 
 
+# Corporate News link published on https://www.bayer.com/en/rss.
+BAYER_FEED = 'https://www.bayer.com/node/2126'
+
+
 def collect(company):
     url=company['Official/Source page'].strip()
     try:
@@ -651,18 +762,28 @@ def collect(company):
             try:
                 final,method,items=collect_page(alternate)
                 result=final,method+' (official corporate latest-news index)',items
-            except Exception: pass
+            except Exception as extra:
+                source_error = RuntimeError(f'{source_error}; alternate: {extra}')
         if result is None:
             feed=company.get('Feed URL','').strip()
+            if name == 'Bayer':
+                feed = BAYER_FEED
             if not feed: raise source_error
             try:
                 import xml.etree.ElementTree as ET
                 raw,final,_=fetch_requests(feed)
+                if name == 'Bayer' and norm(final) != BAYER_FEED:
+                    raise ValueError('unexpected Bayer feed redirect')
                 root=ET.fromstring(raw)
                 items=[]
                 for item in root.findall('.//item'):
                     title=(item.findtext('title') or '').strip()
                     link=(item.findtext('link') or '').strip()
+                    if name == 'Bayer':
+                        if (len(title) < 16 or not re.fullmatch(ISSUER_INDEXES[name][1], norm(link))
+                                or not bayer_release(link, title)
+                                or not release_day({'url':link, 'published_date':item.findtext('pubDate')})):
+                            raise ValueError('unverified Bayer feed item')
                     if company['Company'] == BMS and not bms_release(link):
                         continue
                     if title and link.startswith('https://'):
@@ -687,12 +808,14 @@ def main():
     state, events = read_history()
     status = {}
     pool=ThreadPoolExecutor(max_workers=6)
-    futures={c['Company']:pool.submit(collect_with_preview,c) for c in companies}
+    futures={c['Company']:pool.submit(observed_collection,c) for c in companies}
     for i,c in enumerate(companies):
         name=c['Company']; url=c['Official/Source page'].strip(); t=now()
+        transport = []
         try:
-            result, failure = futures[name].result()
+            result, failure, transport = futures[name].result()
             if failure is not None:
+                failure["transport"] = transport
                 status[name] = failure
                 print(f'{i+1}/71 {name}: {failure}', flush=True)
                 continue
@@ -738,12 +861,12 @@ def main():
             if pending:
                 label = 'FAIL'
                 detail += f'; {len(pending)} pending publication checks'
-            status[name] = {'status':label,'checked_at':now(),'detail':detail,'source_url':final,
+            status[name] = {'transport':transport, 'status':label,'checked_at':now(),'detail':detail,'source_url':final,
                             'samples':list(current.values())[:3]}
             if pending:
                 status[name]['pending_samples'] = list(pending.values())[:3]
         except Exception as e:
-            status[name]={'status':'FAIL','checked_at':t,'detail':str(e)[:300],'source_url':url}
+            status[name]={'transport':transport,'status':'FAIL','checked_at':t,'detail':str(e)[:300],'source_url':url}
         print(f'{i+1}/71 {name}: {status[name]}', flush=True)
     pool.shutdown()
     save(STATE, state)

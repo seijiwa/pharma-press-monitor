@@ -299,3 +299,60 @@ with tempfile.TemporaryDirectory() as directory, contextlib.ExitStack() as stack
             path.write_bytes(original)
         untouched.assert_not_called()
 print('PASS: multi-company history, 20/5/20, stale and pending dates, RSS, corrupt files, mixed wire and main guard')
+
+# M040: mock transports, never make a real network call from validation.
+def button_card(url, label):
+    return f'<article><h3>Issuer announces new results</h3><a href="{url}">{label}</a></article>'
+
+
+scholar = 'https://scholarrock.com/investors-media/press-releases/'
+scholar_link = 'https://investors.scholarrock.com/news-releases/news-release-details/results'
+fre = 'https://www.fresenius.com/news'
+pdf = '/sites/default/files/2026-12/20261208_fse_pressrelease_sbi_0.pdf'
+for listing, href, label in [(scholar, scholar_link, 'this Press Release'), (fre, pdf, '(PDF, 115kB)')]:
+    raw = button_card(href, label)
+    assert monitor.candidates(listing, raw)[0]['title'] == 'Issuer announces new results'
+    with check.assertRaisesRegex(ValueError, 'unresolved'):
+        monitor.candidates(listing, raw.replace('<h3>', '<h3>Neighbouring release</h3><h3>'))
+paired = button_card(pdf, '(PDF, 163kB)').replace('<h3>', '<h3><a href="/node/7472">').replace('</h3>', '</a></h3>')
+assert [a['url'] for a in monitor.candidates(fre, paired)] == ['https://www.fresenius.com/node/7472']
+
+page = Mock(url=monitor.GRIFOLS)
+page.goto.return_value.status = 200
+monitor.navigate(page, monitor.GRIFOLS)
+assert page.goto.call_args.kwargs['wait_until'] == 'commit'
+page.locator.return_value.first.wait_for.assert_called_once()
+page.goto.return_value.status = 403
+with check.assertRaisesRegex(RuntimeError, '403'):
+    monitor.navigate(page, monitor.GRIFOLS)
+page.locator.return_value.first.wait_for.assert_called_once()
+with patch.object(monitor, 'fetch', return_value=('html', 'https://example.org/news', 'requests')):
+    with check.assertRaisesRegex(ValueError, 'Grifols listing redirect'):
+        monitor.collect_page(monitor.GRIFOLS)
+news = '/en/view-news/-/news/grifols-official-release'
+assert len(monitor.candidates(monitor.GRIFOLS, button_card(news,'Grifols official release') +
+                              button_card('/news/unrelated-content-with-long-slug', 'Unrelated story'))) == 1
+
+denied = Mock(status_code=403)
+denied.raise_for_status.side_effect = monitor.requests.HTTPError('403')
+with patch.object(monitor.requests, 'get', return_value=denied),      patch.object(monitor, 'fetch_browser', side_effect=lambda url: monitor.navigate(page, url)):
+    result, failure, trace = monitor.observed_collection({'Company':'Test', 'Official/Source page':'https://example.org/news?private=1'})
+    assert result is None and failure['status'] == 'FAIL'
+    assert [t['outcome'] for t in trace] == [403,403] and 'private' not in str(trace)
+    assert not hasattr(monitor._observation, 'trace')
+
+bay = next(c for c in r if c['Company'] == 'Bayer')
+bay_xml = ('<rss><channel><item><title>Bayer announces research results</title>'
+           '<link>https://www.bayer.com/media/en-us/bayer-announces-research-results/</link>'
+           '<pubDate>Sun, 27 Dec 2026 08:00:00 GMT</pubDate></item></channel></rss>')
+with patch.object(monitor, 'collect_page', side_effect=RuntimeError('403')),      patch.object(monitor, 'issuer_fallback', side_effect=RuntimeError('403')),      patch.object(monitor, 'fetch_requests') as read_feed:
+    read_feed.return_value = bay_xml, monitor.BAYER_FEED, 'requests'
+    assert monitor.collect(bay)[1].startswith('official-rss')
+    read_feed.assert_called_once_with(monitor.BAYER_FEED)
+    for xml, final in [(bay_xml, 'https://example.org/feed'),
+                       (bay_xml.replace('www.bayer.com','example.org'), monitor.BAYER_FEED),
+                       (bay_xml.replace('pubDate','unknown'), monitor.BAYER_FEED)]:
+        read_feed.return_value = xml, final, 'requests'
+        with check.assertRaisesRegex(RuntimeError, 'RSS also unavailable'):
+            monitor.collect(bay)
+print('PASS: issuer title isolation, Grifols navigation, HTTP trace and Bayer RSS controls')
