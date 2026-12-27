@@ -4383,6 +4383,25 @@
         "run.py",
         "validate.py"
       ]
+    },
+    {
+      "id": "R044",
+      "type": "result",
+      "scope": "legacy71",
+      "plan_id": "M044",
+      "families": [
+        "source_routes",
+        "parser",
+        "publication",
+        "testing"
+      ],
+      "status": "partial",
+      "measurements": "11 offline validation groups and 13 completed 71-company fixture runs (72 RSS files each). Replayed baseline 54 OK/2 RSS_ONLY/15 FAIL twice with no additions. All 432 retained. Five verified historical notices separate from feeds, one old statement excluded, four dual-link groups including both reviewed pairs with both URLs in issuer feeds, 427 displayed. Separate Kelun modal entries and standalone PDF preserved.",
+      "remaining": "Live coverage including Bayer, Lonza and Zealand requires subsequent scheduled evidence. Dated candidates are leads, not proof of complete coverage. No exchange integration or live delivery trial.",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/52039621641",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/9ca9960bba8039345dcdfa1bf6be174cb9603c97"
+      ]
     }
   ]
 }
