@@ -4524,6 +4524,24 @@
         "run.py",
         "validate.py"
       ]
+    },
+    {
+      "id": "R045",
+      "type": "result",
+      "scope": "legacy71",
+      "plan_id": "M045",
+      "families": [
+        "parser",
+        "coverage",
+        "testing"
+      ],
+      "status": "partial",
+      "measurements": "Baseline 52189468269: replay of retained keys, samples and failure records twice. 52 OK / 4 RSS_ONLY / 15 FAIL unchanged across 71 issuers, 72 RSS XML files checked per pass. 12 validation groups passed including partial, all-held, duplicate button and adjacent title isolation. Mixed fixture kept one release and one held URL; partial status stays FAIL.",
+      "remaining": "Live Fresenius HTML replay unavailable. Uses existing parser and recorded URLs. Real held count pending deployment.",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/52189468269",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/bf119a73d65f60bbc1200e2df4a76145b065f617"
+      ]
     }
   ]
 }
