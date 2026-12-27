@@ -3769,6 +3769,25 @@
         "run.py",
         "validate.py"
       ]
+    },
+    {
+      "id": "R040",
+      "type": "result",
+      "scope": "legacy71",
+      "plan_id": "M040",
+      "families": [
+        "source_routes",
+        "parser",
+        "runtime",
+        "testing"
+      ],
+      "status": "partial",
+      "measurements": "Seven offline validation groups passed locally and with Actions main environment. Two replays of 68 issuer histories kept 432 archived entries, zero new events. Synthetic 403/403 recorded both attempts with no query data. Grifols refused 403 and cross-origin redirect. Scholar Rock and Fresenius localized two labels, rejected ambiguous headings and kept one paired HTML/PDF item. Bayer dated fixture RSS_ONLY; three invalid feed variants rejected.",
+      "remaining": "Only scheduled collection can verify current host availability and markup. No live run initiated. 14 HTTP 403 and one timeout in run 52039621641 remain unverified on new revision. No comparison baseline for Bayer, Lonza, Zealand Pharma. No completeness or delivery claim.",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/52039621641",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/47c3edf909cbafb63e96f5eaec79ec799442dfe7"
+      ]
     }
   ]
 }
