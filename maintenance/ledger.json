@@ -3788,6 +3788,173 @@
         "https://github.com/seijiwa/pharma-press-monitor/actions/runs/52039621641",
         "https://github.com/seijiwa/pharma-press-monitor/commit/47c3edf909cbafb63e96f5eaec79ec799442dfe7"
       ]
+    },
+    {
+      "id": "M041",
+      "type": "plan",
+      "scope": "legacy71",
+      "families": [
+        "dedupe",
+        "persistence",
+        "publication",
+        "coverage",
+        "testing"
+      ],
+      "base_ledger": "3144a3a4e34fe8e0495ee66eea2f2b8ecd543b14",
+      "reviewed": [
+        "H001",
+        "H002",
+        "H003",
+        "H004",
+        "H005",
+        "H006",
+        "H007",
+        "I001",
+        "I002",
+        "I003",
+        "M001",
+        "R001",
+        "M002",
+        "R002",
+        "M003",
+        "M004",
+        "R003",
+        "R004",
+        "M005",
+        "R005",
+        "M007",
+        "R007",
+        "M008",
+        "R008",
+        "M009",
+        "R009",
+        "M010",
+        "R010",
+        "M011",
+        "R011",
+        "M012",
+        "R012",
+        "M013",
+        "M019",
+        "R019",
+        "M020",
+        "R020",
+        "M021",
+        "R021",
+        "M015",
+        "R013",
+        "R015",
+        "M022",
+        "R022",
+        "M023",
+        "R023",
+        "M024",
+        "R024",
+        "M025",
+        "M026",
+        "R025",
+        "R026",
+        "M027",
+        "R027",
+        "M028",
+        "R028",
+        "R028-live",
+        "M029",
+        "R029",
+        "R029-live",
+        "M030",
+        "R030",
+        "M031",
+        "R031",
+        "R031-live",
+        "M032",
+        "R032",
+        "M033",
+        "R033",
+        "M034",
+        "R034",
+        "M035B",
+        "R035B",
+        "M038",
+        "R038",
+        "R038-live",
+        "M039",
+        "R039",
+        "M040",
+        "R040"
+      ],
+      "fingerprints": [
+        {
+          "company": "multiple",
+          "route": "legacy-discovery",
+          "failure": "delayed-and-initial-omission",
+          "mechanism": "overlap-with-initial-dated-window",
+          "environment": "github-hosted"
+        },
+        {
+          "company": "multiple",
+          "route": "legacy-history-pair",
+          "failure": "split-write",
+          "mechanism": "recoverable-pair-intent",
+          "environment": "github-hosted"
+        },
+        {
+          "company": "multiple",
+          "route": "legacy-review",
+          "failure": "absent-candidate-blocks-current",
+          "mechanism": "retain-review-separate-current",
+          "environment": "github-hosted"
+        },
+        {
+          "company": "fresenius",
+          "route": "legacy-feed",
+          "failure": "historical-button",
+          "mechanism": "verified-pdf-display-map",
+          "environment": "github-hosted"
+        },
+        {
+          "company": "multiple",
+          "route": "legacy-health",
+          "failure": "unstructured-outcomes",
+          "mechanism": "bounded-aggregate-validation",
+          "environment": "github-hosted"
+        }
+      ],
+      "comparisons": {},
+      "new_evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/blob/2e489d0a1a04b14fb5e63fa6258f0648e74ad219/run.py",
+        "https://github.com/seijiwa/pharma-press-monitor/blob/2e489d0a1a04b14fb5e63fa6258f0648e74ad219/data/events.json",
+        "https://github.com/seijiwa/pharma-press-monitor/blob/2e489d0a1a04b14fb5e63fa6258f0648e74ad219/validate.py"
+      ],
+      "prior_failure": "R039 and R040 offline 71 replay: an unseen dated item predating last poll by one hour and first dated items were silently absorbed. On a reused working tree a crash between separate replacements lost the event. A missing alternate candidate blocked current health indefinitely. Two historical PDF labels still appeared. Per-issuer diagnostic text is unsuitable for independent aggregate review.",
+      "new_mechanism": "24h overlap plus longer outage span, date-qualified initial items, recover validated paired intent before polling, retain absent items in separate review queue, correct historical PDF display only and print fixed-category counts for independent review.",
+      "target": "One delayed and initial discovery, zero repeat, interrupted pair recovery without data loss, unresolved review visible after source recovery, no historical PDF labels and no raw text in aggregate.",
+      "acceptance": "Re-run the identical offline 71 scenarios, negative recovery tests, official HTML replay and ledger checks; scheduled evidence still required.",
+      "cost": "No new requests, services, schedules, credentials, charges, dispatch or mail.",
+      "files": [
+        "run.py",
+        "validate.py"
+      ]
+    },
+    {
+      "id": "R041",
+      "type": "result",
+      "scope": "legacy71",
+      "plan_id": "M041",
+      "families": [
+        "dedupe",
+        "persistence",
+        "publication",
+        "coverage",
+        "testing"
+      ],
+      "status": "partial",
+      "measurements": "Eight validation groups passed. Offline 71-company replay: 13 completed output checks (71 status records and 72 RSS files each), 54/2/15 reproduced twice with zero additions to 432 events. One-hour-late and interrupted-write scenarios each preserved one new event, no repeats. First dated Bayer accepted. One absent unresolved item persisted for review after primary recovery. Both historical PDF labels corrected on display only. 71 simulated denials remained FAIL across 194 transport attempts. Four stored HTML samples replayed, not coverage evidence.",
+      "remaining": "Scheduled main verification, source access and independent daily response remain unverified. Recovery intent only on surviving worktree; fresh runners use the last committed pair. Initial undated archive items remain baseline; discovery beyond overlap not guaranteed.",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/52039621641",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/a8e6669cec111287245cb230aa5ee917e63fbf75"
+      ]
     }
   ]
 }

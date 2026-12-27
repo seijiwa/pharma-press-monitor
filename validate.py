@@ -284,10 +284,37 @@ with tempfile.TemporaryDirectory() as directory, contextlib.ExitStack() as stack
     unknown = article('https://example.org/check', 'Awaiting date')
     assert len(replay([fresh, unknown], 'rss', True)) == 1
     assert json.loads(monitor.STATUS.read_text())[r[0]['Company']]['pending_samples']
+    # A missing alternate item remains reviewable without blocking a good primary.
+    assert len(replay(batch)) == 1
+    health = json.loads(monitor.STATUS.read_text())[r[0]['Company']]
+    assert health['status'] == 'OK' and health['review_count'] == 1
     assert len(replay([fresh, dict(unknown, published_date='2026-12-27')], 'rss')) == 2
     assert len(replay(batch + [dict(fresh, url=fresh['url']+'?utm_medium=email')])) == 2
     entries = ET.parse(monitor.DOCS/'feed.xml').findall('.//item')
     assert len(entries) == 2 and sum(e.find('pubDate') is not None for e in entries) == 1
+    # Crash after state replacement, before events. Recovery must not need the
+    # item to remain on the next page. An independent edit must block replay.
+    delayed = dict(article('https://example.org/late', 'Delayed listing'),
+                   published_date='2026-12-27T11:00:00+00:00')
+    original_save = monitor.save
+
+    def interrupt(path, value):
+        if path == monitor.EVENTS:
+            raise OSError('interrupted event save')
+        original_save(path, value)
+
+    with patch.object(monitor, 'save', side_effect=interrupt), check.assertRaises(OSError):
+        replay(batch + [delayed])
+    intact = monitor.EVENTS.read_bytes()
+    monitor.EVENTS.write_text('[]')
+    with check.assertRaisesRegex(ValueError, 'independently'):
+        monitor.read_history()
+    assert monitor.EVENTS.read_text() == '[]'
+    monitor.EVENTS.write_bytes(intact)
+    recovered = replay(batch)
+    assert len(recovered) == 3 and recovered[-1]['url'] == delayed['url']
+    assert len(replay(batch + [delayed])) == 3
+    assert not (root/'.legacy71-history-intent.json').exists()
     with patch.object(monitor, 'collect') as untouched:
         for path, bad in [(monitor.STATE, '{'), (monitor.EVENTS, '{}'), (monitor.EVENTS, '[')]:
             original = path.read_bytes()
@@ -356,3 +383,28 @@ with patch.object(monitor, 'collect_page', side_effect=RuntimeError('403')),    
         with check.assertRaisesRegex(RuntimeError, 'RSS also unavailable'):
             monitor.collect(bay)
 print('PASS: issuer title isolation, Grifols navigation, HTTP trace and Bayer RSS controls')
+
+# M041: dated first observation, delayed discovery and privacy-safe counts.
+instant = '2026-12-27T12:00:00+00:00'
+def dated_result(stamp, record=None):
+    item = dict(delayed, published_date=stamp)
+    return monitor.classify('Bayer', record or {}, {}, 'rss', {item['url']:item}, [], instant)[1:]
+
+assert dated_result('2026-12-26T12:00:00Z')[0]
+assert dated_result('2026-12-26T11:59:59Z') == ({}, {})
+assert dated_result('2026-12-27T12:01:00Z')[1]
+assert dated_result('2026-12-24T10:00:00Z', {'checked_at':'2026-12-23T10:00:00Z'})[0]
+assert dated_result('2025-07-18') == ({}, {})
+for url, title in monitor.PDF_TITLES.items():
+    original = {'company':'Fresenius', 'url':url, 'title':'(PDF, 115kB)'}
+    assert monitor.display_event(original)['title'] == title
+    assert original['title'] == '(PDF, 115kB)'
+assert monitor.audit_counts({
+    'a':dict(status='OK', review_count=2),
+    'b':dict(status='RSS_ONLY'),
+    'c':dict(status='FAIL', transport=[dict(outcome=403),dict(outcome='TimeoutError')]),
+    'd':dict(status='FAIL', pending_samples=[{}]),
+    'e':dict(status='FAIL', detail='Timeout 45000ms exceeded'),
+    'f':dict(status='FAIL', detail='private message')}) == {
+        'OK':1,'RSS_ONLY':1,'FAIL':4,'403':1,'TIMEOUT':1,'PENDING':1,'OTHER':1}
+print('PASS: overlapping dates, review backlog, history recovery, PDF display and aggregate isolation')

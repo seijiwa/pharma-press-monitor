@@ -306,11 +306,16 @@ def candidates(page_url, raw):
     return list(items.values())
 
 def read_history():
+    recover_history()
     # A new local installation may bootstrap. Production must never reset.
     if not STATE.exists() and not EVENTS.exists() and os.getenv('GITHUB_ACTIONS') != 'true':
         return {}, []
     state = json.loads(STATE.read_text(encoding='utf-8'))
     events = json.loads(EVENTS.read_text(encoding='utf-8'))
+    return validate_history(state, events)
+
+
+def validate_history(state, events):
     if not isinstance(state, dict) or not state or not isinstance(events, list):
         raise ValueError('invalid monitor history')
     for record in state.values():
@@ -351,6 +356,47 @@ def save(p, x):
             os.replace(tmp, p)
         finally:
             tmp.unlink(missing_ok=True)
+
+
+def pair_digest(value):
+    return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+
+
+def current_digest(path):
+    return pair_digest(json.loads(path.read_text(encoding='utf-8'))) if path.exists() else None
+
+
+def recover_history():
+    # The intent is local to this worktree, never staged with data/ or docs/.
+    journal = ROOT / '.legacy71-history-intent.json'
+    if not journal.exists():
+        return
+    intent = json.loads(journal.read_text(encoding='utf-8'))
+    pair = intent['pair']
+    if pair_digest(pair) != intent['digest']:
+        raise ValueError('damaged history intent')
+    validate_history(*pair)
+    paths = (STATE, EVENTS)
+    current = [current_digest(path) for path in paths]
+    target = [pair_digest(value) for value in pair]
+    if current not in (intent['before'], [target[0], intent['before'][1]], target):
+        raise ValueError('history changed independently of pending save')
+    for path, value, actual, wanted in zip(paths, pair, current, target):
+        if actual != wanted:
+            save(path, value)
+    if [current_digest(path) for path in paths] != target:
+        raise ValueError('history readback mismatch')
+    journal.unlink()
+
+
+def save_history(state, events, before):
+    pair = [state, events]
+    validate_history(*pair)
+    journal = ROOT / '.legacy71-history-intent.json'
+    if journal.exists() or [current_digest(path) for path in (STATE, EVENTS)] != before:
+        raise ValueError('history changed during collection')
+    save(journal, {'before':before, 'pair':pair, 'digest':pair_digest(pair)})
+    recover_history()
 
 
 def identity(url):
@@ -399,11 +445,15 @@ def classify(name, record, routes, final, current, events, checked):
     for key, item in current.items():
         if key in known and key not in pending:
             continue
-        if not record:
-            continue
         day = release_day(item)
+        # Initial undated archive links are a baseline, never inferred releases.
+        if not record and not day:
+            continue
         stamp = release_time(item)
-        cutoff = datetime.fromisoformat(pending[key]['since'] if key in pending else record['checked_at'])
+        # Retain a full day of overlap, and any longer outage. Pending
+        # candidates keep the original cutoff even after the window moves.
+        since = pending.get(key, {}).get('since', record.get('checked_at', checked))
+        cutoff = datetime.fromisoformat(since) - timedelta(hours=24)
         precise = stamp is not None and stamp.tzinfo is not None
         # Allow for the issuer's local calendar when the archive supplies only a date.
         stale = stamp < cutoff if precise else day and day < (cutoff - timedelta(hours=12)).date()
@@ -414,7 +464,7 @@ def classify(name, record, routes, final, current, events, checked):
         if (future
                 or (not day and (name == 'Lundbeck' or 'published_date' in item
                                  or final not in routes or key in pending))):
-            pending.setdefault(key, {'since': record['checked_at'], 'url': item['url'],
+            pending.setdefault(key, {'since': since, 'url': item['url'],
                                      'title': item['title']})
             continue
         pending.pop(key, None)
@@ -427,10 +477,27 @@ def guard_publication():
         raise RuntimeError('legacy71 output generation requires main')
 
 
+# Verified against page 1 of each official release. Preserve original IDs,
+# URLs, titles and timestamps in data/events.json.
+PDF_TITLES = {
+    'https://www.fresenius.com/sites/default/files/2026-11/20261119_fse_pressrelease_moodys_rating.pdf':
+        'Moody’s Ratings raises outlook for Fresenius to positive from stable',
+    'https://www.fresenius.com/sites/default/files/2026-12/20261208_fse_pressrelease_sbi_0.pdf':
+        'Fresenius protects brain health with novel anesthesia management',
+}
+
+
+def display_event(event):
+    if (event.get('company') == 'Fresenius' and event.get('url') in PDF_TITLES
+            and BUTTON.fullmatch(event.get('title', ''))):
+        return dict(event, title=PDF_TITLES[event['url']])
+    return event
+
+
 def public_events(events):
     # Preserve the original audit trail. Run 52015960479 rediscovered this
     # 2025-07-18 statement in December 2026, so omit it from new publications.
-    return [e for e in events if e['id'] !=
+    return [display_event(e) for e in events if e['id'] !=
             'df632581cf8bf3d01f9be15e5ce13ed789c5cf70b7c2deecfcf3f5fedcc9d5ba']
 
 
@@ -463,13 +530,15 @@ def make_site(events,status,companies):
         label={'OK':'取得できています','RSS_ONLY':'公式RSSで補完中','FAIL':'取得できません'}.get(record.get('status'),'未実行')
         if record.get('pending_samples'):
             label = '発表日未確認・判定保留'
+        if record.get('review_count'):
+            label += f" (過去の判定保留 {record['review_count']}件)"
         if record.get('ir_preview'):
             label = '一覧未確認・公式IRの一部記事のみ (新着判定なし)'
         source=html.escape(record.get('source_url') or c['Official/Source page'],quote=True)
         samples=''.join(f"<li><a href='{html.escape(x['url'],quote=True)}' target='_blank' rel='noopener'>{html.escape(x['title'])}</a></li>" for x in record.get('ir_preview') or record.get('samples',[]))
         slug=re.sub(r'[^a-z0-9]+','-',c['Company'].lower()).strip('-')
         cards+=f"<div class='card {'bad' if record.get('status')!='OK' else ''}'><b>{html.escape(c['Company'])}</b><br><span>{label}</span><br><small>{html.escape(record.get('checked_at',''))}</small><p><a href='{source}' target='_blank' rel='noopener'>公式の取得先</a> · <a href='feeds/{slug}.xml'>この会社のRSS</a></p><details><summary>取得した記事と確認情報</summary><ul>{samples}</ul><small>{html.escape(record.get('detail',''))}</small></details></div>"
-    page=f'''<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>製薬会社 公式ニュース監視</title><style>body{{font:14px system-ui;margin:24px;max-width:1400px}}h1{{margin-bottom:4px}}.summary{{padding:12px;background:#f3f3f3;border-radius:8px}}.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin:16px 0}}.card{{border:1px solid #ddd;padding:9px;border-radius:7px}}.bad{{border:2px solid #b00020;background:#fff1f2}}table{{border-collapse:collapse;width:100%}}td,th{{padding:8px;border-bottom:1px solid #ddd;text-align:left}}a{{color:inherit}}</style></head><body><h1>製薬会社 公式ニュース監視</h1><div class="summary"><b>登録:</b> {len(companies)}社 &nbsp; <b>公式ページ取得:</b> {sum(v.get("status")=="OK" for v in status.values())}社 &nbsp; <b>公式RSSのみ:</b> {sum(v.get("status")=="RSS_ONLY" for v in status.values())}社 &nbsp; <b>取得失敗:</b> {sum(v.get("status")=="FAIL" for v in status.values())}社 &nbsp; <a href="feed.xml">全社統合RSS</a></div><p>20分ごとの起動を設定していますが、GitHub側の混雑等で実行が遅れることがあります。実際の最終確認時刻を確認してください。初回は基準値を保存し、その後の新規URLを配信します。「取得できています」は公式サイトの記事候補を取得できた状態です。全記事の網羅は未検証です。公式RSSによる補完と取得失敗は区別して表示します。Kelunは記事の固定URLがないため、見出しと日付で新着を判定し、ニュース一覧にリンクします。</p><p id="freshness" data-checked="{html.escape(max((v.get('checked_at','') for v in status.values()),default=''))}">最終確認: {html.escape(max((v.get('checked_at','') for v in status.values()),default='未実行'))}（UTC）</p><script>const el=document.getElementById('freshness');const stamp=new Date(el.dataset.checked);function showAge(){{const age=Math.floor((Date.now()-stamp.getTime())/60000);if(!Number.isFinite(age))return;el.textContent='最終確認: '+stamp.toLocaleString('ja-JP',{{timeZone:'Asia/Tokyo'}})+'（日本時間） / '+Math.max(0,age)+'分前';if(age>90){{el.textContent+=' — 更新が遅れています。新着なしを意味しません。';el.style.color='#b00020';el.style.fontWeight='bold';}}}}showAge();setInterval(showAge,60000);</script><h2>会社別の取得状況</h2><div class="grid">{cards}</div><h2>検出記事 (検出時刻は発表時刻とは異なります)</h2><table><tr><th>Detected</th><th>Company</th><th>Official release</th></tr>{rows}</table></body></html>'''
+    page=f'''<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>製薬会社 公式ニュース監視</title><style>body{{font:14px system-ui;margin:24px;max-width:1400px}}h1{{margin-bottom:4px}}.summary{{padding:12px;background:#f3f3f3;border-radius:8px}}.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin:16px 0}}.card{{border:1px solid #ddd;padding:9px;border-radius:7px}}.bad{{border:2px solid #b00020;background:#fff1f2}}table{{border-collapse:collapse;width:100%}}td,th{{padding:8px;border-bottom:1px solid #ddd;text-align:left}}a{{color:inherit}}</style></head><body><h1>製薬会社 公式ニュース監視</h1><div class="summary"><b>登録:</b> {len(companies)}社 &nbsp; <b>公式ページ取得:</b> {sum(v.get("status")=="OK" for v in status.values())}社 &nbsp; <b>公式RSSのみ:</b> {sum(v.get("status")=="RSS_ONLY" for v in status.values())}社 &nbsp; <b>取得失敗:</b> {sum(v.get("status")=="FAIL" for v in status.values())}社 &nbsp; <a href="feed.xml">全社統合RSS</a></div><p>20分ごとの起動を設定していますが、GitHub側の混雑等で実行が遅れることがあります。実際の最終確認時刻を確認してください。初回は直近24時間の発表を日付の精度に応じて確認し、日付不明の既存記事は基準値として保存します。「取得できています」は公式サイトの記事候補を取得できた状態です。全記事の網羅は未検証です。公式RSSによる補完と取得失敗は区別して表示します。Kelunは記事の固定URLがないため、見出しと日付で新着を判定し、ニュース一覧にリンクします。</p><p id="freshness" data-checked="{html.escape(max((v.get('checked_at','') for v in status.values()),default=''))}">最終確認: {html.escape(max((v.get('checked_at','') for v in status.values()),default='未実行'))}（UTC）</p><script>const el=document.getElementById('freshness');const stamp=new Date(el.dataset.checked);function showAge(){{const age=Math.floor((Date.now()-stamp.getTime())/60000);if(!Number.isFinite(age))return;el.textContent='最終確認: '+stamp.toLocaleString('ja-JP',{{timeZone:'Asia/Tokyo'}})+'（日本時間） / '+Math.max(0,age)+'分前';if(age>90){{el.textContent+=' — 更新が遅れています。新着なしを意味しません。';el.style.color='#b00020';el.style.fontWeight='bold';}}}}showAge();setInterval(showAge,60000);</script><h2>会社別の取得状況</h2><div class="grid">{cards}</div><h2>検出記事 (検出時刻は発表時刻とは異なります)</h2><table><tr><th>Detected</th><th>Company</th><th>Official release</th></tr>{rows}</table></body></html>'''
     (DOCS/'index.html').write_text(page,encoding='utf-8')
 
 
@@ -803,9 +872,34 @@ def collect(company):
         return final,method+f'; successor {parent}: {len(items)} parent releases checked, keyword matches only',matches
     return result
 
+def audit_counts(status):
+    # One primary category per failure. Never interpolate free text into this record.
+    counts = dict.fromkeys(('OK','RSS_ONLY','FAIL','403','TIMEOUT','PENDING','OTHER'), 0)
+    for row in status.values():
+        label = row['status']
+        if label not in ('OK','RSS_ONLY','FAIL'):
+            raise ValueError('invalid health status')
+        counts[label] += 1
+        if label != 'FAIL':
+            continue
+        outcomes = [str(t['outcome']).lower() for t in row.get('transport', [])]
+        if row.get('pending_samples'):
+            kind = 'PENDING'
+        elif '403' in outcomes:
+            kind = '403'
+        elif any('timeout' in v for v in outcomes) or 'timeout' in row.get('detail','').lower():
+            kind = 'TIMEOUT'
+        else:
+            kind = 'OTHER'
+        counts[kind] += 1
+    return counts
+
+
 def main():
     companies=list(csv.DictReader(open(ROOT/'companies.csv',encoding='utf-8-sig')))
     state, events = read_history()
+    before = [pair_digest(state) if STATE.exists() else None,
+              pair_digest(events) if EVENTS.exists() else None]
     status = {}
     pool=ThreadPoolExecutor(max_workers=6)
     futures={c['Company']:pool.submit(observed_collection,c) for c in companies}
@@ -858,19 +952,25 @@ def main():
             detail = f'{method}; {len(current)} release/article links; {len(additions)} new'
             if not record:
                 detail += '; initial baseline'
-            if pending:
+            active_pending = sorted(pending.keys() & current.keys())
+            missing = sorted(pending.keys() - current.keys())
+            if active_pending:
                 label = 'FAIL'
-                detail += f'; {len(pending)} pending publication checks'
+                detail += f'; {len(active_pending)} pending publication checks'
+            if missing:
+                detail += f'; {len(missing)} unresolved prior candidates not on current list'
             status[name] = {'transport':transport, 'status':label,'checked_at':now(),'detail':detail,'source_url':final,
                             'samples':list(current.values())[:3]}
-            if pending:
-                status[name]['pending_samples'] = list(pending.values())[:3]
+            if active_pending:
+                status[name]['pending_samples'] = [pending[k] for k in active_pending[:3]]
+            if missing:
+                status[name]['review_count'] = len(missing)
+                status[name]['review_samples'] = [pending[k] for k in missing[:3]]
         except Exception as e:
             status[name]={'transport':transport,'status':'FAIL','checked_at':t,'detail':str(e)[:300],'source_url':url}
         print(f'{i+1}/71 {name}: {status[name]}', flush=True)
     pool.shutdown()
-    save(STATE, state)
-    save(EVENTS, events)
+    save_history(state, events, before)
     save(STATUS, status)
     visible = public_events(events)
     make_feeds(visible, companies)
@@ -878,6 +978,7 @@ def main():
     save(DOCS/'status.json', status)
     ok=sum(v['status']=='OK' for v in status.values()); fail=len(companies)-ok
     rss = sum(v['status']=='RSS_ONLY' for v in status.values())
+    print('LEGACY71_AUDIT ' + json.dumps(audit_counts(status), sort_keys=True))
     print(f'Configured {len(companies)} | OK {ok} | RSS_ONLY {rss} | FAIL {fail-rss} | events {len(events)}')
     # Do not silently accept missing checks. GitHub Actions will show red if any source failed.
     if fail: raise SystemExit(2)
