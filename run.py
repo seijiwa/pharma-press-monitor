@@ -153,6 +153,109 @@ def ir_preview(name):
     return list(links.values())[:5]
 
 
+
+# Issuer-attributed distributor pages provide leads only. Never promote their
+# presence to issuer archive success or write these URLs into event history.
+WIRE_ORIGIN = 'https://www.globenewswire.com'
+WIRE_DIR = WIRE_ORIGIN + '/en/search/organization/'
+WIRE_PAGES = {
+    'Zealand Pharma': ('Zealand%2520Pharma', 'Zealand Pharma'),
+    'Oruka Therapeutics': ('Oruka%2520Therapeutics%CE%B4%2520Inc%C2%A7', 'Oruka Therapeutics, Inc.'),
+    'Structure Therapeutics': ('Structure%2520Therapeutics%2520Inc%C2%A7', 'Structure Therapeutics Inc.'),
+    'Regeneron': ('Regeneron%2520Pharmaceuticals%CE%B4%2520Inc%C2%A7', 'Regeneron Pharmaceuticals, Inc.'),
+    'Supernus Pharmaceuticals': ('Supernus%CE%B4%2520Inc', 'Supernus, Inc.'),
+    'Denali Therapeutics': ('Denali%2520Therapeutics%2520Inc%C2%A7', 'Denali Therapeutics Inc.'),
+}
+CISION = 'https://news.cision.com/h--lundbeck-a-s'
+NOVARTIS_GLOBAL = 'https://www.feeds.novartis.com/media-releases/production/rss_live_2021-06-18-utc.xml'
+
+
+def publisher_page(name):
+    return CISION if name == 'Lundbeck' else WIRE_DIR + WIRE_PAGES[name][0]
+
+
+def publisher_cards(name, final, raw):
+    listing = publisher_page(name)
+    if norm(final) != listing:
+        raise ValueError('publisher redirect')
+    soup = BeautifulSoup(raw, 'html.parser')
+    cards = {}
+    for a in soup.select('a[href]'):
+        link = urljoin(final, a['href']).split('?')[0].split('#')[0]
+        title = ' '.join(a.stripped_strings).strip()
+        if not title or a.find_parent(['nav', 'footer', 'header']):
+            continue
+        if name == 'Lundbeck':
+            if '/r/' not in link:
+                continue
+            match = re.fullmatch(re.escape(CISION) + r'/r/[a-z0-9-]+(?:,|%2[Cc])c(\d+)', link)
+            if not match:
+                raise ValueError('foreign distributor release')
+            date = re.search(r'\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun), (\w{3} \d{1,2}, \d{4}) \d\d:\d\d (?:CET|CEST|EST|EDT|GMT|UTC)\b', title)
+            if not date:
+                continue
+            day = datetime.strptime(date[1], '%b %d, %Y').date()
+            title = title[:date.start()].strip()
+            key = match[1]
+        else:
+            if '/news-release/' not in link:
+                continue
+            match = re.fullmatch(re.escape(WIRE_ORIGIN) + r'/news-release/(\d{4}/\d{2}/\d{2})/(\d+)/\d+/en/[\w%-]+\.html', link)
+            if not match:
+                raise ValueError('foreign distributor release')
+            source = a.find_previous('a', href=re.compile(r'/search/organization/'))
+            if (source is None or norm(urljoin(final, source['href'])) != listing
+                    or source.get_text(' ', strip=True) != WIRE_PAGES[name][1]):
+                raise ValueError('publisher attribution mismatch')
+            # A preceding source outside the same card is not evidence.
+            for parent in list(a.parents)[:6]:
+                if parent.name in ('body', 'html', '[document]'):
+                    raise ValueError('unbound publisher source')
+                sources = parent.select('a[href*="/search/organization/"]')
+                if not sources:
+                    continue
+                targets = {urljoin(final, el['href']).split('?')[0].split('#')[0]
+                           for el in parent.select('a[href*="/news-release/"]')}
+                if len(sources) != 1 or sources[0] is not source or targets != {link}:
+                    raise ValueError('ambiguous distributor card')
+                break
+            else:
+                raise ValueError('missing publisher card')
+            day = datetime.strptime(match[1], '%Y/%m/%d').date()
+            key = match[2]
+        if len(title) < 16 or day > (datetime.now(timezone.utc)+timedelta(hours=14)).date():
+            continue
+        cards.setdefault(key, dict(title=title[:500], url=link, published_date=day.isoformat()))
+    if not cards:
+        raise ValueError('no verifiable publisher leads')
+    return sorted(cards.values(), key=lambda item:item['published_date'], reverse=True)[:10]
+
+
+def publisher_preview(name):
+    raw, final, _ = fetch_requests(publisher_page(name))
+    return publisher_cards(name, final, raw)
+
+
+def global_media_feed():
+    # Global Media Releases / Production, https://www.feeds.novartis.com/
+    import xml.etree.ElementTree as ET
+    raw, final, _ = fetch_requests(NOVARTIS_GLOBAL)
+    if final != NOVARTIS_GLOBAL:
+        raise ValueError('unexpected global feed redirect')
+    items = {}
+    for node in ET.fromstring(raw).findall('./channel/item'):
+        url = norm((node.findtext('link') or '').strip())
+        title = (node.findtext('title') or '').strip()
+        item = dict(url=url, title=title[:500], published_date=(node.findtext('pubDate') or '').strip(), score=3)
+        if (not re.fullmatch(ISSUER_INDEXES['Novartis'][1], url) or len(title) < 16
+                or not release_time(item) or url in items):
+            raise ValueError('invalid global release')
+        items[url] = item
+    if not items:
+        raise ValueError('no verified global releases')
+    return final, 'official-rss-global-media', list(items.values())
+
+
 def collect_with_preview(company):
     try:
         return collect(company), None
@@ -173,6 +276,12 @@ def collect_with_preview(company):
                 record['detail'] += f"; limited IR links: {len(record['ir_preview'])}"
             except Exception as exc:
                 record['detail'] += f'; IR preview unavailable: {str(exc)[:100]}'
+        if name in WIRE_PAGES or name == 'Lundbeck':
+            try:
+                record['publisher_preview'] = publisher_preview(name)
+                record['detail'] += f"; distributor leads: {len(record['publisher_preview'])}"
+            except Exception as exc:
+                record['detail'] += f'; distributor unavailable ({type(exc).__name__})'
         return None, record
 
 
@@ -521,6 +630,24 @@ def make_feeds(events,companies):
         slug=re.sub(r'[^a-z0-9]+','-',c['Company'].lower()).strip('-')
         build(d/f'{slug}.xml',f"{c['Company']} Official Press Releases",[e for e in events if e['company']==c['Company']])
 
+def audit_pointer(status):
+    run = os.getenv('GITHUB_RUN_ID', '')
+    attempt = os.getenv('GITHUB_RUN_ATTEMPT', '')
+    revision = os.getenv('GITHUB_SHA', '')
+    if (len(status) != 71 or os.getenv('GITHUB_ACTIONS') != 'true'
+            or os.getenv('GITHUB_REF') != 'refs/heads/main'
+            or not re.fullmatch('[1-9][0-9]*', run)
+            or not re.fullmatch('[1-9][0-9]*', attempt)
+            or not re.fullmatch('[0-9a-f]{40}', revision)):
+        return ''
+    raw = (DOCS/'status.json').read_bytes()
+    if json.loads(raw) != status:
+        raise ValueError('audit status readback mismatch')
+    data = dict(run_id=run, attempt=attempt, revision=revision,
+                status_sha256=hashlib.sha256(raw).hexdigest(), counts=audit_counts(status))
+    return '<script id="legacy71-audit" type="application/json">' + json.dumps(data, sort_keys=True) + '</script>'
+
+
 def make_site(events,status,companies):
     failures=[s for s in status.values() if s.get('status')!='OK']
     rows=''.join(f"<tr><td>{html.escape(e['detected_at'][:16].replace('T',' '))} UTC</td><td>{html.escape(e['company'])}</td><td><a target='_blank' href='{html.escape(e['url'])}'>{html.escape(e['title'])}</a></td></tr>" for e in reversed(events[-500:])) or '<tr><td colspan=3>基準値の保存後、新着記事はまだ検出されていません。</td></tr>'
@@ -536,9 +663,14 @@ def make_site(events,status,companies):
             label = '一覧未確認・公式IRの一部記事のみ (新着判定なし)'
         source=html.escape(record.get('source_url') or c['Official/Source page'],quote=True)
         samples=''.join(f"<li><a href='{html.escape(x['url'],quote=True)}' target='_blank' rel='noopener'>{html.escape(x['title'])}</a></li>" for x in record.get('ir_preview') or record.get('samples',[]))
+        if record.get('publisher_preview'):
+            label += ' (配信元の参考記事あり・網羅未確認)'
+            samples += ''.join(
+                f"<li>配信元 {item['published_date']} <a href='{html.escape(item['url'], quote=True)}' target='_blank' rel='noopener'>{html.escape(item['title'])}</a></li>"
+                for item in record['publisher_preview'])
         slug=re.sub(r'[^a-z0-9]+','-',c['Company'].lower()).strip('-')
         cards+=f"<div class='card {'bad' if record.get('status')!='OK' else ''}'><b>{html.escape(c['Company'])}</b><br><span>{label}</span><br><small>{html.escape(record.get('checked_at',''))}</small><p><a href='{source}' target='_blank' rel='noopener'>公式の取得先</a> · <a href='feeds/{slug}.xml'>この会社のRSS</a></p><details><summary>取得した記事と確認情報</summary><ul>{samples}</ul><small>{html.escape(record.get('detail',''))}</small></details></div>"
-    page=f'''<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>製薬会社 公式ニュース監視</title><style>body{{font:14px system-ui;margin:24px;max-width:1400px}}h1{{margin-bottom:4px}}.summary{{padding:12px;background:#f3f3f3;border-radius:8px}}.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin:16px 0}}.card{{border:1px solid #ddd;padding:9px;border-radius:7px}}.bad{{border:2px solid #b00020;background:#fff1f2}}table{{border-collapse:collapse;width:100%}}td,th{{padding:8px;border-bottom:1px solid #ddd;text-align:left}}a{{color:inherit}}</style></head><body><h1>製薬会社 公式ニュース監視</h1><div class="summary"><b>登録:</b> {len(companies)}社 &nbsp; <b>公式ページ取得:</b> {sum(v.get("status")=="OK" for v in status.values())}社 &nbsp; <b>公式RSSのみ:</b> {sum(v.get("status")=="RSS_ONLY" for v in status.values())}社 &nbsp; <b>取得失敗:</b> {sum(v.get("status")=="FAIL" for v in status.values())}社 &nbsp; <a href="feed.xml">全社統合RSS</a></div><p>20分ごとの起動を設定していますが、GitHub側の混雑等で実行が遅れることがあります。実際の最終確認時刻を確認してください。初回は直近24時間の発表を日付の精度に応じて確認し、日付不明の既存記事は基準値として保存します。「取得できています」は公式サイトの記事候補を取得できた状態です。全記事の網羅は未検証です。公式RSSによる補完と取得失敗は区別して表示します。Kelunは記事の固定URLがないため、見出しと日付で新着を判定し、ニュース一覧にリンクします。</p><p id="freshness" data-checked="{html.escape(max((v.get('checked_at','') for v in status.values()),default=''))}">最終確認: {html.escape(max((v.get('checked_at','') for v in status.values()),default='未実行'))}（UTC）</p><script>const el=document.getElementById('freshness');const stamp=new Date(el.dataset.checked);function showAge(){{const age=Math.floor((Date.now()-stamp.getTime())/60000);if(!Number.isFinite(age))return;el.textContent='最終確認: '+stamp.toLocaleString('ja-JP',{{timeZone:'Asia/Tokyo'}})+'（日本時間） / '+Math.max(0,age)+'分前';if(age>90){{el.textContent+=' — 更新が遅れています。新着なしを意味しません。';el.style.color='#b00020';el.style.fontWeight='bold';}}}}showAge();setInterval(showAge,60000);</script><h2>会社別の取得状況</h2><div class="grid">{cards}</div><h2>検出記事 (検出時刻は発表時刻とは異なります)</h2><table><tr><th>Detected</th><th>Company</th><th>Official release</th></tr>{rows}</table></body></html>'''
+    page=f'''<!doctype html><html><head><meta charset="utf-8">{audit_pointer(status)}<meta name="viewport" content="width=device-width"><title>製薬会社 公式ニュース監視</title><style>body{{font:14px system-ui;margin:24px;max-width:1400px}}h1{{margin-bottom:4px}}.summary{{padding:12px;background:#f3f3f3;border-radius:8px}}.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin:16px 0}}.card{{border:1px solid #ddd;padding:9px;border-radius:7px}}.bad{{border:2px solid #b00020;background:#fff1f2}}table{{border-collapse:collapse;width:100%}}td,th{{padding:8px;border-bottom:1px solid #ddd;text-align:left}}a{{color:inherit}}</style></head><body><h1>製薬会社 公式ニュース監視</h1><div class="summary"><b>登録:</b> {len(companies)}社 &nbsp; <b>公式ページ取得:</b> {sum(v.get("status")=="OK" for v in status.values())}社 &nbsp; <b>公式RSSのみ:</b> {sum(v.get("status")=="RSS_ONLY" for v in status.values())}社 &nbsp; <b>取得失敗:</b> {sum(v.get("status")=="FAIL" for v in status.values())}社 &nbsp; <a href="feed.xml">全社統合RSS</a></div><p>20分ごとの起動を設定していますが、GitHub側の混雑等で実行が遅れることがあります。実際の最終確認時刻を確認してください。初回は直近24時間の発表を日付の精度に応じて確認し、日付不明の既存記事は基準値として保存します。「取得できています」は公式サイトの記事候補を取得できた状態です。全記事の網羅は未検証です。公式RSSによる補完と取得失敗は区別して表示します。Kelunは記事の固定URLがないため、見出しと日付で新着を判定し、ニュース一覧にリンクします。</p><p id="freshness" data-checked="{html.escape(max((v.get('checked_at','') for v in status.values()),default=''))}">最終確認: {html.escape(max((v.get('checked_at','') for v in status.values()),default='未実行'))}（UTC）</p><script>const el=document.getElementById('freshness');const stamp=new Date(el.dataset.checked);function showAge(){{const age=Math.floor((Date.now()-stamp.getTime())/60000);if(!Number.isFinite(age))return;el.textContent='最終確認: '+stamp.toLocaleString('ja-JP',{{timeZone:'Asia/Tokyo'}})+'（日本時間） / '+Math.max(0,age)+'分前';if(age>90){{el.textContent+=' — 更新が遅れています。新着なしを意味しません。';el.style.color='#b00020';el.style.fontWeight='bold';}}}}showAge();setInterval(showAge,60000);</script><h2>会社別の取得状況</h2><div class="grid">{cards}</div><h2>検出記事 (検出時刻は発表時刻とは異なります)</h2><table><tr><th>Detected</th><th>Company</th><th>Official release</th></tr>{rows}</table></body></html>'''
     (DOCS/'index.html').write_text(page,encoding='utf-8')
 
 
@@ -837,8 +969,11 @@ def collect(company):
             feed=company.get('Feed URL','').strip()
             if name == 'Bayer':
                 feed = BAYER_FEED
-            if not feed: raise source_error
+            if not feed and issuer != 'Novartis':
+                raise source_error
             try:
+                if not feed:
+                    raise ValueError('no primary feed')
                 import xml.etree.ElementTree as ET
                 raw,final,_=fetch_requests(feed)
                 if name == 'Bayer' and norm(final) != BAYER_FEED:
@@ -863,7 +998,12 @@ def collect(company):
                 if not items: raise RuntimeError('Official RSS contains no items')
                 result=final,'official-rss-fallback (newsroom unavailable)',items
             except Exception as feed_error:
-                raise RuntimeError(str(source_error)+'; official RSS also unavailable: '+str(feed_error)[:100])
+                if issuer != 'Novartis':
+                    raise RuntimeError(str(source_error)+'; official RSS also unavailable: '+str(feed_error)[:100])
+                try:
+                    result = global_media_feed()
+                except Exception as global_error:
+                    raise RuntimeError(f'{source_error}; RSS and global feed unavailable ({type(global_error).__name__})')
     successor=SUCCESSORS.get(company['Company'])
     if successor:
         final,method,items=result
@@ -974,8 +1114,8 @@ def main():
     save(STATUS, status)
     visible = public_events(events)
     make_feeds(visible, companies)
-    make_site(visible, status, companies)
     save(DOCS/'status.json', status)
+    make_site(visible, status, companies)
     ok=sum(v['status']=='OK' for v in status.values()); fail=len(companies)-ok
     rss = sum(v['status']=='RSS_ONLY' for v in status.values())
     print('LEGACY71_AUDIT ' + json.dumps(audit_counts(status), sort_keys=True))

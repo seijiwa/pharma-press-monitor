@@ -408,3 +408,66 @@ assert monitor.audit_counts({
     'f':dict(status='FAIL', detail='private message')}) == {
         'OK':1,'RSS_ONLY':1,'FAIL':4,'403':1,'TIMEOUT':1,'PENDING':1,'OTHER':1}
 print('PASS: overlapping dates, review backlog, history recovery, PDF display and aggregate isolation')
+
+# M042: synthetic issuer cards may supplement a failure, never clear it.
+for issuer, (_, attribution) in monitor.WIRE_PAGES.items():
+    listing = monitor.publisher_page(issuer)
+    release = '/news-release/2025/07/18/123456/0/en/issuer-reports-results.html'
+    raw = (f'<article><span><a href="{listing}">{attribution}</a></span>'
+           f'<h3><a href="{release}">Issuer reports quarterly results</a></h3></article>')
+    lead = monitor.publisher_cards(issuer, listing, raw)
+    assert len(lead) == 1 and lead[0]['published_date'] == '2025-07-18'
+    for invalid in [raw.replace(attribution+'</a>', 'Other</a>'),
+                    raw.replace('<h3>', '</article><article><h3>'),
+                    raw.replace(release, 'https://foreign.invalid'+release),
+                    raw.replace('2025/07/18','2025/02/31')]:
+        with check.assertRaises(ValueError):
+            monitor.publisher_cards(issuer, listing, invalid)
+    with check.assertRaises(ValueError):
+        monitor.publisher_cards(issuer, listing+'-other', raw)
+    company = next(c for c in r if c['Company'] == issuer)
+    with patch.object(monitor, 'collect', side_effect=ValueError('403')), \
+         patch.object(monitor, 'ir_preview', return_value=[]), \
+         patch.object(monitor, 'fetch_requests', return_value=(raw, listing, 'requests')):
+        collected, report = monitor.collect_with_preview(company)
+        assert collected is None and report['status'] == 'FAIL' and report['publisher_preview'] == lead
+
+cision = '<a href="/h--lundbeck-a-s/r/issuer-announcement,c12345">Issuer statement on trial results Fri, Jul 18, 2025 11:00 CEST</a>'
+assert monitor.publisher_cards('Lundbeck', monitor.CISION, cision)[0]['published_date'] == '2025-07-18'
+with check.assertRaises(ValueError):
+    monitor.publisher_cards('Lundbeck', monitor.CISION, cision.replace('lundbeck','other'))
+rss_item = ('<item><title>Novartis announces Avidity results</title>'
+            '<link>https://www.novartis.com/news/media-releases/avidity-update</link>'
+            '<pubDate>Sun, 27 Dec 2026 08:00:00 GMT</pubDate></item>')
+global_feed = '<rss><channel>'+rss_item+rss_item.replace('Avidity','other').replace('avidity','other')+'</channel></rss>'
+with patch.object(monitor, 'collect_page', side_effect=ValueError('403')), \
+     patch.object(monitor, 'issuer_fallback', side_effect=ValueError('403')), \
+     patch.object(monitor, 'fetch_requests') as read_global:
+    good = (global_feed, monitor.NOVARTIS_GLOBAL, 'requests')
+    read_global.return_value = good
+    assert len(monitor.collect(avidity)[2]) == 1
+    read_global.side_effect = [ValueError('403'), good]
+    result = monitor.collect(next(c for c in r if c['Company']=='Novartis'))
+    assert result[1].startswith('official-rss') and len(result[2]) == 2
+    read_global.side_effect = None
+    for invalid in [global_feed.replace('www.novartis.com','other.invalid'), global_feed.replace('pubDate','x')]:
+        read_global.return_value = invalid, monitor.NOVARTIS_GLOBAL, 'requests'
+        with check.assertRaises(ValueError):
+            monitor.global_media_feed()
+
+with tempfile.TemporaryDirectory() as location, patch.object(monitor,'DOCS',Path(location)), \
+     patch.dict(monitor.os.environ, GITHUB_ACTIONS='true', GITHUB_REF='refs/heads/main',
+                GITHUB_RUN_ID='12345', GITHUB_RUN_ATTEMPT='2', GITHUB_SHA='a'*40):
+    statuses = {c['Company']:{'status':'OK','detail':'not for review'} for c in r}
+    path = monitor.DOCS/'status.json'
+    monitor.save(path, statuses)
+    pointer = monitor.audit_pointer(statuses)
+    data = json.loads(monitor.BeautifulSoup(pointer,'html.parser').script.string)
+    assert data['counts']['OK'] == 71 and data['attempt']=='2' and 'not for review' not in pointer
+    assert data['status_sha256'] == monitor.hashlib.sha256(path.read_bytes()).hexdigest()
+    path.write_text('{}')
+    with check.assertRaises(ValueError):
+        monitor.audit_pointer(statuses)
+    with patch.dict(monitor.os.environ,GITHUB_RUN_ID='bad-id'):
+        assert not monitor.audit_pointer(statuses)
+print('PASS: publisher attribution, separate global feed, failure isolation and daily run pointer')
