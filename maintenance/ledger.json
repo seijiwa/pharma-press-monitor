@@ -4108,6 +4108,149 @@
         "https://github.com/seijiwa/pharma-press-monitor/actions/runs/52039621641",
         "https://github.com/seijiwa/pharma-press-monitor/commit/e9126ba1c7d779fc2844e0afd78114754ea1845b"
       ]
+    },
+    {
+      "id": "M043",
+      "type": "plan",
+      "scope": "legacy71",
+      "families": [
+        "source_routes",
+        "parser",
+        "dedupe",
+        "testing"
+      ],
+      "base_ledger": "23276649b1e950f8d05db8a115c314079bac4d92",
+      "reviewed": [
+        "H001",
+        "H002",
+        "H003",
+        "H004",
+        "H006",
+        "H007",
+        "I001",
+        "I003",
+        "M005",
+        "R005",
+        "M007",
+        "R007",
+        "M008",
+        "R008",
+        "M010",
+        "R010",
+        "M011",
+        "R011",
+        "M012",
+        "R012",
+        "M013",
+        "M019",
+        "R019",
+        "M020",
+        "R020",
+        "M021",
+        "R021",
+        "M015",
+        "R013",
+        "R015",
+        "M022",
+        "R022",
+        "M023",
+        "R023",
+        "M024",
+        "R024",
+        "M025",
+        "M026",
+        "R025",
+        "R026",
+        "M027",
+        "R027",
+        "M028",
+        "R028",
+        "R028-live",
+        "M029",
+        "R029",
+        "R029-live",
+        "M030",
+        "R030",
+        "M031",
+        "R031",
+        "R031-live",
+        "M032",
+        "R032",
+        "M033",
+        "R033",
+        "M034",
+        "R034",
+        "M035B",
+        "R035B",
+        "M038",
+        "R038",
+        "R038-live",
+        "M039",
+        "R039",
+        "M040",
+        "R040",
+        "M041",
+        "R041",
+        "M042",
+        "R042"
+      ],
+      "fingerprints": [
+        {
+          "company": "novartis",
+          "route": "legacy-global-feed",
+          "failure": "hexml-rejected-as-rss",
+          "mechanism": "hexml-press-release-parser",
+          "environment": "github-hosted"
+        },
+        {
+          "company": "vertex",
+          "route": "legacy-discovery",
+          "failure": "paired-node-pdf-repeat",
+          "mechanism": "same-title-article-over-node-pdf",
+          "environment": "github-hosted"
+        },
+        {
+          "company": "multiple",
+          "route": "legacy-discovery",
+          "failure": "cross-host-repeat",
+          "mechanism": "cross-host-headline-date-match",
+          "environment": "github-hosted"
+        }
+      ],
+      "comparisons": {},
+      "new_evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/commit/2db2eb639ac857ea9668c22390e6b8fc61d75ba1",
+        "https://github.com/seijiwa/pharma-press-monitor/blob/2db2eb639ac857ea9668c22390e6b8fc61d75ba1/data/status.json",
+        "https://github.com/seijiwa/pharma-press-monitor/blob/2db2eb639ac857ea9668c22390e6b8fc61d75ba1/data/events.json"
+      ],
+      "prior_failure": "First saved run after M042 (2026-12-27 07:47 UTC): 52 OK, 2 RSS_ONLY, 17 FAIL. Novartis and Avidity reached www.feeds.novartis.com with HTTP 200 but raised ValueError because M042 assumed RSS and its fixture was RSS; the file is hexML. events.json holds Vertex releases twice as article and /node/N/pdf, and one Amgen release twice from amgen.com and investors.amgen.com; M039 identity compares URLs only.",
+      "new_mechanism": "Parse the hexML press_release structure of the same feed: English entries, exact GlobeNewswire HexMLItem link, joint_id match, calendar date. Drop a node PDF only when its article with the same headline is on the same list. Treat a new URL as a repeat only for the same issuer and headline on a different host with dates within one day, or detections within 30 days when a date is missing.",
+      "target": "Novartis and Avidity readable through the reachable feed as RSS_ONLY, never OK. No second event for one release across hosts or PDF nodes. Same-host reused headlines stay separate.",
+      "acceptance": "Offline fixtures and replay of saved history. Scheduled run on main must still confirm the live feed.",
+      "cost": "No new requests, services, schedules, credentials, charges, dispatch or mail.",
+      "files": [
+        "run.py",
+        "validate.py"
+      ]
+    },
+    {
+      "id": "R043",
+      "type": "result",
+      "scope": "legacy71",
+      "plan_id": "M043",
+      "families": [
+        "source_routes",
+        "parser",
+        "dedupe",
+        "testing"
+      ],
+      "status": "partial",
+      "measurements": "Ten offline validation groups passed. Two replays of saved histories with a hexML fixture built from four delivered Novartis headlines plus the omitted 2026-12-21 VAYHIT1 release: 432 to 433 events, only VAYHIT1 added, three repeats recognised, zero additions on the second replay. Malformed, duplicate, foreign-host, mismatched-id and invalid-date hexML entries rejected.",
+      "remaining": "Live feed not fetched by the new parser; structure taken from a stored public copy of 2026-12-15. Feed dates carry no zone. Links open GlobeNewswire hexML text. Bayer, Lonza, Zealand and other HTTP 403 issuers, the Fresenius unresolved button failure, Grifols timeouts and multi-hour gaps between saved runs are unchanged. No completeness claim.",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/commit/2db2eb639ac857ea9668c22390e6b8fc61d75ba1",
+        "https://github.com/seijiwa/pharma-press-monitor/blob/2db2eb639ac857ea9668c22390e6b8fc61d75ba1/data/events.json"
+      ]
     }
   ]
 }
