@@ -4524,6 +4524,24 @@
         "run.py",
         "validate.py"
       ]
+    },
+    {
+      "id": "R047",
+      "type": "result",
+      "scope": "legacy71",
+      "plan_id": "M047",
+      "families": [
+        "coverage",
+        "publication",
+        "testing"
+      ],
+      "status": "partial",
+      "measurements": "Baseline 52189468269: replay of retained keys, samples and failure records twice. 52 OK / 4 RSS_ONLY / 15 FAIL unchanged across 71 issuers, 72 RSS XML files checked per pass. 13 validation groups. BMS Dec 17 feed row retained from run 165 generated one delayed item in both feeds and none on second pass. Rolling 24h caps of 2 per company / 5 overall. Today plus previous 13 JST dates.",
+      "remaining": "Live RSS publication and client notification. Overflow stays reviewable and can be promoted if the source lists it again while eligible.",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/52189468269",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/e3d839b02fa6a0060dcb590194a7cc9e64696d5b"
+      ]
     }
   ]
 }
