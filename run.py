@@ -5,6 +5,7 @@ from urllib.parse import urljoin, urlparse
 from concurrent.futures import ThreadPoolExecutor
 import tempfile
 import threading
+import unicodedata
 from email.utils import parsedate_to_datetime
 from urllib.parse import unquote_plus, urlsplit, urlunsplit
 import requests
@@ -236,14 +237,43 @@ def publisher_preview(name):
     return publisher_cards(name, final, raw)
 
 
+HEXML_LINK = re.compile(r'https://rss\.globenewswire\.com/HexMLItem/Content/FullText/[\w/]*?/Identifier/(\d+)/language/en/[\w/]*')
+
+
+def hexml_releases(root):
+    # The live production file is hexML, not RSS. Its date has no stated zone,
+    # so keep only the calendar date. German copies repeat English releases.
+    items = {}
+    for node in root.findall('./body/press_releases/press_release'):
+        if node.get('language') != 'en':
+            continue
+        place, stamp = node.find('location'), node.find('published')
+        url = (place.get('href') if place is not None else '') or ''
+        match = HEXML_LINK.fullmatch(url)
+        title = ' '.join(BeautifulSoup(node.findtext('headline') or '', 'html.parser').get_text(' ', strip=True).split())
+        day = ((stamp.get('date') if stamp is not None else '') or '')[:10]
+        if (not match or match[1] != node.get('joint_id') or len(title) < 16
+                or not re.fullmatch(r'\d{4}-\d\d-\d\d', day) or url in items):
+            raise ValueError('invalid global release')
+        items[url] = dict(url=url, title=title[:500], published_date=day, score=3)
+        if not release_time(items[url]):
+            raise ValueError('invalid global release')
+    if not items:
+        raise ValueError('no verified global releases')
+    return list(items.values())
+
+
 def global_media_feed():
     # Global Media Releases / Production, https://www.feeds.novartis.com/
     import xml.etree.ElementTree as ET
     raw, final, _ = fetch_requests(NOVARTIS_GLOBAL)
     if final != NOVARTIS_GLOBAL:
         raise ValueError('unexpected global feed redirect')
+    root = ET.fromstring(raw.encode('utf-8'))
+    if root.tag == 'hexML':
+        return final, 'official-rss-global-media', hexml_releases(root)
     items = {}
-    for node in ET.fromstring(raw).findall('./channel/item'):
+    for node in root.findall('./channel/item'):
         url = norm((node.findtext('link') or '').strip())
         title = (node.findtext('title') or '').strip()
         item = dict(url=url, title=title[:500], published_date=(node.findtext('pubDate') or '').strip(), score=3)
@@ -286,6 +316,33 @@ def collect_with_preview(company):
 
 
 BUTTON = re.compile(r'(?:read more(?: about)? )?this press release|\(PDF,\s*[0-9.,]+\s*[km]b\)', re.I)
+
+
+NODE_PDF = re.compile(r'/node/\d+/pdf$')
+
+
+def headline_key(title):
+    return ''.join(ch for ch in unicodedata.normalize('NFKD', title).casefold() if ch.isalnum())
+
+
+def cross_host_repeat(name, item, events, checked):
+    # One release can appear on the newsroom, IR host and feed under different
+    # URLs. Same-host repeats stay separate: weekly notices reuse a headline.
+    key = headline_key(item['title'])
+    if len(key) < 30:
+        return None
+    host = urlparse(item['url']).hostname
+    for event in reversed(events):
+        if (event['company'] != name or urlparse(event['url']).hostname == host
+                or headline_key(event['title']) != key):
+            continue
+        first, second = release_day(event), release_day(item)
+        if first and second:
+            if abs((first - second).days) <= 1:
+                return event
+        elif abs(datetime.fromisoformat(checked) - datetime.fromisoformat(event['detected_at'])) <= timedelta(days=30):
+            return event
+    return None
 
 
 def local_headline(anchor, page_url, target):
@@ -412,7 +469,10 @@ def candidates(page_url, raw):
             items[n]={'url':n,'title':txt[:500],'score':3}
     if unresolved - items.keys():
         raise ValueError('unresolved release button without unique headline')
-    return list(items.values())
+    # A node PDF is the same release only when its article is listed too.
+    articles = {headline_key(x['title']) for u, x in items.items() if not NODE_PDF.search(u)}
+    return [x for u, x in items.items()
+            if not (NODE_PDF.search(u) and headline_key(x['title']) in articles)]
 
 def read_history():
     recover_history()
@@ -1065,9 +1125,13 @@ def main():
             record = state.get(name, {})
             known, new, pending = classify(name, record, routes, final, current, events, t)
             additions = []
+            repeats = 0
             for u, item in sorted(new.items()):
                 eid = hashlib.sha256((name+'|'+u).encode()).hexdigest()
                 if any(e['id'] == eid for e in events):
+                    continue
+                if cross_host_repeat(name, item, events + additions, t):
+                    repeats += 1
                     continue
                 event = {'id':eid,'company':name,'ticker':c['Ticker'],'title':item['title'],
                          'url':item['url'],'key':u,'detected_at':t,'source_page':final}
@@ -1090,6 +1154,8 @@ def main():
             events.extend(additions)
             label = 'RSS_ONLY' if method.startswith('official-rss') else 'OK'
             detail = f'{method}; {len(current)} release/article links; {len(additions)} new'
+            if repeats:
+                detail += f'; {repeats} already reported under another official URL'
             if not record:
                 detail += '; initial baseline'
             active_pending = sorted(pending.keys() & current.keys())

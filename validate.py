@@ -471,3 +471,43 @@ with tempfile.TemporaryDirectory() as location, patch.object(monitor,'DOCS',Path
     with patch.dict(monitor.os.environ,GITHUB_RUN_ID='bad-id'):
         assert not monitor.audit_pointer(statuses)
 print('PASS: publisher attribution, separate global feed, failure isolation and daily run pointer')
+
+# M043, run of 2026-12-27 07:47 UTC: live Novartis feed is hexML; one
+# release arrived twice through PDF nodes and through two issuer hosts.
+def hexml(number, title, day, language='en', joint=None):
+    return (f'<press_release id="1{number}" joint_id="{joint or number}" language="{language}" type="5">'
+            f'<published date="{day}T06:00:00"/><headline><![CDATA[{title}]]></headline>'
+            f'<location href="https://rss.globenewswire.com/HexMLItem/Content/FullText/Attachments/All/Identifier/{number}'
+            f'/language/{language}/keywordtags/true//timezone/UTC"/></press_release>')
+
+def hexml_file(*rows):
+    return '<?xml version="1.0" encoding="utf-8"?><hexML><body><press_releases>' + ''.join(rows) + '</press_releases></body></hexML>'
+
+approval = 'Novartis receives example approval for a targeted treatment'
+rows = [hexml(11, approval + '\u00ae', '2026-12-15'), hexml(12, 'Novartis provides update on an example Phase III study', '2026-12-21'),
+        hexml(13, 'Novartis meldet Ergebnisse eines Beispiels', '2026-12-21', 'de')]
+with patch.object(monitor, 'fetch_requests') as read_hexml:
+    read_hexml.return_value = hexml_file(*rows), monitor.NOVARTIS_GLOBAL, 'requests'
+    _, method, found = monitor.global_media_feed()
+    assert method.startswith('official-rss') and [x['published_date'] for x in found] == ['2026-12-15', '2026-12-21']
+    for broken in [hexml_file(), hexml_file(rows[0], rows[0]), hexml_file(hexml(14, 'Short', '2026-12-21')),
+                   hexml_file(hexml(15, approval, '2026-13-41')), hexml_file(hexml(16, approval, '2026-12-21', joint=99)),
+                   hexml_file(rows[0].replace('rss.globenewswire.com', 'rss.globenewswire.com.invalid'))]:
+        read_hexml.return_value = broken, monitor.NOVARTIS_GLOBAL, 'requests'
+        with check.assertRaises(ValueError):
+            monitor.global_media_feed()
+
+vrtx = 'https://investors.vrtx.com/news-events/press-releases'
+page = '<a href="/news-releases/news-release-details/vertex-example-update">Vertex provides an example update</a>'
+pdf = '<a href="/node/35281/pdf" title="Vertex provides an example update">PDF</a>'
+assert [x['url'][-21:] for x in monitor.candidates(vrtx, page + pdf)] == ['vertex-example-update']
+assert len(monitor.candidates(vrtx, pdf)) == 1
+
+old = {'company': 'Novartis', 'title': approval, 'url': 'https://www.novartis.com/news/media-releases/example', 'detected_at': '2026-12-15T16:40:00+00:00'}
+when = '2026-12-27T07:00:00+00:00'
+assert monitor.cross_host_repeat('Novartis', found[0], [old], when)
+assert not monitor.cross_host_repeat('Novartis', found[1], [old], when)
+assert not monitor.cross_host_repeat('Bayer', found[0], [old], when)
+assert not monitor.cross_host_repeat('Novartis', dict(old, url=old['url'] + '-weekly'), [old], when)
+assert not monitor.cross_host_repeat('Novartis', found[0], [dict(old, published_date='2026-11-15')], when)
+print('PASS: live-shape Novartis feed, paired node PDFs and cross-host repeats')
