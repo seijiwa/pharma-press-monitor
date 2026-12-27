@@ -3612,6 +3612,27 @@
         "run.py",
         "validate.py"
       ]
+    },
+    {
+      "id": "R039",
+      "type": "result",
+      "plan_id": "M039",
+      "scope": "legacy71",
+      "families": [
+        "dedupe",
+        "persistence",
+        "publication",
+        "parser",
+        "testing"
+      ],
+      "status": "partial",
+      "measurements": "Local validate.py passed in local and Actions-like environments. Two offline replays of 68 saved issuer snapshots retained all 432 archive entries with zero additions. 431 eligible for display after excluding the documented Lundbeck rediscovery. Two-issuer fixture: 20/5/20 zero re-entry, fresh RSS once, unknown held and resolved, mixed Zealand rejected. Corrupt JSON stopped before collection. Non-main guard rejected topic ref.",
+      "remaining": "No live rerun. Bayer, Lonza and Zealand Pharma lack baselines in this snapshot. Source access failures, pending dates, scheduled output and delivery remain unverified. No full coverage claim.",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/52015960479",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/52039621641",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/15e176c56f1023f41b98423f70095578d4608c01"
+      ]
     }
   ]
 }
