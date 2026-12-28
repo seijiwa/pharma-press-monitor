@@ -625,9 +625,10 @@ def release_day(item):
     return None
 
 
-def classify(name, record, routes, final, current, events, checked):
+def classify(name, record, routes, final, current, events, checked, *, holds=()):
     previous = routes.get(final, [])
-    if len(previous) >= 8 and len(current) < max(2, int(len(previous)*0.25)):
+    observed = len(current) + (len(set(holds) - current.keys()) if name == "Fresenius" else 0)
+    if len(previous) >= 8 and observed < max(2, int(len(previous)*0.25)):
         raise RuntimeError('candidate count collapsed; possible page/parser failure')
     known = set(record.get('retired', []))
     known.update(identity(u) for urls in routes.values() for u in urls)
@@ -1337,7 +1338,7 @@ def main():
                 routes = {k: [u for u in links if bms_release(u)] for k, links in routes.items()}
                 routes = {k: links for k, links in routes.items() if links}
             record = state.get(name, {})
-            known, new, pending = classify(name, record, routes, final, current, events, t)
+            known, new, pending = classify(name, record, routes, final, current, events, t, holds=holds)
             additions = []
             alternate = dict(record.get('alternate_links', {}))
             for key, candidate in current.items():
@@ -1420,7 +1421,8 @@ def main():
         dated = {article_key(x) for x in items if release_day(x)}
         rec['undated_count'] = len({article_key(x) for x in items} - dated)
         rec['reconciliation'] = reconcile(name, items, events, rec['checked_at'])
-        if name in state and rec['status'] != 'FAIL':
+        if name in state and (rec['status'] != 'FAIL' or
+                              (rec.get('headline_hold_urls') and rec.get('samples'))):
             state[name]['review_window'] = [x for x in rec['reconciliation'] if x['kind'] == 'review']
     save_history(state, events, before)
     visible = public_events(events)
