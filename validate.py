@@ -583,7 +583,18 @@ assert delayed47([bms47])[bms47['url']]['delayed']
 assert not delayed47([dict(bms47,published_date='2026-12-14')])
 assert delayed47([dict(bms47,published_date='2026-12-15')])
 many47 = [dict(bms47,url=bms47['url']+'?id='+str(i)) for i in range(30)]
-assert len(delayed47(many47,{'checked_at':'2026-11-01T00:00:00Z'}))==2
+assert len(delayed47(many47,{'checked_at':at47}))==2
+outage47 = {'checked_at':'2026-12-23T23:40:50Z'}
+recovery47 = [dict(x,published_date=f'2026-12-{24+i}T12:00:00Z') for i,x in enumerate(many47[:4])]
+assert len(delayed47(recovery47,outage47))==4
+assert delayed47([dict(bms47,published_date='2026-12-13')],{'checked_at':'2026-12-08T00:00:00Z'})
+group47 = []
+for i47 in range(7):
+    n47 = f'Issuer{i47}'
+    recovered47 = monitor.classify(n47,outage47,{},'feed',
+        {x['url']:x for x in recovery47[:2]},group47,at47)[1]
+    group47.extend(dict(x,company=n47,detected_at=at47) for x in recovered47.values())
+assert len(group47)==14 and not any(x.get('delayed') for x in group47)
 past47 = [dict(company='Other', delayed=True,detected_at=at47) for i in range(5)]
 assert not delayed47(many47, events=past47)
 assert len(delayed47(many47, events=past47[:4]))==1
