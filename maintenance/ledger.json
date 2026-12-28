@@ -4542,6 +4542,23 @@
         "https://github.com/seijiwa/pharma-press-monitor/actions/runs/52189468269",
         "https://github.com/seijiwa/pharma-press-monitor/commit/bf119a73d65f60bbc1200e2df4a76145b065f617"
       ]
+    },
+    {
+      "id": "R045B",
+      "type": "result",
+      "scope": "legacy71",
+      "plan_id": "M045",
+      "families": [
+        "parser",
+        "coverage",
+        "testing"
+      ],
+      "status": "partial",
+      "measurements": "12 validation groups; one resolved + one held against 9 previous links, true collapse still rejected. Two offline passes against 52189468269 held 52/4/15.",
+      "remaining": "Actual Fresenius hold count unverified.",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/commit/c70aeaf21add6b64d022b24c1d29814e2a510df2"
+      ]
     }
   ]
 }
