@@ -671,12 +671,12 @@ def classify(name, record, routes, final, current, events, checked):
         stale = stamp < cutoff if precise else day and day < (cutoff - timedelta(hours=12)).date()
         future = stamp > instant if precise else day and day > (instant + timedelta(hours=14)).date()
         calendar = stamp.astimezone(JAPAN).date() if precise else day
-        if calendar and calendar < today - timedelta(days=13):
+        if (stale or retry) and calendar and calendar < today - timedelta(days=13):
             pending.pop(key, None)
             continue
-        # An unusually long gap must not bypass the delayed-release limit.
-        old = stamp < instant - timedelta(days=1) if precise else day and day < today - timedelta(days=1)
-        if day and not future and calendar <= today and (stale or old or retry):
+        # Preserve the ordinary last-success overlap even across outages.
+        # Only older discoveries and previously reviewed leads spend the budget.
+        if day and not future and calendar <= today and (stale or retry):
             pending.pop(key, None)
             delayed[key] = dict(item, delayed=True)
             continue
