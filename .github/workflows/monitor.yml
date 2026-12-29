@@ -51,7 +51,9 @@ jobs:
         run: python3 -I maintenance/legacy71_wakeup.py --guard
   monitor:
     needs: morning-check
-    if: needs.morning-check.outputs.collect == 'true'
+    if: >-
+      ${{ !cancelled() && (needs.morning-check.outputs.collect == 'true' ||
+          (github.event_name == 'schedule' && needs.morning-check.result == 'failure')) }}
     outputs:
       generated_commit: ${{ steps.stage.outputs.commit }}
       pages_ready: ${{ steps.pages_upload.outcome }}
