@@ -6769,6 +6769,24 @@
         "maintenance/test_legacy71_wakeup.py",
         "maintenance/legacy71_wakeup.md"
       ]
+    },
+    {
+      "id": "R059",
+      "type": "result",
+      "scope": "legacy71",
+      "plan_id": "M059",
+      "families": [
+        "schedule",
+        "runtime",
+        "testing"
+      ],
+      "status": "partial",
+      "measurements": "20 launcher and four publisher tests plus 16 validation groups passed. Snapshot read recovered on attempt two; three timeouts led to zero dispatch. A fresh all-failure snapshot raised a deadline error. POST remains single-attempt.",
+      "remaining": "Scheduled execution and on-device notification unverified.",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/52523592320",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/bf8eca21d2c2ffd3ecc328037ce3c916bcce2899"
+      ]
     }
   ]
 }
