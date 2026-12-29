@@ -9,6 +9,44 @@ T = w.datetime(2026,12,28,4,45,tzinfo=w.JST)
 
 
 class Wake(unittest.TestCase):
+    def test_full_page(self):
+        api = Mock(side_effect=[[ROW]*50, [], [], [dict(ROW,status='pending')]])
+        self.assertEqual(w.check(api,T),ROW['id'])
+        self.assertIn('status=pending',api.call_args.args[0])
+        api = Mock(side_effect=[[ROW]*50]+[[]]*6)
+        self.assertIsNone(w.check(api,T))
+        self.assertEqual(api.call_count,7)
+
+    def test_native_only_fallback(self):
+        path = self.root/'status.json'
+        for value in (None,'{','{}',w.json.dumps({str(i):{} for i in range(71)})):
+            if value is not None:
+                path.write_text(value)
+            self.assertTrue(w.should_collect('schedule','',T,path))
+            with self.assertRaises((ValueError,KeyError,OSError)):
+                w.should_collect('workflow_dispatch','2026-12-28',T,path)
+
+    def test_watch(self):
+        at = T.replace(hour=5,minute=10)
+        for minute, expected in [(25,True),(24,False),(None,False)]:
+            with patch.object(w.subprocess,'run') as sub:
+                sub.return_value.stdout = w.json.dumps({str(i):{'checked_at':T.replace(minute=minute).isoformat()}
+                                                        for i in range(71)}) if minute else '{}'
+                self.assertEqual(w.watch(at),expected)
+                self.assertEqual(sub.call_count,1 if expected else 2)
+                if not expected:
+                    self.assertEqual(sub.call_args.args[0][0],'/usr/bin/osascript')
+                self.assertNotIn('dispatches',str(sub.call_args_list))
+
+    def test_agents(self):
+        with patch.object(w,'ROOT',self.root), patch.object(w.shutil,'which',return_value='/usr/bin/gh'), patch.object(w,'datetime') as dt:
+            dt.now.return_value = Mock()
+            dt.now.return_value.astimezone.return_value.utcoffset.return_value = w.timedelta(hours=9)
+            for watch, hour, minute in [(False,4,45),(True,5,10)]:
+                a = w.plistlib.loads(w.plistlib.dumps(w.agent(watch)))
+                self.assertEqual(a['StartCalendarInterval'],dict(Hour=hour,Minute=minute))
+                self.assertEqual(a['ProgramArguments'][-1],'--watch' if watch else '--run')
+
     def setUp(self):
         d = TemporaryDirectory()
         self.addCleanup(d.cleanup)
