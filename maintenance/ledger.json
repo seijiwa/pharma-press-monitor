@@ -4671,6 +4671,24 @@
         "maintenance/legacy71_wakeup.md",
         ".github/workflows/monitor.yml"
       ]
+    },
+    {
+      "id": "R051",
+      "type": "result",
+      "scope": "legacy71",
+      "plan_id": "M051",
+      "families": [
+        "schedule",
+        "runtime",
+        "testing"
+      ],
+      "status": "partial",
+      "measurements": "12 launcher tests passed including schedule-only recovery, 50-row checks and read-only notification. Combined 16 validation groups passed. Two sample-only passes of main 2b84b26 saved status kept 53 OK / 4 RSS_ONLY / 14 FAIL and 72 XML files each. Exit 2 retained.",
+      "remaining": "Mac installation, authenticated dispatch, notifications and production timing unverified.",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/commit/ee5782763c4407c1a647117cb6b7de1414134a06",
+        "https://github.com/seijiwa/pharma-press-monitor/blob/2b84b26b94458b46cfc8ac6f8afd1eb2ab82236f/docs/status.json"
+      ]
     }
   ]
 }
