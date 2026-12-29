@@ -339,6 +339,23 @@ pdf = '/sites/default/files/2026-12/20261208_fse_pressrelease_sbi_0.pdf'
 for listing, href, label in [(scholar, scholar_link, 'this Press Release'), (fre, pdf, '(PDF, 115kB)')]:
     raw = button_card(href, label)
     assert monitor.candidates(listing, raw)[0]['title'] == 'Issuer announces new results'
+    if listing == fre:
+        ambiguous = raw.replace('<h3>', '<h3>Neighbouring release</h3><h3>')
+        held = monitor.candidates(fre, ambiguous)
+        assert not held and held.holds == ['https://www.fresenius.com'+pdf]
+        mixed = monitor.candidates(fre, ambiguous*2 + '<a href="/node/7472">Moody’s Ratings raises outlook for Fresenius to positive from stable</a>')
+        instant45 = '2026-12-27T12:00:00Z'
+        baseline45 = {'archive':[str(i) for i in range(9)]}
+        resolved45 = {mixed[0]['url']:mixed[0]}
+        result45 = monitor.classify('Fresenius',{'checked_at':instant45},baseline45,
+                                    'archive',resolved45,[],instant45,holds=mixed.holds)
+        assert result45[1] == resolved45
+        with check.assertRaisesRegex(RuntimeError,'collapsed'):
+            monitor.classify('Fresenius',{},baseline45,'archive',resolved45,[],instant45)
+        assert len(mixed)==1 and mixed.holds == held.holds and mixed[0]['url'].endswith('/7472')
+        with patch.object(monitor,'fetch',return_value=(ambiguous,fre,'requests')):
+            assert monitor.collect_page(fre)[2].holds == held.holds
+        continue
     with check.assertRaisesRegex(ValueError, 'unresolved'):
         monitor.candidates(listing, raw.replace('<h3>', '<h3>Neighbouring release</h3><h3>'))
 paired = button_card(pdf, '(PDF, 163kB)').replace('<h3>', '<h3><a href="/node/7472">').replace('</h3>', '</a></h3>')
@@ -564,6 +581,41 @@ assert monitor.corrected('Zealand Pharma',wire44)
 assert len(monitor.reconcile('Zealand Pharma',[wire44],[],'2027-02-10T04:00:00Z')) == 1
 assert monitor.public_events([pdf43,html43])[0]['merge_reason']=='format'
 print('PASS: distinct article IDs, alternate wire, long outage, JST rolling boundaries')
+
+plain48 = 'https://www.sarepta.com/newsroom/when-timing-matters-micahs-duchenne-story'
+for encoded48 in ['index%2Ephp','index%2ephp']:
+    alt48 = plain48.replace('/newsroom/', '/'+encoded48+'/newsroom/')
+    assert monitor.identity(alt48) == plain48
+    assert monitor.identity(alt48+'?id=2') != plain48
+    for foreign in [alt48.replace('sarepta.com','example.org'),alt48.replace('newsroom','products')]:
+        assert monitor.identity(foreign) == foreign
+    assert not monitor.classify('Sarepta Therapeutics', {'retired':[alt48]}, {'list':[]},'list',
+                                {plain48:article(plain48,'Story headline')}, [], clock43)[1]
+pair48 = [dict(company='Sarepta Therapeutics',title='Story headline',detected_at=clock43,id=str(i),url=u)
+          for i,u in enumerate([alt48,plain48])]
+joined48, = monitor.public_events(pair48)
+assert joined48['id']=='0' and joined48['url']==plain48 and pair48[0]['url']==alt48
+batch48 = [dict(pair48[0],id='prior'+str(i),url='https://example.org/'+str(i)) for i in range(299)] + pair48
+with tempfile.TemporaryDirectory() as d, patch.object(monitor,'DOCS',Path(d)):
+    monitor.make_feeds(monitor.public_events(batch48),[{'Company':'Sarepta Therapeutics'}],
+                       monitor.public_events(batch48,before_aliases=True))
+    for rss48 in Path(d).rglob('*.xml'):
+        ids48 = [x.findtext('guid') for x in ET.parse(rss48).findall('.//item')]
+        assert len(ids48)==299 and 'prior0' not in ids48 and '0' in ids48
+print('PASS: Sarepta encoded paths, distinct parameters, stable IDs and no RSS backfill')
+
+for input49, output49 in [('Thu, 17 Dec 2026 06:59:00 -0500','2026-12-17'),
+                          ('2026-12-18T17:00:00+00:00','2026-12-19'),
+                          ('2026-12-18','2026-12-18')]:
+    original49 = dict(html43,published_date=input49)
+    normalized49, = monitor.reconcile('Example',[original49],[],clock43)
+    assert normalized49['published_date']==output49 and original49['published_date']==input49
+items49 = {key:article('https://example.org/'+key,'Unknown date') for key in ['seen','pending','new']}
+items49['dated']=html43
+assert monitor.new_undated({},items49,set())==0
+assert monitor.new_undated({'pending':{'pending':{}}},items49,{'seen'})==1
+assert monitor.new_undated({'checked_at':clock43},items49,set(items49))==0
+print('PASS: normalized review days and first-observation-only unknown dates')
 
 # Live BMS feed sample retained by 52189468269.
 bms47 = dict(url='https://news.bms.com/news/details/2026/Bristol-Myers-Squibb-to-Report-Results-for-Fourth-Quarter-2026-on-February-2-2027/default.aspx',
