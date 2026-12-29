@@ -1,0 +1,23 @@
+name: Legacy71 correction catalog validation
+on:
+  pull_request:
+    paths:
+      - maintenance/legacy71_corrections.json
+      - .github/workflows/legacy71-catalog.yml
+      - run.py
+      - validate.py
+      - companies.csv
+      - requirements.txt
+permissions:
+  contents: read
+jobs:
+  validate-catalog:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 -m venv .catalog-venv
+      - run: .catalog-venv/bin/python -m pip install -r requirements.txt
+      - run: .catalog-venv/bin/python validate.py
