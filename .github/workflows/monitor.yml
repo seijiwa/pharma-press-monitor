@@ -55,6 +55,7 @@ jobs:
       ${{ !cancelled() && (needs.morning-check.outputs.collect == 'true' ||
           (github.event_name == 'schedule' && needs.morning-check.result == 'failure')) }}
     outputs:
+      day: ${{ steps.health.outputs.day }}
       generated_commit: ${{ steps.stage.outputs.commit }}
       pages_ready: ${{ steps.pages_upload.outcome }}
     runs-on: ubuntu-24.04
@@ -73,6 +74,7 @@ jobs:
         env:
           PAGES_URL: https://seijiwa.github.io/pharma-press-monitor
         run: |
+          echo "start=$(date -u +%FT%TZ)" >> "$GITHUB_OUTPUT"
           rm -f data/status.json docs/status.json
           result=0
           python -u run.py || result=$?
@@ -100,6 +102,7 @@ jobs:
           print('PASS: 71 statuses and 72 valid RSS files')
           PY
       - name: Save monitor history
+        id: direct
         if: vars.MAINTENANCE_GENERATED_PR != 'true' && !inputs.protected_save
         run: |
           git config user.name 'pharma-press-monitor[bot]'
@@ -140,18 +143,21 @@ jobs:
         id: pages_upload
         with:
           path: docs
-      - name: Report source failures independently of Pages
-        if: always() && steps.validate_output.outcome == 'success'
+      - name: Report source health and validate operational evidence
+        id: health
+        if: always()
+        env:
+          DIRECT: ${{ steps.direct.outcome }}
+          STAGED: ${{ steps.stage.outputs.commit }}
+          START: ${{ steps.check.outputs.start }}
+          MORNING_DATE: ${{ inputs.morning_date }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          python - <<'PY'
-          import json, os, sys
-          s=json.load(open('data/status.json'))
-          failed={k:v for k,v in s.items() if v['status']!='OK'}
-          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
-              f.write('## Source health: '+str(71-len(failed))+'/71 OK'+chr(10)+chr(10))
-              for k,v in failed.items(): f.write('- '+k+': '+v['detail']+chr(10))
-          sys.exit(1 if failed else 0)
-          PY
+          python3 -I maintenance/operation_health.py 71
+          if [[ "$DIRECT" != success && ! "$STAGED" =~ ^[0-9a-f]{40}$ ]]; then
+            echo '::error::Missing direct save or staged publication candidate'
+            exit 1
+          fi
 
   publish-generated:
     needs: monitor
@@ -179,6 +185,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
+      contents: read
       actions: read
       pages: write
       id-token: write
@@ -186,6 +193,10 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: maintenance
       - name: Wait for uploaded Pages artifact to become visible
         id: pages_artifact
         env:
@@ -210,3 +221,8 @@ jobs:
       - name: Publish site and RSS
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Check publication deadline after successful publication
+        if: success() && needs.monitor.result == 'success' && needs.monitor.outputs.day != ''
+        env:
+          DAY: ${{ needs.monitor.outputs.day }}
+        run: python3 -I maintenance/operation_health.py finish
