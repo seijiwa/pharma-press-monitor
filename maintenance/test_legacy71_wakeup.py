@@ -94,6 +94,34 @@ class Wake(unittest.TestCase):
             w.wait_until(early,4,45,lambda:T.replace(day=29))
         self.assertTrue(w.eligible(T.replace(hour=5,minute=3),T.date()))
 
+    def test_snapshot_retry_only(self):
+        with patch.object(w.time,'sleep'), patch.object(w,'read_snapshot',
+                side_effect=[TimeoutError(),snapshot(T)]) as read:
+            api = Mock(return_value=[ROW])
+            self.assertIn('snapshot',w.wake(self.root,api,lambda:T))
+            self.assertEqual(read.call_count,2)
+            self.assertEqual(api.call_count,1)
+
+    def test_persistent_get_failure(self):
+        with patch.object(w.time,'sleep'), patch.object(w,'read_snapshot',side_effect=TimeoutError()) as read:
+            api = Mock(return_value=[ROW])
+            with self.assertRaises(TimeoutError):
+                w.wake(self.root,api,lambda:T)
+            self.assertEqual(read.call_count,3)
+            self.assertEqual(api.call_count,1)
+            self.assertIn('reserved',self.invoke(api))
+
+    def test_saved_but_empty_health(self):
+        at=T.replace(hour=5,minute=10)
+        with patch.object(w,'now',return_value=at), patch.object(w,'wait_until',return_value=at), patch.object(w,'saved_status') as read:
+            read.return_value=snapshot(T)
+            with self.assertRaisesRegex(RuntimeError,'all 71'):
+                w.deadline()
+            rows=w.json.loads(snapshot(T))
+            rows['Bayer']['status']='RSS_ONLY'
+            read.return_value=w.json.dumps(rows)
+            w.deadline()
+
     def test_once(self):
         api = Mock(side_effect=[[ROW],[ROW],None,[dict(ROW,id=99)]])
         self.assertIn('99',self.invoke(api))

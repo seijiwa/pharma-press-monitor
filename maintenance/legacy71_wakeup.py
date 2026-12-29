@@ -61,6 +61,16 @@ def active_run(api):
 
 
 def saved_status():
+    for attempt in range(3):
+        try:
+            return read_snapshot()
+        except (subprocess.TimeoutExpired, subprocess.CalledProcessError, TimeoutError):
+            if attempt == 2:
+                raise
+            time.sleep(2)
+
+
+def read_snapshot():
     return subprocess.run(
         ['gh','api','--hostname','github.com','-H','Accept: application/vnd.github.raw+json',
          'repos/seijiwa/pharma-press-monitor/contents/docs/status.json?ref=main'],
@@ -200,6 +210,8 @@ def deadline():
     oldest = oldest_check(raw,stamp)
     if oldest < stamp.replace(hour=4,minute=25,second=0,microsecond=0):
         raise RuntimeError('Missing morning update for legacy71')
+    if all(row['status'] == 'FAIL' for row in json.loads(raw).values()):
+        raise RuntimeError('Morning result saved but all 71 sources failed')
     print('Saved all checks since', oldest.isoformat())
 
 
