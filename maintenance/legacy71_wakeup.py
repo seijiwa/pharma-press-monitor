@@ -20,7 +20,7 @@ def now():
 
 
 def eligible(stamp, day):
-    return stamp.date() == day and stamp.hour == 4 and 45 <= stamp.minute < 50
+    return stamp.date() == day and 280 <= stamp.hour*60 + stamp.minute < 305
 
 
 def github(path, post=False, day=None):
@@ -69,7 +69,7 @@ def wake(root=ROOT, api=github, clock=now, pause=time.sleep):
     start = clock()
     day = start.date()
     if not eligible(start, day):
-        raise RuntimeError('outside 04:45-04:49 JST')
+        raise RuntimeError('outside 04:40-05:04 JST')
     root.mkdir(mode=0o700, parents=True, exist_ok=True)
     reservation = root / (day.isoformat() + '.lock')
     try:
@@ -112,7 +112,7 @@ def should_collect(event, requested, stamp, path):
     if requested:
         if event != 'workflow_dispatch' or requested != stamp.date().isoformat() or not eligible(stamp,stamp.date()):
             raise RuntimeError('expired or invalid morning request')
-    elif event != 'schedule' or not 285 <= stamp.hour*60 + stamp.minute < 305:
+    elif event != 'schedule' or not 280 <= stamp.hour*60 + stamp.minute < 305:
         return True
     try:
         return oldest_check(path.read_text(encoding='utf-8'), stamp) < stamp - timedelta(minutes=20)
@@ -141,7 +141,7 @@ def watch(stamp):
              'repos/seijiwa/pharma-press-monitor/contents/docs/status.json?ref=main'],
             capture_output=True, text=True, check=True, timeout=20).stdout
         oldest = oldest_check(raw, stamp)
-        if oldest >= stamp.replace(hour=4,minute=25,second=0,microsecond=0):
+        if oldest >= stamp.replace(hour=4,minute=20,second=0,microsecond=0):
             print(stamp.isoformat(), 'saved status observed', oldest.isoformat())
             return True
         message = '71社監視の朝の更新がありません。Actionsを確認してください。'
@@ -162,7 +162,7 @@ def cloud(event, stamp, attempt, listing, launch):
             or event['repository']['full_name'] != 'seijiwa/pharma-press-monitor'
             or issue['number'] != 231 or 'pull_request' in issue
             or comment['user']['login'] != 'seijiwa' or comment['author_association'] != 'OWNER'
-            or comment['body'] != command or not eligible(stamp, day)):
+            or comment['body'].rstrip() != command or not eligible(stamp, day)):
         raise ValueError('unauthorized or expired request')
     def valid_time(value):
         instant = datetime.fromisoformat(value.replace('Z','+00:00'))
@@ -170,8 +170,8 @@ def cloud(event, stamp, attempt, listing, launch):
     if not valid_time(comment['created_at']):
         raise ValueError('invalid request timestamp')
     ids = [row['id'] for row in listing() if row['user']['login'] == 'seijiwa'
-           and row['body'] == command and valid_time(row['created_at'])]
-    if ids != [comment['id']]:
+           and row['body'].rstrip() == command and valid_time(row['created_at'])]
+    if not ids or min(ids) != comment['id']:
         raise ValueError('duplicate or missing command')
     return launch()
 

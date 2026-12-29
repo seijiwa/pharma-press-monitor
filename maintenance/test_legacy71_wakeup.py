@@ -28,7 +28,7 @@ class Wake(unittest.TestCase):
 
     def test_watch(self):
         at = T.replace(hour=5,minute=10)
-        for minute, expected in [(25,True),(24,False),(None,False)]:
+        for minute, expected in [(20,True),(19,False),(None,False)]:
             with patch.object(w.subprocess,'run') as sub:
                 sub.return_value.stdout = w.json.dumps({str(i):{'checked_at':T.replace(minute=minute).isoformat()}
                                                         for i in range(71)}) if minute else '{}'
@@ -64,13 +64,18 @@ class Wake(unittest.TestCase):
         w.cloud(e,T,'1',lambda:[c],launch)
         for event,stamp,attempt,rows in [
                 (e,T,'2',[c]),(e,T,'1',[]),(e,T,'1',[dict(c,id=41),c]),
-                (e,T.replace(minute=50),'1',[c]),(dict(e,issue=dict(number=32)),T,'1',[c]),
+                (e,T.replace(hour=5,minute=5),'1',[c]),(dict(e,issue=dict(number=32)),T,'1',[c]),
                 (dict(e,comment=dict(c,author_association='MEMBER')),T,'1',[c]),
                 (dict(e,comment=dict(c,user=dict(login='other'))),T,'1',[c]),
                 (dict(e,comment=dict(c,created_at='2026-12-26T19:45:00Z')),T,'1',[c])]:
             with self.assertRaises(ValueError):
                 w.cloud(event,stamp,attempt,lambda:rows,launch)
         launch.assert_called_once()
+        first = dict(c,created_at='2026-12-27T19:41:00Z',body=c['body']+'\n')
+        w.cloud(dict(e,comment=first),T.replace(hour=5,minute=3),'1',lambda:[first,dict(c,id=43)],launch)
+        self.assertEqual(launch.call_count,2)
+        self.assertTrue(w.eligible(T.replace(minute=41),T.date()))
+        self.assertFalse(w.eligible(T.replace(hour=5,minute=5),T.date()))
 
     def test_once(self):
         api = Mock(side_effect=[[ROW],[],None,[dict(ROW,id=99)]])
@@ -80,7 +85,7 @@ class Wake(unittest.TestCase):
         api.assert_any_call('dispatches',post=True,day='2026-12-28')
 
     def test_bounds(self):
-        for x in (T.replace(minute=44), T.replace(minute=50)):
+        for x in (T.replace(minute=39), T.replace(hour=5,minute=5)):
             with self.assertRaises(RuntimeError):
                 self.invoke(Mock(),lambda:x)
         with self.assertRaises(RuntimeError):
@@ -113,7 +118,7 @@ class Wake(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             w.should_collect('workflow_dispatch','2026-12-27',T,path)
         with self.assertRaises(RuntimeError):
-            w.should_collect('workflow_dispatch','2026-12-28',T.replace(minute=50),path)
+            w.should_collect('workflow_dispatch','2026-12-28',T.replace(hour=5,minute=5),path)
 
     def test_payload(self):
         with patch.object(w.subprocess,'run') as sub:
