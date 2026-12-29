@@ -28,7 +28,7 @@ class Wake(unittest.TestCase):
 
     def test_watch(self):
         at = T.replace(hour=5,minute=10)
-        for minute, expected in [(20,True),(19,False),(None,False)]:
+        for minute, expected in [(25,True),(24,False),(None,False)]:
             with patch.object(w.subprocess,'run') as sub:
                 sub.return_value.stdout = w.json.dumps({str(i):{'checked_at':T.replace(minute=minute).isoformat()}
                                                         for i in range(71)}) if minute else '{}'
@@ -74,8 +74,19 @@ class Wake(unittest.TestCase):
         first = dict(c,created_at='2026-12-27T19:41:00Z',body=c['body']+'\n')
         w.cloud(dict(e,comment=first),T.replace(hour=5,minute=3),'1',lambda:[first,dict(c,id=43)],launch)
         self.assertEqual(launch.call_count,2)
-        self.assertTrue(w.eligible(T.replace(minute=41),T.date()))
+        self.assertTrue(w.request_window(T.replace(minute=41),T.date()))
         self.assertFalse(w.eligible(T.replace(hour=5,minute=5),T.date()))
+
+    def test_cloud_delay(self):
+        early = T.replace(minute=24)
+        self.assertTrue(w.request_window(early,T.date()))
+        self.assertFalse(w.eligible(early,T.date()))
+        pause = Mock()
+        self.assertEqual(w.wait_until(early,4,45,Mock(side_effect=[early,T]),pause),T)
+        pause.assert_called_once_with(30)
+        with self.assertRaises(RuntimeError):
+            w.wait_until(early,4,45,lambda:T.replace(day=29))
+        self.assertTrue(w.eligible(T.replace(hour=5,minute=3),T.date()))
 
     def test_once(self):
         api = Mock(side_effect=[[ROW],[],None,[dict(ROW,id=99)]])

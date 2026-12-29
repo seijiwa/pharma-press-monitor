@@ -20,7 +20,7 @@ def now():
 
 
 def eligible(stamp, day):
-    return stamp.date() == day and 280 <= stamp.hour*60 + stamp.minute < 305
+    return stamp.date() == day and 285 <= stamp.hour*60 + stamp.minute < 305
 
 
 def github(path, post=False, day=None):
@@ -69,7 +69,7 @@ def wake(root=ROOT, api=github, clock=now, pause=time.sleep):
     start = clock()
     day = start.date()
     if not eligible(start, day):
-        raise RuntimeError('outside 04:40-05:04 JST')
+        raise RuntimeError('outside 04:45-05:04 JST')
     root.mkdir(mode=0o700, parents=True, exist_ok=True)
     reservation = root / (day.isoformat() + '.lock')
     try:
@@ -112,7 +112,7 @@ def should_collect(event, requested, stamp, path):
     if requested:
         if event != 'workflow_dispatch' or requested != stamp.date().isoformat() or not eligible(stamp,stamp.date()):
             raise RuntimeError('expired or invalid morning request')
-    elif event != 'schedule' or not 280 <= stamp.hour*60 + stamp.minute < 305:
+    elif event != 'schedule' or not 285 <= stamp.hour*60 + stamp.minute < 305:
         return True
     try:
         return oldest_check(path.read_text(encoding='utf-8'), stamp) < stamp - timedelta(minutes=20)
@@ -141,7 +141,7 @@ def watch(stamp):
              'repos/seijiwa/pharma-press-monitor/contents/docs/status.json?ref=main'],
             capture_output=True, text=True, check=True, timeout=20).stdout
         oldest = oldest_check(raw, stamp)
-        if oldest >= stamp.replace(hour=4,minute=20,second=0,microsecond=0):
+        if oldest >= stamp.replace(hour=4,minute=25,second=0,microsecond=0):
             print(stamp.isoformat(), 'saved status observed', oldest.isoformat())
             return True
         message = '71社監視の朝の更新がありません。Actionsを確認してください。'
@@ -153,6 +153,41 @@ def watch(stamp):
     return False
 
 
+def request_window(stamp, day):
+    return stamp.date() == day and 255 <= stamp.hour*60 + stamp.minute < 305
+
+
+def wait_until(stamp, hour, minute, clock=now, pause=time.sleep):
+    target = stamp.replace(hour=hour, minute=minute, second=0, microsecond=0)
+    while True:
+        current = clock()
+        if current.date() != stamp.date():
+            raise RuntimeError('date changed')
+        remaining = (target-current).total_seconds()
+        if remaining <= 0:
+            return current
+        pause(min(30, remaining))
+
+
+def timed_launch(stamp):
+    wait_until(stamp,4,45)
+    return wake()
+
+
+def deadline():
+    start = now()
+    if not 255 <= start.hour*60+start.minute < 390:
+        raise RuntimeError('deadline task outside expected window')
+    stamp = wait_until(start,5,10)
+    raw = subprocess.run(['gh','api','--hostname','github.com','-H','Accept: application/vnd.github.raw+json',
+          'repos/seijiwa/pharma-press-monitor/contents/docs/status.json?ref=main'],
+          capture_output=True,text=True,timeout=20,check=True).stdout
+    oldest = oldest_check(raw,stamp)
+    if oldest < stamp.replace(hour=4,minute=25,second=0,microsecond=0):
+        raise RuntimeError('Missing morning update for legacy71')
+    print('Saved all checks since', oldest.isoformat())
+
+
 def cloud(event, stamp, attempt, listing, launch):
     day = stamp.date()
     command = '/legacy71-wake ' + day.isoformat()
@@ -162,11 +197,11 @@ def cloud(event, stamp, attempt, listing, launch):
             or event['repository']['full_name'] != 'seijiwa/pharma-press-monitor'
             or issue['number'] != 231 or 'pull_request' in issue
             or comment['user']['login'] != 'seijiwa' or comment['author_association'] != 'OWNER'
-            or comment['body'].rstrip() != command or not eligible(stamp, day)):
+            or comment['body'].rstrip() != command or not request_window(stamp, day)):
         raise ValueError('unauthorized or expired request')
     def valid_time(value):
         instant = datetime.fromisoformat(value.replace('Z','+00:00'))
-        return instant.tzinfo and instant <= stamp and eligible(instant.astimezone(JST), day)
+        return instant.tzinfo and instant <= stamp and request_window(instant.astimezone(JST), day)
     if not valid_time(comment['created_at']):
         raise ValueError('invalid request timestamp')
     ids = [row['id'] for row in listing() if row['user']['login'] == 'seijiwa'
@@ -186,16 +221,19 @@ def comments():
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--deadline', action='store_true')
     mode.add_argument('--cloud', action='store_true')
     mode.add_argument('--watch', action='store_true')
     mode.add_argument('--watch-plist', action='store_true')
     mode.add_argument('--probe', action='store_true')
     mode.add_argument('--guard', action='store_true')
     args = parser.parse_args()
-    if args.cloud:
+    if args.deadline:
+        deadline()
+    elif args.cloud:
         import os
         event = json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text())
-        print(cloud(event, now(), os.environ['GITHUB_RUN_ATTEMPT'], comments, wake))
+        print(cloud(event, now(), os.environ['GITHUB_RUN_ATTEMPT'], comments, lambda: timed_launch(now())))
     elif args.guard:
         import os
         run = should_collect(os.environ['GITHUB_EVENT_NAME'],os.environ['MORNING_DATE'],

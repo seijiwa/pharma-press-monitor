@@ -5756,9 +5756,9 @@
         {
           "company": "multiple",
           "route": "legacy71-morning-wakeup",
-          "failure": "asleep-host",
-          "mechanism": "cloud-owner-comment-wake",
-          "environment": "external-macos"
+          "failure": "task-quota",
+          "mechanism": "deferred-cloud-dispatch-and-readonly-verifier",
+          "environment": "github-actions"
         }
       ],
       "comparisons": {},
@@ -5775,6 +5775,24 @@
         "maintenance/legacy71_wakeup.py",
         "maintenance/test_legacy71_wakeup.py",
         "maintenance/legacy71_wakeup.md"
+      ]
+    },
+    {
+      "id": "R057",
+      "type": "result",
+      "scope": "legacy71",
+      "plan_id": "M057",
+      "families": [
+        "schedule",
+        "runtime",
+        "testing"
+      ],
+      "status": "partial",
+      "measurements": "14 starter groups passed including early wait and expiry, two jobs parsed. Production 52434362262 saved and published prior four PRs.",
+      "remaining": "Actual cloud latency pending.",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/commit/d7fb67465058575eb06e30068f8db7204934dafb",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/c2ce996b5fa484aed6e71e3d88800b344dd6e91e"
       ]
     }
   ]
