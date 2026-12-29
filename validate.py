@@ -531,14 +531,15 @@ print('PASS: live-shape Novartis feed, paired node PDFs and cross-host repeats')
 
 # M044: retrospective corrections must not become fresh notifications.
 clock43 = '2026-12-27T04:00:00+00:00'
-for issuer, (date43, title43, link43) in monitor.CORRECTIONS.items():
+for issuer, records43 in monitor.CORRECTIONS.items():
+    date43, title43, link43 = (records43[0][k] for k in ('published_date','title','url'))
     item43 = dict(url=link43, title=title43, published_date=date43)
     rec43 = monitor.reconcile(issuer, [item43, item43], [], clock43)
-    assert len(rec43) == 1 and rec43[0]['kind'] == 'verified'
-    assert not monitor.reconcile(issuer, [item43], [dict(item43, company=issuer)], clock43)
+    assert any(x['url']==link43 and x['kind']=='verified' for x in rec43)
+    assert not any(x['url']==link43 for x in monitor.reconcile(issuer, [item43], [dict(item43, company=issuer)], clock43))
     assert not monitor.classify(issuer, {'checked_at':'2026-12-01T00:00:00Z'}, {},
                                 'archive', {link43:item43}, [], clock43)[1]
-assert len(monitor.CORRECTIONS) == 5
+assert {'Novartis','Zealand Pharma','Bayer','Lonza','Oruka Therapeutics'} <= monitor.CORRECTIONS.keys()
 pdf43 = dict(company='Example', id='a', title='Study ABC positive results for the treatment of condition X',
              url='https://example.org/node/123/pdf', published_date='2026-12-14')
 html43 = dict(pdf43, id='b', url='https://example.org/detail')
@@ -556,7 +557,7 @@ with patch.object(monitor,'collect_page',side_effect=RuntimeError('403')), patch
         monitor,'fetch_requests',return_value=(bay_xml,monitor.BAYER_FEED,'requests')):
     assert len(monitor.collect(bay)[2])==2
 for issuer in ['Lonza','Zealand Pharma']:
-    date43, _, link43 = monitor.CORRECTIONS[issuer]
+    date43, link43 = (monitor.CORRECTIONS[issuer][0][k] for k in ('published_date','url'))
     cards43 = monitor.issuer_cards(issuer,monitor.ISSUER_INDEXES[issuer][0],
                                   f'<a href="{link43}">{issuer} announces important company news</a>')
     assert cards43[0]['published_date']==date43
@@ -575,7 +576,7 @@ for day44, expected in [('2026-12-12',0), ('2026-12-13',0), ('2026-12-14',1),
                         ('2026-12-13T14:59:59Z',0), ('2026-12-13T15:00:00Z',1),
                         ('2026-12-27T04:01:00Z',0), (None,0)]:
     assert len(monitor.reconcile('Example',[dict(html43,published_date=day44)],[],clock43)) == expected
-wire44 = dict(url=monitor.CORRECTIONS['Zealand Pharma'][2].replace('/0/en/', '/1/en/'),
+wire44 = dict(url=monitor.CORRECTIONS['Zealand Pharma'][0]['url'].replace('/0/en/', '/1/en/'),
               title='Another syndicated URL',published_date='2026-12-21')
 assert monitor.corrected('Zealand Pharma',wire44)
 assert len(monitor.reconcile('Zealand Pharma',[wire44],[],'2027-02-10T04:00:00Z')) == 1
@@ -658,3 +659,17 @@ with tempfile.TemporaryDirectory() as d, patch.object(monitor,'DOCS',Path(d)):
     for feed47 in Path(d).rglob('*.xml'):
         assert '遅延検知' in ET.parse(feed47).findtext('.//item/title')
 print('PASS: BMS delayed detection, rolling budgets, labelled feeds and repeat protection')
+
+with tempfile.TemporaryDirectory() as folder50:
+    catalog50 = Path(folder50)/'test.json'
+    row50 = monitor.CORRECTIONS['Bayer'][0]
+    for invalid50 in [[],[row50,row50],[dict(row50,company='Unknown')],[dict(row50,url='http://example.org/a')],
+                      [dict(row50,published_date='2026-02-31')],[{'title':'missing fields'}]]:
+        catalog50.write_text(json.dumps(invalid50))
+        with check.assertRaises(ValueError):
+            monitor.load_corrections(catalog50)
+    catalog50.write_text(json.dumps([row50,dict(row50,url='https://www.bayer.com/another-item')]))
+    with patch.object(monitor,'CORRECTIONS',monitor.load_corrections(catalog50)):
+        assert len(monitor.reconcile('Bayer',[],[],clock43))==2
+        assert len(monitor.reconcile('Bayer',[],[row50],clock43))==1
+print('PASS: validated correction data, duplicate rejection and multiple entries per issuer')

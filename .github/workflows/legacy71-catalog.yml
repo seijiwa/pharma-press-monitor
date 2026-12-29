@@ -1,0 +1,32 @@
+name: Legacy71 correction catalog validation
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  validate-catalog:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - id: scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --name-only --no-renames -z HEAD^1 HEAD > "$RUNNER_TEMP/paths"
+          python3 - <<'PYTHON'
+          import os, pathlib
+          paths = (pathlib.Path(os.environ["RUNNER_TEMP"]) / "paths").read_bytes().split(b"\0")
+          generated = bool(paths[0]) and all(p.startswith((b"docs/", b"data/")) for p in paths if p)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              print("generated=" + str(generated).lower(), file=f)
+          PYTHON
+      - if: steps.scope.outputs.generated != 'true'
+        run: python3 -m venv .catalog-venv
+      - if: steps.scope.outputs.generated != 'true'
+        run: .catalog-venv/bin/python -m pip install -r requirements.txt
+      - if: steps.scope.outputs.generated != 'true'
+        run: .catalog-venv/bin/python validate.py
