@@ -587,9 +587,14 @@ def save_history(state, events, before):
     recover_history()
 
 
-def identity(url):
+def sarepta_path(url):
+    return re.sub(r'^https://www\.sarepta\.com/index%2[eE]php/(?=newsroom/[^/?#])',
+                  'https://www.sarepta.com/', url)
+
+
+def identity(url, *, raw_path=False):
     # Only strip known campaign parameters. IDs and Kelun modal keys are significant.
-    parts = urlsplit(url)
+    parts = urlsplit(url if raw_path else sarepta_path(url))
     query = '&'.join(q for q in parts.query.split('&') if q and not
                      re.fullmatch(r'utm_.*|gclid|fbclid', unquote_plus(q.split('=', 1)[0]).lower()))
     fragment = parts.fragment if parts.fragment.startswith('release-') else ''
@@ -630,11 +635,11 @@ def classify(name, record, routes, final, current, events, checked, *, holds=())
     observed = len(current) + (len(set(holds) - current.keys()) if name == "Fresenius" else 0)
     if len(previous) >= 8 and observed < max(2, int(len(previous)*0.25)):
         raise RuntimeError('candidate count collapsed; possible page/parser failure')
-    known = set(record.get('retired', []))
+    known = {identity(u) for u in record.get('retired', [])}
     known.update(identity(u) for urls in routes.values() for u in urls)
     known.update(identity(e['key'] if 'key' in e else e['url'])
                  for e in events if e['company'] == name)
-    pending = dict(record.get('pending', {}))
+    pending = {identity(k):v for k,v in record.get('pending', {}).items()}
     instant = datetime.fromisoformat(checked)
     new = {}
     for key, item in current.items():
@@ -750,6 +755,17 @@ def signatures(item):
 
 
 
+def new_undated(record, current, known):
+    # A baseline, previous reviews, failed-source samples and repeated pending
+    # links do not represent new detections in this successful collection.
+    if not record:
+        return 0
+    previous = set(known) | set(record.get('pending', {}))
+    previous.update(identity(x.get('key') or x['url']) for x in record.get('review_window', []))
+    return len({article_key(x) for k, x in current.items()
+                if k not in previous and not release_day(x)})
+
+
 def reconcile(name, observations, events, checked):
     instant = datetime.fromisoformat(checked)
     today = instant.astimezone(timezone(timedelta(hours=9))).date()
@@ -776,7 +792,7 @@ def reconcile(name, observations, events, checked):
                 headline(item) and headline(item) == headline(x)
                 and release_day(x) == release_day(item) and is_pdf(x['url']) != is_pdf(item['url'])
                 for x in result):
-            result.append(dict(item, kind='review', published_date=item.get('published_date') or day.isoformat()))
+            result.append(dict(item, kind='review', published_date=day.isoformat()))
             seen.update(keys)
     return result
 
@@ -785,7 +801,7 @@ def is_pdf(url):
     return bool(re.search(r'(?:/|\.)pdf/?$', urlsplit(url).path, re.I))
 
 
-def public_events(events):
+def public_events(events, *, before_aliases=False):
     visible, index, simultaneous = [], {}, {}
     for raw in events:
         if raw['id'] == 'df632581cf8bf3d01f9be15e5ce13ed789c5cf70b7c2deecfcf3f5fedcc9d5ba':
@@ -795,6 +811,8 @@ def public_events(events):
             visible.append(e)
             continue
         keys = [(e['company'], k) for k in signatures(e)]
+        if before_aliases and sarepta_path(e['url']) != e['url']:
+            keys = [(e['company'], ('link',identity(e['url'],raw_path=True)))]
         keys.append((e['company'], ALIASES.get(e['id'], e['id'])))
         match = next((index[k] for k in keys if k in index), None)
         # Never merge two HTML articles on headline alone. A PDF sibling
@@ -811,7 +829,7 @@ def public_events(events):
             visible.append(match)
         else:
             links = list(dict.fromkeys([match['url'], *match.get('alternate_urls', []), e['url']]))
-            links.sort(key=is_pdf)
+            links.sort(key=lambda url:(is_pdf(url), sarepta_path(url)!=url))
             match['url'] = links[0]
             match['alternate_urls'] = links[1:]
             match['merge_reason'] = ('reviewed' if e['id'] in ALIASES or match['id'] in ALIASES
@@ -824,7 +842,7 @@ def public_events(events):
 def review_html(status):
     missing = sum(row.get('undated_count', 0) for row in status.values())
     failures = sum(row.get('status') == 'FAIL' for row in status.values())
-    parts = [f'<p id="review">照合範囲は本日を含む直近14日間 (日本時間)。日付不明で期間照合できない候補 {missing}件。'
+    parts = [f'<p id="review">照合範囲は本日を含む直近14日間 (日本時間)。今回初検出で発表日不明の候補 {missing}件。'
              f'取得失敗 {failures}社。未取得記事、長期停止中の期間は網羅未確認です。</p>']
     for kind, title in [('verified', '過去の取得漏れ (確認済み・新着対象外)'),
                         ('review', '直近14日間の未登録候補 (要確認・新着対象外)')]:
@@ -842,9 +860,14 @@ def alternate_html(event):
                    for u in event.get('alternate_urls', []))
 
 
-def make_feeds(events,companies):
+def make_feeds(events,companies,previous_view=None):
     DOCS.mkdir(exist_ok=True); base=os.getenv('PAGES_URL','').rstrip('/')
-    def build(path,title,evs):
+    def build(path,title,evs,issuer=None):
+        # Shrink the feed rather than reintroducing older GUIDs when merging.
+        if previous_view is not None:
+            prior = [e for e in previous_view if issuer is None or e['company']==issuer]
+            eligible = {e['id'] for e in prior[-300:]}
+            evs = [e for e in evs if e['id'] in eligible]
         fg=FeedGenerator(); fg.id(base or 'urn:pharma-press-monitor'); fg.title(title); fg.description('New releases detected directly from official company newsroom/press-release pages.' + (' Historical corrections: ' + base + '/#review' if base else '')); fg.link(href=(base+'/' if base else 'https://github.com/'),rel='alternate'); fg.language('en')
         for e in reversed(evs[-300:]):
             fe=fg.add_entry(order='append'); fe.id(e['id']); fe.title(f"{e['company']}: {e['title']}"); fe.link(href=e['url']); fe.description("Official company source.")
@@ -861,7 +884,7 @@ def make_feeds(events,companies):
     d=DOCS/'feeds'; d.mkdir(exist_ok=True)
     for c in companies:
         slug=re.sub(r'[^a-z0-9]+','-',c['Company'].lower()).strip('-')
-        build(d/f'{slug}.xml',f"{c['Company']} Official Press Releases",[e for e in events if e['company']==c['Company']])
+        build(d/f'{slug}.xml',f"{c['Company']} Official Press Releases",[e for e in events if e['company']==c['Company']],c['Company'])
 
 def audit_pointer(status):
     run = os.getenv('GITHUB_RUN_ID', '')
@@ -1339,6 +1362,7 @@ def main():
                 routes = {k: links for k, links in routes.items() if links}
             record = state.get(name, {})
             known, new, pending = classify(name, record, routes, final, current, events, t, holds=holds)
+            undated = new_undated(record, current, known)
             additions = []
             alternate = dict(record.get('alternate_links', {}))
             for key, candidate in current.items():
@@ -1398,7 +1422,7 @@ def main():
                 detail += f'; {len(active_pending)} pending publication checks'
             if missing:
                 detail += f'; {len(missing)} unresolved prior candidates not on current list'
-            status[name] = {'transport':transport, 'status':label,'checked_at':now(),'detail':detail,'source_url':final,
+            status[name] = {'undated_count':undated, 'transport':transport, 'status':label,'checked_at':now(),'detail':detail,'source_url':final,
                             'samples':list(current.values())[:3]}
             if active_pending:
                 status[name]['pending_samples'] = [pending[k] for k in active_pending[:3]]
@@ -1418,8 +1442,7 @@ def main():
         linked = state.get(name, {}).get('alternate_links', {})
         aliases = {u for urls in linked.values() for u in urls}
         items = [x for x in items if x['url'] not in aliases]
-        dated = {article_key(x) for x in items if release_day(x)}
-        rec['undated_count'] = len({article_key(x) for x in items} - dated)
+        rec.setdefault('undated_count', 0)
         rec['reconciliation'] = reconcile(name, items, events, rec['checked_at'])
         if name in state and (rec['status'] != 'FAIL' or
                               (rec.get('headline_hold_urls') and rec.get('samples'))):
@@ -1437,7 +1460,7 @@ def main():
                 'id':event['id'], 'url':event['url'], 'alternates':event['alternate_urls'],
                 'reason':event.get('merge_reason','issuer-alternate')})
     save(STATUS, status)
-    make_feeds(visible, companies)
+    make_feeds(visible, companies, public_events(events, before_aliases=True))
     save(DOCS/'status.json', status)
     make_site(visible, status, companies)
     ok=sum(v['status']=='OK' for v in status.values()); fail=len(companies)-ok
