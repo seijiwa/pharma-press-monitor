@@ -1,13 +1,6 @@
 name: Legacy71 correction catalog validation
 on:
   pull_request:
-    paths:
-      - maintenance/legacy71_corrections.json
-      - .github/workflows/legacy71-catalog.yml
-      - run.py
-      - validate.py
-      - companies.csv
-      - requirements.txt
 permissions:
   contents: read
 jobs:
