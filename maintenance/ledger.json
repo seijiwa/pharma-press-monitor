@@ -6949,6 +6949,28 @@
         "maintenance/test_operation_health.py",
         "maintenance/operation_health.md"
       ]
+    },
+    {
+      "id": "R060",
+      "type": "result",
+      "scope": "cross",
+      "plan_id": "M060",
+      "families": [
+        "runtime",
+        "coverage",
+        "publication",
+        "persistence",
+        "testing"
+      ],
+      "status": "partial",
+      "measurements": "14 offline tests passed, both YAML files parsed and shell syntax checked. Replayed saved morning snapshots 52599556071 and 52609643540: 54/68 then 55/68 independent source successes, all 14 then 13 failures named. Two of three successor checks explicit. 52595332496: 39/46 listing HTTP 200 responses, 33/46 verified, 13 named unconfirmed. No operational success inferred from replay.",
+      "remaining": "JNANA parent evidence not established. Protected production publication, morning deadline and named warnings for three consecutive days pending independent review, approval and deployment.",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/52599556071",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/52609643540",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/52595332496",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/e5717978a120da0481cd336a449af8e338fda988"
+      ]
     }
   ]
 }
