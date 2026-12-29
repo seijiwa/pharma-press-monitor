@@ -8,14 +8,20 @@ ROW = dict(id=52189468269, workflow_id=413939042, status='completed')
 T = w.datetime(2026,12,28,4,45,tzinfo=w.JST)
 
 
+def snapshot(stamp):
+    with (w.Path(__file__).resolve().parents[1]/'companies.csv').open(encoding='utf-8-sig') as f:
+        return w.json.dumps({row['Company']:dict(checked_at=stamp.isoformat(),status='FAIL')
+                             for row in w.csv.DictReader(f)})
+
+
 class Wake(unittest.TestCase):
     def test_full_page(self):
         api = Mock(side_effect=[[ROW]*50, [], [], [dict(ROW,status='pending')]])
-        self.assertEqual(w.check(api,T),ROW['id'])
+        self.assertEqual(w.active_run(api),ROW['id'])
         self.assertIn('status=pending',api.call_args.args[0])
-        api = Mock(side_effect=[[ROW]*50]+[[]]*6)
-        self.assertIsNone(w.check(api,T))
-        self.assertEqual(api.call_count,7)
+        api = Mock(side_effect=[[ROW]*50]+[[]]*5)
+        self.assertIsNone(w.active_run(api))
+        self.assertEqual(api.call_count,6)
 
     def test_native_only_fallback(self):
         path = self.root/'status.json'
@@ -30,8 +36,7 @@ class Wake(unittest.TestCase):
         at = T.replace(hour=5,minute=10)
         for minute, expected in [(25,True),(24,False),(None,False)]:
             with patch.object(w.subprocess,'run') as sub:
-                sub.return_value.stdout = w.json.dumps({str(i):{'checked_at':T.replace(minute=minute).isoformat()}
-                                                        for i in range(71)}) if minute else '{}'
+                sub.return_value.stdout = snapshot(T.replace(minute=minute)) if minute else '{}'
                 self.assertEqual(w.watch(at),expected)
                 self.assertEqual(sub.call_count,1 if expected else 2)
                 if not expected:
@@ -53,7 +58,8 @@ class Wake(unittest.TestCase):
         self.root = w.Path(d.name)
 
     def invoke(self, api, clock=lambda:T):
-        return w.wake(self.root, api, clock, lambda _:None)
+        with patch.object(w,'saved_status',return_value=snapshot(T-w.timedelta(minutes=21))):
+            return w.wake(self.root, api, clock, lambda _:None)
 
     def test_cloud(self):
         c = dict(id=42, user=dict(login='seijiwa'), author_association='OWNER',
@@ -88,8 +94,36 @@ class Wake(unittest.TestCase):
             w.wait_until(early,4,45,lambda:T.replace(day=29))
         self.assertTrue(w.eligible(T.replace(hour=5,minute=3),T.date()))
 
+    def test_snapshot_retry_only(self):
+        with patch.object(w.time,'sleep'), patch.object(w,'read_snapshot',
+                side_effect=[TimeoutError(),snapshot(T)]) as read:
+            api = Mock(return_value=[ROW])
+            self.assertIn('snapshot',w.wake(self.root,api,lambda:T))
+            self.assertEqual(read.call_count,2)
+            self.assertEqual(api.call_count,1)
+
+    def test_persistent_get_failure(self):
+        with patch.object(w.time,'sleep'), patch.object(w,'read_snapshot',side_effect=TimeoutError()) as read:
+            api = Mock(return_value=[ROW])
+            with self.assertRaises(TimeoutError):
+                w.wake(self.root,api,lambda:T)
+            self.assertEqual(read.call_count,3)
+            self.assertEqual(api.call_count,1)
+            self.assertIn('reserved',self.invoke(api))
+
+    def test_saved_but_empty_health(self):
+        at=T.replace(hour=5,minute=10)
+        with patch.object(w,'now',return_value=at), patch.object(w,'wait_until',return_value=at), patch.object(w,'saved_status') as read:
+            read.return_value=snapshot(T)
+            with self.assertRaisesRegex(RuntimeError,'all 71'):
+                w.deadline()
+            rows=w.json.loads(snapshot(T))
+            rows['Bayer']['status']='RSS_ONLY'
+            read.return_value=w.json.dumps(rows)
+            w.deadline()
+
     def test_once(self):
-        api = Mock(side_effect=[[ROW],[],None,[dict(ROW,id=99)]])
+        api = Mock(side_effect=[[ROW],[ROW],None,[dict(ROW,id=99)]])
         self.assertIn('99',self.invoke(api))
         self.assertIn('reserved',self.invoke(api))
         self.assertEqual(api.call_count,4)
@@ -100,16 +134,43 @@ class Wake(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 self.invoke(Mock(),lambda:x)
         with self.assertRaises(RuntimeError):
-            self.invoke(Mock(side_effect=[[ROW],[]]),Mock(side_effect=[T,T.replace(day=29)]))
+            self.invoke(Mock(side_effect=[[ROW],[ROW]]),Mock(side_effect=[T,T,T.replace(day=29)]))
 
     def test_active(self):
         self.assertIn('skipped',self.invoke(Mock(return_value=[dict(ROW,status='queued')])))
 
     def test_recent(self):
-        self.assertIn('skipped',self.invoke(Mock(side_effect=[[ROW],[ROW]])))
+        api = Mock(return_value=[dict(ROW,conclusion='failure')])
+        with patch.object(w,'saved_status',return_value=snapshot(T-w.timedelta(minutes=20))):
+            self.assertIn('snapshot',w.wake(self.root,api,lambda:T))
+        self.assertEqual(api.call_count,1)
+
+    def test_failed_without_save(self):
+        failed = [dict(ROW,conclusion='failure')]
+        api = Mock(side_effect=[failed,failed,None,[dict(ROW,id=123)]])
+        self.assertIn('123',self.invoke(api))
+        self.assertIn('reserved',self.invoke(api))
+        self.assertEqual(sum(c.kwargs.get('post',False) for c in api.call_args_list),1)
+
+    def test_race_during_read(self):
+        api = Mock(side_effect=[[ROW],[dict(ROW,status='in_progress')]])
+        self.assertIn('active',self.invoke(api))
+        self.assertEqual(api.call_count,2)
+
+    def test_bad_or_unreadable_save(self):
+        wrong = w.json.loads(snapshot(T))
+        wrong['Other'] = wrong.pop('Bayer')
+        for raw in ['{}',w.json.dumps(wrong),snapshot(T+w.timedelta(seconds=1))]:
+            api = Mock(return_value=[ROW])
+            with patch.object(w,'saved_status',return_value=raw), self.assertRaises(ValueError):
+                w.check(api,lambda:T)
+            self.assertEqual(api.call_count,1)
+        with patch.object(w,'saved_status',side_effect=TimeoutError()), self.assertRaises(TimeoutError):
+            w.wake(self.root,Mock(return_value=[ROW]),lambda:T)
+        self.assertIn('reserved',self.invoke(Mock()))
 
     def test_unknown(self):
-        api = Mock(side_effect=[[ROW],[],TimeoutError()])
+        api = Mock(side_effect=[[ROW],[ROW],TimeoutError()])
         with self.assertRaises(TimeoutError):
             self.invoke(api)
         self.assertIn('reserved',self.invoke(api))
@@ -117,11 +178,11 @@ class Wake(unittest.TestCase):
 
     def test_missing(self):
         with self.assertRaises(RuntimeError):
-            self.invoke(Mock(side_effect=[[ROW],[],None]+[[]]*12))
+            self.invoke(Mock(side_effect=[[ROW],[ROW],None]+[[]]*12))
 
     def test_racing_schedule(self):
         path = self.root/'status.json'
-        path.write_text(w.json.dumps({str(i):{'checked_at':T.isoformat()} for i in range(71)}))
+        path.write_text(snapshot(T))
         self.assertFalse(w.should_collect('schedule','',T.replace(minute=47),path))
         self.assertFalse(w.should_collect('workflow_dispatch','2026-12-28',T,path))
         self.assertTrue(w.should_collect('workflow_dispatch','',T,path))

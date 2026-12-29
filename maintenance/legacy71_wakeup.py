@@ -2,6 +2,7 @@
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import argparse
+import csv
 import json
 import plistlib
 import shutil
@@ -43,26 +44,52 @@ def github(path, post=False, day=None):
     return rows
 
 
-def check(api, stamp):
-    # Include outstanding jobs from before midnight. The second query
-    # also covers finished, queued and recently failed scheduled runs.
+def active_run(api):
     path = 'runs?branch=main&per_page=100'
-    recent = (stamp - timedelta(minutes=20)).astimezone(timezone.utc)
-    cutoff = recent.strftime('%Y-%m-%dT%H:%M:%SZ')
     rows = api(path.replace('per_page=100','per_page=50'))
-    if not rows or len(rows) >= 50:
-        # At the page limit check older active states separately.
-        if not rows:
-            raise ValueError('missing history')
+    if not rows:
+        raise ValueError('missing history')
+    for item in rows:
+        if item['status'] != 'completed':
+            return item['id']
+    if len(rows) >= 50:
         for state in ('queued','in_progress','pending','waiting','requested'):
             active = api(path + '&status=' + state)
             if active:
                 return active[0]['id']
-    for item in rows:
-        if item['status'] != 'completed':
-            return item['id']
-    recent_rows = api(path + '&created=%3E%3D' + cutoff)
-    return recent_rows[0]['id'] if recent_rows else None
+    return None
+
+
+def saved_status():
+    for attempt in range(3):
+        try:
+            return read_snapshot()
+        except (subprocess.TimeoutExpired, subprocess.CalledProcessError, TimeoutError):
+            if attempt == 2:
+                raise
+            time.sleep(2)
+
+
+def read_snapshot():
+    return subprocess.run(
+        ['gh','api','--hostname','github.com','-H','Accept: application/vnd.github.raw+json',
+         'repos/seijiwa/pharma-press-monitor/contents/docs/status.json?ref=main'],
+        capture_output=True, text=True, check=True, timeout=20).stdout
+
+
+def check(api, clock):
+    existing = active_run(api)
+    if existing:
+        return f'active main run {existing}'
+    # A collection can fail health checks after saving, or fail before saving.
+    # The validated main snapshot is the evidence for a completed collection.
+    raw = saved_status()
+    stamp = clock()
+    oldest = oldest_check(raw, stamp)
+    if oldest >= stamp - timedelta(minutes=20):
+        return f'recent main snapshot {oldest.isoformat()}'
+    existing = active_run(api)
+    return f'active main run {existing}' if existing else None
 
 
 def wake(root=ROOT, api=github, clock=now, pause=time.sleep):
@@ -77,9 +104,9 @@ def wake(root=ROOT, api=github, clock=now, pause=time.sleep):
             output.write(start.isoformat())
     except FileExistsError:
         return 'already reserved; consult first attempt'
-    existing = check(api, start)
+    existing = check(api, clock)
     if existing:
-        return f'skipped active/recent main run {existing}'
+        return f'skipped {existing}'
     if not eligible(clock(), day):
         raise RuntimeError('window expired')
     # One POST only. Leave the reservation intact on every ambiguous result.
@@ -125,7 +152,10 @@ def should_collect(event, requested, stamp, path):
 
 def oldest_check(raw, stamp):
     rows = json.loads(raw)
-    if len(rows) != 71:
+    with (Path(__file__).resolve().parents[1]/'companies.csv').open(encoding='utf-8-sig') as f:
+        names = {row['Company'] for row in csv.DictReader(f)}
+    if (not isinstance(rows,dict) or len(names) != 71 or set(rows) != names
+            or any(row['status'] not in ('OK','RSS_ONLY','FAIL') for row in rows.values())):
         raise ValueError('incomplete previous status')
     times = [datetime.fromisoformat(row['checked_at']) for row in rows.values()]
     if any(not t.tzinfo or t > stamp for t in times):
@@ -136,10 +166,7 @@ def oldest_check(raw, stamp):
 def watch(stamp):
     # Read saved main output only. Never dispatch from this check.
     try:
-        raw = subprocess.run(
-            ['gh','api','--hostname','github.com','-H','Accept: application/vnd.github.raw+json',
-             'repos/seijiwa/pharma-press-monitor/contents/docs/status.json?ref=main'],
-            capture_output=True, text=True, check=True, timeout=20).stdout
+        raw = saved_status()
         oldest = oldest_check(raw, stamp)
         if oldest >= stamp.replace(hour=4,minute=25,second=0,microsecond=0):
             print(stamp.isoformat(), 'saved status observed', oldest.isoformat())
@@ -179,12 +206,12 @@ def deadline():
     if not 255 <= start.hour*60+start.minute < 390:
         raise RuntimeError('deadline task outside expected window')
     stamp = wait_until(start,5,10)
-    raw = subprocess.run(['gh','api','--hostname','github.com','-H','Accept: application/vnd.github.raw+json',
-          'repos/seijiwa/pharma-press-monitor/contents/docs/status.json?ref=main'],
-          capture_output=True,text=True,timeout=20,check=True).stdout
+    raw = saved_status()
     oldest = oldest_check(raw,stamp)
     if oldest < stamp.replace(hour=4,minute=25,second=0,microsecond=0):
         raise RuntimeError('Missing morning update for legacy71')
+    if all(row['status'] == 'FAIL' for row in json.loads(raw).values()):
+        raise RuntimeError('Morning result saved but all 71 sources failed')
     print('Saved all checks since', oldest.isoformat())
 
 
@@ -246,4 +273,4 @@ if __name__ == '__main__':
     elif args.watch_plist:
         sys.stdout.buffer.write(plistlib.dumps(agent()))
     elif args.probe:
-        print('read-only active/recent run:', check(github, now()))
+        print('read-only active/recent run:', check(github, now))
