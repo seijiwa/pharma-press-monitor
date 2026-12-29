@@ -4664,6 +4664,24 @@
       "files": [
         ".github/workflows/legacy71-catalog.yml"
       ]
+    },
+    {
+      "id": "R052",
+      "type": "result",
+      "scope": "legacy71",
+      "plan_id": "M052",
+      "families": [
+        "persistence",
+        "testing"
+      ],
+      "status": "partial",
+      "measurements": "Catalog validation passed on GitHub and in 13 offline test groups. Combined 16 validation groups passed. Two sample-only passes of main 2b84b26 saved status kept 53 OK / 4 RSS_ONLY / 14 FAIL and 72 XML files each. Exit 2 retained.",
+      "remaining": "Future catalog edits and live publication unverified.",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/commit/ebdb4662c04b00e27e4cf171fbde2dee8041f033",
+        "https://github.com/seijiwa/pharma-press-monitor/blob/2b84b26b94458b46cfc8ac6f8afd1eb2ab82236f/docs/status.json",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/52432547793"
+      ]
     }
   ]
 }
