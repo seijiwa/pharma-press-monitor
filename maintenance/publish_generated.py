@@ -55,9 +55,20 @@ def wait_for_check(head, base):
         for check in checks["check_runs"]:
             if check["name"] == CONTEXT and check["app"]["id"] == APP_ID:
                 if check["conclusion"] == "success":
-                    return True
+                    break
                 if check["status"] == "completed":
                     raise ValueError(f"Protected gate failed: {check['html_url']}")
+        else:
+            time.sleep(5)
+            continue
+        catalog = api(f"commits/{head}/check-runs?check_name=validate-catalog")["check_runs"]
+        for job in catalog:
+            if job["name"] == "validate-catalog" and job["app"]["slug"] == "github-actions":
+                if job["conclusion"] == "success":
+                    return True
+                if job["status"] == "completed":
+                    raise ValueError(f"Catalog check failed: {job['html_url']}")
+                break
         time.sleep(5)
     raise TimeoutError("No trusted gate result within 180 seconds")
 
