@@ -1,4 +1,4 @@
-"""One opt-in external wake-up on one designated Mac. No token storage."""
+"""Cloud wake-up for legacy71. No token storage."""
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import argparse
@@ -95,14 +95,14 @@ def wake(root=ROOT, api=github, clock=now, pause=time.sleep):
     raise RuntimeError('run ID unconfirmed')
 
 
-def agent(watch=False):
+def agent():
     gh = shutil.which('gh')
     if not gh or datetime.now().astimezone().utcoffset() != timedelta(hours=9):
         raise RuntimeError('requires gh and a Mac set to Japan time')
     ROOT.mkdir(mode=0o700, parents=True, exist_ok=True)
-    return dict(Label=LABEL + (".watch" if watch else ""), ProgramArguments=[sys.executable, '-I', str(Path(__file__).resolve()), '--watch' if watch else '--run'],
+    return dict(Label=LABEL + '.watch', ProgramArguments=[sys.executable, '-I', str(Path(__file__).resolve()), '--watch'],
                 EnvironmentVariables={'PATH':str(Path(gh).parent)+':/usr/bin:/bin'},
-                StartCalendarInterval={'Hour':5,'Minute':10} if watch else {'Hour':4,'Minute':45},
+                StartCalendarInterval={'Hour':5,'Minute':10},
                 StandardOutPath=str(ROOT/'wake.log'), StandardErrorPath=str(ROOT/'error.log'))
 
 
@@ -153,17 +153,50 @@ def watch(stamp):
     return False
 
 
+def cloud(event, stamp, attempt, listing, launch):
+    day = stamp.date()
+    command = '/legacy71-wake ' + day.isoformat()
+    comment = event['comment']
+    issue = event['issue']
+    if (attempt != '1' or event['action'] != 'created'
+            or event['repository']['full_name'] != 'seijiwa/pharma-press-monitor'
+            or issue['number'] != 231 or 'pull_request' in issue
+            or comment['user']['login'] != 'seijiwa' or comment['author_association'] != 'OWNER'
+            or comment['body'] != command or not eligible(stamp, day)):
+        raise ValueError('unauthorized or expired request')
+    def valid_time(value):
+        instant = datetime.fromisoformat(value.replace('Z','+00:00'))
+        return instant.tzinfo and instant <= stamp and eligible(instant.astimezone(JST), day)
+    if not valid_time(comment['created_at']):
+        raise ValueError('invalid request timestamp')
+    ids = [row['id'] for row in listing() if row['user']['login'] == 'seijiwa'
+           and row['body'] == command and valid_time(row['created_at'])]
+    if ids != [comment['id']]:
+        raise ValueError('duplicate or missing command')
+    return launch()
+
+
+def comments():
+    raw = subprocess.run(['gh','api','--hostname','github.com','--paginate','--slurp',
+        'repos/seijiwa/pharma-press-monitor/issues/231/comments?per_page=100'],
+        capture_output=True, text=True, check=True, timeout=40).stdout
+    return [row for page in json.loads(raw) for row in page]
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     mode = parser.add_mutually_exclusive_group(required=True)
-    mode.add_argument('--plist', action='store_true')
-    mode.add_argument('--run', action='store_true')
+    mode.add_argument('--cloud', action='store_true')
     mode.add_argument('--watch', action='store_true')
     mode.add_argument('--watch-plist', action='store_true')
     mode.add_argument('--probe', action='store_true')
     mode.add_argument('--guard', action='store_true')
     args = parser.parse_args()
-    if args.guard:
+    if args.cloud:
+        import os
+        event = json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text())
+        print(cloud(event, now(), os.environ['GITHUB_RUN_ATTEMPT'], comments, wake))
+    elif args.guard:
         import os
         run = should_collect(os.environ['GITHUB_EVENT_NAME'],os.environ['MORNING_DATE'],
                              now(), Path('latest/docs/status.json'))
@@ -173,15 +206,6 @@ if __name__ == '__main__':
     elif args.watch:
         sys.exit(0 if watch(now()) else 1)
     elif args.watch_plist:
-        sys.stdout.buffer.write(plistlib.dumps(agent(True)))
-    elif args.plist:
         sys.stdout.buffer.write(plistlib.dumps(agent()))
     elif args.probe:
         print('read-only active/recent run:', check(github, now()))
-    else:
-        try:
-            print(now().isoformat(), wake())
-        except Exception as error:
-            print(now().isoformat(), 'FAILED or UNCONFIRMED; do not retry:',
-                  type(error).__name__, file=sys.stderr)
-            sys.exit(1)

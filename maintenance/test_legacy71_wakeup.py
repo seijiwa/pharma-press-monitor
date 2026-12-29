@@ -42,10 +42,10 @@ class Wake(unittest.TestCase):
         with patch.object(w,'ROOT',self.root), patch.object(w.shutil,'which',return_value='/usr/bin/gh'), patch.object(w,'datetime') as dt:
             dt.now.return_value = Mock()
             dt.now.return_value.astimezone.return_value.utcoffset.return_value = w.timedelta(hours=9)
-            for watch, hour, minute in [(False,4,45),(True,5,10)]:
-                a = w.plistlib.loads(w.plistlib.dumps(w.agent(watch)))
+            for watch, hour, minute in [(True,5,10)]:
+                a = w.plistlib.loads(w.plistlib.dumps(w.agent()))
                 self.assertEqual(a['StartCalendarInterval'],dict(Hour=hour,Minute=minute))
-                self.assertEqual(a['ProgramArguments'][-1],'--watch' if watch else '--run')
+                self.assertEqual(a['ProgramArguments'][-1],'--watch')
 
     def setUp(self):
         d = TemporaryDirectory()
@@ -54,6 +54,23 @@ class Wake(unittest.TestCase):
 
     def invoke(self, api, clock=lambda:T):
         return w.wake(self.root, api, clock, lambda _:None)
+
+    def test_cloud(self):
+        c = dict(id=42, user=dict(login='seijiwa'), author_association='OWNER',
+                 created_at='2026-12-27T19:45:00Z', body='/legacy71-wake 2026-12-28')
+        e = dict(comment=c, issue=dict(number=231), action='created',
+                 repository=dict(full_name='seijiwa/pharma-press-monitor'))
+        launch = Mock()
+        w.cloud(e,T,'1',lambda:[c],launch)
+        for event,stamp,attempt,rows in [
+                (e,T,'2',[c]),(e,T,'1',[]),(e,T,'1',[dict(c,id=41),c]),
+                (e,T.replace(minute=50),'1',[c]),(dict(e,issue=dict(number=32)),T,'1',[c]),
+                (dict(e,comment=dict(c,author_association='MEMBER')),T,'1',[c]),
+                (dict(e,comment=dict(c,user=dict(login='other'))),T,'1',[c]),
+                (dict(e,comment=dict(c,created_at='2026-12-26T19:45:00Z')),T,'1',[c])]:
+            with self.assertRaises(ValueError):
+                w.cloud(event,stamp,attempt,lambda:rows,launch)
+        launch.assert_called_once()
 
     def test_once(self):
         api = Mock(side_effect=[[ROW],[],None,[dict(ROW,id=99)]])
