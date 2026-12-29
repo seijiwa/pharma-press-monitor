@@ -339,6 +339,23 @@ pdf = '/sites/default/files/2026-12/20261208_fse_pressrelease_sbi_0.pdf'
 for listing, href, label in [(scholar, scholar_link, 'this Press Release'), (fre, pdf, '(PDF, 115kB)')]:
     raw = button_card(href, label)
     assert monitor.candidates(listing, raw)[0]['title'] == 'Issuer announces new results'
+    if listing == fre:
+        ambiguous = raw.replace('<h3>', '<h3>Neighbouring release</h3><h3>')
+        held = monitor.candidates(fre, ambiguous)
+        assert not held and held.holds == ['https://www.fresenius.com'+pdf]
+        mixed = monitor.candidates(fre, ambiguous*2 + '<a href="/node/7472">Moody’s Ratings raises outlook for Fresenius to positive from stable</a>')
+        instant45 = '2026-12-27T12:00:00Z'
+        baseline45 = {'archive':[str(i) for i in range(9)]}
+        resolved45 = {mixed[0]['url']:mixed[0]}
+        result45 = monitor.classify('Fresenius',{'checked_at':instant45},baseline45,
+                                    'archive',resolved45,[],instant45,holds=mixed.holds)
+        assert result45[1] == resolved45
+        with check.assertRaisesRegex(RuntimeError,'collapsed'):
+            monitor.classify('Fresenius',{},baseline45,'archive',resolved45,[],instant45)
+        assert len(mixed)==1 and mixed.holds == held.holds and mixed[0]['url'].endswith('/7472')
+        with patch.object(monitor,'fetch',return_value=(ambiguous,fre,'requests')):
+            assert monitor.collect_page(fre)[2].holds == held.holds
+        continue
     with check.assertRaisesRegex(ValueError, 'unresolved'):
         monitor.candidates(listing, raw.replace('<h3>', '<h3>Neighbouring release</h3><h3>'))
 paired = button_card(pdf, '(PDF, 163kB)').replace('<h3>', '<h3><a href="/node/7472">').replace('</h3>', '</a></h3>')
