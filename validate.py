@@ -408,7 +408,7 @@ def dated_result(stamp, record=None):
     return monitor.classify('Bayer', record or {}, {}, 'rss', {item['url']:item}, [], instant)[1:]
 
 assert dated_result('2026-12-26T12:00:00Z')[0]
-assert dated_result('2026-12-26T11:59:59Z') == ({}, {})
+assert next(iter(dated_result('2026-12-26T11:59:59Z')[0].values()))['delayed']
 assert dated_result('2026-12-27T12:01:00Z')[1]
 assert dated_result('2026-12-24T10:00:00Z', {'checked_at':'2026-12-23T10:00:00Z'})[0]
 assert dated_result('2025-07-18') == ({}, {})
@@ -616,3 +616,45 @@ assert monitor.new_undated({},items49,set())==0
 assert monitor.new_undated({'pending':{'pending':{}}},items49,{'seen'})==1
 assert monitor.new_undated({'checked_at':clock43},items49,set(items49))==0
 print('PASS: normalized review days and first-observation-only unknown dates')
+
+# Live BMS feed sample retained by 52189468269.
+bms47 = dict(url='https://news.bms.com/news/details/2026/Bristol-Myers-Squibb-to-Report-Results-for-Fourth-Quarter-2026-on-February-2-2027/default.aspx',
+             title='Bristol Myers Squibb to Report Results for Fourth Quarter 2026 on February 2, 2027',
+             published_date='Thu, 17 Dec 2026 06:59:00 -0500')
+at47 = '2026-12-27T23:40:50+00:00'
+def delayed47(items, prior=None, events=None):
+    prior = prior or {}
+    return monitor.classify(monitor.BMS, prior, {'feed':prior.get('urls',[])},'feed',
+                            {x['url']:x for x in items},events or [],at47)[1]
+
+known47 = {'checked_at':at47,'urls':[bms47['url']]}
+review47 = dict(known47, review_window=[dict(bms47,kind='review')])
+assert not delayed47([bms47],known47)
+assert delayed47([bms47],review47)[bms47['url']]['delayed']
+assert delayed47([bms47])[bms47['url']]['delayed']
+assert not delayed47([dict(bms47,published_date='2026-12-14')])
+assert delayed47([dict(bms47,published_date='2026-12-15')])
+many47 = [dict(bms47,url=bms47['url']+'?id='+str(i)) for i in range(30)]
+assert len(delayed47(many47,{'checked_at':at47}))==2
+outage47 = {'checked_at':'2026-12-23T23:40:50Z'}
+recovery47 = [dict(x,published_date=f'2026-12-{24+i}T12:00:00Z') for i,x in enumerate(many47[:4])]
+assert len(delayed47(recovery47,outage47))==4
+assert delayed47([dict(bms47,published_date='2026-12-13')],{'checked_at':'2026-12-08T00:00:00Z'})
+group47 = []
+for i47 in range(7):
+    n47 = f'Issuer{i47}'
+    recovered47 = monitor.classify(n47,outage47,{},'feed',
+        {x['url']:x for x in recovery47[:2]},group47,at47)[1]
+    group47.extend(dict(x,company=n47,detected_at=at47) for x in recovered47.values())
+assert len(group47)==14 and not any(x.get('delayed') for x in group47)
+past47 = [dict(company='Other', delayed=True,detected_at=at47) for i in range(5)]
+assert not delayed47(many47, events=past47)
+assert len(delayed47(many47, events=past47[:4]))==1
+assert delayed47([dict(bms47,published_date='2026-12-28')],events=past47)
+with tempfile.TemporaryDirectory() as d, patch.object(monitor,'DOCS',Path(d)):
+    saved47=dict(bms47,company=monitor.BMS,id='bms47',delayed=True,detected_at=at47)
+    assert not delayed47([bms47],review47,[saved47])
+    monitor.make_feeds([saved47],[{'Company':monitor.BMS}])
+    for feed47 in Path(d).rglob('*.xml'):
+        assert '遅延検知' in ET.parse(feed47).findtext('.//item/title')
+print('PASS: BMS delayed detection, rolling budgets, labelled feeds and repeat protection')
