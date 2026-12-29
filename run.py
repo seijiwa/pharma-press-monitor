@@ -746,6 +746,17 @@ def signatures(item):
 
 
 
+def new_undated(record, current, known):
+    # A baseline, previous reviews, failed-source samples and repeated pending
+    # links do not represent new detections in this successful collection.
+    if not record:
+        return 0
+    previous = set(known) | set(record.get('pending', {}))
+    previous.update(identity(x.get('key') or x['url']) for x in record.get('review_window', []))
+    return len({article_key(x) for k, x in current.items()
+                if k not in previous and not release_day(x)})
+
+
 def reconcile(name, observations, events, checked):
     instant = datetime.fromisoformat(checked)
     today = instant.astimezone(timezone(timedelta(hours=9))).date()
@@ -772,7 +783,7 @@ def reconcile(name, observations, events, checked):
                 headline(item) and headline(item) == headline(x)
                 and release_day(x) == release_day(item) and is_pdf(x['url']) != is_pdf(item['url'])
                 for x in result):
-            result.append(dict(item, kind='review', published_date=item.get('published_date') or day.isoformat()))
+            result.append(dict(item, kind='review', published_date=day.isoformat()))
             seen.update(keys)
     return result
 
@@ -822,7 +833,7 @@ def public_events(events, *, before_aliases=False):
 def review_html(status):
     missing = sum(row.get('undated_count', 0) for row in status.values())
     failures = sum(row.get('status') == 'FAIL' for row in status.values())
-    parts = [f'<p id="review">照合範囲は本日を含む直近14日間 (日本時間)。日付不明で期間照合できない候補 {missing}件。'
+    parts = [f'<p id="review">照合範囲は本日を含む直近14日間 (日本時間)。今回初検出で発表日不明の候補 {missing}件。'
              f'取得失敗 {failures}社。未取得記事、長期停止中の期間は網羅未確認です。</p>']
     for kind, title in [('verified', '過去の取得漏れ (確認済み・新着対象外)'),
                         ('review', '直近14日間の未登録候補 (要確認・新着対象外)')]:
@@ -1330,6 +1341,7 @@ def main():
                 routes = {k: links for k, links in routes.items() if links}
             record = state.get(name, {})
             known, new, pending = classify(name, record, routes, final, current, events, t)
+            undated = new_undated(record, current, known)
             additions = []
             alternate = dict(record.get('alternate_links', {}))
             for key, candidate in current.items():
@@ -1389,7 +1401,7 @@ def main():
                 detail += f'; {len(active_pending)} pending publication checks'
             if missing:
                 detail += f'; {len(missing)} unresolved prior candidates not on current list'
-            status[name] = {'transport':transport, 'status':label,'checked_at':now(),'detail':detail,'source_url':final,
+            status[name] = {'undated_count':undated, 'transport':transport, 'status':label,'checked_at':now(),'detail':detail,'source_url':final,
                             'samples':list(current.values())[:3]}
             if active_pending:
                 status[name]['pending_samples'] = [pending[k] for k in active_pending[:3]]
@@ -1405,8 +1417,7 @@ def main():
         linked = state.get(name, {}).get('alternate_links', {})
         aliases = {u for urls in linked.values() for u in urls}
         items = [x for x in items if x['url'] not in aliases]
-        dated = {article_key(x) for x in items if release_day(x)}
-        rec['undated_count'] = len({article_key(x) for x in items} - dated)
+        rec.setdefault('undated_count', 0)
         rec['reconciliation'] = reconcile(name, items, events, rec['checked_at'])
         if name in state and rec['status'] != 'FAIL':
             state[name]['review_window'] = [x for x in rec['reconciliation'] if x['kind'] == 'review']

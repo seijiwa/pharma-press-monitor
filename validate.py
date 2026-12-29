@@ -586,3 +586,16 @@ with tempfile.TemporaryDirectory() as d, patch.object(monitor,'DOCS',Path(d)):
         ids48 = [x.findtext('guid') for x in ET.parse(rss48).findall('.//item')]
         assert len(ids48)==299 and 'prior0' not in ids48 and '0' in ids48
 print('PASS: Sarepta encoded paths, distinct parameters, stable IDs and no RSS backfill')
+
+for input49, output49 in [('Thu, 17 Dec 2026 06:59:00 -0500','2026-12-17'),
+                          ('2026-12-18T17:00:00+00:00','2026-12-19'),
+                          ('2026-12-18','2026-12-18')]:
+    original49 = dict(html43,published_date=input49)
+    normalized49, = monitor.reconcile('Example',[original49],[],clock43)
+    assert normalized49['published_date']==output49 and original49['published_date']==input49
+items49 = {key:article('https://example.org/'+key,'Unknown date') for key in ['seen','pending','new']}
+items49['dated']=html43
+assert monitor.new_undated({},items49,set())==0
+assert monitor.new_undated({'pending':{'pending':{}}},items49,{'seen'})==1
+assert monitor.new_undated({'checked_at':clock43},items49,set(items49))==0
+print('PASS: normalized review days and first-observation-only unknown dates')
