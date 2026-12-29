@@ -1,0 +1,147 @@
+import unittest
+from unittest.mock import Mock, patch
+from tempfile import TemporaryDirectory
+import legacy71_wakeup as w
+
+# Fields retained from scheduled monitor run 165.
+ROW = dict(id=52189468269, workflow_id=413939042, status='completed')
+T = w.datetime(2026,12,28,4,45,tzinfo=w.JST)
+
+
+class Wake(unittest.TestCase):
+    def test_full_page(self):
+        api = Mock(side_effect=[[ROW]*50, [], [], [dict(ROW,status='pending')]])
+        self.assertEqual(w.check(api,T),ROW['id'])
+        self.assertIn('status=pending',api.call_args.args[0])
+        api = Mock(side_effect=[[ROW]*50]+[[]]*6)
+        self.assertIsNone(w.check(api,T))
+        self.assertEqual(api.call_count,7)
+
+    def test_native_only_fallback(self):
+        path = self.root/'status.json'
+        for value in (None,'{','{}',w.json.dumps({str(i):{} for i in range(71)})):
+            if value is not None:
+                path.write_text(value)
+            self.assertTrue(w.should_collect('schedule','',T,path))
+            with self.assertRaises((ValueError,KeyError,OSError)):
+                w.should_collect('workflow_dispatch','2026-12-28',T,path)
+
+    def test_watch(self):
+        at = T.replace(hour=5,minute=10)
+        for minute, expected in [(25,True),(24,False),(None,False)]:
+            with patch.object(w.subprocess,'run') as sub:
+                sub.return_value.stdout = w.json.dumps({str(i):{'checked_at':T.replace(minute=minute).isoformat()}
+                                                        for i in range(71)}) if minute else '{}'
+                self.assertEqual(w.watch(at),expected)
+                self.assertEqual(sub.call_count,1 if expected else 2)
+                if not expected:
+                    self.assertEqual(sub.call_args.args[0][0],'/usr/bin/osascript')
+                self.assertNotIn('dispatches',str(sub.call_args_list))
+
+    def test_agents(self):
+        with patch.object(w,'ROOT',self.root), patch.object(w.shutil,'which',return_value='/usr/bin/gh'), patch.object(w,'datetime') as dt:
+            dt.now.return_value = Mock()
+            dt.now.return_value.astimezone.return_value.utcoffset.return_value = w.timedelta(hours=9)
+            for watch, hour, minute in [(True,5,10)]:
+                a = w.plistlib.loads(w.plistlib.dumps(w.agent()))
+                self.assertEqual(a['StartCalendarInterval'],dict(Hour=hour,Minute=minute))
+                self.assertEqual(a['ProgramArguments'][-1],'--watch')
+
+    def setUp(self):
+        d = TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        self.root = w.Path(d.name)
+
+    def invoke(self, api, clock=lambda:T):
+        return w.wake(self.root, api, clock, lambda _:None)
+
+    def test_cloud(self):
+        c = dict(id=42, user=dict(login='seijiwa'), author_association='OWNER',
+                 created_at='2026-12-27T19:45:00Z', body='/legacy71-wake 2026-12-28')
+        e = dict(comment=c, issue=dict(number=231), action='created',
+                 repository=dict(full_name='seijiwa/pharma-press-monitor'))
+        launch = Mock()
+        w.cloud(e,T,'1',lambda:[c],launch)
+        for event,stamp,attempt,rows in [
+                (e,T,'2',[c]),(e,T,'1',[]),(e,T,'1',[dict(c,id=41),c]),
+                (e,T.replace(hour=5,minute=5),'1',[c]),(dict(e,issue=dict(number=32)),T,'1',[c]),
+                (dict(e,comment=dict(c,author_association='MEMBER')),T,'1',[c]),
+                (dict(e,comment=dict(c,user=dict(login='other'))),T,'1',[c]),
+                (dict(e,comment=dict(c,created_at='2026-12-26T19:45:00Z')),T,'1',[c])]:
+            with self.assertRaises(ValueError):
+                w.cloud(event,stamp,attempt,lambda:rows,launch)
+        launch.assert_called_once()
+        first = dict(c,created_at='2026-12-27T19:41:00Z',body=c['body']+'\n')
+        w.cloud(dict(e,comment=first),T.replace(hour=5,minute=3),'1',lambda:[first,dict(c,id=43)],launch)
+        self.assertEqual(launch.call_count,2)
+        self.assertTrue(w.request_window(T.replace(minute=41),T.date()))
+        self.assertFalse(w.eligible(T.replace(hour=5,minute=5),T.date()))
+
+    def test_cloud_delay(self):
+        early = T.replace(minute=24)
+        self.assertTrue(w.request_window(early,T.date()))
+        self.assertFalse(w.eligible(early,T.date()))
+        pause = Mock()
+        self.assertEqual(w.wait_until(early,4,45,Mock(side_effect=[early,T]),pause),T)
+        pause.assert_called_once_with(30)
+        with self.assertRaises(RuntimeError):
+            w.wait_until(early,4,45,lambda:T.replace(day=29))
+        self.assertTrue(w.eligible(T.replace(hour=5,minute=3),T.date()))
+
+    def test_once(self):
+        api = Mock(side_effect=[[ROW],[],None,[dict(ROW,id=99)]])
+        self.assertIn('99',self.invoke(api))
+        self.assertIn('reserved',self.invoke(api))
+        self.assertEqual(api.call_count,4)
+        api.assert_any_call('dispatches',post=True,day='2026-12-28')
+
+    def test_bounds(self):
+        for x in (T.replace(minute=39), T.replace(hour=5,minute=5)):
+            with self.assertRaises(RuntimeError):
+                self.invoke(Mock(),lambda:x)
+        with self.assertRaises(RuntimeError):
+            self.invoke(Mock(side_effect=[[ROW],[]]),Mock(side_effect=[T,T.replace(day=29)]))
+
+    def test_active(self):
+        self.assertIn('skipped',self.invoke(Mock(return_value=[dict(ROW,status='queued')])))
+
+    def test_recent(self):
+        self.assertIn('skipped',self.invoke(Mock(side_effect=[[ROW],[ROW]])))
+
+    def test_unknown(self):
+        api = Mock(side_effect=[[ROW],[],TimeoutError()])
+        with self.assertRaises(TimeoutError):
+            self.invoke(api)
+        self.assertIn('reserved',self.invoke(api))
+        self.assertEqual(api.call_count,3)
+
+    def test_missing(self):
+        with self.assertRaises(RuntimeError):
+            self.invoke(Mock(side_effect=[[ROW],[],None]+[[]]*12))
+
+    def test_racing_schedule(self):
+        path = self.root/'status.json'
+        path.write_text(w.json.dumps({str(i):{'checked_at':T.isoformat()} for i in range(71)}))
+        self.assertFalse(w.should_collect('schedule','',T.replace(minute=47),path))
+        self.assertFalse(w.should_collect('workflow_dispatch','2026-12-28',T,path))
+        self.assertTrue(w.should_collect('workflow_dispatch','',T,path))
+        self.assertTrue(w.should_collect('schedule','',T+w.timedelta(minutes=22),path))
+        with self.assertRaises(RuntimeError):
+            w.should_collect('workflow_dispatch','2026-12-27',T,path)
+        with self.assertRaises(RuntimeError):
+            w.should_collect('workflow_dispatch','2026-12-28',T.replace(hour=5,minute=5),path)
+
+    def test_payload(self):
+        with patch.object(w.subprocess,'run') as sub:
+            w.github('dispatches',post=True,day='2026-12-28')
+            self.assertEqual(w.json.loads(sub.call_args.kwargs['input']),
+                             {'ref':'main','inputs':{'protected_save':True,'morning_date':'2026-12-28'}})
+            sub.return_value.stdout=w.json.dumps({'workflow_runs':[ROW]})
+            self.assertEqual(w.github('runs'),[ROW])
+            sub.return_value.stdout='{}'
+            with self.assertRaises(KeyError):
+                w.github('runs')
+
+
+if __name__=='__main__':
+    unittest.main()

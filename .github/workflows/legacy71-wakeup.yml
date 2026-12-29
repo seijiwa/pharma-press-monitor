@@ -1,0 +1,50 @@
+name: Legacy71 cloud wake
+on:
+  schedule:
+    - cron: '10 20 * * *'
+  issue_comment:
+    types: [created]
+permissions:
+  contents: read
+  actions: write
+  issues: read
+jobs:
+  wake:
+    if: >-
+      github.repository == 'seijiwa/pharma-press-monitor' &&
+      github.event.issue.number == 231 &&
+      !github.event.issue.pull_request &&
+      github.event.comment.user.login == 'seijiwa' &&
+      github.event.comment.author_association == 'OWNER' &&
+      startsWith(github.event.comment.body, '/legacy71-wake ')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 38
+    concurrency: legacy71-cloud-wake
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Check command and dispatch once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I maintenance/legacy71_wakeup.py --cloud
+
+  verify:
+    if: >-
+      github.event_name == 'schedule' ||
+      (github.event.issue.number == 231 && github.event.comment.user.login == 'seijiwa' &&
+       github.event.comment.author_association == 'OWNER' &&
+       startsWith(github.event.comment.body, '/legacy71-wake '))
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Check saved output at 05:10 JST
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I maintenance/legacy71_wakeup.py --deadline
