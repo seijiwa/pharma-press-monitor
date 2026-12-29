@@ -6597,6 +6597,24 @@
         "maintenance/test_legacy71_wakeup.py",
         "maintenance/legacy71_wakeup.md"
       ]
+    },
+    {
+      "id": "R058",
+      "type": "result",
+      "scope": "legacy71",
+      "plan_id": "M058",
+      "families": [
+        "schedule",
+        "runtime",
+        "testing"
+      ],
+      "status": "partial",
+      "measurements": "17 launcher tests, 4 publisher tests and 16 combined validation groups passed. Replayed 52522330807 with matching status SHA256 and counts (54 OK, 4 RSS_ONLY, 13 FAIL). Fresh snapshot suppresses a dispatch despite failure. At +21 minutes the stale snapshot allows recovery when inactive.",
+      "remaining": "Actual morning timing, credentials and delivery unverified. Unreadable data stops the external request.",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/52522330807",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/426f9306efc4194a87da76206424369f10009988"
+      ]
     }
   ]
 }
