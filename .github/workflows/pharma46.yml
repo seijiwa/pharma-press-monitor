@@ -26,6 +26,7 @@ on:
     - cron: '37 18 * * *'
 
 permissions:
+  actions: read
   contents: write
 
 concurrency:
@@ -35,6 +36,7 @@ concurrency:
 jobs:
   monitor:
     outputs:
+      day: ${{ steps.health.outputs.day }}
       generated_commit: ${{ steps.stage.outputs.commit }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -58,6 +60,8 @@ jobs:
       - name: Install supported Chromium
         continue-on-error: true
         run: python -m playwright install --with-deps chromium
+      - name: Operation verdict regression tests
+        run: python -m unittest maintenance.test_operation_health
       - name: Run fixture and schema tests before live collection
         run: python -m pytest tests_pharma46/ -q
       - name: Collect all 46 directly (no mail)
@@ -65,6 +69,7 @@ jobs:
         continue-on-error: true
         run: python -m pharma46.cli --workers 4 --max-pages 12
       - name: Upload full raw HTML evidence and reports
+        id: evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -75,8 +80,9 @@ jobs:
             data/pharma_monitor_*_audit.json
             data/pharma_monitor_*_report.md
           retention-days: 30
-          if-no-files-found: warn
+          if-no-files-found: error
       - name: Commit audit data and verified baselines
+        id: direct
         if: steps.collect.outcome == 'success' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.MAINTENANCE_GENERATED_PR != 'true' && !inputs.protected_save
         run: |
           git config user.name 'pharma46-monitor[bot]'
@@ -104,27 +110,26 @@ jobs:
             git push origin "HEAD:refs/heads/maintenance/staged/pharma46/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
             echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           fi
-      - name: Mark incomplete audits as failed
+      - name: Report source health and validate operational evidence
+        id: health
         if: always()
         env:
-          COLLECT_OUTCOME: ${{ steps.collect.outcome }}
+          GH_TOKEN: ${{ github.token }}
+          DIRECT: ${{ steps.direct.outcome }}
+          STAGED: ${{ steps.stage.outputs.commit }}
+          COLLECT: ${{ steps.collect.outcome }}
+          EVIDENCE: ${{ steps.evidence.outcome }}
         run: |
-          python - <<'PY'
-          import json, os, sys
-          from datetime import datetime, timezone, timedelta
-          from pathlib import Path
-          now = datetime.now(timezone(timedelta(hours=9)))
-          audit=Path('data')/f'pharma_monitor_{now.date().isoformat()}_audit.json'
-          if not audit.exists():
-              print('FAIL: collection did not produce an audit file');sys.exit(2)
-          data=json.loads(audit.read_text())
-          print('Coverage:',data['summary']['period_verified'],'/46; unconfirmed:',data['summary']['unconfirmed'])
-          print('Email:',data.get('delivery',{}).get('status'))
-          if os.getenv('COLLECT_OUTCOME')!='success' or data.get('run_id')!=os.getenv('GITHUB_RUN_ID') or data['qa_errors']:sys.exit(2)
-          if data['summary']['period_verified'] != 46:
-              print('::warning::Pharma46 coverage NOT READY')
-              sys.exit(2)
-          PY
+          python3 -I maintenance/operation_health.py 46
+          test "$COLLECT" = success && test "$EVIDENCE" = success || exit 1
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            echo 'PR validation only. No production save or deadline credit.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [[ "$DIRECT" != success && ! "$STAGED" =~ ^[0-9a-f]{40}$ ]]; then
+            echo '::error::Missing direct save or staged publication candidate'
+            exit 1
+          fi
 
   publish-generated:
     needs: monitor
@@ -145,3 +150,8 @@ jobs:
           kind: pharma46
           candidate: ${{ needs.monitor.outputs.generated_commit }}
           private-key: ${{ secrets.MAINTENANCE_APP_PRIVATE_KEY }}
+      - name: Check publication deadline after successful publication
+        if: success() && needs.monitor.result == 'success' && needs.monitor.outputs.day != ''
+        env:
+          DAY: ${{ needs.monitor.outputs.day }}
+        run: python3 -I maintenance/operation_health.py finish
