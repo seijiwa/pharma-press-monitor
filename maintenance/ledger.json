@@ -7120,13 +7120,13 @@
       "comparisons": {},
       "new_evidence": [
         "https://github.com/seijiwa/pharma-press-monitor/commit/5cb644f31b38f427924618c79651eb2caaddee5d",
-        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/52595332496",
-        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/52430087320",
-        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/52182323056",
-        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/52017530627",
-        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/51862285495",
-        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/51684369897",
-        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/51477225270"
+        "https://github.com/seijiwa/pharma-press-monitor/blob/157500799110a7b0554dc8746cb82bc9130da62d/data/pharma_monitor_2026-12-30_audit.json",
+        "https://github.com/seijiwa/pharma-press-monitor/blob/157500799110a7b0554dc8746cb82bc9130da62d/data/pharma_monitor_2026-12-29_audit.json",
+        "https://github.com/seijiwa/pharma-press-monitor/blob/157500799110a7b0554dc8746cb82bc9130da62d/data/pharma_monitor_2026-12-28_audit.json",
+        "https://github.com/seijiwa/pharma-press-monitor/blob/157500799110a7b0554dc8746cb82bc9130da62d/data/pharma_monitor_2026-12-27_audit.json",
+        "https://github.com/seijiwa/pharma-press-monitor/blob/157500799110a7b0554dc8746cb82bc9130da62d/data/pharma_monitor_2026-12-26_audit.json",
+        "https://github.com/seijiwa/pharma-press-monitor/blob/157500799110a7b0554dc8746cb82bc9130da62d/data/pharma_monitor_2026-12-25_audit.json",
+        "https://github.com/seijiwa/pharma-press-monitor/blob/157500799110a7b0554dc8746cb82bc9130da62d/data/pharma_monitor_2026-12-24_audit.json"
       ],
       "prior_failure": "M060 incorrectly charged scheduled refreshes at or after 05:28 even after a completed morning publication. A push was also counted. Strict majority masks major outages.",
       "new_mechanism": "Use production-only GitHub run and job evidence from the same workflow on main before charging the deadline. Exclude push from daily credit. Apply observed normal failure limits independently.",
@@ -7138,6 +7138,33 @@
         "maintenance/operation_health.py",
         "maintenance/test_operation_health.py",
         "maintenance/operation_health.md"
+      ]
+    },
+    {
+      "id": "R061",
+      "type": "result",
+      "scope": "cross",
+      "plan_id": "M061",
+      "families": [
+        "runtime",
+        "coverage",
+        "publication",
+        "persistence",
+        "testing"
+      ],
+      "status": "partial",
+      "measurements": "23 offline tests passed, including 04:21 then 07:37, 04:47 then 05:28 through 05:31, missing and late publication, push exclusion, direct and protected paths and 24/25 and 12/13 outage boundaries. Both workflow YAML and shell syntax parsed. Saved 46-company listing failures for Dec 24-30: 6,6,6,7,6,6,7.",
+      "remaining": "Live prior-publication lookup, scheduled behavior and 3 consecutive morning acceptances unverified. Pending re-review and owner approval.",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/commit/bb1d3e3d832e4855cead4e419664d334d11e0b6a",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/5cb644f31b38f427924618c79651eb2caaddee5d",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/52595332496",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/52430087320",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/52182323056",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/52017530627",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/51862285495",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/51684369897",
+        "https://github.com/seijiwa/pharma-press-monitor/actions/runs/51477225270"
       ]
     }
   ]
