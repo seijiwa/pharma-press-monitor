@@ -2,7 +2,7 @@ import contextlib
 import io
 import unittest
 from pathlib import Path
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from maintenance import operation_health as h
 
@@ -25,6 +25,7 @@ def fixture46():
                               official_urls_configured=[]) for k in h.ORDER])
 
 
+@patch.dict(h.os.environ, GITHUB_STEP_SUMMARY="")
 class Operations(unittest.TestCase):
     def setUp(self):
         self.log = io.StringIO()
@@ -57,14 +58,14 @@ class Operations(unittest.TestCase):
         self.check71()
         self.assertNotIn("取得失敗", self.log.getvalue())
 
-    def test_majority71(self):
-        for i in range(35):
+    def test_71_green_24_red_25(self):
+        for i in range(24):
             self.rows[str(i)]["status"] = "FAIL"
         self.check71()
-        self.rows["35"]["status"] = "FAIL"
+        self.rows["24"]["status"] = "FAIL"
         with self.assertRaises(ValueError):
             self.check71()
-        for i in range(36):
+        for i in range(25):
             self.assertIn(f"::warning::{i} 取得失敗", self.log.getvalue())
 
     def test_missing_company(self):
@@ -87,11 +88,11 @@ class Operations(unittest.TestCase):
         self.assertIn("期間確認 0/46", self.log.getvalue())
         self.assertIn("::warning::REGN Regeneron 期間未確認", self.log.getvalue())
 
-    def test_majority46(self):
-        for n in range(24):
+    def test_46_green_12_red_13(self):
+        for n in range(13):
             self.a["entries"][n]["index_attempts"][0].update(
                 fetched_any=False, page_receipts=[], errors=[{"failure": "HTTP_403"}])
-            if n == 22:
+            if n == 11:
                 self.check46()
         with self.assertRaises(ValueError):
             self.check46()
@@ -128,7 +129,7 @@ class Operations(unittest.TestCase):
         with self.assertRaises(ValueError):
             h.morning_day(late, "", Mock(return_value=None))
         self.assertEqual(h.morning_day(late, "", Mock(return_value=12)), "")
-        self.assertEqual(h.morning_day(START, ""), DAY)
+        self.assertEqual(h.morning_day(START, "", Mock(return_value=None)), DAY)
         self.assertEqual(h.morning_day(START, DAY), DAY)
         self.assertEqual(h.morning_day(START.replace(hour=14), ""), "")
 
@@ -138,3 +139,100 @@ class Operations(unittest.TestCase):
             self.assertIn('if [[ "$DIRECT" != success && ! "$STAGED"', text)
             self.assertLess(text.index(marker), text.rindex("operation_health.py finish"))
             self.assertIn("if: success() && needs.monitor.result == 'success'", text)
+
+
+def evidence(kind, at, direct=False):
+    def job(name, *steps):
+        return dict(name=name, conclusion="success",
+                    steps=[dict(name=s, conclusion="success", completed_at=at.isoformat())
+                           for s in steps])
+    collect = (["Collect all 46 directly (no mail)", "Upload full raw HTML evidence and reports"]
+               if kind == "46" else ["Check all official sources"])
+    save = "Commit audit data and verified baselines" if kind == "46" else "Save monitor history"
+    rows = [job("monitor", *collect, save if direct else "Stage generated output for the checked PR")]
+    if not direct:
+        rows.append(job("publish-generated", "Run ./.github/actions/publish-generated"))
+    if kind == "71":
+        rows.append(job("deploy", "Publish site and RSS"))
+    return rows
+
+
+@patch.dict(h.os.environ, GITHUB_RUN_ID="123", GITHUB_STEP_SUMMARY="")
+class Publication(unittest.TestCase):
+    def setUp(self):
+        output = contextlib.redirect_stdout(io.StringIO())
+        output.__enter__()
+        self.addCleanup(output.__exit__, None, None, None)
+        self.run = dict(id=12, event="workflow_dispatch", run_attempt=1,
+                        head_branch="main", conclusion="success")
+
+    def lookup(self, jobs, kind, runs=None):
+        def read(path):
+            if path.startswith("workflows/"):
+                expected = "pharma46.yml" if kind == "46" else "monitor.yml"
+                self.assertTrue(path.startswith(f"workflows/{expected}/runs?"))
+                self.assertIn("2026-12-29T15:00:00Z..2026-12-29T20:30:00Z", path)
+                return {"workflow_runs": [self.run] if runs is None else runs}
+            self.assertEqual(path, "runs/12/attempts/1/jobs?per_page=100")
+            return {"jobs": jobs}
+        return h.prior_publication(START.date(), kind, read)
+
+    def test_46_0421_then_0737(self):
+        jobs = evidence("46", START.replace(minute=21))
+        start = START.replace(hour=7, minute=37)
+        self.assertEqual(h.morning_day(start, "", lambda d,k: self.lookup(jobs,k), kind="46"), "")
+        with self.assertRaises(ValueError):
+            h.morning_day(start, "", lambda d,k: self.lookup([],k,[]), kind="46")
+
+    def test_71_0447_then_0528(self):
+        jobs = evidence("71", START.replace(minute=47))
+        start = END.replace(minute=28)
+        self.assertEqual(h.morning_day(start, "", lambda d,k: self.lookup(jobs,k)), "")
+        day = h.morning_day(start, "", lambda d,k: self.lookup([],k,[]))
+        self.assertEqual(day, DAY)
+        with self.assertRaises(ValueError):
+            h.finish(day, END.replace(minute=31))
+
+    def test_explicit_day_not_exempt(self):
+        lookup = Mock()
+        self.assertEqual(h.morning_day(START, DAY, lookup, event="workflow_dispatch"), DAY)
+        lookup.assert_not_called()
+
+    def test_46_starts_before_deadline_but_finishes_late(self):
+        start = END.replace(minute=27)
+        day = h.morning_day(start, "", Mock(return_value=None), kind="46")
+        with self.assertRaises(ValueError):
+            h.finish(day, END.replace(minute=31))
+        self.assertEqual(h.morning_day(start, "", Mock(return_value=12), kind="46"), "")
+
+    def test_push_and_pr_not_scored(self):
+        lookup = Mock()
+        for kind in ("46", "71"):
+            for event in ("push", "pull_request"):
+                self.assertEqual(h.morning_day(END.replace(hour=9), "", lookup,
+                                               kind=kind, event=event), "")
+        lookup.assert_not_called()
+
+    def test_reject_wrong_run(self):
+        for change in (dict(id=123), dict(event="push"), dict(event="pull_request"),
+                       dict(run_attempt=2), dict(head_branch="dev"), dict(conclusion="failure")):
+            self.assertIsNone(self.lookup(evidence("46", START), "46", [dict(self.run, **change)]))
+
+    def test_direct_and_protected(self):
+        for kind in ("71", "46"):
+            for direct in (True, False):
+                self.assertEqual(self.lookup(evidence(kind, END, direct), kind), 12)
+
+    def test_no_credit_for_missing_or_late_publication(self):
+        for kind in ("71","46"):
+            for at in (END+h.timedelta(seconds=1), START-h.timedelta(days=1)):
+                self.assertIsNone(self.lookup(evidence(kind, at), kind))
+            jobs = evidence(kind, START)
+            for i in range(len(jobs)):
+                self.assertIsNone(self.lookup(jobs[:i]+jobs[i+1:], kind))
+            jobs[-1]["steps"][0]["conclusion"] = "skipped"
+            self.assertIsNone(self.lookup(jobs, kind))
+
+    def test_lookup_error_does_not_exempt(self):
+        with self.assertRaises(TimeoutError):
+            h.morning_day(START, "", Mock(side_effect=TimeoutError()))

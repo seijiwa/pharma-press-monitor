@@ -26,6 +26,7 @@ on:
     - cron: '37 18 * * *'
 
 permissions:
+  actions: read
   contents: write
 
 concurrency:
@@ -113,6 +114,7 @@ jobs:
         id: health
         if: always()
         env:
+          GH_TOKEN: ${{ github.token }}
           DIRECT: ${{ steps.direct.outcome }}
           STAGED: ${{ steps.stage.outputs.commit }}
           COLLECT: ${{ steps.collect.outcome }}
@@ -124,14 +126,9 @@ jobs:
             echo 'PR validation only. No production save or deadline credit.' >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          day=$(TZ=Asia/Tokyo date +%F)
-          echo "day=$day" >> "$GITHUB_OUTPUT"
           if [[ "$DIRECT" != success && ! "$STAGED" =~ ^[0-9a-f]{40}$ ]]; then
             echo '::error::Missing direct save or staged publication candidate'
             exit 1
-          fi
-          if [[ "$DIRECT" == success ]]; then
-            DAY="$day" python3 -I maintenance/operation_health.py finish
           fi
 
   publish-generated:

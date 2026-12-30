@@ -75,8 +75,9 @@ def report(line, warning=False):
             print(("- ⚠ " if warning else "") + line + "\n", file=f)
 
 
-def majority(failed, total):
-    require(failed * 2 <= total, f"取得失敗が過半数 {failed}/{total}")
+def check_outage(failed, total):
+    limit = {71: 25, 46: 13}[total]
+    require(failed < limit, f"取得失敗 {failed}/{total} (警戒基準 {limit}社以上)")
 
 
 def legacy(rows, names, start, now):
@@ -114,7 +115,7 @@ def legacy(rows, names, start, now):
         report(f"{group} 取得 {len(values)-values.count('FAIL')}/{len(values)}社の取得内訳 OK {values.count('OK')} / "
                f"RSSで確認 {values.count('RSS_ONLY')} / FAIL {values.count('FAIL')}")
     require(not missing, "実照会の証拠不足 " + ", ".join(missing))
-    majority(sum(r["status"] == "FAIL" for r in rows.values()), 71)
+    check_outage(sum(r["status"] == "FAIL" for r in rows.values()), 71)
 
 
 def independent(a, run, attempt, now):
@@ -155,7 +156,7 @@ def independent(a, run, attempt, now):
     report(f"一覧取得 (HTTP 200) {46-failed}/46、期間確認 {verified}/46、未確認 {46-verified}/46")
     require((verified, 46-verified) == (summary["period_verified"], summary["unconfirmed"]),
             "46 summary mismatch")
-    majority(failed, 46)
+    check_outage(failed, 46)
 
 
 def finish(day, now):
@@ -164,40 +165,82 @@ def finish(day, now):
     report("保存・公開の終了確認 " + now.isoformat() + " (05:30 JST以内、メール受信は別判定)")
 
 
-def prior_publication(day):
-    """A delayed periodic refresh must not claim morning success on its own."""
-    lo = datetime.combine(day, time(4, 15), JST)
-    hi = datetime.combine(day, time(5, 30), JST)
+def api(path):
+    return json.loads(subprocess.check_output(
+        ["gh", "api", "repos/" + os.environ["GITHUB_REPOSITORY"] + "/actions/" + path],
+        timeout=20, text=True))
 
-    def api(path):
-        return json.loads(subprocess.check_output(
-            ["gh", "api", "repos/" + os.environ["GITHUB_REPOSITORY"] + "/actions/" + path],
-            timeout=20, text=True))
 
+def published(jobs, kind, lo, hi):
+    """Require a single successful production path. Staging alone is not publication."""
+    by_name = {job["name"]: job for job in jobs}
+    if len(by_name) != len(jobs):
+        return False
+
+    def done(job, step):
+        row = by_name.get(job, {})
+        return (row.get("conclusion") == "success" and
+                any(s["name"] == step and s["conclusion"] == "success" and
+                    s.get("completed_at") and lo <= stamp(s["completed_at"]) <= hi
+                    for s in row.get("steps", [])))
+
+    if kind == "46":
+        if not (done("monitor", "Collect all 46 directly (no mail)") and
+                done("monitor", "Upload full raw HTML evidence and reports")):
+            return False
+        direct = "Commit audit data and verified baselines"
+    else:
+        if not (done("monitor", "Check all official sources") and
+                done("deploy", "Publish site and RSS")):
+            return False
+        direct = "Save monitor history"
+    return done("monitor", direct) or (
+        done("monitor", "Stage generated output for the checked PR") and
+        done("publish-generated", "Run ./.github/actions/publish-generated"))
+
+
+def prior_publication(day, kind="71", read=api):
+    workflow = {"71": "monitor.yml", "46": "pharma46.yml"}[kind]
+    midnight = datetime.combine(day, time(), JST)
+    lo = midnight.replace(hour=4, minute=15) if kind == "71" else midnight
+    hi = midnight.replace(hour=5, minute=30)
     fmt = "%Y-%m-%dT%H:%M:%SZ"
-    interval = "..".join(t.astimezone(timezone.utc).strftime(fmt) for t in (lo, hi))
-    runs = api("workflows/monitor.yml/runs?branch=main&status=success&per_page=100&created=" + interval)
-    for run in runs["workflow_runs"]:
-        if run["event"] not in ("schedule", "workflow_dispatch"):
-            continue
-        jobs = api(f"runs/{run['id']}/jobs?per_page=100")["jobs"]
-        if any(j["name"] == "deploy" and j["conclusion"] == "success" and
-               lo <= stamp(j["completed_at"]) <= hi for j in jobs):
-            return run["id"]
-    return None
+    interval = "..".join(t.astimezone(timezone.utc).strftime(fmt) for t in (midnight, hi))
+    current = os.environ["GITHUB_RUN_ID"]
+    for page in range(1, 11):
+        runs = read(f"workflows/{workflow}/runs?branch=main&status=success&per_page=100"
+                    f"&created={interval}&page={page}")["workflow_runs"]
+        for run in runs:
+            if (str(run["id"]) == current or run["head_branch"] != "main"
+                    or run["conclusion"] != "success" or run["run_attempt"] != 1
+                    or run["event"] not in ("schedule", "workflow_dispatch")):
+                continue
+            jobs = read(f"runs/{run['id']}/attempts/1/jobs?per_page=100")["jobs"]
+            if published(jobs, kind, lo, hi):
+                return run["id"]
+        if len(runs) < 100:
+            return None
+    raise ValueError("朝の公開履歴を全件照合できません")
 
 
-def morning_day(start, requested, lookup=prior_publication):
+def morning_day(start, requested, lookup=prior_publication, *, kind="71", event="schedule"):
+    if event in ("push", "pull_request"):
+        report("検証実行。期限採点・連続合格の対象外")
+        return ""
+    require(event in ("workflow_dispatch", "schedule"), "unknown production event")
+    day = start.date()
     if requested:
-        require(requested == start.date().isoformat(), "wrong morning date")
+        require(requested == day.isoformat(), "wrong morning date")
         return requested
-    if time(4, 15) <= start.time() <= time(5, 30):
-        return start.date().isoformat()
-    if time(5, 30) < start.time() < time(6, 30):
-        prior = lookup(start.date())
-        require(prior, "05:30までの成功した朝の公開を確認できません")
-        report(f"定期更新。朝の公開は別run {prior}")
-    return ""
+    if kind == "71" and not time(4, 15) <= start.time() < time(6, 30):
+        return ""
+    if kind == "71" or event == "schedule":
+        prior = lookup(day, kind)
+        if prior:
+            report(f"定期更新。朝の公開は別run {prior}。期限採点・連続合格の対象外")
+            return ""
+    require(start.time() <= time(5, 30), "05:30までの成功した朝の公開を確認できません")
+    return day.isoformat()
 
 
 def main(mode):
@@ -207,13 +250,19 @@ def main(mode):
         with open("companies.csv", encoding="utf-8-sig") as f:
             names = [r["Company"] for r in csv.DictReader(f)]
         legacy(json.loads(Path("docs/status.json").read_text()), names, stamp(env["START"]), now)
-        day = morning_day(stamp(env["START"]), env.get("MORNING_DATE"))
+        day = morning_day(stamp(env["START"]), env.get("MORNING_DATE"),
+                          event=env["GITHUB_EVENT_NAME"])
         with open(env["GITHUB_OUTPUT"], "a") as f:
             print("day=" + day, file=f)
     elif mode == "46":
         day = now.date().isoformat()
         a = json.loads(Path(f"data/pharma_monitor_{day}_audit.json").read_text())
         independent(a, env["GITHUB_RUN_ID"], env["GITHUB_RUN_ATTEMPT"], now)
+        day = morning_day(stamp(a["start_jst"]), "", kind="46", event=env["GITHUB_EVENT_NAME"])
+        with open(env["GITHUB_OUTPUT"], "a") as f:
+            print("day=" + day, file=f)
+        if day and env["DIRECT"] == "success":
+            finish(day, datetime.now(JST))
     elif mode == "finish":
         finish(env["DAY"], now)
     else:
