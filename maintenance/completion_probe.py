@@ -8,7 +8,8 @@ JST = timezone(timedelta(hours=9))
 REPO = "seijiwa/pharma-press-monitor"
 SOURCE = ".github/workflows/pharma46.yml"
 NAME = "Pharma46 - dated official news audit (v2.2 staged cutover)"
-WINDOWS = {"legacy71": (285, 305), "mail46": (320, 345), "mail71": (320, 390)}
+# Proposed observation times, never send authorization. 06:30 minute is inclusive for 71.
+WINDOWS = {"legacy71": (285, 305), "mail46": (320, 345), "mail71": (320, 391)}
 
 
 def timestamp(raw):

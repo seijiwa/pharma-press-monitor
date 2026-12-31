@@ -7362,6 +7362,26 @@
         "Record JST source created/start/end, queue delays, child IDs and attempts, observable dispatch, suppressed duplicates, save and deploy times, deadline misses, named failures vs saved data, billable minutes. After separate approval measure reservation conflicts, accepted vs actual unique receipt by 05:30, and independent coverage. Do not store mail identifiers publicly."
       ],
       "rollback": "Disable new consumers via per-path default-off flags checked again before side effects. Stop pending waits before reservation, reconcile in-flight actions read-only. Preserve every lock, acceptance and historical record. Retain original guards and fallback paths. Revert new workflow files only through reviewed owner-approved PR."
+    },
+    {
+      "id": "R063",
+      "type": "result",
+      "scope": "cross",
+      "plan_id": "M063",
+      "families": [
+        "schedule",
+        "runtime",
+        "delivery",
+        "testing",
+        "persistence"
+      ],
+      "status": "partial",
+      "measurements": "Offline only. Ten synthetic probe tests and 23 local PR1 operation tests passed. Three passive timing samples, no production call, mail, reservation, collection or generated-data write. YAML parsed. Path excluded from pharma46 live PR trigger.",
+      "remaining": "No real workflow_run observation before reviewed default-branch deployment. Match owner wake, dispatch ID, parent attempt and three timestamps manually. No event means unproven. Do not enable production. Revisit 71 retry at 05:25, staging latency and 46 fallback separately after measurement.",
+      "evidence": [
+        "https://github.com/seijiwa/pharma-press-monitor/commit/41e9d3f86e44a22176d69d82c574a4b5ce0a1c55",
+        "https://github.com/seijiwa/pharma-press-monitor/commit/9e4cad84fac4638d0db8f1531480a431174aa3b7"
+      ]
     }
   ]
 }
