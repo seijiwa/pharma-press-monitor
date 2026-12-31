@@ -25,69 +25,140 @@
       "company_name": "Eli Lilly",
       "batch_id": "A",
       "audit_date_jst": "2026-12-31",
-      "official_listing_url": "https://investor.lilly.com/",
+      "official_listing_url": "https://www.lilly.com/news/press-releases",
       "official_urls_configured": [
         "https://investor.lilly.com/",
         "https://lilly.gcs-web.com/",
         "https://www.lilly.com/news/press-releases"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-31T04:27:34.185105+09:00",
-      "attempt_end_jst": "2026-12-31T04:27:34.746750+09:00",
-      "tool_evidence_ref": "d589348c43d1841525b70a9ef1310e73c3d11ad941cc9b26c0efd55beaf4070e",
-      "previous_success_jst": "2026-12-30T09:34:20.791472+09:00",
+      "attempt_start_jst": "2026-12-31T08:59:17.028669+09:00",
+      "attempt_end_jst": "2026-12-31T08:59:22.673886+09:00",
+      "tool_evidence_ref": "14fd22b4e3b01fad2e6eec1fcda7530c3dcdb504769a17ddc84349fee2ce43b2",
+      "previous_success_jst": "2026-12-31T04:27:34.148428+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-30T09:34:20.791472+09:00",
-        "end_jst": "2026-12-31T04:27:34.148428+09:00",
+        "start_jst": "2026-12-31T04:27:34.148428+09:00",
+        "end_jst": "2026-12-31T08:59:16.989632+09:00",
         "type": "last_success"
       },
       "status": "なし",
       "reason": "COMPLETE_DATED_LISTING_NO_NEW_RELEASES",
       "latest_publication_date": "2026-12-16",
-      "oldest_publication_date": "2026-12-11",
+      "oldest_publication_date": "2026-11-12",
       "listing_page_urls_checked": [
-        "https://investor.lilly.com/"
+        "https://www.lilly.com/news/press-releases"
       ],
       "pagination_complete": true,
-      "alternative_attempts": [],
+      "alternative_attempts": [
+        {
+          "url": "https://lilly.gcs-web.com/",
+          "method": "direct_http_or_playwright",
+          "fetched_any": false,
+          "pagination_complete": false,
+          "errors": [
+            {
+              "url": "https://lilly.gcs-web.com/",
+              "failure": "HTTP_403 | BROWSER_RuntimeError:HTTP_403",
+              "error_class": "FETCH_ERROR"
+            }
+          ]
+        },
+        {
+          "url": "https://www.lilly.com/news/press-releases",
+          "method": "direct_http_or_playwright",
+          "fetched_any": true,
+          "pagination_complete": true,
+          "errors": []
+        }
+      ],
       "primary_releases": [],
-      "new_success_jst": "2026-12-31T04:27:34.148428+09:00",
+      "new_success_jst": "2026-12-31T08:59:16.989632+09:00",
       "stale_cache_status": null,
       "source_classification": "PERIOD_VERIFIED",
       "index_attempts": [
         {
           "official_listing_url": "https://investor.lilly.com/",
+          "fetched_any": false,
+          "page_receipts": [],
+          "listing_page_urls_checked": [],
+          "latest_publication_date": null,
+          "oldest_publication_date": null,
+          "dated_entries_count": 0,
+          "pagination_complete": false,
+          "found_baseline_boundary": false,
+          "stale_cache": [],
+          "errors": [
+            {
+              "url": "https://investor.lilly.com/",
+              "failure": "HTTP_403 | BROWSER_RuntimeError:HTTP_403",
+              "error_class": "FETCH_ERROR"
+            }
+          ],
+          "page_date_bounds": [],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        },
+        {
+          "official_listing_url": "https://lilly.gcs-web.com/",
+          "fetched_any": false,
+          "page_receipts": [],
+          "listing_page_urls_checked": [],
+          "latest_publication_date": null,
+          "oldest_publication_date": null,
+          "dated_entries_count": 0,
+          "pagination_complete": false,
+          "found_baseline_boundary": false,
+          "stale_cache": [],
+          "errors": [
+            {
+              "url": "https://lilly.gcs-web.com/",
+              "failure": "HTTP_403 | BROWSER_RuntimeError:HTTP_403",
+              "error_class": "FETCH_ERROR"
+            }
+          ],
+          "page_date_bounds": [],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        },
+        {
+          "official_listing_url": "https://www.lilly.com/news/press-releases",
           "fetched_any": true,
           "page_receipts": [
             {
-              "requested_url": "https://investor.lilly.com/",
-              "final_url": "https://investor.lilly.com/",
+              "requested_url": "https://www.lilly.com/news/press-releases",
+              "final_url": "https://www.lilly.com/news/press-releases",
               "http_status": 200,
-              "method": "requests",
-              "fetched_jst": "2026-12-31T04:27:34.563881+09:00",
-              "sha256": "d589348c43d1841525b70a9ef1310e73c3d11ad941cc9b26c0efd55beaf4070e",
-              "response_date": "2026-12-30T19:27:34+00:00",
+              "method": "playwright",
+              "fetched_jst": "2026-12-31T08:59:22.631030+09:00",
+              "sha256": "14fd22b4e3b01fad2e6eec1fcda7530c3dcdb504769a17ddc84349fee2ce43b2",
+              "response_date": null,
               "age_seconds": 0,
-              "last_modified": "2026-12-24T21:06:00+00:00",
-              "snapshot_path": "data/evidence/2026-12-31/LLY/requests-d589348c43d18415-__8fc46fb601610d7721.html.gz"
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-31/LLY/playwright-14fd22b4e3b01fad-_news_press-releases_8798d03e4f6e4507e4.html.gz"
             }
           ],
           "listing_page_urls_checked": [
-            "https://investor.lilly.com/"
+            "https://www.lilly.com/news/press-releases"
           ],
           "latest_publication_date": "2026-12-16",
-          "oldest_publication_date": "2026-12-11",
-          "dated_entries_count": 3,
+          "oldest_publication_date": "2026-11-12",
+          "dated_entries_count": 9,
           "pagination_complete": true,
           "found_baseline_boundary": true,
           "stale_cache": [],
           "errors": [],
           "page_date_bounds": [
             {
-              "url": "https://investor.lilly.com/",
+              "url": "https://www.lilly.com/news/press-releases",
               "latest": "2026-12-16",
-              "oldest": "2026-12-11",
-              "count": 3,
+              "oldest": "2026-11-12",
+              "count": 9,
               "descending_order": true
             }
           ],
@@ -111,13 +182,13 @@
         "https://news.abbvie.com/"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-31T04:27:34.186445+09:00",
-      "attempt_end_jst": "2026-12-31T04:27:34.771388+09:00",
-      "tool_evidence_ref": "d76a02eee47af21baede6c46d1b3ee1e83211546fc7e9a4698e578a9258159da",
-      "previous_success_jst": "2026-12-30T09:34:20.791472+09:00",
+      "attempt_start_jst": "2026-12-31T08:59:17.029087+09:00",
+      "attempt_end_jst": "2026-12-31T08:59:17.574894+09:00",
+      "tool_evidence_ref": "fb4d20297ddfab516319601dbe2e2f15e7df4298595a0e7b0fd92308a14089ff",
+      "previous_success_jst": "2026-12-31T04:27:34.148428+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-30T09:34:20.791472+09:00",
-        "end_jst": "2026-12-31T04:27:34.148428+09:00",
+        "start_jst": "2026-12-31T04:27:34.148428+09:00",
+        "end_jst": "2026-12-31T08:59:16.989632+09:00",
         "type": "last_success"
       },
       "status": "なし",
@@ -130,7 +201,7 @@
       "pagination_complete": true,
       "alternative_attempts": [],
       "primary_releases": [],
-      "new_success_jst": "2026-12-31T04:27:34.148428+09:00",
+      "new_success_jst": "2026-12-31T08:59:16.989632+09:00",
       "stale_cache_status": null,
       "source_classification": "PERIOD_VERIFIED",
       "index_attempts": [
@@ -143,12 +214,12 @@
               "final_url": "https://news.abbvie.com/news-archive",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-31T04:27:34.358893+09:00",
-              "sha256": "d76a02eee47af21baede6c46d1b3ee1e83211546fc7e9a4698e578a9258159da",
-              "response_date": "2026-12-30T19:27:34+00:00",
-              "age_seconds": 0,
-              "last_modified": "2026-12-30T19:27:34+00:00",
-              "snapshot_path": "data/evidence/2026-12-31/ABBV/requests-d76a02eee47af21b-_news-archive_38c85029d4da40dfcd.html.gz"
+              "fetched_jst": "2026-12-31T08:59:17.140467+09:00",
+              "sha256": "fb4d20297ddfab516319601dbe2e2f15e7df4298595a0e7b0fd92308a14089ff",
+              "response_date": "2026-12-30T23:59:17+00:00",
+              "age_seconds": 12101,
+              "last_modified": "2026-12-30T20:54:00+00:00",
+              "snapshot_path": "data/evidence/2026-12-31/ABBV/requests-fb4d20297ddfab51-_news-archive_38c85029d4da40dfcd.html.gz"
             }
           ],
           "listing_page_urls_checked": [
@@ -191,13 +262,13 @@
         "https://investors.amgen.com/news-and-events/press-releases"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-31T04:27:34.187245+09:00",
-      "attempt_end_jst": "2026-12-31T04:27:43.144757+09:00",
+      "attempt_start_jst": "2026-12-31T08:59:17.029289+09:00",
+      "attempt_end_jst": "2026-12-31T08:59:24.530036+09:00",
       "tool_evidence_ref": "7f219e737feeef025400a050c4dc4a1b37357918ddab12f4e46781a908e6ddff",
-      "previous_success_jst": "2026-12-30T09:34:20.791472+09:00",
+      "previous_success_jst": "2026-12-31T04:27:34.148428+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-30T09:34:20.791472+09:00",
-        "end_jst": "2026-12-31T04:27:34.148428+09:00",
+        "start_jst": "2026-12-31T04:27:34.148428+09:00",
+        "end_jst": "2026-12-31T08:59:16.989632+09:00",
         "type": "last_success"
       },
       "status": "なし",
@@ -211,7 +282,7 @@
       "pagination_complete": true,
       "alternative_attempts": [],
       "primary_releases": [],
-      "new_success_jst": "2026-12-31T04:27:34.148428+09:00",
+      "new_success_jst": "2026-12-31T08:59:16.989632+09:00",
       "stale_cache_status": null,
       "source_classification": "PERIOD_VERIFIED",
       "index_attempts": [
@@ -224,9 +295,9 @@
               "final_url": "https://www.amgen.com/newsroom/press-releases",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-31T04:27:37.379443+09:00",
+              "fetched_jst": "2026-12-31T08:59:18.250820+09:00",
               "sha256": "7f219e737feeef025400a050c4dc4a1b37357918ddab12f4e46781a908e6ddff",
-              "response_date": "2026-12-30T19:27:36+00:00",
+              "response_date": "2026-12-30T23:59:18+00:00",
               "age_seconds": 0,
               "last_modified": null,
               "snapshot_path": "data/evidence/2026-12-31/AMGN/requests-7f219e737feeef02-_newsroom_press-releases_60633d89afac5377c4.html.gz"
@@ -236,12 +307,12 @@
               "final_url": "https://www.amgen.com/newsroom/press-releases",
               "http_status": 200,
               "method": "playwright",
-              "fetched_jst": "2026-12-31T04:27:42.958706+09:00",
-              "sha256": "c340e4a37048a6806ba1cdb6cad96f3dbf2a80d77954b3bce343f9146a964fc4",
+              "fetched_jst": "2026-12-31T08:59:24.209341+09:00",
+              "sha256": "fb00f0b871dc71a033f871c2be15320b1598478316bec1b3a1d1ff4f477a9afd",
               "response_date": null,
               "age_seconds": 0,
               "last_modified": null,
-              "snapshot_path": "data/evidence/2026-12-31/AMGN/playwright-c340e4a37048a680-_newsroom_press-releases_60633d89afac5377c4.html.gz"
+              "snapshot_path": "data/evidence/2026-12-31/AMGN/playwright-fb00f0b871dc71a0-_newsroom_press-releases_60633d89afac5377c4.html.gz"
             }
           ],
           "listing_page_urls_checked": [
@@ -278,69 +349,162 @@
       "company_name": "BIIB",
       "batch_id": "A",
       "audit_date_jst": "2026-12-31",
-      "official_listing_url": "https://investors.biogen.com/news/news-releases",
+      "official_listing_url": "https://www.biogen.com/home.html",
       "official_urls_configured": [
         "https://investors.biogen.com/news/news-releases",
         "https://investors.biogen.com/news-releases",
         "https://www.biogen.com/home.html"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-31T04:27:34.187720+09:00",
-      "attempt_end_jst": "2026-12-31T04:27:34.873842+09:00",
-      "tool_evidence_ref": "3f0e805846203277b57eb81a4cc1277f9f17cfc09660c38f17f360932294915d",
-      "previous_success_jst": "2026-12-30T09:34:20.791472+09:00",
+      "attempt_start_jst": "2026-12-31T08:59:17.030241+09:00",
+      "attempt_end_jst": "2026-12-31T08:59:23.129138+09:00",
+      "tool_evidence_ref": "28c18975f6791dddb53b59c56fbcd35713b305f3f327c42c900f09f4545fcb98",
+      "previous_success_jst": "2026-12-31T04:27:34.148428+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-30T09:34:20.791472+09:00",
-        "end_jst": "2026-12-31T04:27:34.148428+09:00",
+        "start_jst": "2026-12-31T04:27:34.148428+09:00",
+        "end_jst": "2026-12-31T08:59:16.989632+09:00",
         "type": "last_success"
       },
       "status": "なし",
       "reason": "COMPLETE_DATED_LISTING_NO_NEW_RELEASES",
       "latest_publication_date": "2026-12-27",
-      "oldest_publication_date": "2026-11-19",
+      "oldest_publication_date": "2026-12-16",
       "listing_page_urls_checked": [
-        "https://investors.biogen.com/news/news-releases"
+        "https://www.biogen.com/home.html",
+        "https://www.biogen.com/home.html"
       ],
       "pagination_complete": true,
-      "alternative_attempts": [],
+      "alternative_attempts": [
+        {
+          "url": "https://investors.biogen.com/news-releases",
+          "method": "direct_http_or_playwright",
+          "fetched_any": false,
+          "pagination_complete": false,
+          "errors": [
+            {
+              "url": "https://investors.biogen.com/news-releases",
+              "failure": "HTTP_403 | BROWSER_RuntimeError:HTTP_403",
+              "error_class": "FETCH_ERROR"
+            }
+          ]
+        },
+        {
+          "url": "https://www.biogen.com/home.html",
+          "method": "direct_http_or_playwright",
+          "fetched_any": true,
+          "pagination_complete": true,
+          "errors": []
+        }
+      ],
       "primary_releases": [],
-      "new_success_jst": "2026-12-31T04:27:34.148428+09:00",
+      "new_success_jst": "2026-12-31T08:59:16.989632+09:00",
       "stale_cache_status": null,
       "source_classification": "PERIOD_VERIFIED",
       "index_attempts": [
         {
           "official_listing_url": "https://investors.biogen.com/news/news-releases",
+          "fetched_any": false,
+          "page_receipts": [],
+          "listing_page_urls_checked": [],
+          "latest_publication_date": null,
+          "oldest_publication_date": null,
+          "dated_entries_count": 0,
+          "pagination_complete": false,
+          "found_baseline_boundary": false,
+          "stale_cache": [],
+          "errors": [
+            {
+              "url": "https://investors.biogen.com/news/news-releases",
+              "failure": "HTTP_403 | BROWSER_RuntimeError:HTTP_403",
+              "error_class": "FETCH_ERROR"
+            }
+          ],
+          "page_date_bounds": [],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        },
+        {
+          "official_listing_url": "https://investors.biogen.com/news-releases",
+          "fetched_any": false,
+          "page_receipts": [],
+          "listing_page_urls_checked": [],
+          "latest_publication_date": null,
+          "oldest_publication_date": null,
+          "dated_entries_count": 0,
+          "pagination_complete": false,
+          "found_baseline_boundary": false,
+          "stale_cache": [],
+          "errors": [
+            {
+              "url": "https://investors.biogen.com/news-releases",
+              "failure": "HTTP_403 | BROWSER_RuntimeError:HTTP_403",
+              "error_class": "FETCH_ERROR"
+            }
+          ],
+          "page_date_bounds": [],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        },
+        {
+          "official_listing_url": "https://www.biogen.com/home.html",
           "fetched_any": true,
           "page_receipts": [
             {
-              "requested_url": "https://investors.biogen.com/news/news-releases",
-              "final_url": "https://investors.biogen.com/news/news-releases",
+              "requested_url": "https://www.biogen.com/home.html",
+              "final_url": "https://www.biogen.com/home.html",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-31T04:27:34.735183+09:00",
-              "sha256": "3f0e805846203277b57eb81a4cc1277f9f17cfc09660c38f17f360932294915d",
-              "response_date": "2026-12-30T19:27:34+00:00",
+              "fetched_jst": "2026-12-31T08:59:20.116200+09:00",
+              "sha256": "28c18975f6791dddb53b59c56fbcd35713b305f3f327c42c900f09f4545fcb98",
+              "response_date": "2026-12-30T23:59:20+00:00",
               "age_seconds": 0,
-              "last_modified": "2026-12-27T23:31:50+00:00",
-              "snapshot_path": "data/evidence/2026-12-31/BIIB/requests-3f0e805846203277-_news_news-releases_5fe700fe6674f69085.html.gz"
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-31/BIIB/requests-28c18975f6791ddd-_home_html_816697ba7a4fdfb78f.html.gz"
+            },
+            {
+              "requested_url": "https://www.biogen.com/home.html",
+              "final_url": "https://www.biogen.com/home.html",
+              "http_status": 200,
+              "method": "playwright",
+              "fetched_jst": "2026-12-31T08:59:22.881992+09:00",
+              "sha256": "e5735919cc4c867f035028954da2930f18d44778981fbcadbb64817c95daafbd",
+              "response_date": null,
+              "age_seconds": 0,
+              "last_modified": null,
+              "snapshot_path": "data/evidence/2026-12-31/BIIB/playwright-e5735919cc4c867f-_home_html_816697ba7a4fdfb78f.html.gz",
+              "listing_anchor": {
+                "date": "2026-12-17",
+                "url": "https://investors.biogen.com/news-releases/news-release-details/biogen-announces-chief-human-resources-officer-transition",
+                "purpose": "verified original retained for stale-index detection",
+                "article_date": "2026-12-16",
+                "listing_run_id": "50693169395",
+                "listing_sha256": "be45934613b86d762aca65cca12543fe87536ac92c5d51925ea0a76c22f51433"
+              }
             }
           ],
           "listing_page_urls_checked": [
-            "https://investors.biogen.com/news/news-releases"
+            "https://www.biogen.com/home.html",
+            "https://www.biogen.com/home.html"
           ],
           "latest_publication_date": "2026-12-27",
-          "oldest_publication_date": "2026-11-19",
-          "dated_entries_count": 10,
+          "oldest_publication_date": "2026-12-16",
+          "dated_entries_count": 4,
           "pagination_complete": true,
           "found_baseline_boundary": true,
           "stale_cache": [],
           "errors": [],
           "page_date_bounds": [
             {
-              "url": "https://investors.biogen.com/news/news-releases",
+              "url": "https://www.biogen.com/home.html",
               "latest": "2026-12-27",
-              "oldest": "2026-11-19",
-              "count": 10,
+              "oldest": "2026-12-16",
+              "count": 4,
               "descending_order": true
             }
           ],
@@ -364,13 +528,13 @@
         "https://www.bms.com/news-and-media/press-releases.html"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-31T04:27:34.746784+09:00",
-      "attempt_end_jst": "2026-12-31T04:27:41.110897+09:00",
+      "attempt_start_jst": "2026-12-31T08:59:17.574945+09:00",
+      "attempt_end_jst": "2026-12-31T08:59:21.474764+09:00",
       "tool_evidence_ref": "346e64d9d3a4ae3371cbe1bfbf63fa3789fc2580da359533f7c143f30a0d52da",
-      "previous_success_jst": "2026-12-30T09:34:20.791472+09:00",
+      "previous_success_jst": "2026-12-31T04:27:34.148428+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-30T09:34:20.791472+09:00",
-        "end_jst": "2026-12-31T04:27:34.148428+09:00",
+        "start_jst": "2026-12-31T04:27:34.148428+09:00",
+        "end_jst": "2026-12-31T08:59:16.989632+09:00",
         "type": "last_success"
       },
       "status": "なし",
@@ -383,7 +547,7 @@
       "pagination_complete": true,
       "alternative_attempts": [],
       "primary_releases": [],
-      "new_success_jst": "2026-12-31T04:27:34.148428+09:00",
+      "new_success_jst": "2026-12-31T08:59:16.989632+09:00",
       "stale_cache_status": null,
       "source_classification": "PERIOD_VERIFIED",
       "index_attempts": [
@@ -396,7 +560,7 @@
               "final_url": "https://news.bms.com/news/default.aspx",
               "http_status": 200,
               "method": "playwright",
-              "fetched_jst": "2026-12-31T04:27:40.888881+09:00",
+              "fetched_jst": "2026-12-31T08:59:21.303425+09:00",
               "sha256": "346e64d9d3a4ae3371cbe1bfbf63fa3789fc2580da359533f7c143f30a0d52da",
               "response_date": null,
               "age_seconds": 0,
@@ -444,13 +608,13 @@
         "https://investors.gilead.com/overview/default.aspx"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-31T04:27:34.771415+09:00",
-      "attempt_end_jst": "2026-12-31T04:27:39.694219+09:00",
+      "attempt_start_jst": "2026-12-31T08:59:21.474819+09:00",
+      "attempt_end_jst": "2026-12-31T08:59:24.204520+09:00",
       "tool_evidence_ref": "ee4a365f19e91578433a17a664594ab83dfbf596d35b4182e0f37da1e58c00f7",
-      "previous_success_jst": "2026-12-30T09:34:20.791472+09:00",
+      "previous_success_jst": "2026-12-31T04:27:34.148428+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-30T09:34:20.791472+09:00",
-        "end_jst": "2026-12-31T04:27:34.148428+09:00",
+        "start_jst": "2026-12-31T04:27:34.148428+09:00",
+        "end_jst": "2026-12-31T08:59:16.989632+09:00",
         "type": "last_success"
       },
       "status": "なし",
@@ -464,7 +628,7 @@
       "pagination_complete": true,
       "alternative_attempts": [],
       "primary_releases": [],
-      "new_success_jst": "2026-12-31T04:27:34.148428+09:00",
+      "new_success_jst": "2026-12-31T08:59:16.989632+09:00",
       "stale_cache_status": null,
       "source_classification": "PERIOD_VERIFIED",
       "index_attempts": [
@@ -477,11 +641,11 @@
               "final_url": "https://www.gilead.com/news",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-31T04:27:34.907395+09:00",
+              "fetched_jst": "2026-12-31T08:59:21.541255+09:00",
               "sha256": "ee4a365f19e91578433a17a664594ab83dfbf596d35b4182e0f37da1e58c00f7",
-              "response_date": "2026-12-30T19:27:34+00:00",
-              "age_seconds": 28094,
-              "last_modified": "2026-12-30T12:00:22+00:00",
+              "response_date": "2026-12-30T23:59:21+00:00",
+              "age_seconds": 42188,
+              "last_modified": "2026-12-30T12:16:13+00:00",
               "snapshot_path": "data/evidence/2026-12-31/GILD/requests-ee4a365f19e91578-_news_190aa08935081cf962.html.gz"
             },
             {
@@ -489,12 +653,12 @@
               "final_url": "https://www.gilead.com/news",
               "http_status": 200,
               "method": "playwright",
-              "fetched_jst": "2026-12-31T04:27:39.561475+09:00",
-              "sha256": "a6fbf1d4b10e7982c2a82389b888069adef8d605c46f37b448f38a2e3d70eb4b",
+              "fetched_jst": "2026-12-31T08:59:24.002806+09:00",
+              "sha256": "2ed4739f09caade43a0a34867024a31a0aefdda29406d4c4c473a4ad13f6ec41",
               "response_date": null,
               "age_seconds": 0,
               "last_modified": null,
-              "snapshot_path": "data/evidence/2026-12-31/GILD/playwright-a6fbf1d4b10e7982-_news_190aa08935081cf962.html.gz"
+              "snapshot_path": "data/evidence/2026-12-31/GILD/playwright-2ed4739f09caade4-_news_190aa08935081cf962.html.gz"
             }
           ],
           "listing_page_urls_checked": [
@@ -536,13 +700,13 @@
         "https://www.jnj.com/media-center/press-releases"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-31T04:27:34.873868+09:00",
-      "attempt_end_jst": "2026-12-31T04:27:35.773897+09:00",
-      "tool_evidence_ref": "b814ad3b09216911977bbcb01ba54bdac16e046448681de4786b684484058ffd",
-      "previous_success_jst": "2026-12-30T09:34:20.791472+09:00",
+      "attempt_start_jst": "2026-12-31T08:59:22.673933+09:00",
+      "attempt_end_jst": "2026-12-31T08:59:23.619052+09:00",
+      "tool_evidence_ref": "930cbd26d8a4e6141764f52f1a6d5290772410f0db30ad99315bc2aece09a6f1",
+      "previous_success_jst": "2026-12-31T04:27:34.148428+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-30T09:34:20.791472+09:00",
-        "end_jst": "2026-12-31T04:27:34.148428+09:00",
+        "start_jst": "2026-12-31T04:27:34.148428+09:00",
+        "end_jst": "2026-12-31T08:59:16.989632+09:00",
         "type": "last_success"
       },
       "status": "なし",
@@ -555,7 +719,7 @@
       "pagination_complete": true,
       "alternative_attempts": [],
       "primary_releases": [],
-      "new_success_jst": "2026-12-31T04:27:34.148428+09:00",
+      "new_success_jst": "2026-12-31T08:59:16.989632+09:00",
       "stale_cache_status": null,
       "source_classification": "PERIOD_VERIFIED",
       "index_attempts": [
@@ -568,12 +732,12 @@
               "final_url": "https://www.jnj.com/media-center/press-releases",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-31T04:27:35.429585+09:00",
-              "sha256": "b814ad3b09216911977bbcb01ba54bdac16e046448681de4786b684484058ffd",
-              "response_date": "2026-12-30T19:27:35+00:00",
+              "fetched_jst": "2026-12-31T08:59:23.245265+09:00",
+              "sha256": "930cbd26d8a4e6141764f52f1a6d5290772410f0db30ad99315bc2aece09a6f1",
+              "response_date": "2026-12-30T23:59:23+00:00",
               "age_seconds": 0,
               "last_modified": null,
-              "snapshot_path": "data/evidence/2026-12-31/JNJ/requests-b814ad3b09216911-_media-center_press-releases_8903cdfc553407823d.html.gz"
+              "snapshot_path": "data/evidence/2026-12-31/JNJ/requests-930cbd26d8a4e614-_media-center_press-releases_8903cdfc553407823d.html.gz"
             }
           ],
           "listing_page_urls_checked": [
@@ -615,13 +779,13 @@
         "https://www.merck.com/news"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-31T04:27:35.773924+09:00",
-      "attempt_end_jst": "2026-12-31T04:27:35.903133+09:00",
+      "attempt_start_jst": "2026-12-31T08:59:23.129189+09:00",
+      "attempt_end_jst": "2026-12-31T08:59:23.240915+09:00",
       "tool_evidence_ref": "36285c44d20dcb9f8524c986d0a72d49147d9e91f4fa142d5fe1318512ce1012",
-      "previous_success_jst": "2026-12-30T09:34:20.791472+09:00",
+      "previous_success_jst": "2026-12-31T04:27:34.148428+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-30T09:34:20.791472+09:00",
-        "end_jst": "2026-12-31T04:27:34.148428+09:00",
+        "start_jst": "2026-12-31T04:27:34.148428+09:00",
+        "end_jst": "2026-12-31T08:59:16.989632+09:00",
         "type": "last_success"
       },
       "status": "なし",
@@ -634,7 +798,7 @@
       "pagination_complete": true,
       "alternative_attempts": [],
       "primary_releases": [],
-      "new_success_jst": "2026-12-31T04:27:34.148428+09:00",
+      "new_success_jst": "2026-12-31T08:59:16.989632+09:00",
       "stale_cache_status": null,
       "source_classification": "PERIOD_VERIFIED",
       "index_attempts": [
@@ -647,9 +811,9 @@
               "final_url": "https://www.merck.com/media/news/",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-31T04:27:35.825229+09:00",
+              "fetched_jst": "2026-12-31T08:59:23.165294+09:00",
               "sha256": "36285c44d20dcb9f8524c986d0a72d49147d9e91f4fa142d5fe1318512ce1012",
-              "response_date": "2026-12-30T19:27:35+00:00",
+              "response_date": "2026-12-30T23:59:23+00:00",
               "age_seconds": 0,
               "last_modified": null,
               "snapshot_path": "data/evidence/2026-12-31/MRK/requests-36285c44d20dcb9f-_media_news__f29800e469e20b62b5.html.gz"
@@ -694,13 +858,13 @@
         "https://www.pfizer.com/newsroom/press-releases"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-31T04:27:35.903164+09:00",
-      "attempt_end_jst": "2026-12-31T04:27:42.742727+09:00",
-      "tool_evidence_ref": "9b4a55c340250e1f3430259ca9de202c9566c1f540516af5a9c5bd74be5417a5",
-      "previous_success_jst": "2026-12-30T09:34:20.791472+09:00",
+      "attempt_start_jst": "2026-12-31T08:59:23.240952+09:00",
+      "attempt_end_jst": "2026-12-31T08:59:28.329931+09:00",
+      "tool_evidence_ref": "501ef75229a07ca25938ff17a823474fde971294ff7ec832ab1b019921783b4c",
+      "previous_success_jst": "2026-12-31T04:27:34.148428+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-30T09:34:20.791472+09:00",
-        "end_jst": "2026-12-31T04:27:34.148428+09:00",
+        "start_jst": "2026-12-31T04:27:34.148428+09:00",
+        "end_jst": "2026-12-31T08:59:16.989632+09:00",
         "type": "last_success"
       },
       "status": "なし",
@@ -713,7 +877,7 @@
       "pagination_complete": true,
       "alternative_attempts": [],
       "primary_releases": [],
-      "new_success_jst": "2026-12-31T04:27:34.148428+09:00",
+      "new_success_jst": "2026-12-31T08:59:16.989632+09:00",
       "stale_cache_status": null,
       "source_classification": "PERIOD_VERIFIED",
       "index_attempts": [
@@ -726,12 +890,12 @@
               "final_url": "https://www.pfizer.com/newsroom",
               "http_status": 200,
               "method": "playwright",
-              "fetched_jst": "2026-12-31T04:27:42.590631+09:00",
-              "sha256": "9b4a55c340250e1f3430259ca9de202c9566c1f540516af5a9c5bd74be5417a5",
+              "fetched_jst": "2026-12-31T08:59:28.181388+09:00",
+              "sha256": "501ef75229a07ca25938ff17a823474fde971294ff7ec832ab1b019921783b4c",
               "response_date": null,
               "age_seconds": 0,
               "last_modified": null,
-              "snapshot_path": "data/evidence/2026-12-31/PFE/playwright-9b4a55c340250e1f-_newsroom_84457c11e92d33b8a8.html.gz"
+              "snapshot_path": "data/evidence/2026-12-31/PFE/playwright-501ef75229a07ca2-_newsroom_84457c11e92d33b8a8.html.gz"
             }
           ],
           "listing_page_urls_checked": [
@@ -772,66 +936,93 @@
         "https://investor.regeneron.com/news/press-releases",
         "https://www.regeneron.com/newsroom"
       ],
-      "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-31T04:27:39.694247+09:00",
-      "attempt_end_jst": "2026-12-31T04:27:39.976663+09:00",
-      "tool_evidence_ref": "5e1a62d379b2a9c4ba1f6721179073b75f00f88f7323ff0f3a098054a33976a3",
-      "previous_success_jst": "2026-12-24T08:29:18.301852+09:00",
+      "homepage_visit_status": "失敗",
+      "attempt_start_jst": "2026-12-31T08:59:23.619086+09:00",
+      "attempt_end_jst": "2026-12-31T08:59:25.584059+09:00",
+      "tool_evidence_ref": null,
+      "previous_success_jst": "2026-12-31T04:27:34.148428+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-24T08:29:18.301852+09:00",
-        "end_jst": "2026-12-31T04:27:34.148428+09:00",
+        "start_jst": "2026-12-31T04:27:34.148428+09:00",
+        "end_jst": "2026-12-31T08:59:16.989632+09:00",
         "type": "last_success"
       },
-      "status": "なし",
-      "reason": "COMPLETE_DATED_LISTING_NO_NEW_RELEASES",
-      "latest_publication_date": "2026-12-22",
-      "oldest_publication_date": "2026-11-12",
-      "listing_page_urls_checked": [
-        "https://investor.regeneron.com/news/press-releases"
+      "status": "未確認",
+      "reason": "INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL",
+      "latest_publication_date": null,
+      "oldest_publication_date": null,
+      "listing_page_urls_checked": [],
+      "pagination_complete": false,
+      "alternative_attempts": [
+        {
+          "url": "https://www.regeneron.com/newsroom",
+          "method": "direct_http_or_playwright",
+          "fetched_any": false,
+          "pagination_complete": false,
+          "errors": [
+            {
+              "url": "https://www.regeneron.com/newsroom",
+              "failure": "HTTP_403 | BROWSER_RuntimeError:HTTP_404",
+              "error_class": "FETCH_ERROR"
+            }
+          ]
+        },
+        {
+          "method": "SEC_SUPPLEMENT",
+          "coverage_credit": false,
+          "url": "https://data.sec.gov/submissions/CIK0000872589.json",
+          "filings": [],
+          "error": "PermissionError403"
+        }
       ],
-      "pagination_complete": true,
-      "alternative_attempts": [],
       "primary_releases": [],
-      "new_success_jst": "2026-12-31T04:27:34.148428+09:00",
+      "new_success_jst": null,
       "stale_cache_status": null,
-      "source_classification": "PERIOD_VERIFIED",
+      "source_classification": "UNVERIFIED",
       "index_attempts": [
         {
           "official_listing_url": "https://investor.regeneron.com/news/press-releases",
-          "fetched_any": true,
-          "page_receipts": [
-            {
-              "requested_url": "https://investor.regeneron.com/news/press-releases",
-              "final_url": "https://investor.regeneron.com/news/press-releases",
-              "http_status": 200,
-              "method": "requests",
-              "fetched_jst": "2026-12-31T04:27:39.880260+09:00",
-              "sha256": "5e1a62d379b2a9c4ba1f6721179073b75f00f88f7323ff0f3a098054a33976a3",
-              "response_date": "2026-12-30T19:27:39+00:00",
-              "age_seconds": 0,
-              "last_modified": "2026-12-27T14:31:18+00:00",
-              "snapshot_path": "data/evidence/2026-12-31/REGN/requests-5e1a62d379b2a9c4-_news_press-releases_5ccd82ac27c889040d.html.gz"
-            }
-          ],
-          "listing_page_urls_checked": [
-            "https://investor.regeneron.com/news/press-releases"
-          ],
-          "latest_publication_date": "2026-12-22",
-          "oldest_publication_date": "2026-11-12",
-          "dated_entries_count": 10,
-          "pagination_complete": true,
-          "found_baseline_boundary": true,
+          "fetched_any": false,
+          "page_receipts": [],
+          "listing_page_urls_checked": [],
+          "latest_publication_date": null,
+          "oldest_publication_date": null,
+          "dated_entries_count": 0,
+          "pagination_complete": false,
+          "found_baseline_boundary": false,
           "stale_cache": [],
-          "errors": [],
-          "page_date_bounds": [
+          "errors": [
             {
               "url": "https://investor.regeneron.com/news/press-releases",
-              "latest": "2026-12-22",
-              "oldest": "2026-11-12",
-              "count": 10,
-              "descending_order": true
+              "failure": "HTTP_403 | BROWSER_RuntimeError:HTTP_403",
+              "error_class": "FETCH_ERROR"
             }
           ],
+          "page_date_bounds": [],
+          "candidate_releases": [],
+          "article_receipts": [],
+          "newer_listing_count": 0,
+          "incomplete_load_more": false,
+          "date_order_valid": true
+        },
+        {
+          "official_listing_url": "https://www.regeneron.com/newsroom",
+          "fetched_any": false,
+          "page_receipts": [],
+          "listing_page_urls_checked": [],
+          "latest_publication_date": null,
+          "oldest_publication_date": null,
+          "dated_entries_count": 0,
+          "pagination_complete": false,
+          "found_baseline_boundary": false,
+          "stale_cache": [],
+          "errors": [
+            {
+              "url": "https://www.regeneron.com/newsroom",
+              "failure": "HTTP_403 | BROWSER_RuntimeError:HTTP_404",
+              "error_class": "FETCH_ERROR"
+            }
+          ],
+          "page_date_bounds": [],
           "candidate_releases": [],
           "article_receipts": [],
           "newer_listing_count": 0,
@@ -852,13 +1043,13 @@
         "https://www.astrazeneca.com/media-centre/press-releases.html"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-31T04:27:39.976690+09:00",
-      "attempt_end_jst": "2026-12-31T04:27:42.384653+09:00",
-      "tool_evidence_ref": "efc6b446868d33f9bba09a994ad61db0940ab2d0b6076276b37295bde8884dfc",
-      "previous_success_jst": "2026-12-30T09:34:20.791472+09:00",
+      "attempt_start_jst": "2026-12-31T08:59:24.204666+09:00",
+      "attempt_end_jst": "2026-12-31T08:59:26.725423+09:00",
+      "tool_evidence_ref": "a3e6fc6060f8b4c103823af719b6f05bc52ceb0e1a1a46ff907206c161de37b8",
+      "previous_success_jst": "2026-12-31T04:27:34.148428+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-30T09:34:20.791472+09:00",
-        "end_jst": "2026-12-31T04:27:34.148428+09:00",
+        "start_jst": "2026-12-31T04:27:34.148428+09:00",
+        "end_jst": "2026-12-31T08:59:16.989632+09:00",
         "type": "last_success"
       },
       "status": "なし",
@@ -871,7 +1062,7 @@
       "pagination_complete": true,
       "alternative_attempts": [],
       "primary_releases": [],
-      "new_success_jst": "2026-12-31T04:27:34.148428+09:00",
+      "new_success_jst": "2026-12-31T08:59:16.989632+09:00",
       "stale_cache_status": null,
       "source_classification": "PERIOD_VERIFIED",
       "index_attempts": [
@@ -884,12 +1075,12 @@
               "final_url": "https://www.astrazeneca.com/media-centre.html?type=pressrelease",
               "http_status": 200,
               "method": "playwright",
-              "fetched_jst": "2026-12-31T04:27:42.070058+09:00",
-              "sha256": "efc6b446868d33f9bba09a994ad61db0940ab2d0b6076276b37295bde8884dfc",
+              "fetched_jst": "2026-12-31T08:59:26.488498+09:00",
+              "sha256": "a3e6fc6060f8b4c103823af719b6f05bc52ceb0e1a1a46ff907206c161de37b8",
               "response_date": null,
               "age_seconds": 0,
               "last_modified": null,
-              "snapshot_path": "data/evidence/2026-12-31/AZN/playwright-efc6b446868d33f9-_media-centre_html_7a28c8c5f19598bbda.html.gz"
+              "snapshot_path": "data/evidence/2026-12-31/AZN/playwright-a3e6fc6060f8b4c1-_media-centre_html_7a28c8c5f19598bbda.html.gz"
             }
           ],
           "listing_page_urls_checked": [
@@ -931,13 +1122,13 @@
         "https://www.gsk.com/en-gb/media/press-releases"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-31T04:27:41.110930+09:00",
-      "attempt_end_jst": "2026-12-31T04:27:44.162646+09:00",
+      "attempt_start_jst": "2026-12-31T08:59:24.530068+09:00",
+      "attempt_end_jst": "2026-12-31T08:59:28.160405+09:00",
       "tool_evidence_ref": "8143a3562f5bfb30362c0823c0642442f0a111caf0355ec1171454d853828422",
-      "previous_success_jst": "2026-12-30T08:54:54.847776+09:00",
+      "previous_success_jst": "2026-12-31T04:27:34.148428+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-30T08:54:54.847776+09:00",
-        "end_jst": "2026-12-31T04:27:34.148428+09:00",
+        "start_jst": "2026-12-31T04:27:34.148428+09:00",
+        "end_jst": "2026-12-31T08:59:16.989632+09:00",
         "type": "last_success"
       },
       "status": "なし",
@@ -951,7 +1142,7 @@
       "pagination_complete": true,
       "alternative_attempts": [],
       "primary_releases": [],
-      "new_success_jst": "2026-12-31T04:27:34.148428+09:00",
+      "new_success_jst": "2026-12-31T08:59:16.989632+09:00",
       "stale_cache_status": null,
       "source_classification": "PERIOD_VERIFIED",
       "index_attempts": [
@@ -964,9 +1155,9 @@
               "final_url": "https://www.gsk.com/en-gb/media/press-releases/",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-31T04:27:41.418118+09:00",
+              "fetched_jst": "2026-12-31T08:59:24.728235+09:00",
               "sha256": "8143a3562f5bfb30362c0823c0642442f0a111caf0355ec1171454d853828422",
-              "response_date": "2026-12-30T19:27:41+00:00",
+              "response_date": "2026-12-30T23:59:24+00:00",
               "age_seconds": 0,
               "last_modified": null,
               "snapshot_path": "data/evidence/2026-12-31/GSK/requests-8143a3562f5bfb30-_en-gb_media_press-releases__ce5a3984ef6543a795.html.gz"
@@ -976,12 +1167,12 @@
               "final_url": "https://www.gsk.com/en-gb/media/press-releases/?ps=20&latestArticles=true",
               "http_status": 200,
               "method": "playwright",
-              "fetched_jst": "2026-12-31T04:27:43.925960+09:00",
-              "sha256": "91b57e8938730f57b7521c9266729a9dedafa11cd825bd05bc43b581c1e3c844",
+              "fetched_jst": "2026-12-31T08:59:27.923713+09:00",
+              "sha256": "0b567d3a764770281427a737a00e8ea24231e5392c78f1b8eb749412c56c902e",
               "response_date": null,
               "age_seconds": 0,
               "last_modified": null,
-              "snapshot_path": "data/evidence/2026-12-31/GSK/playwright-91b57e8938730f57-_en-gb_media_press-releases__ee5da7b10a134bbc4a.html.gz"
+              "snapshot_path": "data/evidence/2026-12-31/GSK/playwright-0b567d3a76477028-_en-gb_media_press-releases__ee5da7b10a134bbc4a.html.gz"
             }
           ],
           "listing_page_urls_checked": [
@@ -1024,13 +1215,13 @@
         "https://www.novartis.com/news/media-releases"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-31T04:27:42.384695+09:00",
-      "attempt_end_jst": "2026-12-31T04:27:44.830654+09:00",
-      "tool_evidence_ref": "afcb41a86cb7eb958167e781052e024a077214d485bb93f01a95b7b8b802a0e4",
-      "previous_success_jst": "2026-12-30T09:34:20.791472+09:00",
+      "attempt_start_jst": "2026-12-31T08:59:25.584108+09:00",
+      "attempt_end_jst": "2026-12-31T08:59:27.899235+09:00",
+      "tool_evidence_ref": "bccd5e598a794cbe26d53cf7b73109fcfa5818737a7c707a6b5b1fb91fce95e5",
+      "previous_success_jst": "2026-12-31T04:27:34.148428+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-30T09:34:20.791472+09:00",
-        "end_jst": "2026-12-31T04:27:34.148428+09:00",
+        "start_jst": "2026-12-31T04:27:34.148428+09:00",
+        "end_jst": "2026-12-31T08:59:16.989632+09:00",
         "type": "last_success"
       },
       "status": "なし",
@@ -1043,7 +1234,7 @@
       "pagination_complete": true,
       "alternative_attempts": [],
       "primary_releases": [],
-      "new_success_jst": "2026-12-31T04:27:34.148428+09:00",
+      "new_success_jst": "2026-12-31T08:59:16.989632+09:00",
       "stale_cache_status": null,
       "source_classification": "PERIOD_VERIFIED",
       "index_attempts": [
@@ -1056,12 +1247,12 @@
               "final_url": "https://www.novartis.com/news",
               "http_status": 200,
               "method": "playwright",
-              "fetched_jst": "2026-12-31T04:27:44.457224+09:00",
-              "sha256": "afcb41a86cb7eb958167e781052e024a077214d485bb93f01a95b7b8b802a0e4",
+              "fetched_jst": "2026-12-31T08:59:27.492640+09:00",
+              "sha256": "bccd5e598a794cbe26d53cf7b73109fcfa5818737a7c707a6b5b1fb91fce95e5",
               "response_date": null,
               "age_seconds": 0,
               "last_modified": null,
-              "snapshot_path": "data/evidence/2026-12-31/NOVN/playwright-afcb41a86cb7eb95-_news_803a717424016bf0ec.html.gz"
+              "snapshot_path": "data/evidence/2026-12-31/NOVN/playwright-bccd5e598a794cbe-_news_803a717424016bf0ec.html.gz"
             }
           ],
           "listing_page_urls_checked": [
@@ -1102,13 +1293,13 @@
         "https://www.novonordisk.com/news-and-media/news-and-ir-materials.html"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-31T04:27:42.742774+09:00",
-      "attempt_end_jst": "2026-12-31T04:27:47.378812+09:00",
+      "attempt_start_jst": "2026-12-31T08:59:26.725459+09:00",
+      "attempt_end_jst": "2026-12-31T08:59:30.454464+09:00",
       "tool_evidence_ref": "51e837e0b1098bf238a4b42210fbfe4e537bf45429d0914bf789ffab5038781d",
-      "previous_success_jst": "2026-12-30T09:34:20.791472+09:00",
+      "previous_success_jst": "2026-12-31T04:27:34.148428+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-30T09:34:20.791472+09:00",
-        "end_jst": "2026-12-31T04:27:34.148428+09:00",
+        "start_jst": "2026-12-31T04:27:34.148428+09:00",
+        "end_jst": "2026-12-31T08:59:16.989632+09:00",
         "type": "last_success"
       },
       "status": "なし",
@@ -1127,8 +1318,8 @@
           "http_status": 200,
           "sha256": "51e837e0b1098bf238a4b42210fbfe4e537bf45429d0914bf789ffab5038781d",
           "snapshot_path": "data/evidence/2026-12-31/NOVOB/official_api.json.raw",
-          "fetched_jst": "2026-12-31T04:28:16.620253+09:00",
-          "response_date": "Wed, 30 Dec 2026 19:28:16 GMT",
+          "fetched_jst": "2026-12-31T09:00:07.153350+09:00",
+          "response_date": "Thu, 31 Dec 2026 00:00:07 GMT",
           "age": null,
           "record_count": 50,
           "record_keys": [
@@ -1401,7 +1592,7 @@
         }
       ],
       "primary_releases": [],
-      "new_success_jst": "2026-12-31T04:27:34.148428+09:00",
+      "new_success_jst": "2026-12-31T08:59:16.989632+09:00",
       "stale_cache_status": null,
       "source_classification": "PERIOD_VERIFIED_OFFICIAL_API",
       "index_attempts": [
@@ -1414,9 +1605,9 @@
               "final_url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials.html",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-31T04:27:43.305683+09:00",
+              "fetched_jst": "2026-12-31T08:59:26.891558+09:00",
               "sha256": "d8887acc0ff16d7dbec57a50d28bc714c910bd21cb62a5e69c5e899f237e23cd",
-              "response_date": "2026-12-30T19:27:43+00:00",
+              "response_date": "2026-12-30T23:59:26+00:00",
               "age_seconds": 0,
               "last_modified": null,
               "snapshot_path": "data/evidence/2026-12-31/NOVOB/requests-d8887acc0ff16d7d-_news-and-media_news-and-ir-materials_html_58bc9f9d2d421843e3.html.gz"
@@ -1426,12 +1617,12 @@
               "final_url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials.html",
               "http_status": 200,
               "method": "playwright",
-              "fetched_jst": "2026-12-31T04:27:47.320334+09:00",
-              "sha256": "a93a1057fb95cb949da99bf1b4899ca7febf518e65e18fbfb181e4b47274673b",
+              "fetched_jst": "2026-12-31T08:59:30.374949+09:00",
+              "sha256": "a5109b1cb5d132d313fd386abfdec359338967e77999adf0cbc01d246bb7f770",
               "response_date": null,
               "age_seconds": 0,
               "last_modified": null,
-              "snapshot_path": "data/evidence/2026-12-31/NOVOB/playwright-a93a1057fb95cb94-_news-and-media_news-and-ir-materials_html_58bc9f9d2d421843e3.html.gz"
+              "snapshot_path": "data/evidence/2026-12-31/NOVOB/playwright-a5109b1cb5d132d3-_news-and-media_news-and-ir-materials_html_58bc9f9d2d421843e3.html.gz"
             }
           ],
           "listing_page_urls_checked": [
@@ -1477,13 +1668,13 @@
         "https://www.roche.com/media/releases"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-31T04:27:43.144926+09:00",
-      "attempt_end_jst": "2026-12-31T04:27:47.201764+09:00",
+      "attempt_start_jst": "2026-12-31T08:59:27.899279+09:00",
+      "attempt_end_jst": "2026-12-31T08:59:31.494832+09:00",
       "tool_evidence_ref": "48cfd4b432bb162afc44a8b0ba4b8cccf0459c96b2e7a377bf192c0c51b7392a",
-      "previous_success_jst": "2026-12-30T09:34:20.791472+09:00",
+      "previous_success_jst": "2026-12-31T04:27:34.148428+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-30T09:34:20.791472+09:00",
-        "end_jst": "2026-12-31T04:27:34.148428+09:00",
+        "start_jst": "2026-12-31T04:27:34.148428+09:00",
+        "end_jst": "2026-12-31T08:59:16.989632+09:00",
         "type": "last_success"
       },
       "status": "なし",
@@ -1497,7 +1688,7 @@
       "pagination_complete": true,
       "alternative_attempts": [],
       "primary_releases": [],
-      "new_success_jst": "2026-12-31T04:27:34.148428+09:00",
+      "new_success_jst": "2026-12-31T08:59:16.989632+09:00",
       "stale_cache_status": null,
       "source_classification": "PERIOD_VERIFIED",
       "index_attempts": [
@@ -1510,10 +1701,10 @@
               "final_url": "https://www.roche.com/media/releases",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-31T04:27:43.252366+09:00",
+              "fetched_jst": "2026-12-31T08:59:27.995070+09:00",
               "sha256": "48cfd4b432bb162afc44a8b0ba4b8cccf0459c96b2e7a377bf192c0c51b7392a",
-              "response_date": "2026-12-30T19:27:43+00:00",
-              "age_seconds": 1179,
+              "response_date": "2026-12-30T23:59:27+00:00",
+              "age_seconds": 1681,
               "last_modified": "2026-12-22T13:05:49+00:00",
               "snapshot_path": "data/evidence/2026-12-31/ROP/requests-48cfd4b432bb162a-_media_releases_bf7cb84cba3cdedc5f.html.gz"
             },
@@ -1522,7 +1713,7 @@
               "final_url": "https://www.roche.com/media/releases",
               "http_status": 200,
               "method": "playwright",
-              "fetched_jst": "2026-12-31T04:27:47.092846+09:00",
+              "fetched_jst": "2026-12-31T08:59:31.377467+09:00",
               "sha256": "199810675adeb41447bdcfb5e1aad1a32a62c4e0b9a9f88e92dec283660a230c",
               "response_date": null,
               "age_seconds": 0,
@@ -1569,13 +1760,13 @@
         "https://www.sanofi.com/en/media-room/press-releases"
       ],
       "homepage_visit_status": "成功",
-      "attempt_start_jst": "2026-12-31T04:27:44.162696+09:00",
-      "attempt_end_jst": "2026-12-31T04:27:44.427417+09:00",
+      "attempt_start_jst": "2026-12-31T08:59:28.160440+09:00",
+      "attempt_end_jst": "2026-12-31T08:59:28.483859+09:00",
       "tool_evidence_ref": "5f758596762b44ef163069c640b1e585e142e0def6f4c9bffaba1a400ed471ac",
-      "previous_success_jst": "2026-12-30T09:34:20.791472+09:00",
+      "previous_success_jst": "2026-12-31T04:27:34.148428+09:00",
       "comparison_period": {
-        "start_jst": "2026-12-30T09:34:20.791472+09:00",
-        "end_jst": "2026-12-31T04:27:34.148428+09:00",
+        "start_jst": "2026-12-31T04:27:34.148428+09:00",
+        "end_jst": "2026-12-31T08:59:16.989632+09:00",
         "type": "last_success"
       },
       "status": "なし",
@@ -1588,7 +1779,7 @@
       "pagination_complete": true,
       "alternative_attempts": [],
       "primary_releases": [],
-      "new_success_jst": "2026-12-31T04:27:34.148428+09:00",
+      "new_success_jst": "2026-12-31T08:59:16.989632+09:00",
       "stale_cache_status": null,
       "source_classification": "PERIOD_VERIFIED",
       "index_attempts": [
@@ -1601,10 +1792,10 @@
               "final_url": "https://www.sanofi.com/en/media-room/press-releases",
               "http_status": 200,
               "method": "requests",
-              "fetched_jst": "2026-12-31T04:27:44.258692+09:00",
+              "fetched_jst": "2026-12-31T08:59:28.334779+09:00",
               "sha256": "5f758596762b44ef163069c640b1e585e142e0def6f4c9bffaba1a400ed471ac",
-              "response_date": "2026-12-30T19:25:05+00:00",
-              "age_seconds": 159,
+              "response_date": "2026-12-30T23:56:31+00:00",
+              "age_seconds": 177,
               "last_modified": null,
               "snapshot_path": "data/evidence/2026-12-31/SAN/requests-5f758596762b44ef-_en_media-room_press-releases_25e9c5013fb1ccfcd7.html.gz"
             }
