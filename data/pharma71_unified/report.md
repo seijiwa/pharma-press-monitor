@@ -1,15 +1,17 @@
-# 製薬公式監視 2027-01-01【暫定・未確認43社】
+# 製薬公式監視 2027-01-01【暫定・未確認44社】
 
-- レポート日付(JST): 2027-01-01T08:50:52.897995+09:00
-- 対象71社 / 直接取得試行記録 71社 / 期間網羅確認 28社 / 未確認 43社
-- 一次原文で確認した発表: 22件 / 新規、既報、初回観測を別々に表示
+- レポート日付(JST): 2027-01-01T09:57:14.351738+09:00
+- 対象71社 / 直接取得試行記録 71社 / 期間網羅確認 27社 / 未確認 44社
+- 一次原文で確認した発表: 26件 / 新規、既報、初回観測を別々に表示
 - 収集エンジン: GitHub Pharma71 unified staging / 構造QAコード: 実行済み（エラー0件） / 期間網羅QA: 未達
-- キャッシュ疑い: 5社
+- キャッシュ疑い: 7社
 - 注意: 未確認は「新規発表なし」を意味しない。GitHub上の直接HTTP収集はweb.openのクロールキャッシュとは別。
 
 ## 一次原文が確認できた発表（一覧QA不合格でも保持）
 - JNJ | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-28 | Johnson & Johnson Completes Acquisition of Ollin Biosciences Strengthening Ophthalmology Pipeline | https://www.jnj.com/media-center/press-releases/johnson-johnson-completes-acquisition-of-ollin-biosciences-strengthening-ophthalmology-pipeline
   原文要旨: NEW BRUNSWICK, N.J. (December 28, 2026) – Johnson & Johnson (NYSE: JNJ) today announced the completion of its acquisition of Ollin Biosciences, Inc. (“Ollin”), a clinical-stage biopharmaceutical company focused on developing innovative therapies for serious eye diseases, for $2.2
+- HLUN | FALLBACK_ORIGINAL_VERIFIED_NEWNESS_UNDETERMINED | 2026-12-28 | Lundbeck’s bexicaserin receives orphan drug designation in Japan for seizures associated with developmental and epileptic encephalopathies (DEEs) | https://news.cision.com/h--lundbeck-a-s/r/lundbeck-s-bexicaserin-receives-orphan-drug-designation-in-japan-for-seizures-associated-with-develo,c4441075
+  原文要旨: Lundbeck’s bexicaserin receives orphan drug designation in Japan for seizures associated with developmental and epileptic encephalopathies (DEEs) Mon, Dec 28, 2026 09:00 CET Report this content Japan’s Ministry of Health, Labour and Welfare grants orphan drug designation for inve
 - 4506 JP | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-28 | Enzomenib Meets Primary Endpoint in Phase 2 Monotherapy Study in Patients with KMT2A-Rearranged Acute Leukemia | Sumitomo Pharma | https://www.sumitomo-pharma.com/news/20261228-1.html
   原文要旨: Printï¼PDF/149KBï¼ Dec. 28, 2026 R&D Enzomenib Meets Primary Endpoint in Phase 2 Monotherapy Study in Patients with KMT2A-Rearranged Acute Leukemia Sumitomo Pharma Co., Ltd. (Head Office: Osaka, Japan; Representative Director, President and CEO: Toru Kimura, the âCompanyâ) 
 - GSK | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-22 | Bexsero (4CMenB) receives European Commission approval for single-dose meningitis B booster | GSK | https://www.gsk.com/en-gb/media/press-releases/bexsero-4cmenb-receives-european-commission-approval-for-single-dose-meningitis-b-booster/
@@ -42,16 +44,22 @@
   原文要旨: New Brunswick, N.J., (December 10, 2026 ) – Johnson & Johnson (NYSE:JNJ), a worldwide leader in multiple myeloma therapies, today announced the U.S. Food and Drug Administration (FDA) approved TALVEY (talquetamab-tgvs) in combination with DARZALEX FASPRO (daratumumab and hyaluron
 - JNJ | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-09 | Johnson & Johnson to Participate in the 45th Annual J.P. Morgan Healthcare Conference | https://www.jnj.com/media-center/press-releases/johnson-johnson-to-participate-in-the-45th-annual-j-p-morgan-healthcare-conference
   原文要旨: New Brunswick, N.J., December 9 th , 2026 – Johnson & Johnson (NYSE: JNJ) will present at the 45 th Annual J.P. Morgan Healthcare Conference on Monday, January 11 th , 2027. Management will participate in a Fireside Chat at 12:00 p.m. Eastern Time. A live audio webcast of the pre
+- HLUN | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-09 | Lundbeck to showcase breadth of migraine research at EHC 2026, highlighting advances in clinical and real-world science | https://news.cision.com/h--lundbeck-a-s/r/lundbeck-to-showcase-breadth-of-migraine-research-at-ehc-2026--highlighting-advances-in-clinical-and,c4434860
+  原文要旨: Lundbeck to showcase breadth of migraine research at EHC 2026, highlighting advances in clinical and real-world science Wed, Dec 09, 2026 09:00 CET Report this content Eleven scientific presentations underscore Lundbeck's commitment to advancing migraine preventive treatment by s
 - JNJ | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-08 | Johnson & Johnson’s 2026 Enterprise Business Review: CEO and CFO opening remarks | https://www.jnj.com/media-center/press-releases/johnson-johnsons-2026-enterprise-business-review-ceo-and-cfo-opening-remarks
   原文要旨: Below are the CEO and CFO opening remarks from Johnson & Johnson’s 2026 Enterprise Business Review. For the complete transcript, supplemental materials and additional information, please visit our Enterprise Business Review website . Opening Remarks by Joaquin Duato, Chairman and
 - JNJ | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-08 | Johnson & Johnson outlines strategy for accelerating growth and innovation | https://www.jnj.com/media-center/press-releases/enterprise-business-review-2026
   原文要旨: Company expects double-digit operational sales* growth in 2029 Provides long-term operational sales outlook*, including: Enterprise Compound Annual Growth Rate (CAGR) of 7-9% 1 * for 2026-2032 Innovative Medicine CAGR of 7-9% 1 * for 2026-2032; 17+ assets with $5B+* peak year sal
+- HLUN | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-07 | Lundbeck outlines path to USD 2.3 billion migraine franchise at Capital Markets Event | https://news.cision.com/h--lundbeck-a-s/r/lundbeck-outlines-path-to-usd-2-3-billion-migraine-franchise-at-capital-markets-event,c4434542
+  原文要旨: Lundbeck outlines path to USD 2.3 billion migraine franchise at Capital Markets Event Mon, Dec 07, 2026 17:53 CET Report this content Vyepti peak sales expectations raised to USD 1.8 billion (previously USD 1.4 billion), with blockbuster * status expected in 2027 Bocunebart advan
 - JNJ | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-03 | Johnson & Johnson Launches MONARCH™ Platform for Urology in the U.S.; First Commercial Cases Completed | https://www.jnj.com/media-center/press-releases/johnson-johnson-launches-monarch-platform-for-urology-in-the-u-s-first-commercial-cases-completed
   原文要旨: Weinberg-Clark Photography SANTA CLARA, Calif. – December 3, 2026 – Johnson & Johnson today announced the U.S. launch of the MONARCH Platform for Urology and the completion of the first commercial cases at UCI Health, the clinical enterprise of the University of California Irvine
 - JNJ | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-03 | Johnson & Johnson reports 24-month data for INLEXZO (gemcitabine intravesical system) in BCG-unresponsive papillary-only high-risk NMIBC | https://www.jnj.com/media-center/press-releases/johnson-johnson-reports-24-month-data-for-inlexzo-gemcitabine-intravesical-system-in-bcg-unresponsive-papillary-only-high-risk-nmibc
   原文要旨: New Brunswick, N.J. (December 2, 2026) /PRNewswire/ – Johnson & Johnson (NYSE: JNJ) today announced new two-year results from Cohort 4 of the Phase 2b SunRISe-1 study evaluating INLEXZO (gemcitabine intravesical system) in patients with Bacillus Calmette-Guérin (BCG)-unresponsive
 - JNJ | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-03 | Johnson & Johnson reports statistically significant improvement in disease-free survival with erda-iDRS, the first locally delivered targeted therapy in intermediate-risk bladder cancer | https://www.jnj.com/media-center/press-releases/johnson-johnson-reports-statistically-significant-improvement-in-disease-free-survival-with-erda-idrs-the-first-locally-delivered-targeted-therapy-in-intermediate-risk-bladder-cancer
   原文要旨: New Brunswick, N.J. (December 3, 2026) /PRNewswire/ – Johnson & Johnson (NYSE: JNJ) today announced positive topline results from the Phase 3 MoonRISe-1 study evaluating investigational erdafitinib intravesical drug-releasing system (erda-iDRS) in patients with fibroblast growth 
+- HLUN | KNOWN_PREVIOUSLY_CONFIRMED | 2026-12-03 | Lundbeck advances PACAP-targeting bocunebart into Phase 3 with ESTABLISH trials in chronic migraine | https://news.cision.com/h--lundbeck-a-s/r/lundbeck-advances-pacap-targeting-bocunebart-into-phase-3-with-establish-trials-in-chronic-migraine,c4431718
+  原文要旨: Lundbeck advances PACAP-targeting bocunebart into Phase 3 with ESTABLISH trials in chronic migraine Thu, Dec 03, 2026 09:00 CET Report this content Phase 3 development initiated for investigational bocunebart, the first PACAP-targeting biologic to reach this stage of clinical dev
 
 ## 71社対応表（固定順）
 
@@ -61,7 +69,7 @@
 |ABBV|未確認|成功|null|False|STALE_CACHE_OR_SOURCE_DIVERGENCE|
 |AMGN|なし|成功|2026-12-21|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |BIIB|未確認|成功|null|False|STALE_CACHE_OR_SOURCE_DIVERGENCE|
-|BMY|未確認|成功|2026-12-17|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
+|BMY|未確認|成功|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
 |GILD|なし|成功|2026-12-22|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |JNJ|未確認|成功|2026-12-28|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
 |MRK|なし|成功|2026-12-22|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
@@ -94,7 +102,7 @@
 |ORKA|未確認|成功|2026-12-17|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
 |ERAS|未確認|成功|null|False|STALE_CACHE_OR_SOURCE_DIVERGENCE|
 |CGEM|未確認|成功|null|False|STALE_CACHE_OR_SOURCE_DIVERGENCE|
-|IMNM|なし|成功|2026-12-14|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
+|IMNM|未確認|成功|null|False|STALE_CACHE_OR_SOURCE_DIVERGENCE|
 |GPCR|未確認|失敗|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
 |ALVO|なし|成功|2026-12-21|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |DNLI|未確認|失敗|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
@@ -120,7 +128,7 @@
 |IONS|未確認|失敗|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
 |JNANA|未確認|成功|2026-10-15|True|HISTORICAL_PARENT_SCOPE_NOT_INDEPENDENT|
 |4151 JP|なし|成功|2026-09-01|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
-|HLUN|未確認|失敗|null|False|INCOMPLETE_PAGINATION_OR_LISTING_OR_ORIGINAL|
+|HLUN|未確認|成功|null|False|STALE_CACHE_OR_SOURCE_DIVERGENCE|
 |LUPIN|なし|成功|2026-12-24|True|COMPLETE_DATED_LISTING_NO_NEW_RELEASES|
 |NBIX|未確認|成功|null|False|STALE_CACHE_OR_SOURCE_DIVERGENCE|
 |REATA|未確認|失敗|null|False|HISTORICAL_PARENT_SCOPE_NOT_INDEPENDENT|
@@ -227,7 +235,7 @@
 - LONN: ARCHIVE_CANDIDATES_ONLY, 原文 0件
 
 ## 複数取得経路の統合監査（71対象、範囲別）
-- 独立企業 68 / 公式一覧確認 28 / SECのみ確認 28 / いずれも未確認 12
+- 独立企業 68 / 公式一覧確認 27 / SECのみ確認 29 / いずれも未確認 12
 - 買収済み監視対象 3 / 親会社一覧の限定確認 2 / 未確認 1
 - SECのみの確認は公式ニュースの不存在証明ではありません。
 |Ticker|監視範囲|判定|SEC|TDnet候補|HKEX候補|
@@ -269,7 +277,7 @@
 |ORKA|INDEPENDENT|SEC_WINDOW_ONLY_NEWSROOM_UNCONFIRMED|FILING_METADATA_RETRIEVED|0|0|
 |ERAS|INDEPENDENT|SEC_WINDOW_ONLY_NEWSROOM_UNCONFIRMED|FILING_METADATA_RETRIEVED|0|0|
 |CGEM|INDEPENDENT|SEC_WINDOW_ONLY_NEWSROOM_UNCONFIRMED|FILING_METADATA_RETRIEVED|0|0|
-|IMNM|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
+|IMNM|INDEPENDENT|SEC_WINDOW_ONLY_NEWSROOM_UNCONFIRMED|FILING_METADATA_RETRIEVED|0|0|
 |GPCR|INDEPENDENT|SEC_WINDOW_ONLY_NEWSROOM_UNCONFIRMED|FILING_METADATA_RETRIEVED|0|0|
 |ALVO|INDEPENDENT|NEWSROOM_PERIOD_VERIFIED|FILING_METADATA_RETRIEVED|0|0|
 |DNLI|INDEPENDENT|SEC_WINDOW_ONLY_NEWSROOM_UNCONFIRMED|FILING_METADATA_RETRIEVED|0|0|
@@ -308,52 +316,53 @@
 - JNANA: 親会社 Otsuka / PARENT_LISTING_VERIFIED_KEYWORD_SCOPE_LIMITED / 原文候補 0件 / SEC添付資料内の関連候補 0件
 
 ## 前回朝05:30から今回取得基準時刻までの公式一覧期間連結
-- 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00 / 連続確認 28 / 未確認区間あり 43
-- 過去監査の復元記録に依存しない連続確認: 28社。復元した監査記録の原文は再照合していない。
+- 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00 / 連続確認 27 / 未確認区間あり 44
+- 過去監査の復元記録に依存しない連続確認: 27社。復元した監査記録の原文は再照合していない。
 - SEC・親会社限定確認はこの網羅率に加算しない。取得基準時刻から実配信までの区間は未確認。
-- LLY: 2026-12-31T09:41:06.152869+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- ABBV: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- BIIB: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- BMY: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- JNJ: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- PFE: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- REGN: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- GSK: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- NOVOB: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- SAN: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- LONN: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- VRTX: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- VERA: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- KURA: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- ZEAL: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- SUPN: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- HRMY: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- HIMS: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- RVMD: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- ORKA: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- ERAS: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- CGEM: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- GPCR: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- DNLI: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- 6990 HK: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- 1801 HK: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- 207940 KS: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- ARWR: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- RNA: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- BAYN: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- C2N: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- CATALENT: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- 4568 JP: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- EXEL: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- FRE: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- GENENTECH: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- GRF: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- IONS: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- JNANA: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- HLUN: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- NBIX: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- REATA: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
-- 4506 JP: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T08:50:52.897995+09:00
+- LLY: 2026-12-31T09:41:06.152869+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- ABBV: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- BIIB: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- BMY: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- JNJ: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- PFE: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- REGN: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- GSK: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- NOVOB: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- SAN: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- LONN: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- VRTX: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- VERA: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- KURA: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- ZEAL: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- SUPN: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- HRMY: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- HIMS: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- RVMD: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- ORKA: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- ERAS: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- CGEM: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- IMNM: 2027-01-01T08:50:52.897995+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- GPCR: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- DNLI: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- 6990 HK: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- 1801 HK: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- 207940 KS: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- ARWR: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- RNA: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- BAYN: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- C2N: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- CATALENT: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- 4568 JP: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- EXEL: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- FRE: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- GENENTECH: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- GRF: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- IONS: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- JNANA: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- HLUN: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- NBIX: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- REATA: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
+- 4506 JP: 2026-12-31T05:30:00+09:00 ～ 2027-01-01T09:57:14.351738+09:00
 
 ## SEC添付資料の先行取得履歴（今回未再確認・補完のみ）
 - 該当する保存済み添付資料なし（過去7日の保存範囲内）
